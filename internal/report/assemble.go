@@ -163,6 +163,10 @@ func Assemble(in AssembleInput) Document {
 			wordsSec.Bullets = append(wordsSec.Bullets,
 				"被夸得最多："+joinWords(insight.Selling, 5))
 		}
+		if len(insight.Selling) > 0 && len(insight.PainPoints) > 0 {
+			wordsSec.Bullets = append(wordsSec.Bullets,
+				fmt.Sprintf("一句话：卖点是%s，麻烦在%s。", insight.Selling[0].Word, insight.PainPoints[0].Word))
+		}
 		if len(insight.HotWords) > 0 {
 			wordsSec.Bullets = append(wordsSec.Bullets,
 				"高频词："+joinPlain(insight.HotWords, 6))
@@ -180,6 +184,23 @@ func Assemble(in AssembleInput) Document {
 	// 3 竞争与供给：这里讲竞品，不摊供应商报价（那是供应链一节的事）。
 	comp := Section{Key: "competition", Heading: "竞争与供给",
 		Lead: competitionLead(opp.Scores.Competition)}
+	// 供需对比：两个分数放一起才有意义。
+	gap := opp.Scores.Demand - opp.Scores.Competition
+	note := "供需接近，要靠差异化"
+	if gap >= 40 {
+		note = "需求明显强于供给，窗口期还在"
+	} else if gap >= 15 {
+		note = "需求略强于供给"
+	}
+	comp.Bullets = append(comp.Bullets,
+		fmt.Sprintf("需求热度 %.0f、竞争供给 %.0f：%s。", opp.Scores.Demand, opp.Scores.Competition, note))
+	// D4 的评分依据（去掉内部代号）。
+	for _, r := range opp.Reasons {
+		if strings.HasPrefix(r, "D4") {
+			comp.Bullets = append(comp.Bullets, plainReason(r))
+			break
+		}
+	}
 	for _, ev := range in.Evidence {
 		if ev.Source != "global_search" {
 			continue
@@ -190,6 +211,16 @@ func Assemble(in AssembleInput) Document {
 		if len(comp.Evidence) >= 5 {
 			break
 		}
+	}
+	switch {
+	case len(comp.Evidence) == 0:
+		comp.Bullets = append(comp.Bullets, "海外测评没有取到，竞品价格带和卖点无法判断。")
+	case len(comp.Evidence) < 3:
+		comp.Bullets = append(comp.Bullets,
+			fmt.Sprintf("海外测评只找到 %d 条，竞品覆盖不足，这部分结论偏弱。", len(comp.Evidence)))
+	default:
+		comp.Bullets = append(comp.Bullets,
+			fmt.Sprintf("海外测评 %d 条，可作为竞品价格和卖点的参考。", len(comp.Evidence)))
 	}
 	doc.Sections = append(doc.Sections, comp)
 
@@ -300,26 +331,21 @@ func Assemble(in AssembleInput) Document {
 	}
 	if len(insight.PainPoints) > 0 {
 		parts := make([]string, 0, 4)
+		afterSales := 0
 		for i, wc := range insight.PainPoints {
-			if i >= 4 {
-				break
+			if i < 4 {
+				parts = append(parts, fmt.Sprintf("%s %d 次", wc.Word, wc.Count))
 			}
-			parts = append(parts, fmt.Sprintf("%s %d 次", wc.Word, wc.Count))
+			switch wc.Word {
+			case "售后", "退货", "保修", "漏水", "故障", "坏了", "不耐用":
+				afterSales += wc.Count
+			}
 		}
-		risk.Bullets = append(risk.Bullets,
-			"证据里反复提到："+strings.Join(parts, "、")+"，出货前确认这些问题是否已解决。")
-	}
-	// 售后类问题占比：售后/漏水/故障这些词命中越多，越该先解决再放量。
-	afterSales := 0
-	for _, wc := range insight.PainPoints {
-		switch wc.Word {
-		case "售后", "退货", "保修", "漏水", "故障", "坏了", "不耐用":
-			afterSales += wc.Count
+		sentence := "证据里反复提到：" + strings.Join(parts, "、")
+		if afterSales >= 3 {
+			sentence += fmt.Sprintf("，其中售后/漏水类共 %d 次", afterSales)
 		}
-	}
-	if afterSales >= 3 {
-		risk.Bullets = append(risk.Bullets,
-			fmt.Sprintf("售后/漏水这类问题在证据里出现 %d 次，是主要不确定项。", afterSales))
+		risk.Bullets = append(risk.Bullets, sentence+"，出货前确认这些问题是否已解决。")
 	}
 	// 头程涨价的毛利敏感性：只看头程，给一个可感知的幅度。
 	if in.Cost != nil {
@@ -491,9 +517,14 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 		sec := Section{Key: "logistics", Heading: "物流与包装", Conditional: true}
 		if in.Cost == nil {
 			sec.Lead = "成本里还没算包装和头程，物流费用目前是空的。"
+			sec.Bullets = []string{
+				"先按实际包装尺寸算体积重，再拿海运和空运各一份报价。",
+				"物流费用进成本之前，毛利结论都只能当估算。",
+			}
 			return sec, true
 		}
 		e := in.Cost.Extras
+		cb := in.Cost.Breakdown
 		parts := make([]string, 0, 2)
 		if e.Packaging > 0 {
 			parts = append(parts, fmt.Sprintf("包装 ¥%.2f", e.Packaging))
@@ -501,16 +532,30 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 		if e.Freight > 0 {
 			parts = append(parts, fmt.Sprintf("头程 ¥%.2f", e.Freight))
 		}
+		extra := e.Packaging + e.Freight
 		if len(parts) == 0 {
 			sec.Lead = "成本里没有包装和头程金额，物流费用是空的。"
-		} else {
-			sec.Lead = strings.Join(parts, "、") + " 已经算进单台成本"
-			extra := e.Packaging + e.Freight
-			if total := in.Cost.Breakdown.TotalCost; total > 0 && extra > 0 {
-				sec.Lead += fmt.Sprintf("，两项合计占单台成本 %.0f%%", extra/total*100)
-			}
-			sec.Lead += "；体积重没按实际渠道量过。"
+			sec.Bullets = []string{"补上包装和头程报价之前，毛利只能算个大概。"}
+			return sec, true
 		}
+		sec.Lead = strings.Join(parts, "、") + " 已算进单台成本。"
+		if cb.TotalCost > 0 {
+			sec.Bullets = append(sec.Bullets,
+				fmt.Sprintf("两项合计 ¥%.2f，占单台成本 %.0f%%。", extra, extra/cb.TotalCost*100))
+		}
+		if cb.Suggested > 0 {
+			sec.Bullets = append(sec.Bullets,
+				fmt.Sprintf("占售价：包装 %.0f%%、头程 %.0f%%，对定价影响不大。",
+					e.Packaging/cb.Suggested*100, e.Freight/cb.Suggested*100))
+		}
+		if e.Freight > 0 && cb.TotalCost > 0 && cb.Suggested > 0 {
+			net := cb.Suggested * (1 - e.CommissionRate/100)
+			m50 := (net - (cb.TotalCost + e.Freight*0.5)) / cb.Suggested
+			m100 := (net - (cb.TotalCost + e.Freight)) / cb.Suggested
+			sec.Bullets = append(sec.Bullets,
+				fmt.Sprintf("头程涨 50%%时毛利率降到 %.0f%%，涨一倍降到 %.0f%%，有缓冲。", m50*100, m100*100))
+		}
+		sec.Bullets = append(sec.Bullets, "体积重还没按实际渠道量，换包装或换渠道后要重算。")
 		return sec, true
 
 	case "aftersales":
@@ -526,16 +571,23 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 			}
 		}
 		if len(hits) > 0 {
-			sec.Lead = "证据里提到 " + strings.Join(hits, "、") + "。"
+			sec.Lead = "证据里提到 " + strings.Join(hits, "、") + "，售后是会被追着问的点。"
 		} else {
-			sec.Lead = "证据里没有集中提到售后问题。"
+			sec.Lead = "证据里没有集中提到售后问题，但不代表不会遇到。"
 		}
-		sec.Lead += "退换规则（保修期、退货运费谁承担）还没定。"
 		if in.Cost != nil {
-			if price := in.Cost.Breakdown.Suggested; price > 0 {
-				sec.Lead += fmt.Sprintf("按 3%% 退货率、1000 台算，约 30 台退货，货值约 ¥%.0f。", 30*price)
+			cb := in.Cost.Breakdown
+			if price := cb.Suggested; price > 0 {
+				sec.Bullets = append(sec.Bullets,
+					fmt.Sprintf("按 1000 台算，3%% 退货约 30 台、货值 ¥%.0f；5%% 约 50 台、货值 ¥%.0f。",
+						30*price, 50*price))
+				if gross := cb.Margin * price * 1000; gross > 0 {
+					sec.Bullets = append(sec.Bullets,
+						fmt.Sprintf("3%% 的退货货值约占预期毛利 %.0f%%。", 30*price/gross*100))
+				}
 			}
 		}
+		sec.Bullets = append(sec.Bullets, "保修期、退货运费谁承担、备件怎么供，这三条要先定。")
 		return sec, true
 	}
 	return Section{}, false
