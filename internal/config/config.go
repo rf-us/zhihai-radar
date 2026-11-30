@@ -65,6 +65,9 @@ func Load() Config {
 
 		ReadOnly: strings.EqualFold(strings.TrimSpace(os.Getenv("RADAR_READONLY")), "1"),
 
+		// 服务端默认不自动建号；公网 Demo 需要显式打开。
+		AutoBootstrap: strings.EqualFold(strings.TrimSpace(os.Getenv("RADAR_AUTO_BOOTSTRAP")), "1"),
+
 		ZhihuOAuthAppID:       os.Getenv("ZHIHU_OAUTH_APP_ID"),
 		ZhihuOAuthAppKey:      os.Getenv("ZHIHU_OAUTH_APP_KEY"),
 		ZhihuOAuthRedirectURI: os.Getenv("ZHIHU_OAUTH_REDIRECT_URI"),

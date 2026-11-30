@@ -1,0 +1,33 @@
+# Caddy：自动申请 Let's Encrypt 证书并把 HTTPS 转到 radar。
+#
+# 用法：
+#   1. 域名 A 记录指向服务器公网 IP；
+#   2. 放行 80/443（Caddy 要用 80 做 ACME 校验）；
+#   3. caddy.exe run --config Caddyfile
+#
+# 只反代 8090：运行环境的 8080 不要对外，radar 在服务端内部访问它即可。
+
+demo.example.com {
+	encode gzip
+
+	reverse_proxy 127.0.0.1:8090 {
+		# 分析是长请求（3–10 秒），别让反代先超时。
+		transport http {
+			read_timeout 120s
+			write_timeout 120s
+		}
+	}
+
+	header {
+		# 公网 Demo：明确告诉扫描器别索引。
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+	}
+}
+
+# 本地调试（没有域名时先这么用）：caddy run 后访问 http://127.0.0.1:8088
+:8088 {
+	reverse_proxy 127.0.0.1:8090
+}

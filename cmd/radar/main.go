@@ -33,9 +33,12 @@ func main() {
 	// 必须在 httpapi.New 之前完成，否则 reef.Client 会拿着旧 base/空指纹构造。
 	var managed *reefhost.Managed
 	if cfg.ReefManaged {
+		// 数据目录必须显式给：否则运行环境会去读这台机器上既有的
+		// %AppData%\RFERP 配置，连到别人的库，登录与数据都对不上。
 		m, err := reefhost.Start(reefhost.Options{
-			Bin:  cfg.ReefBin,
-			Port: cfg.ReefPort,
+			Bin:     cfg.ReefBin,
+			Port:    cfg.ReefPort,
+			DataDir: filepath.Join(cfg.DataDir, "rferp"),
 		})
 		if err != nil {
 			log.Fatalf("托管运行环境失败：%v", err)
