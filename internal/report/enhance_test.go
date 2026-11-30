@@ -185,3 +185,64 @@ func TestAssembleMarksUnmeasuredCost(t *testing.T) {
 		}
 	}
 }
+
+// 回归：证据没有发布时间时，用快照日期兜底，不能写「时间未标注」。
+func TestAssembleEvidenceTimeFallsBackToSnapshot(t *testing.T) {
+	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
+	opp := store.Opportunity{Name: "x", CreatedAt: now, Scores: domain.Scores{Confidence: 0.8}}
+	doc := Assemble(AssembleInput{
+		Opportunity: opp, Now: now,
+		Evidence: []store.Evidence{{Source: "zhihu_search", Title: "体验", Snippet: "清洗麻烦"}},
+	})
+	var got string
+	for _, sec := range doc.Sections {
+		if sec.Key == "demand" && len(sec.Evidence) > 0 {
+			got = sec.Evidence[0].CollectedAt
+		}
+	}
+	if got != "2026-11-30" {
+		t.Fatalf("无发布时间时应用快照日期兜底，实际 %q", got)
+	}
+	if strings.Contains(got, "未标注") {
+		t.Fatal("不应再出现「时间未标注」")
+	}
+}
+
+// 回归：没有对话计划时，目标市场不能拿品类冒充。
+func TestAssembleMarketNotCategory(t *testing.T) {
+	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
+	opp := store.Opportunity{Name: "x", Category: "家居小家电", CreatedAt: now}
+	doc := Assemble(AssembleInput{Opportunity: opp, Now: now})
+	if doc.Meta.Market == "家居小家电" {
+		t.Fatal("目标市场不能等于品类")
+	}
+	if doc.Meta.Market != "未标注" {
+		t.Fatalf("无市场信息时应写未标注，实际 %q", doc.Meta.Market)
+	}
+}
+
+// 回归：物流条件节要用成本里真实的包装/头程金额，而不是通用清单。
+func TestConditionalLogisticsUsesCostExtras(t *testing.T) {
+	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
+	opp := store.Opportunity{Name: "x", CreatedAt: now}
+	doc := Assemble(AssembleInput{
+		Opportunity: opp, Now: now, Sections: []string{"logistics"},
+		Cost: &store.CostRecord{
+			BOM:    []domain.CostLine{{PartName: "外壳", Qty: 1, UnitPrice: 10}},
+			Extras: domain.CostExtras{Packaging: 8, Freight: 5},
+		},
+	})
+	for _, sec := range doc.Sections {
+		if sec.Key != "logistics" {
+			continue
+		}
+		if !strings.Contains(sec.Lead, "8.00") || !strings.Contains(sec.Lead, "5.00") {
+			t.Fatalf("物流节应引用实际包装/头程金额：%s", sec.Lead)
+		}
+		if strings.Contains(sec.Lead, "海运按方") {
+			t.Fatalf("不应再列通用清单一：%s", sec.Lead)
+		}
+		return
+	}
+	t.Fatal("缺少物流条件节")
+}

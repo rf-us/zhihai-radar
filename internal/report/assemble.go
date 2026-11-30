@@ -46,10 +46,14 @@ func Assemble(in AssembleInput) Document {
 	if snapshotAt.IsZero() {
 		snapshotAt = now
 	}
+	marketName := "未标注"
+	if opp.Analysis != nil && opp.Analysis.Plan != nil && opp.Analysis.Plan.Market != "" {
+		marketName = marketLabel(opp.Analysis.Plan.Market)
+	}
 	meta := Meta{
 		GeneratedAt: now.UTC().Format(time.RFC3339),
 		Keyword:     opp.Keyword,
-		Market:      opp.Category,
+		Market:      marketName,
 		Source:      "知乎开放平台 + 离线快照",
 		SnapshotAt:  snapshotAt.UTC().Format("2006-01-02"),
 	}
@@ -59,9 +63,6 @@ func Assemble(in AssembleInput) Document {
 			meta.Source = "离线快照"
 		case "zhihu":
 			meta.Source = "知乎开放平台"
-		}
-		if plan := opp.Analysis.Plan; plan != nil && plan.Market != "" {
-			meta.Market = marketLabel(plan.Market)
 		}
 	}
 	doc := Document{
@@ -100,7 +101,7 @@ func Assemble(in AssembleInput) Document {
 		}
 	}
 	if zhihuCount > 0 {
-		demand.Lead = fmt.Sprintf("知乎上找到 %d 条相关讨论，按热度摘录如下。", zhihuCount)
+		demand.Lead = fmt.Sprintf("知乎上找到 %d 条相关讨论，采集于 %s，按热度摘录：", zhihuCount, meta.SnapshotAt)
 	} else {
 		demand.Lead = "这次没取到知乎讨论，下面的判断只能参考公开资料。"
 	}
@@ -110,7 +111,7 @@ func Assemble(in AssembleInput) Document {
 		}
 		demand.Evidence = append(demand.Evidence, EvidenceRef{
 			Title: ev.Title, URL: ev.URL, Summary: ev.Snippet,
-			CollectedAt: collectedAt(ev),
+			CollectedAt: collectedAt(ev, meta.SnapshotAt),
 		})
 		if len(demand.Evidence) >= 8 {
 			break
@@ -168,7 +169,7 @@ func Assemble(in AssembleInput) Document {
 			continue
 		}
 		comp.Evidence = append(comp.Evidence, EvidenceRef{
-			Title: ev.Title, URL: ev.URL, Summary: ev.Snippet, CollectedAt: collectedAt(ev),
+			Title: ev.Title, URL: ev.URL, Summary: ev.Snippet, CollectedAt: collectedAt(ev, meta.SnapshotAt),
 		})
 		if len(comp.Evidence) >= 5 {
 			break
@@ -247,59 +248,48 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, supplySec)
 
-	// 6 风险与下一步：写能直接照做的动作，不写"需线下核实"这类空话。
+	// 6 风险与下一步：只陈述"缺什么"和"证据里出现了什么"，
+	// 不编放之四海皆准的动作建议（那正是报告显得像模板的原因）。
 	risk := Section{Key: "risk", Heading: "风险与下一步",
-		Lead: "上线前，下面几件事需要先做掉："}
-	risk.Bullets = []string{
-		"首批别压太多，300–500 台试水，卖得动再加单。",
-		"拿 20 台给真实用户用两周，重点看清洗和售后反馈。",
-		"把认证、头程、退货率按实际报价补齐，再复核一遍毛利。",
+		Lead: "还有几处没底，先补这些再决策："}
+	if in.Cost == nil {
+		risk.Bullets = append(risk.Bullets, "成本没测算，毛利现在是不确定的。")
+	}
+	if len(in.Quotes) == 0 {
+		risk.Bullets = append(risk.Bullets, "没有供应商报价，交期和起订量都还没数。")
 	}
 	if len(insight.PainPoints) > 0 {
+		parts := make([]string, 0, 4)
+		for i, wc := range insight.PainPoints {
+			if i >= 4 {
+				break
+			}
+			parts = append(parts, fmt.Sprintf("%s %d 次", wc.Word, wc.Count))
+		}
 		risk.Bullets = append(risk.Bullets,
-			"差评集中点是「"+insight.PainPoints[0].Word+"」，出货前先改掉。")
+			"证据里反复提到："+strings.Join(parts, "、")+"，出货前确认这些问题是否已解决。")
+	}
+	if len(risk.Bullets) == 0 {
+		risk.Bullets = []string{"成本、报价、证据都齐了；剩下的是线下打样和小批量试单。"}
 	}
 	doc.Sections = append(doc.Sections, risk)
 
-	// 条件章节：只由问答顾虑触发。
-	cond := map[string]Section{
-		"compliance": {Key: "compliance", Heading: "附：合规与认证",
-			Lead: "认证按目标市场逐项确认，别等出货前才补：",
-			Bullets: []string{
-				"北美：FDA 食品接触材料、UL/ETL 电器安全。",
-				"欧盟：CE、REACH、包装与电子废弃物指令。",
-				"日本：PSE、食品卫生法。",
-				"以第三方实验室的正式报价和周期为准。",
-			}},
-		"logistics": {Key: "logistics", Heading: "附：物流与包装",
-			Lead: "头程和体积重会直接吃掉毛利，按实际渠道算一遍：",
-			Bullets: []string{
-				"量包装后的长宽高，算体积重，别只按实重报。",
-				"海运按方、空运按公斤，各拿一份报价。",
-				"把单台头程摊进成本，重新看一遍毛利率。",
-			}},
-		"aftersales": {Key: "aftersales", Heading: "附：售后与退换",
-			Lead: "退换和备件是长期成本，规则先定好：",
-			Bullets: []string{
-				"列出易损件（密封圈、滤网等）和备件价。",
-				"按 3% 和 5% 两档退货率各算一次毛利。",
-				"写清保修期、退货运费谁承担。",
-			}},
-	}
-	// 触发原因标签：让读者知道为什么多出这一节（issue #8 验收）。
+	// 条件章节：只由问答顾虑触发；内容按市场、成本与证据生成，
+	// 不再贴一份放之四海皆准的清单。保留一句触发说明（issue #8）。
 	triggerLabel := map[string]string{
 		"compliance": "认证门槛", "logistics": "物流成本", "aftersales": "售后退换",
 	}
 	for _, key := range in.Sections {
-		if sec, ok := cond[key]; ok {
-			sec.Conditional = true
-			reason := triggerLabel[key]
-			if reason == "" {
-				reason = key
-			}
-			sec.Lead = fmt.Sprintf("你提过「%s」，这里单独说清楚。%s", reason, sec.Lead)
-			doc.Sections = append(doc.Sections, sec)
+		sec, ok := conditionalSection(key, in, insight, meta.Market)
+		if !ok {
+			continue
 		}
+		reason := triggerLabel[key]
+		if reason == "" {
+			reason = key
+		}
+		sec.Lead = "你提到" + reason + "。" + sec.Lead
+		doc.Sections = append(doc.Sections, sec)
 	}
 	return doc
 }
@@ -318,11 +308,13 @@ func marketLabel(value string) string {
 	return value
 }
 
-func collectedAt(ev store.Evidence) string {
-	if ev.PublishedAt == nil {
-		return "时间未标注"
+// collectedAt 返回证据的可展示时间：优先原文发布时间，缺失时用本次快照日期
+// 兜底——"时间未标注"在报告里等于没交代数据是哪天的。
+func collectedAt(ev store.Evidence, snapshot string) string {
+	if ev.PublishedAt != nil {
+		return ev.PublishedAt.UTC().Format("2006-01-02")
 	}
-	return ev.PublishedAt.UTC().Format("2006-01-02")
+	return snapshot
 }
 
 // verdictLead 把内部结论词换成一句人话。
@@ -371,6 +363,76 @@ func joinPlain(items []WordCount, limit int) string {
 		parts = append(parts, it.Word)
 	}
 	return strings.Join(parts, "、")
+}
+
+// conditionalSection 按顾虑生成条件章节；缺数据时直说缺，不列通用清单。
+func conditionalSection(key string, in AssembleInput, insight WordInsight, marketLabel string) (Section, bool) {
+	switch key {
+	case "compliance":
+		sec := Section{Key: "compliance", Heading: "合规与认证", Conditional: true,
+			Lead: "目标市场是" + marketLabel + "。按品类可能要过的认证："}
+		code := ""
+		if in.Opportunity.Analysis != nil && in.Opportunity.Analysis.Plan != nil {
+			code = in.Opportunity.Analysis.Plan.Market
+		}
+		switch code {
+		case "na":
+			sec.Bullets = []string{"FDA 食品接触材料（接触食品的部件）", "UL/ETL（带电产品）"}
+		case "eu":
+			sec.Bullets = []string{"CE", "REACH", "包装与电子废弃物指令（如适用）"}
+		case "jp":
+			sec.Bullets = []string{"PSE（带电产品）", "食品卫生法（接触食品的部件）"}
+		case "sea":
+			sec.Bullets = []string{"按目的国确认，例如印尼 SNI、泰国 TISI"}
+		default:
+			sec.Lead = "目标市场没有内置认证清单，需要按目的国确认。"
+		}
+		if len(sec.Bullets) > 0 {
+			sec.Bullets = append(sec.Bullets, "报告里没有实测认证进度，这块需要线下确认。")
+		}
+		return sec, true
+
+	case "logistics":
+		sec := Section{Key: "logistics", Heading: "物流与包装", Conditional: true}
+		if in.Cost == nil {
+			sec.Lead = "成本里还没算包装和头程，物流费用目前是空的。"
+			return sec, true
+		}
+		e := in.Cost.Extras
+		parts := make([]string, 0, 2)
+		if e.Packaging > 0 {
+			parts = append(parts, fmt.Sprintf("包装 ¥%.2f", e.Packaging))
+		}
+		if e.Freight > 0 {
+			parts = append(parts, fmt.Sprintf("头程 ¥%.2f", e.Freight))
+		}
+		if len(parts) == 0 {
+			sec.Lead = "成本里没有包装和头程金额，物流费用是空的。"
+		} else {
+			sec.Lead = strings.Join(parts, "、") + " 已经算进单台成本；体积重没按实际渠道量过。"
+		}
+		return sec, true
+
+	case "aftersales":
+		sec := Section{Key: "aftersales", Heading: "售后与退换", Conditional: true}
+		hits := make([]string, 0, 3)
+		for _, wc := range insight.PainPoints {
+			switch wc.Word {
+			case "售后", "退货", "保修", "漏水", "故障", "坏了", "不耐用":
+				hits = append(hits, fmt.Sprintf("%s %d 次", wc.Word, wc.Count))
+			}
+			if len(hits) >= 3 {
+				break
+			}
+		}
+		if len(hits) > 0 {
+			sec.Lead = "证据里提到 " + strings.Join(hits, "、") + "。退换规则（保修期、退货运费谁承担）还没定。"
+		} else {
+			sec.Lead = "证据里没有集中提到售后问题；退换规则（保修期、退货运费谁承担）还没定。"
+		}
+		return sec, true
+	}
+	return Section{}, false
 }
 
 // nullToZero 把未测算的维度映射为 0（仅用于评分条的条长位置）。
