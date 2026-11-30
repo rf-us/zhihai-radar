@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { api } from '../api/client'
 import { useAuth } from '../auth'
 import { Link, useRouter } from '../router'
+import SourcePanel from './SourcePanel'
 import type { ReefStatus } from '../types'
 
 // 登录后的共享外壳:品牌、导航、当前用户、退出,以及 RFERP 连接与就绪提示。
@@ -88,6 +89,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <div className="statusbar__detail">
             <ReefDetail status={status} error={statusError} />
           </div>
+          <SourcePanel />
           <button
             className="btn btn--ghost btn--sm"
             type="button"

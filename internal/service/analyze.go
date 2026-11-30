@@ -67,6 +67,9 @@ const (
 )
 
 func (a *Analyzer) SourceMode() string {
+	if dynamic, ok := a.src.(*source.Dynamic); ok {
+		return dynamic.Mode()
+	}
 	switch a.src.(type) {
 	case *source.Fixture:
 		return "fixture"
@@ -78,6 +81,8 @@ func (a *Analyzer) SourceMode() string {
 }
 
 func (a *Analyzer) Prepare(ctx context.Context, in AnalyzeInput, progress func(string, store.SourceProgress)) (*Detail, error) {
+	// 实时取数失败回落快照时，动态源会把原因记在这里，最后写进降级说明。
+	ctx, fallbacks := source.WithFallbackLog(ctx)
 	keyword := strings.TrimSpace(in.Keyword)
 	if n := utf8.RuneCountInString(keyword); n == 0 || n > 40 {
 		return nil, errors.New("品类词长度需在 1–40 个字符之间")
@@ -192,7 +197,34 @@ func (a *Analyzer) Prepare(ctx context.Context, in AnalyzeInput, progress func(s
 
 	out := &Detail{Opportunity: opp, Evidence: evidence, Reasons: reasons}
 	out.setDegradation()
+	out.mergeFallbacks(fallbacks.Reasons())
 	return out, nil
+}
+
+// SearchesFailed 表示两路搜索都没拿到数据。
+//
+// 这种情况下算出来的 0 分不是"没需求"，而是"没数据"——不能存成一条机会，
+// 否则用户会把"查不到"读成"这个品类不行"。
+func (d *Detail) SearchesFailed() bool {
+	if d.Opportunity.Analysis == nil {
+		return false
+	}
+	return d.Opportunity.Analysis.Sources[ZhihuSearch].Status == "failed" &&
+		d.Opportunity.Analysis.Sources[GlobalSearch].Status == "failed"
+}
+
+// SearchFailureReason 汇总两路搜索的失败原因，给接口回一句能照做的提示。
+func (d *Detail) SearchFailureReason() string {
+	if d.Opportunity.Analysis == nil {
+		return ""
+	}
+	var parts []string
+	for _, key := range []string{ZhihuSearch, GlobalSearch} {
+		if update := d.Opportunity.Analysis.Sources[key]; update.Status == "failed" && update.Reason != "" {
+			parts = append(parts, update.Reason)
+		}
+	}
+	return strings.Join(parts, "；")
 }
 
 func (a *Analyzer) Save(ctx context.Context, detail *Detail) error {
@@ -428,6 +460,25 @@ func (a *Analyzer) sourceError(err error) string {
 		return "数据源未配置或快照未能加载"
 	default:
 		return "上游请求失败"
+	}
+}
+
+// mergeFallbacks 把"实时失败已回落快照"写进降级说明。
+//
+// 不静默：否则用户会把昨天的快照数字当成今天的行情。
+func (detail *Detail) mergeFallbacks(reasons []string) {
+	if len(reasons) == 0 {
+		return
+	}
+	note := "实时取数失败，已回落到离线快照（" + strings.Join(reasons, "；") + "）"
+	detail.Degraded = true
+	if detail.DegradedReason == "" {
+		detail.DegradedReason = note
+	} else {
+		detail.DegradedReason += "；" + note
+	}
+	if detail.Opportunity.Analysis != nil {
+		detail.Opportunity.Analysis.Mode = "zhihu"
 	}
 }
 

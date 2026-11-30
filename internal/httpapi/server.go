@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"path/filepath"
 	"strings"
 	"sync"
 	"time"
@@ -21,6 +22,7 @@ import (
 	"github.com/rf-us/zhihai-radar/internal/config"
 	"github.com/rf-us/zhihai-radar/internal/reef"
 	"github.com/rf-us/zhihai-radar/internal/service"
+	"github.com/rf-us/zhihai-radar/internal/settings"
 	"github.com/rf-us/zhihai-radar/internal/source"
 	"github.com/rf-us/zhihai-radar/internal/store"
 )
@@ -47,6 +49,11 @@ type Server struct {
 	st       *store.Store
 	reef     *reef.Client
 	analyzer *service.Analyzer
+
+	// src 是真正被分析器使用的数据源：有 DataDir 时是"快照/实时"双源。
+	src     source.Source
+	sets    *settings.Store
+	fixture *source.Fixture
 
 	// reefStatus 由托管模式注入，供 /api/reef/status 展示子进程状态（down/exitCode）。
 	// 外部模式为 nil，此时状态只探测 reef 连通性。
@@ -88,17 +95,53 @@ func NewWithOptions(cfg config.Config, st *store.Store, opts ...func(*Server)) *
 }
 
 func New(cfg config.Config, st *store.Store) *Server {
-	return &Server{
+	s := &Server{
 		cfg:               cfg,
 		st:                st,
 		reef:              reef.New(cfg.ReefBase).WithDevice(cfg.ReefDeviceID),
-		analyzer:          service.NewAnalyzer(buildSource(cfg), st),
 		sessions:          make(map[string]*session),
 		now:               time.Now,
 		limiter:           newRateLimiter(time.Now),
 		oauthAuthorizeURL: defaultAuthorizeURL,
 		oauthTokenURL:     defaultTokenURL,
 		oauthUserURL:      defaultUserURL,
+	}
+	s.src = buildSource(cfg)
+	// 有数据目录才有"可切换的数据源"：设置要落盘，测试环境（无 DataDir）保持静态源。
+	if cfg.DataDir != "" {
+		mode := settings.ModeFixture
+		if cfg.Source == "zhihu" {
+			mode = settings.ModeZhihu
+		}
+		s.sets = settings.Open(filepath.Join(cfg.DataDir, "settings.json"), mode)
+		s.src = s.buildDynamic(cfg)
+	}
+	s.analyzer = service.NewAnalyzer(s.src, st)
+	return s
+}
+
+// buildDynamic 组装"快照 + 实时"双源：模式改一次立即生效，不用重启。
+func (s *Server) buildDynamic(cfg config.Config) source.Source {
+	fallback := source.Source(source.Unavailable{Reason: "离线快照未加载"})
+	if fixture, err := source.LoadFixtureDir(cfg.FixtureDir()); err == nil {
+		s.fixture = fixture
+		fallback = fixture
+	} else {
+		log.Printf("离线快照加载失败：%v（实时模式仍可用）", err)
+	}
+	return &source.Dynamic{
+		Fixture: fallback,
+		Live: func() source.Source {
+			secret := s.sets.Secret()
+			if secret == "" {
+				secret = cfg.ZhihuSecret
+			}
+			if secret == "" {
+				return source.Unavailable{Reason: "未配置知乎 Access Secret"}
+			}
+			return source.NewZhihu(cfg.ZhihuBase(), secret)
+		},
+		Mode: s.sets.Mode,
 	}
 }
 
@@ -110,6 +153,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/auth/zhihu/callback", s.handleZhihuAuthCallback)
 	mux.HandleFunc("GET /healthz", s.handleHealth)
 	mux.HandleFunc("GET /readyz", s.handleReady)
+	mux.HandleFunc("GET /api/settings/source", s.requireSession(s.handleGetSourceSettings))
+	mux.HandleFunc("PUT /api/settings/source", s.requireSession(s.handleUpdateSourceSettings))
 	mux.HandleFunc("GET /api/setup/status", s.handleSetupStatus)
 	mux.HandleFunc("POST /api/setup/admin", s.handleSetupAdmin)
 	mux.HandleFunc("POST /api/session", s.handleLogin)

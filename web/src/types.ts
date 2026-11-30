@@ -23,6 +23,16 @@ export type SessionResponse = {
   reefBase: string
 }
 
+/** GET/PUT /api/settings/source 的响应（凭证只回前 4 位）。 */
+export type SourceSettings = {
+  mode: 'fixture' | 'zhihu'
+  builtinKeywords: string[]
+  fixtureReady: boolean
+  hasSecret: boolean
+  secretHint?: string
+  secretFromEnv?: boolean
+}
+
 /** GET /api/reef/status 的响应。 */
 export type ReefStatus = {
   connected: boolean

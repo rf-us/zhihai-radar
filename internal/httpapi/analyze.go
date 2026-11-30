@@ -27,12 +27,21 @@ func (s *Server) handleAnalyze(w http.ResponseWriter, r *http.Request, sess *ses
 		return
 	}
 
-	detail, err := s.analyzer.Analyze(r.Context(), service.AnalyzeInput{
+	detail, err := s.analyzer.Prepare(r.Context(), service.AnalyzeInput{
 		Keyword:     body.Keyword,
 		Category:    body.Category,
 		TargetPrice: body.TargetPrice,
 		Operator:    operatorOf(sess),
-	})
+	}, nil)
+	if err == nil && detail.SearchesFailed() {
+		// 不存 0 分机会：查不到数据 ≠ 没有需求。
+		writeErr(w, http.StatusUnprocessableEntity,
+			"两路搜索均未取得数据："+detail.SearchFailureReason())
+		return
+	}
+	if err == nil {
+		err = s.analyzer.Save(r.Context(), detail)
+	}
 	if err != nil {
 		if errors.Is(err, store.ErrNotFound) {
 			writeErr(w, http.StatusNotFound, "not found")
