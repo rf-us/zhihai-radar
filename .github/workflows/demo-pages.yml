@@ -46,11 +46,22 @@ jobs:
       - name: 生成入口与 404 回退
         run: node scripts/make-demo-index.mjs
 
+      - name: 组装站点（保留 /demo/ 路径，根路径给一个跳转）
+        run: |
+          mkdir -p public
+          cp -r demo public/demo
+          cat > public/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8" />
+          <title>知海选品雷达 · 静态回放站</title>
+          <meta http-equiv="refresh" content="0; url=./demo/" />
+          <p>正在前往 <a href="./demo/">演示站</a>…</p>
+          HTML
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: demo
+          path: public
 
   deploy:
     needs: build
