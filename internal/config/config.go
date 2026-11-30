@@ -27,6 +27,11 @@ type Config struct {
 	// ReadOnly 为 true 时禁止采纳写回（公网 Demo 默认只读，防被扫写脏 RFERP）。
 	ReadOnly bool
 
+	// FixtureDirPath 显式指定离线快照目录。留空时读 RADAR_FIXTURE_DIR，
+	// 再退到 ./fixtures。桌面端必须显式给绝对路径：快捷方式启动时
+	// 工作目录不是程序目录，相对路径会指向别处，表现为"四路数据源全空"。
+	FixtureDirPath string
+
 	// 知乎 OAuth（可选）：三者都配齐才启用，入口由 /api/auth/config 告知前端。
 	ZhihuOAuthAppID       string
 	ZhihuOAuthAppKey      string
@@ -100,7 +105,12 @@ func envInt(key string, fallback int) int {
 }
 
 // FixtureDir 是离线快照目录（RADAR_SOURCE=fixture 时读取）。
-func (c Config) FixtureDir() string { return env("RADAR_FIXTURE_DIR", "./fixtures") }
+func (c Config) FixtureDir() string {
+	if c.FixtureDirPath != "" {
+		return c.FixtureDirPath
+	}
+	return env("RADAR_FIXTURE_DIR", "./fixtures")
+}
 
 // ZhihuBase 允许指向本地假服务（测试/联调）；留空用官方域名。
 func (c Config) ZhihuBase() string { return os.Getenv("ZHIHU_BASE") }

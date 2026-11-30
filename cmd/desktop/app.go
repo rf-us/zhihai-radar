@@ -103,6 +103,13 @@ func (a *App) Startup() startupResult {
 	if os.Getenv("RADAR_SOURCE") == "" {
 		cfg.Source = "fixture"
 	}
+	// 快照跟着程序走：从快捷方式或资源管理器启动时，工作目录不是程序目录，
+	// "./fixtures" 会指向别处，表现为四路数据源全部取不到数据。
+	if cfg.FixtureDirPath == "" && os.Getenv("RADAR_FIXTURE_DIR") == "" {
+		if exe, err := os.Executable(); err == nil {
+			cfg.FixtureDirPath = filepath.Join(filepath.Dir(exe), "fixtures")
+		}
+	}
 	// 桌面端托管运行环境（#2）；没有配置二进制时不强制，允许纯离线演示。
 	cfg.ReefManaged = cfg.ReefManaged || os.Getenv("REEF_BIN") != ""
 	// 安装包把 rferp-server.exe 放在客户端同目录：不做任何配置也能自动托管，

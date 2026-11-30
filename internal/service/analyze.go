@@ -416,6 +416,15 @@ func (a *Analyzer) sourceError(err error) string {
 	case "fixture":
 		return "该品类缺少离线快照"
 	case "unavailable":
+		// 把底层原因带出来（例如快照目录不存在、路径指错），否则只剩一句
+		// 笼统的"未配置"，现场排查只能靠猜。
+		if msg := strings.TrimSpace(err.Error()); msg != "" {
+			runes := []rune(msg)
+			if len(runes) > 80 {
+				msg = string(runes[:80]) + "…"
+			}
+			return "数据源不可用：" + msg
+		}
 		return "数据源未配置或快照未能加载"
 	default:
 		return "上游请求失败"

@@ -161,6 +161,7 @@ func Start(opts Options) (*Managed, error) {
 			cmd.Dir = dataDir
 		}
 	}
+	hideWindow(cmd)
 	scanner := newFingerprintScanner()
 	mw := io.MultiWriter(&scrubWriter{logf: logf}, scanner)
 	cmd.Stdout = mw

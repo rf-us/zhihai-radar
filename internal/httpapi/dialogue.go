@@ -299,6 +299,8 @@ func (s *Server) runDialogueAnalysis(ctx context.Context, cancel context.CancelF
 	} else if err != nil {
 		log.Printf("dialogue: prepare analysis: %v", err)
 		message = "分析未完成，请重试"
+	} else if failedSources(view.Analysis.Sources) == len(view.Analysis.Sources) {
+		message = "四路数据源均未取得数据，请检查下方原因后重试"
 	} else if view.Analysis.Sources[service.ZhihuSearch].Status == "failed" &&
 		view.Analysis.Sources[service.GlobalSearch].Status == "failed" {
 		message = "两路搜索均未取得数据，请检查下方原因后重试"
@@ -395,4 +397,15 @@ func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *sess
 	}
 	sess.dialogue = created
 	writeJSON(w, http.StatusCreated, created.view)
+}
+
+// failedSources 统计失败的数据源数量，用于给出准确的整体失败文案。
+func failedSources(sources map[string]store.SourceProgress) int {
+	n := 0
+	for _, item := range sources {
+		if item.Status == "failed" {
+			n++
+		}
+	}
+	return n
 }
