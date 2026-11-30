@@ -50,6 +50,7 @@ jobs:
         run: |
           mkdir -p public
           cp -r demo public/demo
+          cp demo/404.html public/404.html
           cat > public/index.html <<'HTML'
           <!doctype html><meta charset="utf-8" />
           <title>知海选品雷达 · 静态回放站</title>
