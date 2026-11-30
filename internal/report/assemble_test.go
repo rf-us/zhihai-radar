@@ -30,10 +30,13 @@ func TestAssembleFixedAndConditionalSections(t *testing.T) {
 	if doc.Sections[2].Key != "words" {
 		t.Fatalf("应含文本洞察章节：%+v", doc.Sections[2].Key)
 	}
-	// 无成本时必须说"未测算"，不能编 0。
+	// 无成本时必须明说没做测算，不能编 0。
 	costSection := doc.Sections[4]
-	if !strings.Contains(costSection.Lead, "未测算") {
-		t.Fatalf("缺成本应写未测算：%s", costSection.Lead)
+	if !strings.Contains(costSection.Lead, "成本测算") {
+		t.Fatalf("缺成本应说明未测算：%s", costSection.Lead)
+	}
+	if strings.Contains(costSection.Lead, "¥0.00") {
+		t.Fatalf("缺成本不应编出 0 元金额：%s", costSection.Lead)
 	}
 
 	withCond := Assemble(AssembleInput{Opportunity: opp, Now: now, Sections: []string{"compliance", "logistics"}})

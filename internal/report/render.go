@@ -93,7 +93,11 @@ func Render(doc Document) (RenderResult, error) {
 	r.drawCover()
 
 	for _, sec := range cleaned.Sections {
-		r.ensureSpace(lineH * 4)
+		need := lineH * 4
+		if sec.Chart != nil && sec.Key != "supply" {
+			need += chartH // 标题与图尽量同页，避免图被推到下一页
+		}
+		r.ensureSpace(need)
 		r.drawHeading(sec.Heading)
 		if sec.Lead != "" {
 			r.drawParagraph(sec.Lead)
@@ -101,11 +105,22 @@ func Render(doc Document) (RenderResult, error) {
 		for _, b := range sec.Bullets {
 			r.drawBullet(b)
 		}
-		if sec.Chart != nil {
-			r.drawChart(*sec.Chart)
-		}
-		if sec.Table != nil {
-			r.drawTable(*sec.Table)
+		// 供应链一节表格是主数据、图是辅助：先表后图能少留白；
+		// 其他章节先图后表，图和结论挨着。
+		if sec.Key == "supply" {
+			if sec.Table != nil {
+				r.drawTable(*sec.Table)
+			}
+			if sec.Chart != nil {
+				r.drawChart(*sec.Chart)
+			}
+		} else {
+			if sec.Chart != nil {
+				r.drawChart(*sec.Chart)
+			}
+			if sec.Table != nil {
+				r.drawTable(*sec.Table)
+			}
 		}
 		for _, ev := range sec.Evidence {
 			r.drawEvidence(ev)
@@ -160,13 +175,14 @@ type runner struct {
 func (r *runner) addPage() {
 	r.pdf.AddPage()
 	r.pages++
-	// 页眉：细色带 + 标题与日期（封面页也一致）。
-	r.pdf.SetFillColor(31, 31, 29)
-	r.pdf.Rectangle(0, 0, pageW, 6, "F", 0, 0)
-	r.pdf.SetTextColor(107, 107, 102)
-	r.pdf.SetXY(marginL, 22)
+	// 页眉：小字 + 细线，不用深色色带。
+	r.pdf.SetTextColor(138, 138, 131)
+	r.pdf.SetXY(marginL, 24)
 	_ = r.pdf.SetFontSize(8)
 	_ = r.cell(truncate(fmt.Sprintf("%s · %s", r.doc.Title, r.doc.Meta.SnapshotAt), 60))
+	r.pdf.SetStrokeColor(230, 230, 225)
+	r.pdf.SetLineWidth(0.4)
+	r.pdf.Line(marginL, 38, pageW-marginR, 38)
 	r.pdf.SetTextColor(31, 31, 29)
 	_ = r.pdf.SetFontSize(bodySize)
 	r.y = marginT
@@ -204,75 +220,83 @@ func (r *runner) cell(text string) error {
 	return r.pdf.Cell(&gopdf.Rect{W: pageW - marginL - marginR, H: lineH}, text)
 }
 
-// drawCover 画封面：深色标题块 + 元信息卡 + 目录。
-// 封面的信息密度刻意克制——给非技术受众一眼能读完的"这是什么、什么时候的数据"。
+// drawCover 画封面：左对齐标题 + 细线 + 元信息 + 轻目录。
+// 不用深色大块和四宫格——那是演示模板的写法，不是商业报告。
 func (r *runner) drawCover() {
-	// 标题块：深色底 + 白字。
-	top := r.y
-	r.pdf.SetFillColor(31, 31, 29)
-	r.pdf.Rectangle(marginL, top, pageW-marginR, top+78, "F", 6, 4)
-	r.pdf.SetTextColor(255, 255, 255)
-	r.setFont(20)
-	r.pdf.SetXY(marginL+14, top+22)
-	_ = r.cell(truncate(r.doc.Title, 24))
-	r.setFont(10)
-	r.pdf.SetXY(marginL+14, top+52)
-	_ = r.cell("出海选品调研 · 知海选品雷达")
+	// 标题
 	r.pdf.SetTextColor(31, 31, 29)
-	r.y = top + 78 + 18
+	r.setFont(24)
+	r.pdf.SetXY(marginL, r.y+20)
+	_ = r.cell(truncate(r.doc.Title, 30))
 
-	// 元信息卡：四宫格，浅底细边。
-	meta := [][2]string{
-		{"关键词", r.doc.Meta.Keyword},
-		{"目标市场", r.doc.Meta.Market},
-		{"数据来源", r.doc.Meta.Source},
-		{"数据快照", r.doc.Meta.SnapshotAt},
-	}
-	cellW := (pageW - marginL - marginR) / 2
-	r.pdf.SetFillColor(247, 247, 245)
-	for i, item := range meta {
-		col, row := i%2, i/2
-		x := marginL + float64(col)*cellW
-		y := r.y + float64(row)*30
-		// cell() 内部会重置填充色，每次画卡片前都要重设，否则后续格子变黑。
-		r.pdf.SetFillColor(247, 247, 245)
-		r.pdf.Rectangle(x, y, x+cellW-8, y+26, "F", 4, 2)
-		r.setFont(8)
-		r.pdf.SetTextColor(138, 138, 131)
-		r.pdf.SetXY(x+8, y+4)
-		_ = r.cell(item[0])
-		r.setFont(10)
-		r.pdf.SetTextColor(31, 31, 29)
-		r.pdf.SetXY(x+44, y+4)
-		_ = r.cell(truncate(item[1], 16))
-	}
-	r.pdf.SetTextColor(31, 31, 29)
-	r.y += 72
+	// 副标题
+	r.setFont(10.5)
+	r.pdf.SetTextColor(107, 107, 102)
+	r.pdf.SetXY(marginL, r.y+56)
+	_ = r.cell("出海选品调研")
 
-	// 目录：列出章节标题，方便非技术受众跳读。
-	r.setFont(12)
-	r.pdf.SetXY(marginL, r.y)
-	_ = r.cell("目录")
-	r.y += lineH + 2
+	// 分隔细线
+	r.pdf.SetStrokeColor(31, 31, 29)
+	r.pdf.SetLineWidth(0.8)
+	r.pdf.Line(marginL, r.y+80, pageW-marginR, r.y+80)
+
+	// 元信息两行
 	r.setFont(9)
-	for _, sec := range r.doc.Sections {
-		r.ensureSpace(lineH)
-		r.pdf.SetXY(marginL+8, r.y)
-		_ = r.cell(truncate(sec.Heading, 32))
-		r.y += lineH * 0.9
+	r.pdf.SetTextColor(107, 107, 102)
+	y := r.y + 94
+	line1 := "关键词：" + r.doc.Meta.Keyword
+	if r.doc.Meta.Market != "" {
+		line1 += "    目标市场：" + r.doc.Meta.Market
 	}
+	r.pdf.SetXY(marginL, y)
+	_ = r.cell(truncate(line1, 60))
+	y += 14
+	line2 := "数据快照：" + r.doc.Meta.SnapshotAt
+	if r.doc.Meta.Source != "" {
+		line2 += "    来源：" + r.doc.Meta.Source
+	}
+	r.pdf.SetXY(marginL, y)
+	_ = r.cell(truncate(line2, 60))
+
+	// 轻目录：两列，小字，不叫"目录"叫"本报告包含"
+	y += 44
+	r.setFont(8.5)
+	r.pdf.SetTextColor(138, 138, 131)
+	r.pdf.SetXY(marginL, y)
+	_ = r.cell("本报告包含")
+	y += 14
+	r.pdf.SetTextColor(90, 90, 86)
+	colW := (pageW - marginL - marginR) / 2
+	half := (len(r.doc.Sections) + 1) / 2
+	for i, sec := range r.doc.Sections {
+		col := 0
+		row := i
+		if i >= half {
+			col = 1
+			row = i - half
+		}
+		r.pdf.SetXY(marginL+float64(col)*colW, y+float64(row)*13)
+		_ = r.cell(truncate(sec.Heading, 16))
+	}
+	r.pdf.SetTextColor(31, 31, 29)
+	r.y = y + float64(half)*13 + 16
 	r.setFont(bodySize)
-	r.y += paraGap
 }
 
 func (r *runner) drawHeading(text string) {
-	// 章节标题：左侧竖色条 + 深色文字，和界面章节样式呼应。
-	r.pdf.SetFillColor(31, 31, 29)
-	r.pdf.Rectangle(marginL, r.y+2, marginL+3, r.y+lineH-2, "F", 0, 0)
-	r.setFont(14)
-	r.pdf.SetXY(marginL+10, r.y)
-	_ = r.cell(truncate(text, 56))
-	r.y += lineH + 6
+	// 章节之间留白，并避免标题单独落在页底。
+	r.y += 10
+	r.ensureSpace(lineH * 5)
+	r.setFont(15)
+	r.pdf.SetTextColor(31, 31, 29)
+	r.pdf.SetXY(marginL, r.y)
+	_ = r.cell(truncate(text, 40))
+	r.y += lineH + 3
+	// 标题下的一条细线，比竖色条克制。
+	r.pdf.SetStrokeColor(210, 210, 204)
+	r.pdf.SetLineWidth(0.5)
+	r.pdf.Line(marginL, r.y, pageW-marginR, r.y)
+	r.y += 8
 	r.setFont(bodySize)
 }
 

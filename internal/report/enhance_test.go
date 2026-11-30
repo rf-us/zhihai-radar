@@ -73,7 +73,7 @@ func TestAssembleChartsAndWordsSection(t *testing.T) {
 		Quotes: quotes, Comparison: comp,
 	})
 
-	// 三类图表：雷达（summary）、词云（words）、成本（cost）、价格（supply）。
+	// 四类图表：雷达（summary）、词云（words）、成本（cost）、价格（supply）。
 	charts := map[string]*Chart{}
 	for _, sec := range doc.Sections {
 		if sec.Chart != nil {

@@ -19,6 +19,13 @@ var chartPalette = [][3]uint8{
 	{31, 31, 29},   // 中性
 }
 
+// monoPalette 是低饱和灰阶：成本构成/报价图统一用它，
+// 避免一份商业报告里出现五颜六色的柱子。
+var monoPalette = [][3]uint8{
+	{47, 47, 44}, {95, 95, 89}, {130, 130, 122},
+	{160, 160, 150}, {188, 188, 178}, {210, 210, 200},
+}
+
 const (
 	chartH    = 150.0 // 图表高度
 	chartLeft = marginL + 4
@@ -39,6 +46,8 @@ func (r *runner) drawChart(c Chart) {
 	switch c.Type {
 	case "radar":
 		r.drawRadar(c)
+	case "score":
+		r.drawScoreChart(c)
 	case "cost":
 		r.drawCostChart(c)
 	case "price":
@@ -49,6 +58,59 @@ func (r *runner) drawChart(c Chart) {
 		return
 	}
 	r.y += paraGap
+}
+
+// drawScoreChart 画评分：横向评分条，比雷达图更像正经报告。
+// 每行 = 维度名 + 灰色轨道 + 深色条 + 分数（未测算写"未测"，不画 0 分）。
+func (r *runner) drawScoreChart(c Chart) {
+	n := len(c.Labels)
+	if n == 0 {
+		return
+	}
+	const rowH = 18.0
+	labelW := 62.0
+	numW := 34.0
+	trackX := chartLeft + labelW
+	trackW := pageW - marginR - numW - trackX
+	if trackW < 60 {
+		return
+	}
+	r.setFont(9)
+	for i, label := range c.Labels {
+		y := r.y + float64(i)*rowH
+		// 维度名
+		r.pdf.SetTextColor(90, 90, 86)
+		r.pdf.SetXY(chartLeft, y)
+		_ = r.cell(truncate(label, 6))
+		// 轨道
+		r.pdf.SetFillColor(235, 235, 231)
+		r.pdf.Rectangle(trackX, y+2, trackX+trackW, y+8, "F", 0, 0)
+		// 条与分数
+		missing := i < len(c.Missing) && c.Missing[i]
+		if missing {
+			r.pdf.SetTextColor(138, 138, 131)
+			r.pdf.SetXY(pageW-marginR-numW, y)
+			_ = r.cell("未测")
+			continue
+		}
+		v := c.Values[i]
+		if v < 0 {
+			v = 0
+		}
+		if v > 100 {
+			v = 100
+		}
+		r.pdf.SetFillColor(58, 58, 54)
+		if v > 0 {
+			r.pdf.Rectangle(trackX, y+2, trackX+trackW*v/100, y+8, "F", 0, 0)
+		}
+		r.pdf.SetTextColor(31, 31, 29)
+		r.pdf.SetXY(pageW-marginR-numW, y)
+		_ = r.cell(shortNum(v))
+	}
+	r.y += float64(n)*rowH + 6
+	r.pdf.SetTextColor(31, 31, 29)
+	r.setFont(bodySize)
 }
 
 // drawRadar 画五维雷达：同心多边形网格 + 数据多边形 + 轴标签 + 数值。
@@ -105,6 +167,8 @@ func (r *runner) drawRadar(c Chart) {
 		angle := -math.Pi/2 + float64(i)*2*math.Pi/float64(n)
 		lx := cx + (radius+16)*math.Cos(angle)
 		ly := cy + (radius+12)*math.Sin(angle)
+		dimColor := chartPalette[i%len(chartPalette)]
+		r.pdf.SetTextColor(dimColor[0], dimColor[1], dimColor[2])
 		r.pdf.SetXY(lx-24, ly)
 		_ = r.cell(truncate(label, 6))
 		if i < len(c.Values) {
@@ -142,7 +206,7 @@ func (r *runner) drawCostChart(c Chart) {
 		if w < 1 {
 			continue
 		}
-		clr := chartPalette[i%len(chartPalette)]
+		clr := monoPalette[i%len(monoPalette)]
 		r.pdf.SetFillColor(clr[0], clr[1], clr[2])
 		r.pdf.Rectangle(x, barY, x+w, barY+16, "F", 0, 0)
 		x += w
@@ -156,7 +220,7 @@ func (r *runner) drawCostChart(c Chart) {
 		row := i / 2
 		lx := chartLeft + float64(col)*colW
 		ly := legendY + float64(row)*13
-		clr := chartPalette[i%len(chartPalette)]
+		clr := monoPalette[i%len(monoPalette)]
 		r.pdf.SetFillColor(clr[0], clr[1], clr[2])
 		r.pdf.Rectangle(lx, ly+3, lx+6, ly+9, "F", 0, 0)
 		r.pdf.SetXY(lx+10, ly)
@@ -186,7 +250,10 @@ func (r *runner) drawBarChart(c Chart) {
 	r.setFont(8)
 	for i, bar := range bars {
 		x := chartLeft + slot*float64(i) + (slot-barW)/2
-		clr := chartPalette[i%len(chartPalette)]
+		clr := [3]uint8{170, 170, 162}
+		if i == 0 {
+			clr = [3]uint8{31, 31, 29}
+		}
 		r.pdf.SetFillColor(clr[0], clr[1], clr[2])
 		if bar.Height > 0 {
 			r.pdf.Rectangle(x, bar.Top, x+barW, baseY, "F", 0, 0)
@@ -253,8 +320,8 @@ func (r *runner) drawWordChart(c Chart) {
 		for i, box := range boxes {
 			y := box.Y + offset
 			r.setFont(box.Size)
-			clr := chartPalette[(pi*len(c.Labels)+i)%len(chartPalette)]
-			r.pdf.SetTextColor(clr[0], clr[1], clr[2])
+			// 统一深灰，靠字号体现词频：比彩色词云克制，也不至于浅到看不见。
+			r.pdf.SetTextColor(58, 58, 54)
 			r.pdf.SetXY(box.X, y)
 			_ = r.cell(box.Text)
 			if i == len(boxes)-1 {

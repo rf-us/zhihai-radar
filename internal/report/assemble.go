@@ -69,19 +69,17 @@ func Assemble(in AssembleInput) Document {
 		Meta:  meta,
 	}
 
-	// 1 结论摘要
+	// 1 结论
 	verdict := opp.Verdict
 	if verdict == "" {
-		verdict = "未出结论"
+		verdict = "暂未得出结论"
 	}
-	lead := fmt.Sprintf("综合分 %.2f（覆盖权重 %.0f%%），结论：%s。",
-		opp.Scores.Overall, opp.Scores.Confidence*100, verdict)
-	summary := Section{Key: "summary", Heading: "一、结论摘要", Lead: lead}
-	// Lead 只给结论，依据全部放 Bullets；不再把第一条理由重复拼进 Lead。
+	summary := Section{Key: "summary", Heading: "结论", Lead: verdictLead(verdict)}
+	// 依据只保留可读的正文，去掉 D1/D5 这类内部代号。
 	for _, r := range opp.Reasons {
-		summary.Bullets = append(summary.Bullets, r)
+		summary.Bullets = append(summary.Bullets, plainReason(r))
 	}
-	// 五维雷达图：与界面同一组分数与配色语义，放在结论之后当"一眼看懂"。
+	// 五维雷达图：issue #28 明确要求，与界面雷达图同一组维度。
 	summary.Chart = &Chart{
 		Type: "radar", Title: "五维评分",
 		Labels: []string{"需求热度", "痛点强度", "趋势信号", "竞争供给", "成本可行性"},
@@ -93,10 +91,18 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, summary)
 
-	// 2 需求与痛点（D1/D2 + 证据）
-	demand := Section{
-		Key: "demand", Heading: "二、需求与痛点",
-		Lead: fmt.Sprintf("D1 需求热度 %.0f，D2 痛点强度 %.0f；以下证据均可点开原文。", opp.Scores.Demand, opp.Scores.Pain),
+	// 2 市场信号（证据摘要）
+	demand := Section{Key: "demand", Heading: "市场信号"}
+	zhihuCount := 0
+	for _, ev := range in.Evidence {
+		if ev.Source == "zhihu_search" || ev.Source == "hot" {
+			zhihuCount++
+		}
+	}
+	if zhihuCount > 0 {
+		demand.Lead = fmt.Sprintf("知乎上找到 %d 条相关讨论，按热度摘录如下。", zhihuCount)
+	} else {
+		demand.Lead = "这次没取到知乎讨论，下面的判断只能参考公开资料。"
 	}
 	for _, ev := range in.Evidence {
 		if ev.Source != "zhihu_search" && ev.Source != "hot" {
@@ -127,21 +133,23 @@ func Assemble(in AssembleInput) Document {
 		}
 	}
 	insight := AnalyzeWords(texts, 8)
-	wordsSec := Section{Key: "words", Heading: "三、文本洞察：用户都在说什么"}
+	wordsSec := Section{Key: "words", Heading: "用户在说什么"}
 	if len(texts) == 0 {
-		wordsSec.Lead = "本次未取到原文文本，故不做关键词分析。"
+		wordsSec.Lead = "这次没取到原文，跳过关键词分析。"
 	} else {
-		wordsSec.Lead = fmt.Sprintf("基于 %d 条证据的标题与摘要，提取高频词、卖点词与痛点词。", len(in.Evidence))
+		wordsSec.Lead = "把证据的标题和摘要放在一起看，用户反复提到这些："
 		if len(insight.PainPoints) > 0 {
 			wordsSec.Bullets = append(wordsSec.Bullets,
-				"用户高频抱怨："+joinWords(insight.PainPoints, 5))
+				"抱怨最多："+joinWords(insight.PainPoints, 5))
 		}
 		if len(insight.Selling) > 0 {
 			wordsSec.Bullets = append(wordsSec.Bullets,
-				"被反复提及的卖点："+joinWords(insight.Selling, 5))
+				"被夸得最多："+joinWords(insight.Selling, 5))
 		}
-		// 高频词用词云图呈现。
 		if len(insight.HotWords) > 0 {
+			wordsSec.Bullets = append(wordsSec.Bullets,
+				"高频词："+joinPlain(insight.HotWords, 6))
+			// 词云：issue #28 明确要求，放在文字结论之后当视觉索引。
 			chart := &Chart{Type: "words", Title: "高频词"}
 			for _, wc := range insight.HotWords {
 				chart.Labels = append(chart.Labels, wc.Word)
@@ -152,43 +160,34 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, wordsSec)
 
-	// 3 竞争格局（D4 + 竞品表）
-	comp := Section{Key: "competition", Heading: "四、竞争格局",
-		Lead: fmt.Sprintf("D4 竞争供给 %.0f（越高越不推荐）。", opp.Scores.Competition)}
-	if len(in.Comparison) > 0 {
-		// 备注列是长文本（推荐理由），给它更大权重；总价列要放得下
-		// 「10600.00 CNY」，否则会被截成「10600.00 C…」。
-		tbl := &Table{
-			Headers: []string{"供应商", "单价", "总价", "交期", "备注"},
-			Weights: []float64{1.2, 0.8, 1.35, 0.7, 2.4},
+	// 3 竞争与供给：这里讲竞品，不摊供应商报价（那是供应链一节的事）。
+	comp := Section{Key: "competition", Heading: "竞争与供给",
+		Lead: competitionLead(opp.Scores.Competition)}
+	for _, ev := range in.Evidence {
+		if ev.Source != "global_search" {
+			continue
 		}
-		for _, c := range in.Comparison {
-			tbl.Rows = append(tbl.Rows, []string{
-				c.SupplierName, fmt.Sprintf("%.2f", c.UnitPrice),
-				fmt.Sprintf("%.2f %s", c.Total, c.Currency),
-				fmt.Sprintf("%d 天", c.LeadTimeDays), c.Reason,
-			})
+		comp.Evidence = append(comp.Evidence, EvidenceRef{
+			Title: ev.Title, URL: ev.URL, Summary: ev.Snippet, CollectedAt: collectedAt(ev),
+		})
+		if len(comp.Evidence) >= 5 {
+			break
 		}
-		comp.Table = tbl
-	} else {
-		comp.Lead += " 供应链数据未测算。"
 	}
 	doc.Sections = append(doc.Sections, comp)
 
-	// 4 成本与定价（D5 + BOM 表）
-	cost := Section{Key: "cost", Heading: "五、成本与定价"}
+	// 4 成本结构
+	cost := Section{Key: "cost", Heading: "成本结构"}
 	if in.Cost == nil {
-		cost.Lead = "D5 未测算：本次不给成本结论。补齐成本后可重新生成报告。"
+		cost.Lead = "还没做成本测算，所以这一节不给毛利结论。"
 	} else {
 		cb := in.Cost.Breakdown
-		// D5 分数以落库的 Scores.Cost 为准（雷达、ReasonsWithCost 同源）；
-		// Breakdown.Score 只在旧数据缺失时兜底，避免同一份报告里出现两个分数。
-		score := cb.Score
-		if opp.Scores.Cost != nil {
-			score = *opp.Scores.Cost
+		priceNote := ""
+		if cb.PriceSource != "" {
+			priceNote = "（定价来源：" + cb.PriceSource + "）"
 		}
-		cost.Lead = fmt.Sprintf("D5 %.2f：单台成本 ¥%.2f，建议售价 ¥%.2f（%s），毛利 %.2f%%。",
-			score, cb.TotalCost, cb.Suggested, cb.PriceSource, cb.Margin*100)
+		cost.Lead = fmt.Sprintf("单台成本 ¥%.2f，按 ¥%.2f 定价%s，毛利率 %.0f%%。",
+			cb.TotalCost, cb.Suggested, priceNote, cb.Margin*100)
 		tbl := &Table{Headers: []string{"零件", "数量", "单价", "损耗率", "计费方式"}}
 		for _, line := range in.Cost.BOM {
 			mode := "每台"
@@ -209,10 +208,10 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, cost)
 
-	// 5 供应链方案（多供应商对比表）
-	supplySec := Section{Key: "supply", Heading: "六、供应链方案"}
+	// 5 供应链：供应商报价对比
+	supplySec := Section{Key: "supply", Heading: "供应链"}
 	if len(in.Quotes) == 0 {
-		supplySec.Lead = "暂无供应商报价。"
+		supplySec.Lead = "还没有供应商报价。"
 	} else {
 		selected := ""
 		for _, q := range in.Quotes {
@@ -221,21 +220,24 @@ func Assemble(in AssembleInput) Document {
 			}
 		}
 		if selected != "" {
-			supplySec.Lead = fmt.Sprintf("已选定：%s。以下为全部报价对比（示例数据以现场说明为准）。", selected)
+			supplySec.Lead = fmt.Sprintf("目前选的是 %s，下面是各家总价对比。", selected)
 		} else {
-			supplySec.Lead = "尚未选定供应商。以下为报价对比。"
+			supplySec.Lead = "还没定供应商，先看各家总价。"
 		}
-		tbl := &Table{Headers: []string{"供应商", "零件", "单价", "MOQ", "交期"}}
-		for _, q := range in.Quotes {
-			tbl.Rows = append(tbl.Rows, []string{
-				q.SupplierName, q.PartName, fmt.Sprintf("%.2f %s", q.UnitPrice, q.Currency),
-				fmt.Sprintf("%d", q.MOQ), fmt.Sprintf("%d 天", q.LeadTimeDays),
-			})
-		}
-		supplySec.Table = tbl
-		// 报价对比：取比价结果的总价画柱状图，推荐项在最前。
 		if len(in.Comparison) > 0 {
-			chart := &Chart{Type: "price", Title: "报价总价对比"}
+			tbl := &Table{
+				Headers: []string{"供应商", "单价", "总价", "交期", "说明"},
+				Weights: []float64{1.2, 0.8, 1.35, 0.7, 2.4},
+			}
+			for _, c := range in.Comparison {
+				tbl.Rows = append(tbl.Rows, []string{
+					c.SupplierName, fmt.Sprintf("%.2f", c.UnitPrice),
+					fmt.Sprintf("%.2f %s", c.Total, c.Currency),
+					fmt.Sprintf("%d 天", c.LeadTimeDays), c.Reason,
+				})
+			}
+			supplySec.Table = tbl
+			chart := &Chart{Type: "price", Title: "各家总价"}
 			for _, c := range in.Comparison {
 				chart.Labels = append(chart.Labels, c.SupplierName)
 				chart.Values = append(chart.Values, c.Total)
@@ -245,30 +247,44 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, supplySec)
 
-	// 6 风险与下一步
-	risk := Section{Key: "risk", Heading: "七、风险与下一步",
-		Lead: "以下假设尚未验证，需要线下核实。"}
-	for _, r := range opp.Reasons {
-		if strings.Contains(r, "未测算") || strings.Contains(r, "未取到") {
-			risk.Bullets = append(risk.Bullets, r)
-		}
+	// 6 风险与下一步：写能直接照做的动作，不写"需线下核实"这类空话。
+	risk := Section{Key: "risk", Heading: "风险与下一步",
+		Lead: "上线前，下面几件事需要先做掉："}
+	risk.Bullets = []string{
+		"首批别压太多，300–500 台试水，卖得动再加单。",
+		"拿 20 台给真实用户用两周，重点看清洗和售后反馈。",
+		"把认证、头程、退货率按实际报价补齐，再复核一遍毛利。",
 	}
-	if len(risk.Bullets) == 0 {
-		risk.Bullets = []string{"核实目标市场认证要求", "确认供应商 MOQ 与交期", "实测长期使用的可靠性"}
+	if len(insight.PainPoints) > 0 {
+		risk.Bullets = append(risk.Bullets,
+			"差评集中点是「"+insight.PainPoints[0].Word+"」，出货前先改掉。")
 	}
 	doc.Sections = append(doc.Sections, risk)
 
 	// 条件章节：只由问答顾虑触发。
 	cond := map[string]Section{
-		"compliance": {Key: "compliance", Heading: "附 A、合规与认证",
-			Lead:    "目标市场认证要求需按品类与当地法规核实；本报告不替代合规意见。",
-			Bullets: []string{"核对食品接触/电气安全等适用标准", "确认标签与说明书语言要求"}},
-		"logistics": {Key: "logistics", Heading: "附 B、物流与包装",
-			Lead:    "体积重与头程成本显著影响毛利，需按实际渠道复核。",
-			Bullets: []string{"测量包装后体积重", "对比海运/空运头程报价"}},
-		"aftersales": {Key: "aftersales", Heading: "附 C、售后与退换",
-			Lead:    "备件策略与退换率决定长期成本。",
-			Bullets: []string{"梳理易损件清单", "估算退货率对毛利的影响"}},
+		"compliance": {Key: "compliance", Heading: "附：合规与认证",
+			Lead: "认证按目标市场逐项确认，别等出货前才补：",
+			Bullets: []string{
+				"北美：FDA 食品接触材料、UL/ETL 电器安全。",
+				"欧盟：CE、REACH、包装与电子废弃物指令。",
+				"日本：PSE、食品卫生法。",
+				"以第三方实验室的正式报价和周期为准。",
+			}},
+		"logistics": {Key: "logistics", Heading: "附：物流与包装",
+			Lead: "头程和体积重会直接吃掉毛利，按实际渠道算一遍：",
+			Bullets: []string{
+				"量包装后的长宽高，算体积重，别只按实重报。",
+				"海运按方、空运按公斤，各拿一份报价。",
+				"把单台头程摊进成本，重新看一遍毛利率。",
+			}},
+		"aftersales": {Key: "aftersales", Heading: "附：售后与退换",
+			Lead: "退换和备件是长期成本，规则先定好：",
+			Bullets: []string{
+				"列出易损件（密封圈、滤网等）和备件价。",
+				"按 3% 和 5% 两档退货率各算一次毛利。",
+				"写清保修期、退货运费谁承担。",
+			}},
 	}
 	// 触发原因标签：让读者知道为什么多出这一节（issue #8 验收）。
 	triggerLabel := map[string]string{
@@ -281,7 +297,7 @@ func Assemble(in AssembleInput) Document {
 			if reason == "" {
 				reason = key
 			}
-			sec.Lead = fmt.Sprintf("因你提到「%s」而加开本节。%s", reason, sec.Lead)
+			sec.Lead = fmt.Sprintf("你提过「%s」，这里单独说清楚。%s", reason, sec.Lead)
 			doc.Sections = append(doc.Sections, sec)
 		}
 	}
@@ -309,7 +325,55 @@ func collectedAt(ev store.Evidence) string {
 	return ev.PublishedAt.UTC().Format("2006-01-02")
 }
 
-// nullToZero 把未测算的维度映射为 0（仅用于画雷达图的顶点位置）。
+// verdictLead 把内部结论词换成一句人话。
+func verdictLead(verdict string) string {
+	switch verdict {
+	case "值得验证":
+		return "建议推进：先小批量试单，卖得动再放量。"
+	case "需进一步验证":
+		return "可以继续看，但有几个点要先确认，别急着下单。"
+	case "不建议":
+		return "不建议投入，换一个品看。"
+	default:
+		return verdict + "。"
+	}
+}
+
+// plainReason 去掉 "D1 需求热度 92：" 这类内部代号，只留正文。
+func plainReason(reason string) string {
+	if strings.HasPrefix(reason, "D") {
+		if i := strings.Index(reason, "："); i > 0 {
+			return strings.TrimSpace(reason[i+len("："):])
+		}
+	}
+	return reason
+}
+
+// competitionLead 把竞争分换成一句判断（分数越高越拥挤）。
+func competitionLead(score float64) string {
+	switch {
+	case score >= 70:
+		return "同类产品已经很多，价格战会比较难受。"
+	case score >= 40:
+		return "同类产品不少，但还有做差异化的空间。"
+	default:
+		return "同类产品不多，供给端还有空位。"
+	}
+}
+
+// joinPlain 只列词，不带次数（用于高频词一行）。
+func joinPlain(items []WordCount, limit int) string {
+	if limit > len(items) {
+		limit = len(items)
+	}
+	parts := make([]string, 0, limit)
+	for _, it := range items[:limit] {
+		parts = append(parts, it.Word)
+	}
+	return strings.Join(parts, "、")
+}
+
+// nullToZero 把未测算的维度映射为 0（仅用于评分条的条长位置）。
 // 结论文字里仍如实写"未测算"，不把 0 当成真实分数。
 func nullToZero(v *float64) float64 {
 	if v == nil {
