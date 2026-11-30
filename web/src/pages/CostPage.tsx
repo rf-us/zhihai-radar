@@ -78,6 +78,8 @@ export default function CostPage({ id }: Props) {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
   const [quotes, setQuotes] = useState<Quote[]>([])
+  // 成本是否已落库：阶段条的「测算完成」只认这个事实，不认草稿。
+  const [costSaved, setCostSaved] = useState(false)
 
   useEffect(() => {
     if (!hasContent(draft)) return
@@ -169,6 +171,7 @@ export default function CostPage({ id }: Props) {
       })
       const after = await api.get<OpportunityDetail>(detailUrl).catch(() => undefined)
       setSaved({ before: before?.opportunity.scores.overall, after: after?.opportunity.scores.overall })
+      setCostSaved(true)
       try { localStorage.removeItem(draftKey) } catch { /* 忽略 */ }
     } catch (err) {
       // 保存失败不清草稿：用户已填内容保留（验收标准）。
@@ -188,6 +191,9 @@ export default function CostPage({ id }: Props) {
           extras: rec.extras ?? { packaging: 0, freight: 0, commission_rate: 0 },
           targetPrice: String(rec.breakdown.suggested_price ?? ''),
         })
+        setCostSaved(true)
+      } else {
+        setCostSaved(false)
       }
     } catch { /* 没有已存成本时忽略 */ }
   }, [opportunityId])
@@ -200,7 +206,7 @@ export default function CostPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={2} done={[0, 1]} />
+      <FlowSteps id={id} current={2} progress={{ detail: true, cost: costSaved }} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 成本</p>
         <h1 className="page-head__title">成本与定价</h1>

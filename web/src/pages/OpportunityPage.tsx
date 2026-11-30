@@ -44,11 +44,13 @@ export default function OpportunityPage({ id }: { id: string }) {
   const decision = verdicts[verdict]
   const base = `/opportunity/${opportunity.id}`
   const isFixture = opportunity.analysis?.mode === 'fixture'
-  const done = missingCost ? [0, 1] : [0, 1, 2]
+  // 阶段完成只认本页确凿的事实：机会存在 + 成本已回写。
+  // 选定报价/采纳结果本页拿不到，不标完成，避免给用户错误的进度感。
+  const progress = { detail: true, cost: !missingCost }
 
   return (
     <article className="opportunity">
-      <FlowSteps id={opportunity.id} current={1} done={done} />
+      <FlowSteps id={opportunity.id} current={1} progress={progress} />
 
       <header className="page-head opportunity__header">
         <div>

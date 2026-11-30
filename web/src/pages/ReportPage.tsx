@@ -112,7 +112,12 @@ export default function ReportPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={4} done={[0, 1, 2, 3]} />
+      {/* 只按本页确凿事实标记：机会存在 + 成本已回写。
+          报告页不拉报价列表，比价是否完成不在此页断言，避免进度状态跳变。 */}
+      <FlowSteps id={id} current={4} progress={{
+        detail: !!detail,
+        cost: detail?.opportunity.scores.cost != null,
+      }} />
 
       <div className="report-layout">
       <aside className="report-nav">

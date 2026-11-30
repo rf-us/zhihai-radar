@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { api, ApiError } from '../api/client'
 import { Link } from '../router'
-import type { Comparison, Quote, Supplier } from '../types'
+import type { Comparison, OpportunityDetail, Quote, Supplier } from '../types'
 import FlowSteps from './FlowSteps'
 
 // #11 供应链比价：总价按整数分计算，与后端 supply.Compare 同一口径，
@@ -25,6 +25,8 @@ export default function SupplyPage({ id }: Props) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // 成本是否已回写：阶段条「测算完成」的唯一事实来源。
+  const [costReady, setCostReady] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
   const [formOpen, setFormOpen] = useState(false)
   const [form, setForm] = useState({ supplier_id: 0, part_name: '', unit_price: '', moq: '1', lead_time_days: '0' })
@@ -39,12 +41,14 @@ export default function SupplyPage({ id }: Props) {
     setLoading(true)
     setError('')
     try {
-      const [q, s] = await Promise.all([
+      const [q, s, detail] = await Promise.all([
         api.get<Quote[]>(`/api/opportunities/${opportunityId}/quotes`),
         api.get<Supplier[]>('/api/suppliers'),
+        api.get<OpportunityDetail>(`/api/opportunity?id=${opportunityId}`).catch(() => null),
       ])
       setQuotes(q ?? [])
       setSuppliers(s ?? [])
+      setCostReady(detail?.opportunity.scores.cost != null)
       const current = (q ?? []).find((item) => item.selected)
       setSelected(current?.id ?? null)
     } catch (err) {
@@ -153,7 +157,7 @@ export default function SupplyPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={3} done={[0, 1]} />
+      <FlowSteps id={id} current={3} progress={{ detail: true, cost: costReady, quote: selected !== null }} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 供应链</p>
         <h1 className="page-head__title">供应链比价</h1>
