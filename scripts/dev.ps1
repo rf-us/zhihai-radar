@@ -3,7 +3,8 @@ param(
     [string]$Task = "test",
     [string]$Addr = "127.0.0.1:8090",
     [string]$ReefBase = "http://127.0.0.1:8080",
-    [string]$ReefDeviceID = $env:REEF_DEVICE_ID
+    [string]$ReefDeviceID = $env:REEF_DEVICE_ID,
+    [string]$Version = "dev"
 )
 
 $ErrorActionPreference = "Stop"
@@ -31,7 +32,7 @@ switch ($Task) {
     "all"  { Invoke-All; & $PSCommandPath -Task build-server }
     "build-server" {
         New-Item -ItemType Directory -Force -Path "bin" | Out-Null
-        go build -trimpath -ldflags "-s -w -X main.version=dev" -o "bin\radar-server.exe" ./cmd/radar
+        go build -trimpath -ldflags "-s -w -X main.version=$Version" -o "bin\radar-server.exe" ./cmd/radar
         Write-Host "→ bin\radar-server.exe" -ForegroundColor Green
     }
     "build-client" {
@@ -39,7 +40,7 @@ switch ($Task) {
         # 窗口里的页面由内嵌服务提供（internal/webassets 里那份产物）。
         New-Item -ItemType Directory -Force -Path "bin" | Out-Null
         go build -tags "desktop,production" -trimpath `
-            -ldflags "-H windowsgui -s -w -X main.version=dev" -o "bin\zhihai-radar.exe" ./cmd/desktop
+            -ldflags "-H windowsgui -s -w -X main.version=$Version" -o "bin\zhihai-radar.exe" ./cmd/desktop
         Write-Host "→ bin\zhihai-radar.exe（同目录放 rferp-server.exe 即自动托管）" -ForegroundColor Green
     }
     "web" {

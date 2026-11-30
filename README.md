@@ -46,6 +46,30 @@ go run ./cmd/radar
 # → http://127.0.0.1:8090
 ```
 
+### 桌面客户端与安装包
+
+客户端不需要 wails CLI，也不需要单独构建前端——窗口里的页面由内嵌服务提供：
+
+```powershell
+.\scripts\dev.ps1 -Task build-client -Version 0.1.0   # → bin\zhihai-radar.exe
+```
+
+同一个目录放 `rferp-server.exe`，客户端启动时会自动托管运行环境（含主机指纹发现）。
+
+打安装包（需要 Inno Setup 6 的 `ISCC.exe`）：
+
+```powershell
+# 1) 备料：客户端 + 随附运行环境 + 离线快照
+cp bin\zhihai-radar.exe installer\stage\
+cp rferp-server.exe     installer\stage\
+cp -r fixtures          installer\stage\
+# 2) 编译
+"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\zhihai-radar.iss
+# → installer\Output\Setup-ZhihaiRadar-0.1.0.exe
+```
+
+安装包免管理员（装到 `%LocalAppData%`），卸载默认保留用户数据。
+
 ## 环境变量
 
 | 变量 | 默认 | 说明 |
