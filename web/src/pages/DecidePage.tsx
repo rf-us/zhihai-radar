@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link, useQuery } from '../router'
+import Stepper from '../components/Stepper'
+import AdoptPanel from './AdoptPanel'
 import type { OpportunityDetail, ReportSection } from '../types'
 
-// #13 报告页：章节导航 + PDF 预览 + 导出。
-// 章节结构由后端 /api/opportunity 的机会数据推导（六节固定 + 顾虑触发条件节）；
-// 条件章节的触发理由与 PDF 中一致，读者知道为什么多出一节。
+// #27 决策页（流程终点）：上半"报告区"回答为什么值得做（只读），
+// 下半"动作区"是全流程唯一的写回入口（采纳到 ERP，含预检 → 确认 → 结果）。
+// 报告与采纳曾分居两页且入口混杂，现在职责分离、就地决策。
+// 章节结构由后端 /api/opportunity 的机会数据推导（六节固定 + 顾虑触发条件节）。
 
 type Props = { id: string }
 
@@ -129,8 +132,10 @@ export default function ReportPage({ id }: Props) {
       </aside>
 
       <div className="report-main">
+        <Stepper id={id} current="decide" />
+
         <header className="page-head">
-          <p className="page-head__eyebrow">候选 · 报告</p>
+          <p className="page-head__eyebrow">候选 · 决策</p>
           <h1 className="page-head__title">{detail?.opportunity?.name ?? '调研报告'}</h1>
           <p className="page-head__lede">
             结论：{detail?.opportunity?.verdict || '—'} · 数据快照 {detail?.opportunity?.created_at?.slice(0, 10) || '—'}
@@ -162,10 +167,17 @@ export default function ReportPage({ id }: Props) {
           </div>
         )}
 
-        <p className="muted">
-          <Link to={`/opportunity/${encodeURIComponent(id)}`}>← 返回验证卡</Link>
-        </p>
       </div>
+
+      <section className="card decide-actions" aria-label="决策动作区">
+        <h2 className="card__title">决策</h2>
+        <p className="muted">报告是依据，采纳是动作：确认后依次创建产品、零件与 BOM 并写回 ERP。
+          暂不推进可挂起，随时回来继续。</p>
+        <AdoptPanel id={id} />
+        <p className="muted decide-actions__back">
+          <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
+        </p>
+      </section>
     </section>
   )
 }

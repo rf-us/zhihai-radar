@@ -418,6 +418,32 @@ input:focus {
 .field { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
 .opportunity__actions { flex-wrap: wrap; }
 .adopt-panel { flex: 1 1 100%; margin: var(--sp-3) 0 0; }
+
+/* ── #27 阶段条：五阶段流程导航 ─────────────────────────── */
+.stepper { margin: var(--sp-4) 0 0; }
+.stepper ol { list-style: none; display: flex; gap: var(--sp-2); margin: 0; padding: 0; }
+.stepper li { flex: 1; min-width: 0; }
+.stepper li a { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--c-border); border-radius: var(--radius-md); background: var(--c-surface);
+  text-decoration: none; color: var(--c-text-muted); height: 100%; }
+.stepper__dot { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--c-border-strong);
+  font-size: var(--fs-xs); background: var(--c-surface-muted); color: var(--c-text-muted); }
+.stepper__text { display: flex; flex-direction: column; min-width: 0; }
+.stepper__label { font-size: var(--fs-sm); line-height: 1.3; }
+.stepper__hint { font-size: var(--fs-xs); color: var(--c-text-subtle); line-height: 1.3;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stepper__item--current a { border-color: var(--c-accent); color: var(--c-text); background: var(--c-surface); box-shadow: var(--shadow-sm); }
+.stepper__item--current .stepper__dot { background: var(--c-accent); color: var(--c-accent-contrast); border-color: var(--c-accent); }
+.stepper__item--done a { color: var(--c-text); }
+.stepper__item--done .stepper__dot { background: var(--c-ok-soft); color: var(--c-ok); border-color: var(--c-ok); }
+.stepper__item--done .stepper__hint { color: var(--c-text-muted); }
+
+/* ── #27 决策页动作区 ─────────────────────────── */
+.decide-actions { margin-top: var(--sp-5); }
+.decide-actions__back { margin-top: var(--sp-4); }
+.opportunity__actions { flex-wrap: wrap; }
+
 .adopt-panel .card__title { display: flex; align-items: center; gap: var(--sp-3); }
 .adopt-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-4); }
 .adopt-facts dt { color: var(--c-text-muted); font-size: var(--fs-xs); margin-bottom: 2px; }

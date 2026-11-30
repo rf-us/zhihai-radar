@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
+import Stepper from '../components/Stepper'
 import type { CostExtras, CostLine, CostRecord, OpportunityDetail, Quote } from '../types'
 
 // #12 成本测算：use_mode=1 表示"每 Qty 台用 1 个"，单台成本 = 单价 / Qty。
@@ -204,6 +205,7 @@ export default function CostPage({ id }: Props) {
         <h1 className="page-head__title">成本与定价</h1>
         <p className="page-head__lede">补齐 BOM 后重算成本可行性与综合分。未保存内容自动留在本机。</p>
       </header>
+      <Stepper id={id} current="cost" />
 
       {error ? <div className="notice notice--danger" role="alert">{error}</div> : null}
       {saved ? (
@@ -294,7 +296,7 @@ export default function CostPage({ id }: Props) {
         <button className="btn" type="button" onClick={() => void save()} disabled={busy || loadingPrice}>
           {busy ? '保存中…' : '保存并重算综合分'}
         </button>
-        <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 去供应链比价</Link>
+        <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>下一步：供应链比价 →</Link>
         <Link to={`/opportunity/${encodeURIComponent(id)}`}>返回验证卡</Link>
       </div>
     </section>

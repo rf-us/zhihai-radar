@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
 import type { OpportunityDetail, OpportunityEvidence, OpportunityScores } from '../types'
-import AdoptPanel from './AdoptPanel'
+import Stepper from '../components/Stepper'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
 import '../styles/opportunity.css'
 
@@ -55,13 +55,11 @@ export default function OpportunityPage({ id }: { id: string }) {
             {isFixture ? ' · 离线快照' : ''}
           </p>
         </div>
+        <Stepper id={id} current="validate" costDone={!missingCost} />
         <div className="row opportunity__actions">
-          <Link className="btn btn--primary" to={`${base}/${missingCost ? 'cost' : 'supply'}`}>
-            {missingCost ? '去填成本' : '去比价'}
+          <Link className="btn btn--primary" to={`${base}/${missingCost ? 'cost' : 'decide'}`}>
+            {missingCost ? '下一步：去测算成本' : '下一步：去决策'}
           </Link>
-          {missingCost && <Link className="btn btn--ghost" to={`${base}/supply`}>供应链比价</Link>}
-          <Link className="btn btn--ghost" to={`${base}/report`}>查看报告</Link>
-          <AdoptPanel id={id} />
         </div>
       </header>
       {degraded && <p className="notice notice--warn" role="status">{degraded_reason || '部分数据源不可用。'}</p>}

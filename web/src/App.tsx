@@ -8,7 +8,7 @@ import ConversationPage from './pages/ConversationPage'
 import OpportunityPage from './pages/OpportunityPage'
 import SupplyPage from './pages/SupplyPage'
 import CostPage from './pages/CostPage'
-import ReportPage from './pages/ReportPage'
+import DecidePage from './pages/DecidePage'
 
 export default function App() {
   return (
@@ -48,8 +48,8 @@ function Root() {
 
 function renderRoute(pathname: string) {
   if (pathname === '/') return <ConversationPage enabled />
-  const report = /^\/opportunity\/([^/]+)\/report$/.exec(pathname)
-  if (report) return <ReportPage key={report[1]} id={safeDecode(report[1])} />
+  const decide = /^\/opportunity\/([^/]+)\/(decide|report)$/.exec(pathname)
+  if (decide) return <DecidePage key={decide[1]} id={safeDecode(decide[1])} />
   const supply = /^\/opportunity\/([^/]+)\/supply$/.exec(pathname)
   if (supply) return <SupplyPage key={supply[1]} id={safeDecode(supply[1])} />
   const cost = /^\/opportunity\/([^/]+)\/cost$/.exec(pathname)
@@ -82,7 +82,7 @@ export function safeNextPath(next: string | null): string {
   const { pathname } = url
   if (pathname === '/') return '/'
   if (/^\/opportunity\/[^/]+$/.test(pathname)) return pathname + url.search
-  if (/^\/opportunity\/[^/]+\/report$/.test(pathname)) return pathname + url.search
+  if (/^\/opportunity\/[^/]+\/(decide|report)$/.test(pathname)) return pathname + url.search
   if (/^\/opportunity\/[^/]+\/(supply|cost)$/.test(pathname)) return pathname + url.search
   return '/'
 }
