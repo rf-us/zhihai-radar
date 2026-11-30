@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { api, ApiError } from '../api/client'
 import { Link } from '../router'
+import Stepper from '../components/Stepper'
 import type { Comparison, Quote, Supplier } from '../types'
 
 // #11 供应链比价：总价按整数分计算，与后端 supply.Compare 同一口径，
@@ -157,6 +158,7 @@ export default function SupplyPage({ id }: Props) {
         <h1 className="page-head__title">供应链比价</h1>
         <p className="page-head__lede">多家报价放在一张表里算总账，选定后进 ERP。目标数量变化即时重算，不重新请求。</p>
       </header>
+      <Stepper id={id} current="supply" supplyDone={selected !== null} />
 
       {error ? <div className="notice notice--danger" role="alert">{error}</div> : null}
 
@@ -262,7 +264,7 @@ export default function SupplyPage({ id }: Props) {
         <div className="notice notice--ok" role="status">
           已选定：{comparisons.find((c) => c.quote_id === selected)?.supplier_name ?? '—'}，
           交期 {comparisons.find((c) => c.quote_id === selected)?.lead_time_days ?? '—'} 天。
-          <Link to={`/opportunity/${encodeURIComponent(id)}/cost`}>去测算成本 →</Link>
+          <Link to={`/opportunity/${encodeURIComponent(id)}/decide`}>下一步：去决策 →</Link>
         </div>
       ) : null}
 
