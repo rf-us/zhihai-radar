@@ -278,12 +278,31 @@ func (r *runner) drawHeading(text string) {
 
 func (r *runner) drawParagraph(text string) {
 	r.setFont(bodySize)
-	r.pdf.SetXY(marginL, r.y)
-	rect := &gopdf.Rect{W: pageW - marginL - marginR, H: lineH * 4}
-	_ = r.pdf.MultiCell(rect, text)
-	// MultiCell 从当前 y 往下排，粗略按行数推进（每行约 lineH）。
-	lines := estimateLines(text, rect.W, bodySize)
-	r.y += float64(lines)*lineH + paraGap
+	width := pageW - marginL - marginR
+	widthOf := func(s string) float64 {
+		w, err := r.pdf.MeasureTextWidth(s)
+		if err != nil {
+			// 测量失败时按字符估算宽度（CJK 一字宽，ASCII 0.55 字宽）。
+			var est float64
+			for _, rr := range s {
+				if rr < 0x80 {
+					est += bodySize * 0.55
+				} else {
+					est += bodySize
+				}
+			}
+			return est
+		}
+		return w
+	}
+	lines := WrapCJK(text, width, widthOf)
+	for _, line := range lines {
+		r.ensureSpace(lineH)
+		r.pdf.SetXY(marginL, r.y)
+		_ = r.cell(line)
+		r.y += lineH
+	}
+	r.y += paraGap
 }
 
 func (r *runner) drawParagraphPlain(text string) {
@@ -323,11 +342,16 @@ func (r *runner) drawTable(t Table) {
 		return
 	}
 	cols := len(t.Headers)
-	colW := (pageW - marginL - marginR) / float64(cols)
+	total := pageW - marginL - marginR
+	widths := TableColWidths(total, cols, t.Weights)
 	rowLines := func(cells []string) int {
 		n := 1
-		for _, c := range cells {
-			if v := estimateLines(c, colW-8, bodySize); v > n {
+		for i, c := range cells {
+			w := total / float64(cols)
+			if i < len(widths) {
+				w = widths[i]
+			}
+			if v := estimateLines(c, w-8, bodySize); v > n {
 				n = v
 			}
 		}
@@ -345,12 +369,15 @@ func (r *runner) drawTable(t Table) {
 			r.setFont(10)
 		}
 		x := marginL
-		for _, c := range cells {
-			r.pdf.SetXY(x+4, r.y+4)
+		for i, c := range cells {
+			colW := total / float64(cols)
+			if i < len(widths) {
+				colW = widths[i]
+			}
 			// 单元格宽度受限：按列宽限制字符数，避免长文本溢出到页边。
 			maxRunes := int((colW - 10) / (bodySize * 0.62))
-			if maxRunes < 6 {
-				maxRunes = 6
+			if maxRunes < 4 {
+				maxRunes = 4
 			}
 			// cell 用整页宽 Rect；逐格先用独立窄 Rect 才是真正的列裁剪。
 			r.pdf.SetXY(x+4, r.y+4)
@@ -366,6 +393,39 @@ func (r *runner) drawTable(t Table) {
 		writeRow(row, false)
 	}
 	r.y += paraGap
+}
+
+// TableColWidths 按权重把总宽度分给 cols 列；weights 为空或长度不符时等宽。
+// 纯函数，便于断言"列宽之和等于总宽、权重为 0/负时仍得到正宽度"。
+func TableColWidths(total float64, cols int, weights []float64) []float64 {
+	if cols <= 0 {
+		return nil
+	}
+	w := make([]float64, cols)
+	if len(weights) != cols {
+		for i := range w {
+			w[i] = total / float64(cols)
+		}
+		return w
+	}
+	sum := 0.0
+	for i, v := range weights {
+		if v <= 0 {
+			v = 1
+		}
+		w[i] = v
+		sum += v
+	}
+	if sum <= 0 {
+		for i := range w {
+			w[i] = total / float64(cols)
+		}
+		return w
+	}
+	for i := range w {
+		w[i] = total * w[i] / sum
+	}
+	return w
 }
 
 // estimateLines 按字符宽度估算换行数（中文按 1 个字宽，ASCII 按 0.55）。

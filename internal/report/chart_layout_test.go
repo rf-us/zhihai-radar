@@ -2,6 +2,7 @@ package report
 
 import (
 	"fmt"
+	"math"
 	"strings"
 	"testing"
 )
@@ -154,4 +155,47 @@ func TestAssembleMarksMissingCostAxis(t *testing.T) {
 	}
 	// 真实断言在 assemble 测试里（TestAssembleMarksUnmeasuredCost）；
 	// 这里只守住长度契约，防止后续手动构造漏填。
+}
+
+// 回归：列宽权重之和必须等于总宽（真实 bug：备注列等宽被截断）。
+func TestTableColWidths(t *testing.T) {
+	const total = 493.0
+	// 等宽
+	eq := TableColWidths(total, 4, nil)
+	if len(eq) != 4 {
+		t.Fatalf("列数应为 4，实际 %d", len(eq))
+	}
+	sum := 0.0
+	for _, w := range eq {
+		sum += w
+	}
+	if math.Abs(sum-total) > 0.001 {
+		t.Fatalf("等宽之和 %.3f 不等于总宽 %.1f", sum, total)
+	}
+	// 自定义权重
+	w := TableColWidths(total, 5, []float64{1.3, 0.8, 1.1, 0.7, 2.6})
+	sum = 0
+	for i, v := range w {
+		if v <= 0 {
+			t.Fatalf("第 %d 列宽应为正：%f", i, v)
+		}
+		sum += v
+	}
+	if math.Abs(sum-total) > 0.001 {
+		t.Fatalf("加权之和 %.3f 不等于总宽 %.1f", sum, total)
+	}
+	if w[4] <= w[3] {
+		t.Fatalf("长文本列应比短列宽：w[4]=%.1f w[3]=%.1f", w[4], w[3])
+	}
+	// 权重非法（0/负/长度不符）时退回等宽，且仍覆盖总宽
+	for _, bad := range [][]float64{{0, -1, 0}, {1}} {
+		got := TableColWidths(total, 3, bad)
+		s := 0.0
+		for _, v := range got {
+			s += v
+		}
+		if math.Abs(s-total) > 0.001 {
+			t.Fatalf("非法权重 %v 的和 %.3f 不等于总宽", bad, s)
+		}
+	}
 }

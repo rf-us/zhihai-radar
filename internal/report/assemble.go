@@ -76,10 +76,8 @@ func Assemble(in AssembleInput) Document {
 	}
 	lead := fmt.Sprintf("综合分 %.2f（覆盖权重 %.0f%%），结论：%s。",
 		opp.Scores.Overall, opp.Scores.Confidence*100, verdict)
-	if len(opp.Reasons) > 0 {
-		lead += " " + opp.Reasons[0]
-	}
 	summary := Section{Key: "summary", Heading: "一、结论摘要", Lead: lead}
+	// Lead 只给结论，依据全部放 Bullets；不再把第一条理由重复拼进 Lead。
 	for _, r := range opp.Reasons {
 		summary.Bullets = append(summary.Bullets, r)
 	}
@@ -158,7 +156,12 @@ func Assemble(in AssembleInput) Document {
 	comp := Section{Key: "competition", Heading: "四、竞争格局",
 		Lead: fmt.Sprintf("D4 竞争供给 %.0f（越高越不推荐）。", opp.Scores.Competition)}
 	if len(in.Comparison) > 0 {
-		tbl := &Table{Headers: []string{"供应商", "单价", "总价", "交期", "备注"}}
+		// 备注列是长文本（推荐理由），给它更大权重；总价列要放得下
+		// 「10600.00 CNY」，否则会被截成「10600.00 C…」。
+		tbl := &Table{
+			Headers: []string{"供应商", "单价", "总价", "交期", "备注"},
+			Weights: []float64{1.2, 0.8, 1.35, 0.7, 2.4},
+		}
 		for _, c := range in.Comparison {
 			tbl.Rows = append(tbl.Rows, []string{
 				c.SupplierName, fmt.Sprintf("%.2f", c.UnitPrice),
@@ -178,8 +181,14 @@ func Assemble(in AssembleInput) Document {
 		cost.Lead = "D5 未测算：本次不给成本结论。补齐成本后可重新生成报告。"
 	} else {
 		cb := in.Cost.Breakdown
+		// D5 分数以落库的 Scores.Cost 为准（雷达、ReasonsWithCost 同源）；
+		// Breakdown.Score 只在旧数据缺失时兜底，避免同一份报告里出现两个分数。
+		score := cb.Score
+		if opp.Scores.Cost != nil {
+			score = *opp.Scores.Cost
+		}
 		cost.Lead = fmt.Sprintf("D5 %.2f：单台成本 ¥%.2f，建议售价 ¥%.2f（%s），毛利 %.2f%%。",
-			cb.Score, cb.TotalCost, cb.Suggested, cb.PriceSource, cb.Margin*100)
+			score, cb.TotalCost, cb.Suggested, cb.PriceSource, cb.Margin*100)
 		tbl := &Table{Headers: []string{"零件", "数量", "单价", "损耗率", "计费方式"}}
 		for _, line := range in.Cost.BOM {
 			mode := "每台"

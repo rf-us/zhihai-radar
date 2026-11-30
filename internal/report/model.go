@@ -65,6 +65,9 @@ type WordCount struct {
 type Table struct {
 	Headers []string
 	Rows    [][]string
+	// Weights 是可选的列宽权重（长度须等于列数）：长文本列分到更多宽度，
+	// 避免等宽时备注被截断。为空时等宽。
+	Weights []float64
 }
 
 // EvidenceRef 可回溯到 opportunity_evidence.id 与原文链接。
