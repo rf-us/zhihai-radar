@@ -274,3 +274,75 @@ func TestMarketSignalSamplesTypicalNotAll(t *testing.T) {
 	}
 	t.Fatal("缺少市场信号节")
 }
+
+// 回归：分页统计可用——表头不与首行跨页，末页不能只剩一两行。
+func TestRenderLayoutStats(t *testing.T) {
+	doc := sampleDoc()
+	// 加一张 40 行的长表，强制跨页，检验表头重复与末页填充。
+	rows := make([][]string, 0, 40)
+	for i := 0; i < 40; i++ {
+		rows = append(rows, []string{fmt.Sprintf("零件%02d", i), "1", "12.50", "5%", "13.13"})
+	}
+	doc.Sections = append(doc.Sections, Section{
+		Key: "appendix", Heading: "完整用料",
+		Table: &Table{Headers: []string{"零件", "数量", "单价", "损耗率", "小计"}, Rows: rows},
+	})
+	res, err := Render(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.SplitTableHeaders != 0 {
+		t.Fatalf("表头不应与首行跨页，实际 %d 次", res.SplitTableHeaders)
+	}
+	if res.Pages > 1 && res.LastPageFill < 0.35 {
+		t.Fatalf("末页填充率过低（孤页）：%.2f，pages=%d", res.LastPageFill, res.Pages)
+	}
+}
+
+func TestPageFillBounds(t *testing.T) {
+	if got := pageFill(marginT); got != 0 {
+		t.Fatalf("内容顶到上边距应为 0，实际 %.2f", got)
+	}
+	if got := pageFill(pageH - marginB); got != 1 {
+		t.Fatalf("写到底应为 1，实际 %.2f", got)
+	}
+	if got := pageFill(-100); got != 0 {
+		t.Fatalf("负坐标应夹到 0，实际 %.2f", got)
+	}
+}
+
+func TestBetterLayoutPrefersFewerPages(t *testing.T) {
+	a := RenderResult{Pages: 2, LastPageFill: 0.9}
+	b := RenderResult{Pages: 3, LastPageFill: 0.95}
+	if !betterLayout(a, b) {
+		t.Fatal("页数少的应优先")
+	}
+	c := RenderResult{Pages: 3, LastPageFill: 0.5}
+	d := RenderResult{Pages: 3, LastPageFill: 0.9}
+	if !betterLayout(d, c) {
+		t.Fatal("同页数时末页填充率高的应优先")
+	}
+}
+
+// 回归：内容量变化时，最后页不能只剩一点内容（孤页）。
+// 渲染器应自动压缩进上一页，或把末页撑到至少 40%。
+func TestNoOrphanLastPageAcrossContentSizes(t *testing.T) {
+	for n := 20; n <= 220; n += 20 {
+		var b strings.Builder
+		for i := 0; i < n; i++ {
+			b.WriteString("这是一段用来占位的正文，模拟报告里的说明文字，长度大约两三行。")
+		}
+		doc := Document{
+			Title:    "分页回归",
+			Meta:     Meta{GeneratedAt: "2026-12-01T00:00:00Z", SnapshotAt: "2026-12-01"},
+			Sections: []Section{{Key: "s", Heading: "正文", Lead: b.String()}},
+		}
+		res, err := Render(doc)
+		if err != nil {
+			t.Fatalf("n=%d 渲染失败：%v", n, err)
+		}
+		if res.Pages > 1 && res.LastPageFill < 0.40 {
+			t.Fatalf("n=%d 出现孤页：pages=%d fill=%.2f", n, res.Pages, res.LastPageFill)
+		}
+	}
+}
