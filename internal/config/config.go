@@ -27,6 +27,10 @@ type Config struct {
 	// ReadOnly 为 true 时禁止采纳写回（公网 Demo 默认只读，防被扫写脏 RFERP）。
 	ReadOnly bool
 
+	// AutoBootstrap 为 true 时，首次启动若运行环境还没账号，
+	// 自动创建预置演示管理员（桌面端默认开，服务端部署默认关）。
+	AutoBootstrap bool
+
 	// FixtureDirPath 显式指定离线快照目录。留空时读 RADAR_FIXTURE_DIR，
 	// 再退到 ./fixtures。桌面端必须显式给绝对路径：快捷方式启动时
 	// 工作目录不是程序目录，相对路径会指向别处，表现为"四路数据源全空"。

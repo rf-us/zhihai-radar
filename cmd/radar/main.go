@@ -67,9 +67,9 @@ func main() {
 	}
 	cancelMigrate()
 
-	var handler http.Handler
+	apiServer := httpapi.New(cfg, st)
 	if managed != nil {
-		handler = httpapi.NewWithOptions(cfg, st, httpapi.WithReefStatus(func() map[string]any {
+		apiServer = httpapi.NewWithOptions(cfg, st, httpapi.WithReefStatus(func() map[string]any {
 			st := managed.GetStatus()
 			return map[string]any{
 				"managed":  st.Managed,
@@ -78,10 +78,17 @@ func main() {
 				"deviceId": st.DeviceID, // 仅前 8 位
 				"exitCode": st.ExitCode,
 			}
-		})).Handler()
-	} else {
-		handler = httpapi.New(cfg, st).Handler()
+		}))
 	}
+	// 首启建号在对外服务之前完成（仅 RADAR_AUTO_BOOTSTRAP=1 时生效）。
+	if cfg.AutoBootstrap {
+		provisionCtx, cancelProvision := context.WithTimeout(context.Background(), 20*time.Second)
+		if err := apiServer.AutoProvision(provisionCtx); err != nil {
+			log.Printf("首启自动创建演示账号失败（可在登录页手动创建）：%v", err)
+		}
+		cancelProvision()
+	}
+	handler := apiServer.Handler()
 
 	srv := &http.Server{
 		Addr:              *addr,

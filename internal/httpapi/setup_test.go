@@ -19,10 +19,11 @@ func newSetupTestServer(t *testing.T, needsSetup bool) (*httptest.Server, *Serve
 	t.Helper()
 
 	var gotToken string
+	initialized := !needsSetup
 	reefSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case "/api/setup/status":
-			writeTestJSON(w, map[string]any{"needsSetup": needsSetup, "tokenRequired": true})
+			writeTestJSON(w, map[string]any{"needsSetup": !initialized, "tokenRequired": true})
 		case "/api/bootstrap-admin":
 			gotToken = r.Header.Get("X-Bootstrap-Token")
 			if gotToken == "" {
@@ -30,6 +31,7 @@ func newSetupTestServer(t *testing.T, needsSetup bool) (*httptest.Server, *Serve
 				_, _ = w.Write([]byte(`{"error":"token required"}`))
 				return
 			}
+			initialized = true
 			writeTestJSON(w, map[string]any{"id": 1, "username": "owner", "role": "admin"})
 		case "/api/login":
 			writeTestJSON(w, map[string]any{
@@ -163,5 +165,45 @@ func TestReadTokenFileSkipsProse(t *testing.T) {
 	}
 	if got := readTokenFile(filepath.Join(dir, "missing.txt")); got != "" {
 		t.Fatalf("文件不存在时应返回空，得到 %q", got)
+	}
+}
+
+func TestAutoProvisionCreatesDemoAdminAndExposesIt(t *testing.T) {
+	ts, s, _ := newSetupTestServer(t, true)
+	defer ts.Close()
+	s.cfg.AutoBootstrap = true
+
+	if err := s.AutoProvision(context.Background()); err != nil {
+		t.Fatalf("自动建号失败：%v", err)
+	}
+
+	resp, err := http.Get(ts.URL + "/api/setup/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var out struct {
+		NeedsSetup  bool `json:"needsSetup"`
+		DemoAccount *struct {
+			Username string `json:"username"`
+			Password string `json:"password"`
+		} `json:"demoAccount"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		t.Fatal(err)
+	}
+	if out.NeedsSetup {
+		t.Fatal("建号后不应再要求初始化")
+	}
+	if out.DemoAccount == nil || out.DemoAccount.Username != DemoUsername || out.DemoAccount.Password != DemoPassword {
+		t.Fatalf("应返回预置演示账号，得到 %+v", out.DemoAccount)
+	}
+}
+
+func TestAutoProvisionSkippedWhenDisabled(t *testing.T) {
+	_, s, _ := newSetupTestServer(t, true)
+	s.cfg.AutoBootstrap = false
+	if err := s.AutoProvision(context.Background()); err != nil {
+		t.Fatalf("开关关闭时不应报错：%v", err)
 	}
 }

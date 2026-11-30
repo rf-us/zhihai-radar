@@ -3,7 +3,13 @@ import { api } from '../api/client'
 import { useAuth } from '../auth'
 import { useQuery } from '../router'
 
-type SetupStatus = { reachable: boolean; needsSetup: boolean; tokenRequired?: boolean }
+type SetupStatus = {
+  reachable: boolean
+  needsSetup: boolean
+  tokenRequired?: boolean
+  /** 桌面端已自动建好演示账号时返回，用于预填，评委只需点登录。 */
+  demoAccount?: { username: string; password: string }
+}
 
 // 登录页兼首次使用向导。
 //
@@ -20,6 +26,7 @@ export default function LoginPage() {
   const [displayName, setDisplayName] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [prefilled, setPrefilled] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -31,6 +38,12 @@ export default function LoginPage() {
           setMode('setup')
           setUsername('admin')
         } else {
+          // 演示账号由客户端首启自动创建：直接填好，评委点一下就能进。
+          if (res.demoAccount) {
+            setUsername(res.demoAccount.username)
+            setPassword(res.demoAccount.password)
+            setPrefilled(true)
+          }
           setMode('login')
         }
       })
@@ -75,6 +88,12 @@ export default function LoginPage() {
         </div>
 
         {mode === 'checking' ? <p className="muted">正在检查运行环境…</p> : null}
+
+        {prefilled ? (
+          <p className="login__setup-hint">
+            演示账号已填好，直接点「登录」即可。密码可在 ERP 的用户管理里改。
+          </p>
+        ) : null}
 
         {setup ? (
           <p className="login__setup-hint">
