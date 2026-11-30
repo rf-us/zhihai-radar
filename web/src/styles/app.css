@@ -416,6 +416,12 @@ input:focus {
 .muted { color: var(--c-text-muted); }
 
 .field { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-sm); }
+.opportunity__actions { flex-wrap: wrap; }
+.adopt-panel { flex: 1 1 100%; margin: var(--sp-3) 0 0; }
+.adopt-panel .card__title { display: flex; align-items: center; gap: var(--sp-3); }
+.adopt-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--sp-3); margin: var(--sp-3) 0 var(--sp-4); }
+.adopt-facts dt { color: var(--c-text-muted); font-size: var(--fs-xs); margin-bottom: 2px; }
+.adopt-facts dd { margin: 0; font-size: var(--fs-sm); }
 .source-panel-wrap { position: relative; display: inline-flex; }
 .source-trigger { cursor: pointer; border: 1px solid var(--c-border); }
 .source-panel {

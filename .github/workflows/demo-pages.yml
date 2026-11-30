@@ -1,0 +1,63 @@
+# 把 demo/ 发布到 GitHub Pages。
+#
+# 站点是纯静态的：前端原版产物 + 录制的真实响应（demo/data/replay.json + 三份 PDF）。
+# 没有后端、没有数据库、没有凭证；任何"分析"都是回放。
+name: demo-pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demo/**"
+      - "web/**"
+      - "scripts/make-demo-index.mjs"
+      - ".github/workflows/demo-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 安装前端依赖
+        working-directory: web
+        run: npm ci
+
+      - name: 构建演示前端（相对路径）
+        working-directory: web
+        run: npm run build -- --base=./ --outDir ../demo/app --emptyOutDir
+
+      - name: 生成入口与 404 回退
+        run: node scripts/make-demo-index.mjs
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

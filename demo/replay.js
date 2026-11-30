@@ -1,0 +1,305 @@
+/* 静态回放层：让原版前端在没有后端的 GitHub Pages 上跑起来。
+ *
+ * 做法不是"另画一套界面"，而是把真实后端的响应录下来，在这里按同样的
+ * 路径、状态码和状态机回放——看到的 UI 就是产品本身。
+ *
+ * 限制（页面上也会写明）：
+ *   - 只内置三个品类；输入别的词会得到"示例站点不覆盖"的回复；
+ *   - 参数不可改（成本、报价都是录制值），采纳写回是回放结果。
+ */
+;(function () {
+  'use strict'
+
+  // GitHub Pages 对 /opportunity/4 这类路径会 404，404.html 把原路径塞进 ?p=，
+  // 这里在应用挂载前恢复地址栏，路由就能落在正确的页面上。
+  // 以脚本自身地址为基准：演示站可能挂在 /<repo>/demo/、自定义域名根路径，
+  // 也可能由 404.html 在任意深路径下加载，相对路径都不可靠。
+  var SELF = (document.currentScript && document.currentScript.src) || location.href
+  var SELF_DIR = new URL('./', SELF).href
+  var DEMO_ROOT = new URL('./', SELF).pathname
+  var bootParams = new URLSearchParams(location.search)
+  var deep = bootParams.get('p')
+  if (deep && deep.charAt(0) === '/') {
+    try { history.replaceState(null, '', deep) } catch (e) { /* 忽略 */ }
+  }
+  var params = new URLSearchParams(location.search)
+  var state = {
+    catId: params.get('c') || 'coffee',
+    phase: 'start', // start | ready | analyzing | done
+    costSaved: false,
+    polled: 0,
+    snap: null,
+    lastText: ''
+  }
+
+  function cat() {
+    for (var i = 0; i < DATA.categories.length; i++) {
+      if (DATA.categories[i].id === state.catId) return DATA.categories[i]
+    }
+    return DATA.categories[0]
+  }
+  function catByOpportunity(id) {
+    for (var i = 0; i < DATA.categories.length; i++) {
+      var c = DATA.categories[i]
+      if (String(c.detail.opportunity.id) === String(id)) return c
+    }
+    return null
+  }
+  function catByKeyword(text) {
+    for (var i = 0; i < DATA.categories.length; i++) {
+      var c = DATA.categories[i]
+      if (text.indexOf(c.keyword) >= 0) return c
+    }
+    return null
+  }
+
+  var DATA = null
+  var readyResolve
+  var ready = new Promise(function (r) { readyResolve = r })
+
+  function json(body, status) {
+    return new Response(JSON.stringify(body), {
+      status: status || 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    })
+  }
+  function empty(status) {
+    return new Response(null, { status: status || 204 })
+  }
+
+  function snapshotFor(name) {
+    var c = cat()
+    if (name === 'start') return JSON.parse(JSON.stringify(c.start))
+    if (name === 'ready') return JSON.parse(JSON.stringify(c.after_turn))
+    return JSON.parse(JSON.stringify(c.done))
+  }
+
+  // 用户输入了三个内置品类以外的词：给一条明确的拒答，不假装分析。
+  function refused(text) {
+    var snap = snapshotFor('start')
+    snap.revision += 1
+    snap.status = 'collecting'
+    snap.messages = [
+      { kind: 'user', text: text },
+      {
+        kind: 'refused',
+        text: '这是静态演示站，只内置了三个品类（便携咖啡机 / 折叠露营灯 / 宠物饮水机）。' +
+          '点顶部的品类按钮切换，或回到真实客户端体验任意品类。'
+      }
+    ]
+    return snap
+  }
+
+  function analyzingSnapshot() {
+    var snap = snapshotFor('done')
+    snap.status = 'analyzing'
+    snap.analysis = JSON.parse(JSON.stringify(cat().done.analysis || {}))
+    snap.analysis.status = 'running'
+    var sources = snap.analysis.sources || {}
+    Object.keys(sources).forEach(function (k) {
+      sources[k] = { status: 'running' }
+    })
+    return snap
+  }
+
+  function route(path, method, body) {
+    var c = cat()
+
+    // --- 会话 ---
+    if (path === '/api/session') {
+      if (method === 'DELETE') return empty(200)
+      return json({ user: { id: 1, username: 'demo', display_name: '评委会员', role: 'admin' }, reefBase: 'static-demo' })
+    }
+    if (path === '/api/setup/status') return json({ reachable: true, needsSetup: false, tokenRequired: false })
+    if (path === '/api/reef/status') {
+      return json({
+        connected: true, compatible: true, canAdopt: true, reefBase: 'static-demo',
+        reef: { appVersion: 'demo', apiVersion: 1, schemaVersion: 41, databaseId: 'demo', storage: 'sqlite' },
+        user: { id: 1, username: 'demo', display_name: '评委会员', role: 'admin' }
+      })
+    }
+    if (path === '/api/settings/source') {
+      return json({
+        mode: 'fixture', fixtureReady: true, hasSecret: false,
+        builtinKeywords: DATA.categories.map(function (x) { return x.keyword })
+      })
+    }
+    if (path === '/api/auth/config') return json({ zhihu: false })
+    if (path === '/api/opportunities') {
+      return json(DATA.categories.map(function (x) { return x.detail.opportunity }))
+    }
+
+    // --- 对话 ---
+    if (path === '/api/dialogue/sessions' && method === 'POST') {
+      if (state.phase === 'analyzing') return json(state.snap, 200)
+      state.snap = snapshotFor(state.phase === 'ready' ? 'ready' : 'start')
+      return json(state.snap, 200)
+    }
+    var mSess = path.match(/^\/api\/dialogue\/sessions\/([^/]+)$/)
+    if (mSess && method === 'GET') {
+      if (state.phase === 'analyzing') {
+        state.polled += 1
+        if (state.polled >= 2) {
+          state.phase = 'done'
+          state.snap = snapshotFor('done')
+          return json(state.snap)
+        }
+        return json(analyzingSnapshot())
+      }
+      return json(state.snap || snapshotFor('start'))
+    }
+    var mTurns = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/turns$/)
+    if (mTurns && method === 'POST') {
+      var text = (body && body.text) || ''
+      var hit = catByKeyword(text)
+      if (!hit) return json(refused(text))
+      state.catId = hit.id
+      state.phase = 'ready'
+      state.snap = snapshotFor('ready')
+      // 把最后一条用户消息换成用户实际输入的那句，避免"问 A 答 B"的错位。
+      var msgs = state.snap.messages || []
+      for (var i = msgs.length - 1; i >= 0; i--) {
+        if (msgs[i].kind === 'user') { msgs[i].text = text; break }
+      }
+      return json(state.snap)
+    }
+    var mSlots = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/slots\/([^/]+)$/)
+    if (mSlots && method === 'PUT') {
+      state.phase = 'ready'
+      state.snap = snapshotFor('ready')
+      return json(state.snap)
+    }
+    var mAnalyze = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/analyze$/)
+    if (mAnalyze && method === 'POST') {
+      state.phase = 'analyzing'
+      state.polled = 0
+      state.snap = analyzingSnapshot()
+      // 202 也要带快照：前端会把返回值当成当前会话状态，空体会报 session_id undefined。
+      return json(state.snap, 202)
+    }
+    var mNext = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/next$/)
+    if (mNext && method === 'POST') {
+      state.phase = 'start'
+      state.polled = 0
+      state.costSaved = false
+      state.snap = snapshotFor('start')
+      return json(state.snap, 201)
+    }
+
+    // --- 机会 / 成本 / 供应链 ---
+    if (path === '/api/opportunity') {
+      var id = new URLSearchParams(path.split('?')[1] || '').get('id')
+      var found = catByOpportunity(id) || c
+      return json(state.costSaved ? found.detail_after_cost : found.detail)
+    }
+    var mCost = path.match(/^\/api\/opportunities\/(\d+)\/cost$/)
+    if (mCost) {
+      if (method === 'POST') state.costSaved = true
+      return json(catByOpportunity(mCost[1]) ? (catByOpportunity(mCost[1]).cost) : c.cost)
+    }
+    if (path === '/api/suppliers') {
+      if (method === 'POST') return json(Object.assign({ id: 999 }, body))
+      return json(c.suppliers)
+    }
+    var mQuotes = path.match(/^\/api\/opportunities\/(\d+)\/quotes$/)
+    if (mQuotes) {
+      if (method === 'POST') return json(Object.assign({ id: 999 }, body))
+      return json((catByOpportunity(mQuotes[1]) || c).quotes)
+    }
+    if (/^\/api\/opportunities\/\d+\/quotes\/compare/.test(path)) return json(c.compare)
+    if (/^\/api\/opportunities\/\d+\/quotes\/\d+\/select$/.test(path)) return json({ status: 'ok' })
+    var mReport = path.match(/^\/api\/opportunities\/(\d+)\/report$/)
+    if (mReport) {
+      // 报告页把 PDF 取成 blob 再塞进 iframe，所以这里要回真正的字节。
+      var target = catByOpportunity(mReport[1]) || c
+      return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
+        .then(function (r) { return r.blob() })
+        .then(function (b) { return new Response(b, { status: 200, headers: { 'Content-Type': 'application/pdf' } }) })
+    }
+    if (/^\/api\/opportunities\/\d+\/adopt\/preview$/.test(path)) return json(c.adopt_preview)
+    if (/^\/api\/opportunities\/\d+\/adopt$/.test(path)) return json(c.adopt_result)
+
+    return json({})
+  }
+
+  var REAL_FETCH = window.fetch.bind(window)
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || ''
+    var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()
+    var path = url
+    try { path = new URL(url, location.href).pathname } catch (e) { /* 相对路径 */ }
+    if (path.indexOf('/api/') !== 0) return REAL_FETCH(input, init)
+    var body = null
+    try { body = init && init.body ? JSON.parse(init.body) : null } catch (e) { body = null }
+    return ready.then(function () { return route(path, method, body) })
+  }
+
+  // 报告 PDF 走的是 iframe / 下载链接，不经过 fetch，单独映射到静态文件。
+  function mapReport(value) {
+    if (typeof value === 'string' && value.indexOf('/api/opportunities/') === 0 && value.indexOf('/report') > 0) {
+      var m = value.match(/opportunities\/(\d+)\/report/)
+      var target = m ? catByOpportunity(m[1]) : null
+      return new URL('data/' + (target || cat()).report, SELF_DIR).href
+    }
+    return value
+  }
+  var iframeDesc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src')
+  if (iframeDesc && iframeDesc.set) {
+    Object.defineProperty(HTMLIFrameElement.prototype, 'src', {
+      configurable: true,
+      get: iframeDesc.get,
+      set: function (v) { iframeDesc.set.call(this, mapReport(v)) }
+    })
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+    if (!a) return
+    var mapped = mapReport(a.getAttribute('href'))
+    if (mapped !== a.getAttribute('href')) {
+      e.preventDefault()
+      window.open(mapped, '_blank')
+    }
+  }, true)
+
+  // --- 顶部演示条 ---
+  function mountBanner() {
+    var bar = document.createElement('div')
+    bar.className = 'demo-bar'
+    var label = document.createElement('span')
+    label.className = 'demo-bar__label'
+    label.textContent = '静态回放站'
+    bar.appendChild(label)
+
+    DATA.categories.forEach(function (c) {
+      var b = document.createElement('button')
+      b.type = 'button'
+      b.className = 'demo-bar__chip' + (c.id === state.catId ? ' demo-bar__chip--on' : '')
+      b.textContent = c.keyword
+      b.onclick = function () { location.href = DEMO_ROOT + '?c=' + c.id }
+      bar.appendChild(b)
+    })
+
+    var note = document.createElement('span')
+    note.className = 'demo-bar__note'
+    note.textContent = '数据来自真实运行；回放不写回任何系统，参数不可改'
+    bar.appendChild(note)
+    document.body.insertBefore(bar, document.body.firstChild)
+    document.documentElement.style.setProperty('--demo-bar-h', '44px')
+  }
+
+  REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
+    .then(function (r) { return r.json() })
+    .then(function (data) {
+      DATA = data
+      state.snap = snapshotFor('start')
+      mountBanner()
+      readyResolve()
+    })
+    .catch(function (err) {
+      readyResolve()
+      console.error('回放数据加载失败', err)
+      var p = document.createElement('p')
+      p.textContent = '回放数据加载失败：' + err
+      document.body.appendChild(p)
+    })
+})()

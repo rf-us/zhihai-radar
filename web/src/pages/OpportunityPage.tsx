@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
 import type { OpportunityDetail, OpportunityEvidence, OpportunityScores } from '../types'
+import AdoptPanel from './AdoptPanel'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
 import '../styles/opportunity.css'
 
@@ -60,6 +61,7 @@ export default function OpportunityPage({ id }: { id: string }) {
           </Link>
           {missingCost && <Link className="btn btn--ghost" to={`${base}/supply`}>供应链比价</Link>}
           <Link className="btn btn--ghost" to={`${base}/report`}>查看报告</Link>
+          <AdoptPanel id={id} />
         </div>
       </header>
       {degraded && <p className="notice notice--warn" role="status">{degraded_reason || '部分数据源不可用。'}</p>}

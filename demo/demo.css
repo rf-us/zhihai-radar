@@ -1,0 +1,33 @@
+/* 静态回放站的演示条：明确告诉访客"这是回放，不是在线后端"。 */
+.demo-bar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #14161a;
+  color: #e9eaec;
+  font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+.demo-bar__label {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f0f1f3;
+  color: #14161a;
+  font-weight: 600;
+}
+.demo-bar__chip {
+  padding: 3px 12px;
+  border: 1px solid #3a3f47;
+  border-radius: 999px;
+  background: transparent;
+  color: #c9cdd4;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-bar__chip:hover { border-color: #6b7280; color: #fff; }
+.demo-bar__chip--on { background: #f0f1f3; border-color: #f0f1f3; color: #14161a; font-weight: 600; }
+.demo-bar__note { margin-left: auto; min-width: 0; color: #9198a1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
