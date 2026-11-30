@@ -3,6 +3,7 @@ import { api } from '../api/client'
 import { Link } from '../router'
 import type { OpportunityDetail, OpportunityEvidence, OpportunityScores } from '../types'
 import AdoptPanel from './AdoptPanel'
+import FlowSteps from './FlowSteps'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
 import '../styles/opportunity.css'
 
@@ -43,9 +44,12 @@ export default function OpportunityPage({ id }: { id: string }) {
   const decision = verdicts[verdict]
   const base = `/opportunity/${opportunity.id}`
   const isFixture = opportunity.analysis?.mode === 'fixture'
+  const done = missingCost ? [0, 1] : [0, 1, 2]
 
   return (
     <article className="opportunity">
+      <FlowSteps id={opportunity.id} current={1} done={done} />
+
       <header className="page-head opportunity__header">
         <div>
           <Link className="muted" to="/">← 返回选品对话</Link>
@@ -59,12 +63,12 @@ export default function OpportunityPage({ id }: { id: string }) {
           <Link className="btn btn--primary" to={`${base}/${missingCost ? 'cost' : 'supply'}`}>
             {missingCost ? '去填成本' : '去比价'}
           </Link>
-          {missingCost && <Link className="btn btn--ghost" to={`${base}/supply`}>供应链比价</Link>}
-          <Link className="btn btn--ghost" to={`${base}/report`}>查看报告</Link>
-          <AdoptPanel id={id} />
+          <Link className="btn btn--ghost" to={`${base}/report`}>查看结论报告</Link>
         </div>
       </header>
+
       {degraded && <p className="notice notice--warn" role="status">{degraded_reason || '部分数据源不可用。'}</p>}
+
       <div className="opportunity__overview">
         <section className="card opportunity__chart">
           <h2 className="card__title">五维评分</h2>
@@ -86,7 +90,30 @@ export default function OpportunityPage({ id }: { id: string }) {
           <ScoreReasons scores={scores} reasons={reasons ?? []} />
         </section>
       </div>
+
       <EvidenceChain evidence={evidence} collectedAt={opportunity.created_at} />
+
+      {/* 下一步引导：告诉用户当前该去哪，而不是让用户猜。 */}
+      <div className="notice notice--muted flow-next">
+        <p className="flow-next__text">
+          <b>下一步：{missingCost ? '先测算成本' : '对比供应链报价'}</b>
+          <span>{missingCost
+            ? '补齐 BOM 与售价后，成本可行性才会计入综合分，结论才更可信。'
+            : '多家报价放在一起算总价，选定供应商后才能把成本带入 ERP。'}</span>
+        </p>
+        <Link className="btn" to={`${base}/${missingCost ? 'cost' : 'supply'}`}>
+          {missingCost ? '去测算成本 →' : '去供应链比价 →'}
+        </Link>
+      </div>
+
+      {/* 落地动作单独成区：报告是"决策依据"，采纳是"落地动作"，职责分明。 */}
+      <section className="card flow-landing" aria-label="落地动作">
+        <p className="flow-landing__text">
+          <b>落地动作：采纳到 RFERP</b>
+          <span>先看结论报告确认是否值得做；采纳会把候选写成产品、零件与 BOM，进入原有批次追溯流程。需成本测算完成、管理员权限。</span>
+        </p>
+        <AdoptPanel id={id} />
+      </section>
     </article>
   )
 }

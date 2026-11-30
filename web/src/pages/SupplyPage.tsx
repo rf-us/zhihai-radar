@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { api, ApiError } from '../api/client'
 import { Link } from '../router'
 import type { Comparison, Quote, Supplier } from '../types'
+import FlowSteps from './FlowSteps'
 
 // #11 供应链比价：总价按整数分计算，与后端 supply.Compare 同一口径，
 // 改目标数量时本地重算，不反复请求（issue 技术要点）。
@@ -152,6 +153,7 @@ export default function SupplyPage({ id }: Props) {
 
   return (
     <section className="stack">
+      <FlowSteps id={id} current={3} done={[0, 1]} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 供应链</p>
         <h1 className="page-head__title">供应链比价</h1>
@@ -259,10 +261,12 @@ export default function SupplyPage({ id }: Props) {
       )}
 
       {selected !== null ? (
-        <div className="notice notice--ok" role="status">
-          已选定：{comparisons.find((c) => c.quote_id === selected)?.supplier_name ?? '—'}，
-          交期 {comparisons.find((c) => c.quote_id === selected)?.lead_time_days ?? '—'} 天。
-          <Link to={`/opportunity/${encodeURIComponent(id)}/cost`}>去测算成本 →</Link>
+        <div className="notice notice--ok flow-next" role="status">
+          <p className="flow-next__text">
+            <b>已选定：{comparisons.find((c) => c.quote_id === selected)?.supplier_name ?? '—'}</b>
+            <span>交期 {comparisons.find((c) => c.quote_id === selected)?.lead_time_days ?? '—'} 天。下一步可把单价带入成本表，或直接看结论报告。</span>
+          </p>
+          <Link className="btn btn--sm" to={`/opportunity/${encodeURIComponent(id)}/cost`}>去测算成本 →</Link>
         </div>
       ) : null}
 

@@ -1,0 +1,163 @@
+/* #27 全流程阶段导航与下一步引导 */
+
+.flow-steps {
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-lg);
+}
+
+.flow-steps__list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+.flow-steps__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.flow-steps__item:last-child {
+  flex: 0 0 auto;
+}
+
+.flow-steps__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius-sm);
+  color: var(--c-text-subtle);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.flow-steps__link:hover {
+  background: var(--c-surface-muted);
+}
+
+.flow-steps__link--static {
+  cursor: default;
+}
+
+.flow-steps__dot {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--c-border-strong);
+  background: var(--c-surface);
+  color: var(--c-text-subtle);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-steps__item--current .flow-steps__link {
+  color: var(--c-accent);
+  font-weight: 600;
+}
+
+.flow-steps__item--current .flow-steps__dot {
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-accent-contrast);
+}
+
+.flow-steps__item--done .flow-steps__dot {
+  border-color: var(--c-ok);
+  background: var(--c-ok-soft);
+  color: var(--c-ok);
+}
+
+.flow-steps__item--done .flow-steps__link {
+  color: var(--c-text-muted);
+}
+
+.flow-steps__line {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 12px;
+  margin: 0 var(--sp-2);
+  background: var(--c-border);
+}
+
+.flow-steps__item--done .flow-steps__line {
+  background: var(--c-ok);
+}
+
+.flow-steps__hint {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-xs);
+}
+
+.flow-steps--compact {
+  padding: var(--sp-2) var(--sp-3);
+}
+
+.flow-steps--compact .flow-steps__hint {
+  display: none;
+}
+
+/* 下一步引导卡：每步完成后告诉用户去哪，避免自己猜。 */
+.flow-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.flow-next__text {
+  margin: 0;
+  min-width: 0;
+}
+
+.flow-next__text b {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.flow-next__text span {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* 落地动作：采纳与报告职责分离，采纳单独成区。 */
+.flow-landing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.flow-landing__text {
+  margin: 0;
+  min-width: 0;
+}
+
+.flow-landing__text b {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.flow-landing__text span {
+  color: var(--c-text-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 680px) {
+  .flow-steps__label { display: none; }
+  .flow-steps__dot { width: 24px; height: 24px; }
+}

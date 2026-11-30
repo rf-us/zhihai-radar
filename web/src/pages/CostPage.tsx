@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
 import type { CostExtras, CostLine, CostRecord, OpportunityDetail, Quote } from '../types'
+import FlowSteps from './FlowSteps'
 
 // #12 成本测算：use_mode=1 表示"每 Qty 台用 1 个"，单台成本 = 单价 / Qty。
 // 草稿存 localStorage，刷新不丢；保存成功后显示综合分变化。
@@ -199,6 +200,7 @@ export default function CostPage({ id }: Props) {
 
   return (
     <section className="stack">
+      <FlowSteps id={id} current={2} done={[0, 1]} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 成本</p>
         <h1 className="page-head__title">成本与定价</h1>
@@ -294,7 +296,8 @@ export default function CostPage({ id }: Props) {
         <button className="btn" type="button" onClick={() => void save()} disabled={busy || loadingPrice}>
           {busy ? '保存中…' : '保存并重算综合分'}
         </button>
-        <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 去供应链比价</Link>
+        <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>下一步：去供应链比价 →</Link>
+        <Link to={`/opportunity/${encodeURIComponent(id)}/report`}>查看结论报告 →</Link>
         <Link to={`/opportunity/${encodeURIComponent(id)}`}>返回验证卡</Link>
       </div>
     </section>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { dialogueApi, type Dialogue, type Question, type SlotKey, type SourceKey, type SourceProgress } from '../api/dialogue'
 import { Link } from '../router'
 import { useDialogue } from './useDialogue'
+import FlowSteps from './FlowSteps'
 import '../styles/dialogue.css'
 
 const slots: { key: SlotKey; title: string }[] = [
@@ -63,9 +64,10 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
 
   return (
     <div className="dialogue">
+      <FlowSteps current={0} compact />
       <header className="page-head">
         <h1 className="page-head__title">选品对话</h1>
-        <p className="page-head__lede">描述你的选品想法，补齐条件后开始分析。</p>
+        <p className="page-head__lede">描述你的选品想法，补齐条件后开始分析。全流程：识别 → 验证 → 测算 → 比价 → 报告 → 采纳。</p>
       </header>
       <div className="dialogue__layout">
         <section className="dialogue__main" aria-label="选品对话">

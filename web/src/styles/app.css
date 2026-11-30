@@ -474,6 +474,11 @@ input:focus {
 .badge--sm { font-size: var(--fs-xs); padding: 0 4px; margin-left: var(--sp-2); }
 
 /* #13 报告页 */
+.report-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin-bottom: var(--sp-2); }
+.report-summary > div { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.report-summary strong { font-size: var(--fs-lg); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 680px) { .report-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 .report-layout { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--sp-5); }
 .report-nav { position: sticky; top: var(--sp-4); align-self: start; }
 .report-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -489,7 +494,7 @@ input:focus {
 }
 
 @media print {
-  .report-nav, .topbar, .statusbar, .footer, .report-main > .row, .report-main > .notice { display: none !important; }
+  .report-nav, .topbar, .statusbar, .footer, .flow-steps, .report-summary, .report-main > .row, .report-main > .notice { display: none !important; }
   .report-layout { display: block; }
   .report-preview { border: 0; height: auto; }
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link, useQuery } from '../router'
 import type { OpportunityDetail, ReportSection } from '../types'
+import FlowSteps from './FlowSteps'
 
 // #13 报告页：章节导航 + PDF 预览 + 导出。
 // 章节结构由后端 /api/opportunity 的机会数据推导（六节固定 + 顾虑触发条件节）；
@@ -110,7 +111,10 @@ export default function ReportPage({ id }: Props) {
   if (loading) return <p className="muted">加载报告…</p>
 
   return (
-    <section className="report-layout">
+    <section className="stack">
+      <FlowSteps id={id} current={4} done={[0, 1, 2, 3]} />
+
+      <div className="report-layout">
       <aside className="report-nav">
         <p className="page-head__eyebrow">目录</p>
         <ul>
@@ -130,12 +134,33 @@ export default function ReportPage({ id }: Props) {
 
       <div className="report-main">
         <header className="page-head">
-          <p className="page-head__eyebrow">候选 · 报告</p>
+          <p className="page-head__eyebrow">候选 · 报告 · 决策依据</p>
           <h1 className="page-head__title">{detail?.opportunity?.name ?? '调研报告'}</h1>
           <p className="page-head__lede">
-            结论：{detail?.opportunity?.verdict || '—'} · 数据快照 {detail?.opportunity?.created_at?.slice(0, 10) || '—'}
+            本报告汇总验证结论与全部证据，是「要不要做」的决策依据；采纳到 ERP 是单独的落地动作，不在这里执行。
           </p>
         </header>
+
+        {/* 报告页突出"结论 + 依据"，让读者不翻 PDF 也能先看到判定。 */}
+        <div className="card report-summary">
+          <div>
+            <span className="muted">验证结论</span>
+            <strong>{detail?.opportunity?.verdict || '—'}</strong>
+          </div>
+          <div>
+            <span className="muted">综合分</span>
+            <strong>{detail?.opportunity?.scores?.overall ?? '—'}</strong>
+          </div>
+          <div>
+            <span className="muted">覆盖权重</span>
+            <strong>{detail?.opportunity?.scores?.confidence != null
+              ? `${Math.round(detail.opportunity.scores.confidence * 100)}%` : '—'}</strong>
+          </div>
+          <div>
+            <span className="muted">数据快照</span>
+            <strong>{detail?.opportunity?.created_at?.slice(0, 10) || '—'}</strong>
+          </div>
+        </div>
 
         {error ? <div className="notice notice--danger" role="alert">{error}</div> : null}
 
@@ -162,9 +187,19 @@ export default function ReportPage({ id }: Props) {
           </div>
         )}
 
+        {/* 报告的下一步：明确指向采纳，而不是让用户猜"看完报告该干嘛"。 */}
+        <div className="notice notice--muted flow-next">
+          <p className="flow-next__text">
+            <b>看完报告，决定要不要落地</b>
+            <span>采纳是独立动作，会在验证卡上完成写回；报告只负责给判断依据。</span>
+          </p>
+          <Link className="btn" to={`/opportunity/${encodeURIComponent(id)}`}>去验证卡采纳或调整 →</Link>
+        </div>
+
         <p className="muted">
           <Link to={`/opportunity/${encodeURIComponent(id)}`}>← 返回验证卡</Link>
         </p>
+      </div>
       </div>
     </section>
   )
