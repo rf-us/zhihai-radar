@@ -2,6 +2,7 @@ package report
 
 import (
 	"bytes"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -245,4 +246,31 @@ func TestConditionalLogisticsUsesCostExtras(t *testing.T) {
 		return
 	}
 	t.Fatal("缺少物流条件节")
+}
+
+// 回归：证据池有几十条时，报告只抽 5 条典型，但开头要写明样本量。
+func TestMarketSignalSamplesTypicalNotAll(t *testing.T) {
+	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
+	opp := store.Opportunity{Name: "x", CreatedAt: now}
+	var ev []store.Evidence
+	for i := 0; i < 12; i++ {
+		ev = append(ev, store.Evidence{
+			Source: "zhihu_search", Title: fmt.Sprintf("讨论 %d", i),
+			Snippet: "清洗麻烦", Rank: i + 1,
+		})
+	}
+	doc := Assemble(AssembleInput{Opportunity: opp, Now: now, Evidence: ev})
+	for _, sec := range doc.Sections {
+		if sec.Key != "demand" {
+			continue
+		}
+		if len(sec.Evidence) != 5 {
+			t.Fatalf("市场信号应只抽 5 条典型，实际 %d 条", len(sec.Evidence))
+		}
+		if !strings.Contains(sec.Lead, "12 条") {
+			t.Fatalf("开头应写明样本量 12 条：%s", sec.Lead)
+		}
+		return
+	}
+	t.Fatal("缺少市场信号节")
 }

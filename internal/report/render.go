@@ -352,10 +352,36 @@ func (r *runner) drawEvidence(ev EvidenceRef) {
 	// 证据行用项目符号而非间隔号「·」：后者在中文排版里不应出现在行首。
 	_ = r.cell("• " + truncate(label, 70))
 	r.y += lineH * 0.8
+
+	// 摘要：只摘两句，给读者判断依据，不让他点链接才知道说了什么。
+	if summary := strings.TrimSpace(ev.Summary); summary != "" {
+		width := pageW - marginL - marginR - 16
+		widthOf := func(t string) float64 {
+			if w, err := r.pdf.MeasureTextWidth(t); err == nil {
+				return w
+			}
+			return float64(len([]rune(t))) * 8.5
+		}
+		r.setFont(8.5)
+		r.pdf.SetTextColor(107, 107, 102)
+		lines := WrapCJK(summary, width, widthOf)
+		if len(lines) > 2 {
+			lines = lines[:2]
+		}
+		for _, line := range lines {
+			r.ensureSpace(13)
+			r.pdf.SetXY(marginL+16, r.y)
+			_ = r.cell(line)
+			r.y += 13
+		}
+		r.pdf.SetTextColor(31, 31, 29)
+	}
+
 	if ev.URL != "" {
+		r.setFont(8)
 		r.pdf.SetXY(marginL+16, r.y)
 		_ = r.cell(truncate(ev.URL, 78))
-		r.y += lineH * 0.8
+		r.y += lineH * 0.7
 	}
 	r.setFont(bodySize)
 }

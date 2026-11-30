@@ -92,19 +92,35 @@ func Assemble(in AssembleInput) Document {
 	}
 	doc.Sections = append(doc.Sections, summary)
 
-	// 2 市场信号（证据摘要）
+	// 2 市场信号：报告只抽典型，不把采集池全倒出来。
+	// 样本量如实写在开头——读者要知道结论背后的样本有多大。
 	demand := Section{Key: "demand", Heading: "市场信号"}
-	zhihuCount := 0
+	bySource := map[string]int{}
 	for _, ev := range in.Evidence {
-		if ev.Source == "zhihu_search" || ev.Source == "hot" {
-			zhihuCount++
+		bySource[ev.Source]++
+	}
+	total := len(in.Evidence)
+	if total > 0 {
+		var parts []string
+		if n := bySource["zhihu_search"]; n > 0 {
+			parts = append(parts, fmt.Sprintf("知乎搜索 %d", n))
 		}
-	}
-	if zhihuCount > 0 {
-		demand.Lead = fmt.Sprintf("知乎上找到 %d 条相关讨论，采集于 %s，按热度摘录：", zhihuCount, meta.SnapshotAt)
+		if n := bySource["hot"]; n > 0 {
+			parts = append(parts, fmt.Sprintf("热榜 %d", n))
+		}
+		if n := bySource["global_search"]; n > 0 {
+			parts = append(parts, fmt.Sprintf("全网 %d", n))
+		}
+		sourceNote := ""
+		if len(parts) > 0 {
+			sourceNote = "（" + strings.Join(parts, "、") + "）"
+		}
+		demand.Lead = fmt.Sprintf("本次共采集 %d 条讨论%s，采集于 %s。下面挑几条典型的：",
+			total, sourceNote, meta.SnapshotAt)
 	} else {
-		demand.Lead = "这次没取到知乎讨论，下面的判断只能参考公开资料。"
+		demand.Lead = "这次没取到讨论，下面的判断只能参考公开资料。"
 	}
+	const typical = 5 // 只抽典型：证据池可能几十条，报告不逐条堆
 	for _, ev := range in.Evidence {
 		if ev.Source != "zhihu_search" && ev.Source != "hot" {
 			continue
@@ -113,7 +129,7 @@ func Assemble(in AssembleInput) Document {
 			Title: ev.Title, URL: ev.URL, Summary: ev.Snippet,
 			CollectedAt: collectedAt(ev, meta.SnapshotAt),
 		})
-		if len(demand.Evidence) >= 8 {
+		if len(demand.Evidence) >= typical {
 			break
 		}
 	}
@@ -254,9 +270,33 @@ func Assemble(in AssembleInput) Document {
 		Lead: "还有几处没底，先补这些再决策："}
 	if in.Cost == nil {
 		risk.Bullets = append(risk.Bullets, "成本没测算，毛利现在是不确定的。")
+	} else if m := in.Cost.Breakdown.Margin; m < 0.4 {
+		risk.Bullets = append(risk.Bullets,
+			fmt.Sprintf("毛利率 %.0f%%，低于 40%% 的安全线，定价或成本要再压一压。", m*100))
 	}
 	if len(in.Quotes) == 0 {
 		risk.Bullets = append(risk.Bullets, "没有供应商报价，交期和起订量都还没数。")
+	} else {
+		selected, maxLead := false, 0
+		for _, q := range in.Quotes {
+			if q.Selected {
+				selected = true
+			}
+			if q.LeadTimeDays > maxLead {
+				maxLead = q.LeadTimeDays
+			}
+		}
+		if !selected {
+			risk.Bullets = append(risk.Bullets, "报价还没选定，成本和交期都没有最终数。")
+		}
+		if maxLead > 30 {
+			risk.Bullets = append(risk.Bullets,
+				fmt.Sprintf("最长交期 %d 天，备货要提前，别等断货才下单。", maxLead))
+		}
+	}
+	if n := len(in.Evidence); n < 20 {
+		risk.Bullets = append(risk.Bullets,
+			fmt.Sprintf("样本只有 %d 条，结论先当参考，别当普查。", n))
 	}
 	if len(insight.PainPoints) > 0 {
 		parts := make([]string, 0, 4)
@@ -268,6 +308,48 @@ func Assemble(in AssembleInput) Document {
 		}
 		risk.Bullets = append(risk.Bullets,
 			"证据里反复提到："+strings.Join(parts, "、")+"，出货前确认这些问题是否已解决。")
+	}
+	// 售后类问题占比：售后/漏水/故障这些词命中越多，越该先解决再放量。
+	afterSales := 0
+	for _, wc := range insight.PainPoints {
+		switch wc.Word {
+		case "售后", "退货", "保修", "漏水", "故障", "坏了", "不耐用":
+			afterSales += wc.Count
+		}
+	}
+	if afterSales >= 3 {
+		risk.Bullets = append(risk.Bullets,
+			fmt.Sprintf("售后/漏水这类问题在证据里出现 %d 次，是主要不确定项。", afterSales))
+	}
+	// 头程涨价的毛利敏感性：只看头程，给一个可感知的幅度。
+	if in.Cost != nil {
+		e := in.Cost.Extras
+		cb := in.Cost.Breakdown
+		if e.Freight > 0 && cb.Suggested > 0 {
+			delta := e.Freight * 0.2
+			net := cb.Suggested * (1 - e.CommissionRate/100)
+			oldM := (net - cb.TotalCost) / cb.Suggested
+			newM := (net - (cb.TotalCost + delta)) / cb.Suggested
+			if oldM-newM >= 0.005 {
+				risk.Bullets = append(risk.Bullets,
+					fmt.Sprintf("头程涨 20%%（+¥%.2f）时，毛利率从 %.0f%% 降到 %.0f%%。",
+						delta, oldM*100, newM*100))
+			}
+		}
+	}
+	// 证据新鲜度：最旧一条距今超过 45 天，就提醒近期变化没覆盖。
+	oldest := 0
+	for _, ev := range in.Evidence {
+		if ev.PublishedAt == nil {
+			continue
+		}
+		if days := int(now.Sub(*ev.PublishedAt).Hours() / 24); days > oldest {
+			oldest = days
+		}
+	}
+	if oldest > 45 {
+		risk.Bullets = append(risk.Bullets,
+			fmt.Sprintf("最旧一条证据是 %d 天前，最近的市场变化没有覆盖。", oldest))
 	}
 	if len(risk.Bullets) == 0 {
 		risk.Bullets = []string{"成本、报价、证据都齐了；剩下的是线下打样和小批量试单。"}
@@ -377,11 +459,24 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 		}
 		switch code {
 		case "na":
-			sec.Bullets = []string{"FDA 食品接触材料（接触食品的部件）", "UL/ETL（带电产品）"}
+			sec.Bullets = []string{
+				"FDA 食品接触材料（接触食品的部件）",
+				"UL/ETL（带电产品）",
+				"FDA 注册还需要美国代理人（US Agent）。",
+			}
 		case "eu":
-			sec.Bullets = []string{"CE", "REACH", "包装与电子废弃物指令（如适用）"}
+			sec.Bullets = []string{
+				"CE",
+				"REACH",
+				"包装与电子废弃物指令（如适用）",
+				"CE 需要欧盟授权代表和符合性声明（DoC）。",
+			}
 		case "jp":
-			sec.Bullets = []string{"PSE（带电产品）", "食品卫生法（接触食品的部件）"}
+			sec.Bullets = []string{
+				"PSE（带电产品）",
+				"食品卫生法（接触食品的部件）",
+				"进口需要日本国内的责任人。",
+			}
 		case "sea":
 			sec.Bullets = []string{"按目的国确认，例如印尼 SNI、泰国 TISI"}
 		default:
@@ -409,7 +504,12 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 		if len(parts) == 0 {
 			sec.Lead = "成本里没有包装和头程金额，物流费用是空的。"
 		} else {
-			sec.Lead = strings.Join(parts, "、") + " 已经算进单台成本；体积重没按实际渠道量过。"
+			sec.Lead = strings.Join(parts, "、") + " 已经算进单台成本"
+			extra := e.Packaging + e.Freight
+			if total := in.Cost.Breakdown.TotalCost; total > 0 && extra > 0 {
+				sec.Lead += fmt.Sprintf("，两项合计占单台成本 %.0f%%", extra/total*100)
+			}
+			sec.Lead += "；体积重没按实际渠道量过。"
 		}
 		return sec, true
 
@@ -426,9 +526,15 @@ func conditionalSection(key string, in AssembleInput, insight WordInsight, marke
 			}
 		}
 		if len(hits) > 0 {
-			sec.Lead = "证据里提到 " + strings.Join(hits, "、") + "。退换规则（保修期、退货运费谁承担）还没定。"
+			sec.Lead = "证据里提到 " + strings.Join(hits, "、") + "。"
 		} else {
-			sec.Lead = "证据里没有集中提到售后问题；退换规则（保修期、退货运费谁承担）还没定。"
+			sec.Lead = "证据里没有集中提到售后问题。"
+		}
+		sec.Lead += "退换规则（保修期、退货运费谁承担）还没定。"
+		if in.Cost != nil {
+			if price := in.Cost.Breakdown.Suggested; price > 0 {
+				sec.Lead += fmt.Sprintf("按 3%% 退货率、1000 台算，约 30 台退货，货值约 ¥%.0f。", 30*price)
+			}
 		}
 		return sec, true
 	}
