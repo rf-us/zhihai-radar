@@ -152,7 +152,7 @@ export type CostSaveResult = {
 
 /** #13 报告：与后端 report.Document 对齐（供前端展示章节导航） */
 export type ReportSectionKey =
-  | 'summary' | 'demand' | 'competition' | 'cost' | 'supply' | 'risk'
+  | 'summary' | 'demand' | 'words' | 'competition' | 'cost' | 'supply' | 'risk'
   | 'compliance' | 'logistics' | 'aftersales'
 export type ReportSection = {
   key: ReportSectionKey | string
