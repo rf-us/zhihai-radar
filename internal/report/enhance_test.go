@@ -142,3 +142,46 @@ func TestRenderEnhancedPDFHasCharts(t *testing.T) {
 		t.Fatalf("图表文案不应触发缺字：%+v", res.MissingRunes)
 	}
 }
+
+// 回归：成本未测算时雷达必须标 Missing，不能画成 0 分。
+func TestAssembleMarksUnmeasuredCost(t *testing.T) {
+	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
+	opp := store.Opportunity{
+		Name: "x", CreatedAt: now,
+		Scores: domain.Scores{Demand: 80, Pain: 60, Confidence: 0.8},
+	}
+	doc := Assemble(AssembleInput{Opportunity: opp, Now: now})
+	var radar *Chart
+	for _, sec := range doc.Sections {
+		if sec.Chart != nil && sec.Chart.Type == "radar" {
+			radar = sec.Chart
+		}
+	}
+	if radar == nil {
+		t.Fatal("应有雷达图")
+	}
+	if len(radar.Missing) != len(radar.Values) {
+		t.Fatalf("Missing 与 Values 长度不一致：%d vs %d", len(radar.Missing), len(radar.Values))
+	}
+	// 五维顺序：需求/痛点/趋势/竞争/成本，成本是最后一个。
+	if !radar.Missing[len(radar.Missing)-1] {
+		t.Fatalf("成本未测算时最后一维应标 Missing：%+v", radar.Missing)
+	}
+	for i := 0; i < len(radar.Missing)-1; i++ {
+		if radar.Missing[i] {
+			t.Fatalf("第 %d 维有分数，不应标 Missing", i)
+		}
+	}
+
+	// 有成本时不标 Missing。
+	cv := 70.0
+	opp.Scores.Cost = &cv
+	doc2 := Assemble(AssembleInput{Opportunity: opp, Now: now})
+	for _, sec := range doc2.Sections {
+		if sec.Chart != nil && sec.Chart.Type == "radar" {
+			if sec.Chart.Missing[len(sec.Chart.Missing)-1] {
+				t.Fatal("有成本时不应标 Missing")
+			}
+		}
+	}
+}
