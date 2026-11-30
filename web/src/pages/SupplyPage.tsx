@@ -3,6 +3,7 @@ import { api, ApiError } from '../api/client'
 import { Link } from '../router'
 import type { Comparison, OpportunityDetail, Quote, Supplier } from '../types'
 import FlowSteps from './FlowSteps'
+import { progressFromFacts } from './flowProgress'
 
 // #11 供应链比价：总价按整数分计算，与后端 supply.Compare 同一口径，
 // 改目标数量时本地重算，不反复请求（issue 技术要点）。
@@ -157,7 +158,7 @@ export default function SupplyPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={3} progress={{ detail: true, cost: costReady, quote: selected !== null }} />
+      <FlowSteps id={id} current={3} progress={progressFromFacts({ detail: true, cost: costReady, quote: selected !== null })} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 供应链</p>
         <h1 className="page-head__title">供应链比价</h1>

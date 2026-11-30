@@ -3,6 +3,7 @@ import { api } from '../api/client'
 import { Link, useQuery } from '../router'
 import type { OpportunityDetail, Quote, ReportSection } from '../types'
 import FlowSteps from './FlowSteps'
+import { progressFromDetail } from './flowProgress'
 
 // #13 报告页：章节导航 + PDF 预览 + 导出。
 // 章节结构由后端 /api/opportunity 的机会数据推导（六节固定 + 顾虑触发条件节）；
@@ -50,7 +51,7 @@ export default function ReportPage({ id }: Props) {
     }))
   }, [sectionsParam])
 
-  const [quoteSelected, setQuoteSelected] = useState(false)
+  const [quotes, setQuotes] = useState<Quote[]>([])
 
   const loadDetail = useCallback(async () => {
     setLoading(true)
@@ -62,7 +63,7 @@ export default function ReportPage({ id }: Props) {
         api.get<Quote[]>(`/api/opportunities/${encodeURIComponent(id)}/quotes`).catch(() => []),
       ])
       setDetail(data)
-      setQuoteSelected((quotes ?? []).some((q) => q.selected))
+      setQuotes(quotes ?? [])
     } catch (err) {
       setError(err instanceof Error ? err.message : '读取候选失败')
     } finally {
@@ -121,11 +122,7 @@ export default function ReportPage({ id }: Props) {
     <section className="stack">
       {/* 只按本页确凿事实标记：机会存在 + 成本已回写。
           报告页不拉报价列表，比价是否完成不在此页断言，避免进度状态跳变。 */}
-      <FlowSteps id={id} current={4} progress={{
-        detail: !!detail,
-        cost: detail?.opportunity.scores.cost != null,
-        quote: quoteSelected,
-      }} />
+      <FlowSteps id={id} current={4} progress={progressFromDetail(detail, quotes)} />
 
       <div className="report-layout">
       <aside className="report-nav">

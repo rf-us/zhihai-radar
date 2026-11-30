@@ -30,9 +30,13 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # 阶段状态推导的回归测试：守住"四页同一口径"不被后续改动破坏。
+      - name: test frontend
+        working-directory: web
+        run: npm ci && npm test
       - name: build frontend
         working-directory: web
-        run: npm ci && npm run build
+        run: npm run build
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'

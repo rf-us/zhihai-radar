@@ -4,6 +4,7 @@ import { Link } from '../router'
 import type { OpportunityDetail, OpportunityEvidence, OpportunityScores, Quote } from '../types'
 import AdoptPanel from './AdoptPanel'
 import FlowSteps from './FlowSteps'
+import { progressFromDetail } from './flowProgress'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
 import '../styles/opportunity.css'
 
@@ -25,7 +26,7 @@ const snapshotTime = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', tim
 
 export default function OpportunityPage({ id }: { id: string }) {
   const [detail, setDetail] = useState<OpportunityDetail>()
-  const [quoteSelected, setQuoteSelected] = useState(false)
+  const [quotes, setQuotes] = useState<Quote[]>([])
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -35,8 +36,8 @@ export default function OpportunityPage({ id }: { id: string }) {
       .catch((err: Error) => { if (active) setError(err.message) })
     // 选定报价是阶段条「比价完成」的事实来源；与成本页/比价页同一口径。
     void api.get<Quote[]>(`/api/opportunities/${encodeURIComponent(id)}/quotes`)
-      .then((list) => { if (active) setQuoteSelected((list ?? []).some((q) => q.selected)) })
-      .catch(() => { if (active) setQuoteSelected(false) })
+      .then((list) => { if (active) setQuotes(list ?? []) })
+      .catch(() => { if (active) setQuotes([]) })
     return () => { active = false }
   }, [id])
 
@@ -51,7 +52,7 @@ export default function OpportunityPage({ id }: { id: string }) {
   const isFixture = opportunity.analysis?.mode === 'fixture'
   // 阶段完成状态全站统一口径：成本看 scores.cost，比价看是否存在选定报价。
   // 采纳写回结果前端拿不到，不标完成，避免给用户错误的进度感。
-  const progress = { detail: true, cost: !missingCost, quote: quoteSelected }
+  const progress = progressFromDetail(detail, quotes)
 
   return (
     <article className="opportunity">

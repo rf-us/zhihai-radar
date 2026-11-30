@@ -3,6 +3,7 @@ import { api } from '../api/client'
 import { Link } from '../router'
 import type { CostExtras, CostLine, CostRecord, OpportunityDetail, Quote } from '../types'
 import FlowSteps from './FlowSteps'
+import { progressFromFacts } from './flowProgress'
 
 // #12 成本测算：use_mode=1 表示"每 Qty 台用 1 个"，单台成本 = 单价 / Qty。
 // 草稿存 localStorage，刷新不丢；保存成功后显示综合分变化。
@@ -208,7 +209,7 @@ export default function CostPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={2} progress={{ detail: true, cost: costSaved, quote: quotes.some((q) => q.selected) }} />
+      <FlowSteps id={id} current={2} progress={progressFromFacts({ detail: true, cost: costSaved, quote: quotes.some((q) => q.selected) })} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 成本</p>
         <h1 className="page-head__title">成本与定价</h1>
