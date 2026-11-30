@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
 import type { CostExtras, CostLine, CostRecord, OpportunityDetail, Quote } from '../types'
@@ -7,6 +7,11 @@ import type { CostExtras, CostLine, CostRecord, OpportunityDetail, Quote } from 
 // 草稿存 localStorage，刷新不丢；保存成功后显示综合分变化。
 
 const DRAFT_PREFIX = 'radar-cost-draft-'
+// 单台成本可能是 0.003 这种量级：小于一分钱时保留 4 位，否则两位。
+function formatMoney(v: number): string {
+  return v > 0 && v < 0.01 ? v.toFixed(4) : v.toFixed(2)
+}
+
 const MARGIN_WARN = 0.2
 
 type Props = { id: string }
@@ -41,15 +46,26 @@ function computeLocal(draft: Draft) {
   return { total, suggested, margin, gross: net - total }
 }
 
+// 空表不落盘：否则下次进入会读到一个"空草稿"，把服务端已存的成本挡住。
+function hasContent(d: Draft): boolean {
+  if ((d.targetPrice ?? '').trim()) return true
+  if (d.extras.packaging || d.extras.freight || d.extras.commission_rate) return true
+  return d.bom.some((l) => l.part_name.trim() !== '' || l.unit_price > 0 || l.loss_rate > 0)
+}
+
 export default function CostPage({ id }: Props) {
   const opportunityId = Number(id)
   const draftKey = DRAFT_PREFIX + id
+  const hadLocalDraft = useRef(false)
   const [draft, setDraft] = useState<Draft>(() => {
     try {
       const raw = localStorage.getItem(draftKey)
       if (raw) {
         const parsed = JSON.parse(raw) as Draft
-        if (Array.isArray(parsed.bom) && parsed.extras) return parsed
+        if (Array.isArray(parsed.bom) && parsed.extras && hasContent(parsed)) {
+          hadLocalDraft.current = true
+          return parsed
+        }
       }
     } catch { /* 草稿损坏则用空表 */ }
     return emptyDraft()
@@ -63,6 +79,7 @@ export default function CostPage({ id }: Props) {
   const [quotes, setQuotes] = useState<Quote[]>([])
 
   useEffect(() => {
+    if (!hasContent(draft)) return
     try { localStorage.setItem(draftKey, JSON.stringify(draft)) } catch { /* 隐私模式忽略 */ }
   }, [draft, draftKey])
 
@@ -174,6 +191,12 @@ export default function CostPage({ id }: Props) {
     } catch { /* 没有已存成本时忽略 */ }
   }, [opportunityId])
 
+  // 首次进入且没有本地草稿时，自动带出已存成本：
+  // 否则保存后刷新/换页回来会看到空表，还会误报"还没有 BOM 成本"。
+  useEffect(() => {
+    if (!hadLocalDraft.current) void loadSaved()
+  }, [loadSaved])
+
   return (
     <section className="stack">
       <header className="page-head">
@@ -219,7 +242,7 @@ export default function CostPage({ id }: Props) {
                       <option value={1}>每 1000 台 1 个</option>
                     </select>
                   </td>
-                  <td className="num">{cost.toFixed(4)}</td>
+                  <td className="num">{formatMoney(cost)}</td>
                   <td><button className="btn btn--ghost btn--sm" type="button" onClick={() => removeLine(i)}>删</button></td>
                 </tr>
               )
@@ -258,10 +281,14 @@ export default function CostPage({ id }: Props) {
         <div><span className="muted">单台成本</span><strong>¥ {result.total.toFixed(2)}</strong></div>
         <div><span className="muted">建议售价</span><strong>¥ {result.suggested.toFixed(2)}</strong></div>
         <div><span className="muted">毛利额</span><strong>¥ {result.gross.toFixed(2)}</strong></div>
-        <div className={result.margin < MARGIN_WARN ? 'metric--warn' : ''}>
-          <span className="muted">毛利率</span><strong>{(result.margin * 100).toFixed(2)}%</strong>
+        <div className={result.total > 0 && result.margin < MARGIN_WARN ? 'metric--warn' : ''}>
+          <span className="muted">毛利率</span>
+          <strong>{result.total > 0 ? `${(result.margin * 100).toFixed(2)}%` : '—'}</strong>
         </div>
       </div>
+      {result.total <= 0 ? (
+        <p className="muted">还没有 BOM 成本：填上零件单价后才会计算毛利率。</p>
+      ) : null}
 
       <div className="row">
         <button className="btn" type="button" onClick={() => void save()} disabled={busy || loadingPrice}>

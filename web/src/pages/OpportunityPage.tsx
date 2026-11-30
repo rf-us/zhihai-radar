@@ -100,6 +100,7 @@ function ScoreReasons({ scores, reasons }: { scores: OpportunityScores; reasons:
   return (
     <div className="opportunity__reasons">
       <h3>评分依据</h3>
+      <p className="muted">按对结论的影响从大到小排列</p>
       {ordered.map(({ key, label, code, color, score, reason }) => (
         <details key={key} className="opportunity__disclosure">
           <summary>

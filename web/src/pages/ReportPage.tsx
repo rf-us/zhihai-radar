@@ -35,7 +35,6 @@ export default function ReportPage({ id }: Props) {
   const [pdfUrl, setPdfUrl] = useState<string | null>(null)
   const [previewError, setPreviewError] = useState('')
   const [generating, setGenerating] = useState(false)
-  const [active, setActive] = useState('summary')
   const [dirty, setDirty] = useState(false)
   const urlRef = useRef<string | null>(null)
 
@@ -108,11 +107,6 @@ export default function ReportPage({ id }: Props) {
     a.remove()
   }
 
-  const scrollTo = (key: string) => {
-    setActive(key)
-    document.getElementById(`section-${key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
   if (loading) return <p className="muted">加载报告…</p>
 
   return (
@@ -122,15 +116,16 @@ export default function ReportPage({ id }: Props) {
         <ul>
           {sections.map((s) => (
             <li key={s.key}>
-              <button type="button"
-                className={active === s.key ? 'report-nav__item report-nav__item--active' : 'report-nav__item'}
-                onClick={() => scrollTo(s.key)}>
+              <span className="report-nav__item report-nav__item--static">
                 {s.heading}
                 {s.conditional ? <span className="badge badge--muted badge--sm">条件节</span> : null}
-              </button>
+              </span>
             </li>
           ))}
         </ul>
+        <p className="muted report-nav__hint">
+          这是 PDF 的章节清单：预览里用工具栏翻页，下载后支持全文搜索。
+        </p>
       </aside>
 
       <div className="report-main">
