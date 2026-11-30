@@ -40,25 +40,21 @@ export default function FlowSteps({ id, current, progress = {}, compact = false 
   if (progress.quote) done.push(3)
   if (progress.adopted) done.push(5)
 
-  // 报告随时可看（验证卡、成本页都有报告入口），不是"完成"门槛；
-  // 采纳是验证卡上的动作而非独立路由，所以没有可跳链接。
+  // 只要机会存在，验证/测算/比价/报告四个页面随时可打开——每个页面自己
+  // 处理缺失数据（未测算就提示去补），不会因为"未完成"就断掉导航。
+  // 「识别」回到对话页；「采纳」是验证卡上的动作而非独立路由，没有链接。
   const href = (index: number): string | null => {
     if (index === 0) return '/'
     if (!base) return null
     switch (index) {
       case 1: return base
-      case 2: return progress.cost ? `${base}/cost` : null
-      case 3: return progress.quote ? `${base}/supply` : null
-      case 4: return base ? `${base}/report` : null
+      case 2: return `${base}/cost`
+      case 3: return `${base}/supply`
+      case 4: return `${base}/report`
       default: return null
     }
   }
-  const canVisit = (index: number): boolean => {
-    if (index === 0) return true
-    if (!hasDetail) return false
-    if (index === 1 || index === 4) return true
-    return done.includes(index)
-  }
+  const canVisit = (index: number): boolean => index === 0 || (hasDetail && index <= 4)
 
   return (
     <nav className={compact ? 'flow-steps flow-steps--compact' : 'flow-steps'} aria-label="选品流程阶段">

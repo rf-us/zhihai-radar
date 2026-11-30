@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
 import { Link } from '../router'
-import type { OpportunityDetail, OpportunityEvidence, OpportunityScores } from '../types'
+import type { OpportunityDetail, OpportunityEvidence, OpportunityScores, Quote } from '../types'
 import AdoptPanel from './AdoptPanel'
 import FlowSteps from './FlowSteps'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
@@ -25,6 +25,7 @@ const snapshotTime = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', tim
 
 export default function OpportunityPage({ id }: { id: string }) {
   const [detail, setDetail] = useState<OpportunityDetail>()
+  const [quoteSelected, setQuoteSelected] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
@@ -32,6 +33,10 @@ export default function OpportunityPage({ id }: { id: string }) {
     void api.get<OpportunityDetail>(`/api/opportunity?id=${encodeURIComponent(id)}`)
       .then((response) => { if (active) setDetail(response) })
       .catch((err: Error) => { if (active) setError(err.message) })
+    // 选定报价是阶段条「比价完成」的事实来源；与成本页/比价页同一口径。
+    void api.get<Quote[]>(`/api/opportunities/${encodeURIComponent(id)}/quotes`)
+      .then((list) => { if (active) setQuoteSelected((list ?? []).some((q) => q.selected)) })
+      .catch(() => { if (active) setQuoteSelected(false) })
     return () => { active = false }
   }, [id])
 
@@ -44,9 +49,9 @@ export default function OpportunityPage({ id }: { id: string }) {
   const decision = verdicts[verdict]
   const base = `/opportunity/${opportunity.id}`
   const isFixture = opportunity.analysis?.mode === 'fixture'
-  // 阶段完成只认本页确凿的事实：机会存在 + 成本已回写。
-  // 选定报价/采纳结果本页拿不到，不标完成，避免给用户错误的进度感。
-  const progress = { detail: true, cost: !missingCost }
+  // 阶段完成状态全站统一口径：成本看 scores.cost，比价看是否存在选定报价。
+  // 采纳写回结果前端拿不到，不标完成，避免给用户错误的进度感。
+  const progress = { detail: true, cost: !missingCost, quote: quoteSelected }
 
   return (
     <article className="opportunity">

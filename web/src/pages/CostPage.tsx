@@ -92,6 +92,8 @@ export default function CostPage({ id }: Props) {
       .then(({ opportunity }) => {
         const target = opportunity.analysis?.plan?.target_cny
         if (target && target > 0) setPlannedPrice(String(target))
+        // 阶段条「测算完成」以服务端 scores.cost 为唯一事实，与验证卡/报告页一致。
+        setCostSaved(opportunity.scores.cost != null)
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoadingPrice(false))
@@ -192,9 +194,9 @@ export default function CostPage({ id }: Props) {
           targetPrice: String(rec.breakdown.suggested_price ?? ''),
         })
         setCostSaved(true)
-      } else {
-        setCostSaved(false)
       }
+      // 无记录时不在这里清零：完成状态以机会详情的 scores.cost 为准，
+      // 两处并发读取时避免后到的 loadSaved 把正确状态覆盖掉。
     } catch { /* 没有已存成本时忽略 */ }
   }, [opportunityId])
 
@@ -206,7 +208,7 @@ export default function CostPage({ id }: Props) {
 
   return (
     <section className="stack">
-      <FlowSteps id={id} current={2} progress={{ detail: true, cost: costSaved }} />
+      <FlowSteps id={id} current={2} progress={{ detail: true, cost: costSaved, quote: quotes.some((q) => q.selected) }} />
       <header className="page-head">
         <p className="page-head__eyebrow">候选 · 成本</p>
         <h1 className="page-head__title">成本与定价</h1>

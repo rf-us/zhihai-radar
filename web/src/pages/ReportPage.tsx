@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { Link, useQuery } from '../router'
-import type { OpportunityDetail, ReportSection } from '../types'
+import type { OpportunityDetail, Quote, ReportSection } from '../types'
 import FlowSteps from './FlowSteps'
 
 // #13 报告页：章节导航 + PDF 预览 + 导出。
@@ -50,12 +50,19 @@ export default function ReportPage({ id }: Props) {
     }))
   }, [sectionsParam])
 
+  const [quoteSelected, setQuoteSelected] = useState(false)
+
   const loadDetail = useCallback(async () => {
     setLoading(true)
     setError('')
     try {
-      const data = await api.get<OpportunityDetail>(`/api/opportunity?id=${encodeURIComponent(id)}`)
+      const [data, quotes] = await Promise.all([
+        api.get<OpportunityDetail>(`/api/opportunity?id=${encodeURIComponent(id)}`),
+        // 与验证卡/成本/比价页同一口径：阶段条「比价完成」看是否存在选定报价。
+        api.get<Quote[]>(`/api/opportunities/${encodeURIComponent(id)}/quotes`).catch(() => []),
+      ])
       setDetail(data)
+      setQuoteSelected((quotes ?? []).some((q) => q.selected))
     } catch (err) {
       setError(err instanceof Error ? err.message : '读取候选失败')
     } finally {
@@ -117,6 +124,7 @@ export default function ReportPage({ id }: Props) {
       <FlowSteps id={id} current={4} progress={{
         detail: !!detail,
         cost: detail?.opportunity.scores.cost != null,
+        quote: quoteSelected,
       }} />
 
       <div className="report-layout">
