@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/signintech/gopdf"
@@ -67,6 +68,17 @@ func Render(doc Document) (RenderResult, error) {
 
 	pdf := new(gopdf.GoPdf)
 	pdf.Start(gopdf.Config{PageSize: *gopdf.PageSizeA4})
+	// PDF 元数据：分享给客户时浏览器标签与属性里显示的是真实报告名。
+	// 时间取自注入的 GeneratedAt，不读时钟，保证可复现。
+	createdAt, _ := time.Parse(time.RFC3339, cleaned.Meta.GeneratedAt)
+	pdf.SetInfo(gopdf.PdfInfo{
+		Title:        cleaned.Title,
+		Author:       "知海选品雷达",
+		Subject:      "出海选品调研报告",
+		Creator:      "知海选品雷达",
+		Producer:     "gopdf",
+		CreationDate: createdAt,
+	})
 	if err := pdf.AddTTFFontData(family, fontBytes); err != nil {
 		return out, fmt.Errorf("嵌入中文字体失败：%w", err)
 	}
@@ -294,7 +306,8 @@ func (r *runner) drawEvidence(ev EvidenceRef) {
 	if ev.CollectedAt != "" {
 		label += "（采集于 " + ev.CollectedAt + "）"
 	}
-	_ = r.cell("· " + truncate(label, 70))
+	// 证据行用项目符号而非间隔号「·」：后者在中文排版里不应出现在行首。
+	_ = r.cell("• " + truncate(label, 70))
 	r.y += lineH * 0.8
 	if ev.URL != "" {
 		r.pdf.SetXY(marginL+16, r.y)
