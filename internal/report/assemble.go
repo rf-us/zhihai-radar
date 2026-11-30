@@ -91,6 +91,7 @@ func Assemble(in AssembleInput) Document {
 			opp.Scores.Demand, opp.Scores.Pain, opp.Scores.Trend,
 			opp.Scores.Competition, nullToZero(opp.Scores.Cost),
 		},
+		Missing: []bool{false, false, false, false, opp.Scores.Cost == nil},
 	}
 	doc.Sections = append(doc.Sections, summary)
 

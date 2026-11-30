@@ -42,6 +42,9 @@ type Chart struct {
 	Title  string
 	Labels []string
 	Values []float64
+	// Missing 标记某维度未测算（仅雷达使用）：该轴不按 0 画，
+	// 避免把"未测算"误读成"极差得 0 分"。
+	Missing []bool
 }
 
 // WordInsight 是一次文本洞察的结果：高频词、卖点词、痛点词。

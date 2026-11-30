@@ -83,14 +83,23 @@ func (r *runner) drawRadar(c Chart) {
 	r.pdf.SetStrokeColor(clr[0], clr[1], clr[2])
 	r.pdf.SetLineWidth(1.2)
 	r.pdf.Polygon(radarPointsScaled(cx, cy, radius, n, data), "D")
-	// 顶点。
+	// 顶点：未测算的轴不画实心顶点，改画空心标记，避免被读成 0 分。
+	isMissing := func(i int) bool {
+		return i < len(c.Missing) && c.Missing[i]
+	}
 	for i, val := range data {
 		angle := -math.Pi/2 + float64(i)*2*math.Pi/float64(n)
 		px, py := cx+radius*val*math.Cos(angle), cy+radius*val*math.Sin(angle)
-		r.pdf.SetFillColor(clr[0], clr[1], clr[2])
-		r.pdf.Oval(px-2, py-2, px+2, py+2)
+		if isMissing(i) {
+			r.pdf.SetStrokeColor(138, 138, 131)
+			r.pdf.Oval(px-2, py-2, px+2, py+2)
+			r.pdf.SetStrokeColor(clr[0], clr[1], clr[2])
+		} else {
+			r.pdf.SetFillColor(clr[0], clr[1], clr[2])
+			r.pdf.Oval(px-2, py-2, px+2, py+2)
+		}
 	}
-	// 轴标签与数值。
+	// 轴标签与数值：未测算的轴写「未测」而不是 0。
 	r.setFont(8)
 	for i, label := range c.Labels {
 		angle := -math.Pi/2 + float64(i)*2*math.Pi/float64(n)
@@ -100,7 +109,13 @@ func (r *runner) drawRadar(c Chart) {
 		_ = r.cell(truncate(label, 6))
 		if i < len(c.Values) {
 			r.pdf.SetXY(lx-24, ly+10)
-			_ = r.cell(shortNum(c.Values[i]))
+			if isMissing(i) {
+				r.pdf.SetTextColor(138, 138, 131)
+				_ = r.cell("未测")
+				r.pdf.SetTextColor(31, 31, 29)
+			} else {
+				_ = r.cell(shortNum(c.Values[i]))
+			}
 		}
 	}
 	r.setFont(bodySize)
@@ -167,19 +182,31 @@ func (r *runner) drawBarChart(c Chart) {
 	slot := (pageW - marginL - marginR - 20) / float64(len(c.Values))
 	barW := math.Min(slot*0.6, 42)
 	baseY := r.y + chartH - 18
-	maxH := chartH - 28
+	// 柱高上限给顶部标注留 24pt：单条报价时标注仍落在图内，不会压章节标题。
+	maxH := chartH - 42
 	r.pdf.SetLineWidth(0.5)
 	r.pdf.SetStrokeColor(214, 214, 208)
 	r.pdf.Line(chartLeft, baseY, chartLeft+slot*float64(len(c.Values)), baseY)
 	r.setFont(8)
 	for i, v := range c.Values {
+		// 负值按 0 处理：报价不会是负数，画负柱会穿过基线造成误读。
+		if v < 0 {
+			v = 0
+		}
 		h := maxH * v / max
 		x := chartLeft + slot*float64(i) + (slot-barW)/2
 		clr := chartPalette[i%len(chartPalette)]
 		r.pdf.SetFillColor(clr[0], clr[1], clr[2])
-		r.pdf.Rectangle(x, baseY-h, x+barW, baseY, "F", 0, 0)
-		// 价格标注。
-		r.pdf.SetXY(x-6, baseY-h-11)
+		if h > 0 {
+			r.pdf.Rectangle(x, baseY-h, x+barW, baseY, "F", 0, 0)
+		}
+		// 价格标注放柱顶上方、深色：柱高上限留出 14pt 给标注，
+		// 单条报价（h=maxH）也不会压到章节标题。
+		labelY := baseY - h - 12
+		if labelY < r.y+2 {
+			labelY = r.y + 2
+		}
+		r.pdf.SetXY(x-6, labelY)
 		_ = r.cell(shortNum(v))
 		// 供应商名（短名）。
 		r.pdf.SetXY(x-10, baseY+5)
@@ -192,31 +219,51 @@ func (r *runner) drawBarChart(c Chart) {
 
 // drawWordChart 画高频词：按词频给不同字号排成"词云"（非重叠简单网格）。
 func (r *runner) drawWordChart(c Chart) {
-	max := 0.0
+	peak := 0.0
 	for _, v := range c.Values {
-		if v > max {
-			max = v
+		if v > peak {
+			peak = v
 		}
 	}
+	lastSize := bodySize
 	x := chartLeft
 	y := r.y + 12
+	avail := pageW - marginL - marginR
 	for i, word := range c.Labels {
-		size := 10 + 10*(c.Values[i]/max)
+		size := 10 + 10*(c.Values[i]/peak)
+		lastSize = size
 		r.setFont(size)
 		clr := chartPalette[i%len(chartPalette)]
 		r.pdf.SetTextColor(clr[0], clr[1], clr[2])
-		r.pdf.SetXY(x, y)
-		w := float64(len([]rune(word)))*size*0.9 + 10
-		if x+w > pageW-marginR {
-			x = chartLeft
-			y += 22
+		// 用真实字体度量宽度，不按字数估算——估算会让长词溢出页边。
+		w, err := r.pdf.MeasureTextWidth(word)
+		if err != nil {
+			w = float64(len([]rune(word))) * size * 0.9
 		}
+		w += 12 // 词间距
+		if x+w > chartLeft+avail {
+			x = chartLeft
+			y += size + 6
+			// 换行后仍需确认本行放得下；超宽词截断到可用宽度。
+			if w > avail {
+				word = truncate(word, max(4, int(avail/(size*0.95))))
+				w, _ = r.pdf.MeasureTextWidth(word)
+				w += 12
+			}
+		}
+		// 接近页底时新起一页，避免词云被页脚切断。
+		if y > pageH-marginB-size {
+			r.drawFooter()
+			r.addPage()
+			x, y = chartLeft, marginT
+		}
+		r.pdf.SetXY(x, y)
 		_ = r.cell(word)
 		x += w
 	}
 	r.setFont(bodySize)
 	r.pdf.SetTextColor(31, 31, 29)
-	r.y = y + 26
+	r.y = y + lastSize + 16
 }
 
 // radarPoints 返回半径 radius 的等分顶点。
