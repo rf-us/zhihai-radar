@@ -27,7 +27,7 @@ var monoPalette = [][3]uint8{
 }
 
 const (
-	chartH    = 150.0 // 图表高度
+	chartH    = 122.0 // 图表高度
 	chartLeft = marginL + 4
 )
 
@@ -235,9 +235,9 @@ func (r *runner) drawCostChart(c Chart) {
 // drawBarChart 画报价总价柱状图：竖向柱 + 供应商/价格标注。
 // 柱高与柱顶由 LayoutBars 计算（可单测），这里只负责画。
 func (r *runner) drawBarChart(c Chart) {
-	baseY := r.y + chartH - 18
+	baseY := r.y + chartH - 16
 	// 柱高上限给顶部标注留 24pt：单条报价时标注仍落在图内，不会压章节标题。
-	maxH := chartH - 42
+	maxH := chartH - 40
 	bars, ok := LayoutBars(c.Values, baseY, maxH)
 	if !ok {
 		return

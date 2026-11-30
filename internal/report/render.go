@@ -285,7 +285,7 @@ func (r *runner) drawCover() {
 
 func (r *runner) drawHeading(text string) {
 	// 章节之间留白，并避免标题单独落在页底。
-	r.y += 10
+	r.y += 6
 	r.ensureSpace(lineH * 5)
 	r.setFont(15)
 	r.pdf.SetTextColor(31, 31, 29)
@@ -386,7 +386,8 @@ func (r *runner) drawEvidence(ev EvidenceRef) {
 	r.setFont(bodySize)
 }
 
-// drawTable 画表格：表头 + 逐行；行高按最长单元格估算，跨页时复制表头。
+// drawTable 画表格：表头 + 逐行；行高按最长单元格估算。
+// 跨页时先在新页重画表头，避免出现"表头在页底、数据在下一页"。
 func (r *runner) drawTable(t Table) {
 	if len(t.Headers) == 0 {
 		return
@@ -394,7 +395,8 @@ func (r *runner) drawTable(t Table) {
 	cols := len(t.Headers)
 	total := pageW - marginL - marginR
 	widths := TableColWidths(total, cols, t.Weights)
-	rowLines := func(cells []string) int {
+
+	rowH := func(cells []string) float64 {
 		n := 1
 		for i, c := range cells {
 			w := total / float64(cols)
@@ -405,13 +407,11 @@ func (r *runner) drawTable(t Table) {
 				n = v
 			}
 		}
-		return n
+		return float64(n)*lineH + 4
 	}
 
 	writeRow := func(cells []string, header bool) {
-		lines := rowLines(cells)
-		h := float64(lines)*lineH + 4
-		r.ensureSpace(h)
+		h := rowH(cells)
 		if header {
 			// 表头：浅灰底，和正文区分。
 			r.pdf.SetFillColor(241, 241, 236)
@@ -429,7 +429,6 @@ func (r *runner) drawTable(t Table) {
 			if maxRunes < 4 {
 				maxRunes = 4
 			}
-			// cell 用整页宽 Rect；逐格先用独立窄 Rect 才是真正的列裁剪。
 			r.pdf.SetXY(x+4, r.y+4)
 			_ = r.pdf.Cell(&gopdf.Rect{W: colW - 8, H: lineH}, truncate(c, maxRunes))
 			x += colW
@@ -438,8 +437,20 @@ func (r *runner) drawTable(t Table) {
 		r.setFont(bodySize)
 	}
 
+	headerH := rowH(t.Headers)
+	firstRowH := 0.0
+	if len(t.Rows) > 0 {
+		firstRowH = rowH(t.Rows[0])
+	}
+	// 表头和第一行至少同页，避免表头孤零零留在页底。
+	r.ensureSpace(headerH + firstRowH)
 	writeRow(t.Headers, true)
 	for _, row := range t.Rows {
+		if r.y+rowH(row) > pageH-marginB {
+			r.drawFooter()
+			r.addPage()
+			writeRow(t.Headers, true)
+		}
 		writeRow(row, false)
 	}
 	r.y += paraGap
