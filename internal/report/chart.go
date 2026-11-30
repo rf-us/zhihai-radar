@@ -27,7 +27,6 @@ var monoPalette = [][3]uint8{
 }
 
 const (
-	chartH    = 122.0 // 图表高度
 	chartLeft = marginL + 4
 )
 
@@ -36,12 +35,12 @@ func (r *runner) drawChart(c Chart) {
 	if len(c.Values) == 0 || len(c.Labels) != len(c.Values) {
 		return
 	}
-	r.ensureSpace(chartH + lineH*2)
+	r.ensureSpace(r.chartH + r.lineH*2)
 	if c.Title != "" {
 		r.setFont(11)
 		r.pdf.SetXY(chartLeft, r.y)
 		_ = r.cell(truncate(c.Title, 30))
-		r.y += lineH
+		r.y += r.lineH
 	}
 	switch c.Type {
 	case "radar":
@@ -57,7 +56,7 @@ func (r *runner) drawChart(c Chart) {
 	default:
 		return
 	}
-	r.y += paraGap
+	r.y += r.paraGap
 }
 
 // drawScoreChart 画评分：横向评分条，比雷达图更像正经报告。
@@ -120,7 +119,7 @@ func (r *runner) drawRadar(c Chart) {
 		return
 	}
 	cx := pageW / 2
-	cy := r.y + chartH/2
+	cy := r.y + r.chartH/2
 	radius := 52.0
 	// 网格：20/40/60/80/100 五圈。
 	r.pdf.SetLineWidth(0.5)
@@ -235,9 +234,9 @@ func (r *runner) drawCostChart(c Chart) {
 // drawBarChart 画报价总价柱状图：竖向柱 + 供应商/价格标注。
 // 柱高与柱顶由 LayoutBars 计算（可单测），这里只负责画。
 func (r *runner) drawBarChart(c Chart) {
-	baseY := r.y + chartH - 16
+	baseY := r.y + r.chartH - 16
 	// 柱高上限给顶部标注留 24pt：单条报价时标注仍落在图内，不会压章节标题。
-	maxH := chartH - 40
+	maxH := r.chartH - 40
 	bars, ok := LayoutBars(c.Values, baseY, maxH)
 	if !ok {
 		return
@@ -269,7 +268,7 @@ func (r *runner) drawBarChart(c Chart) {
 		r.pdf.SetXY(x-10, baseY+5)
 		_ = r.cell(truncate(c.Labels[i], 6))
 	}
-	r.y += chartH
+	r.y += r.chartH
 	r.setFont(bodySize)
 	r.pdf.SetLineWidth(0.2)
 }

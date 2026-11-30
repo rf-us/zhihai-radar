@@ -33,8 +33,6 @@ const (
 	marginB = 56.0
 
 	bodySize = 10.5
-	lineH    = 16.0
-	paraGap  = 8.0
 )
 
 // RenderResult 是渲染产物与缺字告警。
@@ -47,32 +45,101 @@ type RenderResult struct {
 	MissingCount int
 	// Pages 是实际页数。
 	Pages int
+	// LastPageFill 是最后一页的内容填充率（0–1）；用来发现"孤页"。
+	LastPageFill float64
+	// SplitTableHeaders 是表头与首行被分到两页的次数（应为 0）。
+	SplitTableHeaders int
+	// TotalContentH 是全文内容总高度（pt），用于估算要压缩多少。
+	TotalContentH float64
 }
 
 // Render 把 Document 渲染为 PDF 字节。
 //
 // 可复现性：渲染器不读时钟；生成时间完全来自 doc.Meta.GeneratedAt。
 // 同一 Document 渲染两次，除注入的时间戳外字节一致。
+// lastPageMinFill 是末页最低填充率：低于它就用更紧凑档位重排，
+// 避免最后一页只剩一两行（孤页）。
+const lastPageMinFill = 0.40
+
+// Render 把 Document 渲染为 PDF 字节。
+//
+// 分页策略：先按标准档排；若末页填充率低于 lastPageMinFill，换更紧凑档位重排。
+// 这样内容增减时不需要手工调行距/图表高度。
+//
+// 可复现性：渲染器不读时钟；生成时间完全来自 doc.Meta.GeneratedAt。
+// 同一 Document 在相同档位下渲染两次字节一致。
 func Render(doc Document) (RenderResult, error) {
-	var out RenderResult
 	if err := validate(doc); err != nil {
-		return out, err
+		return RenderResult{}, err
 	}
 
-	// 缺字兜底：先把整份文档的句子替换掉，统计缺字。
 	cleaned, missing := substituteMissing(doc)
-	out.MissingRunes = missing
+	totalMissing := 0
 	for _, n := range missing {
-		out.MissingCount += n
+		totalMissing += n
 	}
 
+	// 自适应分页：先按标准档排；若末页只剩一点内容，
+	// 按"总内容高度 / 去掉末页后的容量"算出需要的压缩比，重排一次。
+	// 最多尝试 3 次，并设可读性下限，避免为了凑页把字挤成一团。
+	lay := layoutProfiles[0]
+	usable := pageH - marginB - marginT
+	var best RenderResult
+	for attempt := 0; attempt < 3; attempt++ {
+		res, err := renderWith(cleaned, lay)
+		if err != nil {
+			return RenderResult{}, err
+		}
+		res.MissingRunes = missing
+		res.MissingCount = totalMissing
+		if best.PDF == nil || betterLayout(res, best) {
+			best = res
+		}
+		if res.Pages == 1 || res.LastPageFill >= lastPageMinFill {
+			return res, nil
+		}
+		if res.TotalContentH <= 0 {
+			break
+		}
+		// 方向一：能压就压进 pages-1 页（减少一页）。
+		target := float64(res.Pages-1) * usable
+		scale := target / res.TotalContentH * 0.98
+		if scale >= 0.85 && scale < 0.999 {
+			lay = lay.scaled(scale)
+			continue
+		}
+		// 方向二：压不动就把末页撑到约 55% 满，避免"孤页只剩几行"。
+		want := float64(res.Pages-1)*usable + 0.55*usable
+		factor := want / res.TotalContentH
+		if factor > 1.35 {
+			factor = 1.35
+		}
+		if factor < 1.05 {
+			break
+		}
+		lay = lay.scaled(factor)
+	}
+	return best, nil
+}
+
+// betterLayout：页数更少优先；页数相同取末页填充率更高的。
+func betterLayout(a, b RenderResult) bool {
+	if a.Pages != b.Pages {
+		return a.Pages < b.Pages
+	}
+	return a.LastPageFill > b.LastPageFill
+}
+
+// renderWith 用指定档位渲染一份已做缺字替换的文档。
+func renderWith(doc Document, lay layoutProfile) (RenderResult, error) {
+	var out RenderResult
 	pdf := new(gopdf.GoPdf)
 	pdf.Start(gopdf.Config{PageSize: *gopdf.PageSizeA4})
 	// PDF 元数据：分享给客户时浏览器标签与属性里显示的是真实报告名。
 	// 时间取自注入的 GeneratedAt，不读时钟，保证可复现。
-	createdAt, _ := time.Parse(time.RFC3339, cleaned.Meta.GeneratedAt)
+	createdAt, _ := time.Parse(time.RFC3339, doc.Meta.GeneratedAt)
 	pdf.SetInfo(gopdf.PdfInfo{
-		Title:        cleaned.Title,
+		Title:        doc.Title,
 		Author:       "知海选品雷达",
 		Subject:      "出海选品调研报告",
 		Creator:      "知海选品雷达",
@@ -86,16 +153,19 @@ func Render(doc Document) (RenderResult, error) {
 		return out, fmt.Errorf("设置字体失败：%w", err)
 	}
 
-	r := &runner{pdf: pdf, doc: cleaned}
+	r := &runner{
+		pdf: pdf, doc: doc, lay: lay,
+		lineH: lay.LineH, paraGap: lay.ParaGap, chartH: lay.ChartH, headingGap: lay.HeadingGap,
+	}
 	r.addPage() // 首页（页眉在 addPage 里画）
 
 	// 封面区：标题 + 元信息（页眉只留品类 + 日期，符合砍单后的朴素版式）。
 	r.drawCover()
 
-	for _, sec := range cleaned.Sections {
-		need := lineH * 4
+	for _, sec := range doc.Sections {
+		need := r.lineH * 4
 		if sec.Chart != nil && sec.Key != "supply" {
-			need += chartH // 标题与图尽量同页，避免图被推到下一页
+			need += r.chartH // 标题与图尽量同页，避免图被推到下一页
 		}
 		r.ensureSpace(need)
 		r.drawHeading(sec.Heading)
@@ -125,14 +195,14 @@ func Render(doc Document) (RenderResult, error) {
 		for _, ev := range sec.Evidence {
 			r.drawEvidence(ev)
 		}
-		if r.y > marginB+lineH {
-			r.y += paraGap
+		if r.y > marginB+r.lineH {
+			r.y += r.paraGap
 		}
 	}
 
 	// 缺字告警（issue #7 要求文档末尾输出）。
 	if out.MissingCount > 0 {
-		r.ensureSpace(lineH * 2)
+		r.ensureSpace(r.lineH * 2)
 		r.drawParagraphPlain(fmt.Sprintf("⚠ 有 %d 个字符未在当前字体子集中渲染，已显示为 □。", out.MissingCount))
 	}
 
@@ -144,6 +214,12 @@ func Render(doc Document) (RenderResult, error) {
 	}
 	out.PDF = buf.Bytes()
 	out.Pages = r.pages
+	out.LastPageFill = pageFill(r.lastContentY)
+	out.SplitTableHeaders = r.splitHeaders
+	usable := pageH - marginB - marginT
+	if r.pages > 0 {
+		out.TotalContentH = float64(r.pages-1)*usable + (r.lastContentY - marginT)
+	}
 	return out, nil
 }
 
@@ -168,6 +244,16 @@ type runner struct {
 	y       float64
 	pages   int
 	missing int
+
+	lay layoutProfile // 当前版式档位
+
+	lineH      float64
+	paraGap    float64
+	chartH     float64
+	headingGap float64
+
+	lastContentY float64 // 最后一页内容底部
+	splitHeaders int     // 表头与首行跨页次数
 }
 
 // addPage 开新页并画页眉。gopdf 的 Start() 不隐式建首页，必须显式 AddPage()；
@@ -190,6 +276,8 @@ func (r *runner) addPage() {
 
 // drawFooter 在当前页底部写页码。调用时机：换页前与全文收尾，均对应当前 r.pages。
 func (r *runner) drawFooter() {
+	// 记录本页内容底部：末页填充率据此计算。
+	r.lastContentY = r.y
 	// 页脚：细分隔线 + 灰色说明文字。
 	r.pdf.SetStrokeColor(230, 230, 225)
 	r.pdf.SetLineWidth(0.5)
@@ -217,7 +305,7 @@ func (r *runner) setFont(size float64) {
 // cell 用真实 Rect 写单行文本。gopdf 子集字体路径下 Cell(nil,...) 会解引用
 // 空矩形而 panic，必须给有尺寸的 Rect；超宽文本由 truncate 提前截断。
 func (r *runner) cell(text string) error {
-	return r.pdf.Cell(&gopdf.Rect{W: pageW - marginL - marginR, H: lineH}, text)
+	return r.pdf.Cell(&gopdf.Rect{W: pageW - marginL - marginR, H: r.lineH}, text)
 }
 
 // drawCover 画封面：左对齐标题 + 细线 + 元信息 + 轻目录。
@@ -286,12 +374,12 @@ func (r *runner) drawCover() {
 func (r *runner) drawHeading(text string) {
 	// 章节之间留白，并避免标题单独落在页底。
 	r.y += 6
-	r.ensureSpace(lineH * 5)
+	r.ensureSpace(r.lineH * 5)
 	r.setFont(15)
 	r.pdf.SetTextColor(31, 31, 29)
 	r.pdf.SetXY(marginL, r.y)
 	_ = r.cell(truncate(text, 40))
-	r.y += lineH + 3
+	r.y += r.lineH + 3
 	// 标题下的一条细线，比竖色条克制。
 	r.pdf.SetStrokeColor(210, 210, 204)
 	r.pdf.SetLineWidth(0.5)
@@ -321,12 +409,12 @@ func (r *runner) drawParagraph(text string) {
 	}
 	lines := WrapCJK(text, width, widthOf)
 	for _, line := range lines {
-		r.ensureSpace(lineH)
+		r.ensureSpace(r.lineH)
 		r.pdf.SetXY(marginL, r.y)
 		_ = r.cell(line)
-		r.y += lineH
+		r.y += r.lineH
 	}
-	r.y += paraGap
+	r.y += r.paraGap
 }
 
 func (r *runner) drawParagraphPlain(text string) {
@@ -334,15 +422,15 @@ func (r *runner) drawParagraphPlain(text string) {
 }
 
 func (r *runner) drawBullet(text string) {
-	r.ensureSpace(lineH)
+	r.ensureSpace(r.lineH)
 	r.setFont(bodySize)
 	r.pdf.SetXY(marginL, r.y)
 	_ = r.cell("• " + truncate(text, 80))
-	r.y += lineH
+	r.y += r.lineH
 }
 
 func (r *runner) drawEvidence(ev EvidenceRef) {
-	r.ensureSpace(lineH * 2)
+	r.ensureSpace(r.lineH * 2)
 	r.setFont(9)
 	r.pdf.SetXY(marginL+8, r.y)
 	label := ev.Title
@@ -351,7 +439,7 @@ func (r *runner) drawEvidence(ev EvidenceRef) {
 	}
 	// 证据行用项目符号而非间隔号「·」：后者在中文排版里不应出现在行首。
 	_ = r.cell("• " + truncate(label, 70))
-	r.y += lineH * 0.8
+	r.y += r.lineH * 0.8
 
 	// 摘要：只摘两句，给读者判断依据，不让他点链接才知道说了什么。
 	if summary := strings.TrimSpace(ev.Summary); summary != "" {
@@ -381,7 +469,7 @@ func (r *runner) drawEvidence(ev EvidenceRef) {
 		r.setFont(8)
 		r.pdf.SetXY(marginL+16, r.y)
 		_ = r.cell(truncate(ev.URL, 78))
-		r.y += lineH * 0.7
+		r.y += r.lineH * 0.7
 	}
 	r.setFont(bodySize)
 }
@@ -407,7 +495,7 @@ func (r *runner) drawTable(t Table) {
 				n = v
 			}
 		}
-		return float64(n)*lineH + 4
+		return float64(n)*r.lineH + 4
 	}
 
 	writeRow := func(cells []string, header bool) {
@@ -430,7 +518,7 @@ func (r *runner) drawTable(t Table) {
 				maxRunes = 4
 			}
 			r.pdf.SetXY(x+4, r.y+4)
-			_ = r.pdf.Cell(&gopdf.Rect{W: colW - 8, H: lineH}, truncate(c, maxRunes))
+			_ = r.pdf.Cell(&gopdf.Rect{W: colW - 8, H: r.lineH}, truncate(c, maxRunes))
 			x += colW
 		}
 		r.y += h
@@ -444,16 +532,22 @@ func (r *runner) drawTable(t Table) {
 	}
 	// 表头和第一行至少同页，避免表头孤零零留在页底。
 	r.ensureSpace(headerH + firstRowH)
+	headerPage := r.pages
 	writeRow(t.Headers, true)
-	for _, row := range t.Rows {
+	for i, row := range t.Rows {
 		if r.y+rowH(row) > pageH-marginB {
 			r.drawFooter()
 			r.addPage()
+			headerPage = r.pages
 			writeRow(t.Headers, true)
 		}
 		writeRow(row, false)
+		if i == 0 && r.pages != headerPage {
+			// 表头留在上一页、第一行跑到了下一页。
+			r.splitHeaders++
+		}
 	}
-	r.y += paraGap
+	r.y += r.paraGap
 }
 
 // TableColWidths 按权重把总宽度分给 cols 列；weights 为空或长度不符时等宽。
