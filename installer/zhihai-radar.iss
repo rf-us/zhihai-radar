@@ -62,14 +62,9 @@ Filename: "{app}\{#MyAppExeName}"; Description: "立即运行 {#MyAppName}"; Fla
 Type: filesandordirs; Name: "{#MyAppDataDir}"; Tasks: removedata
 
 [Code]
-// 覆盖安装不丢数据：安装时不碰 {#MyAppDataDir}。
-// 首次启动引导（数据源模式/端口确认）由客户端内的三步向导实现，安装包只负责放文件。
-procedure CurStepChanged(CurStep: TSetupStep);
-begin
-  if CurStep = ssPostInstall then
-  begin
-    // 强制创建数据目录，保证首次启动不用再请求权限。
-    if not DirExists(ExpandConstant('{#MyAppDataDir}')) then
-      CreateDir(ExpandConstant('{#MyAppDataDir}'));
-  end;
-end;
+// 刻意不在安装时创建 {#MyAppDataDir}。
+//
+// 原因：安装器创建过的目录会被卸载器记在心里，卸载时可能连带清掉——而这里
+// 放的是用户的雷达库与运行环境数据，属于"程序删了数据还在"的承诺范围。
+// 数据目录由客户端首次启动时自己创建，卸载器就不会碰它。
+

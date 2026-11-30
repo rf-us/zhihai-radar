@@ -35,8 +35,12 @@ switch ($Task) {
         Write-Host "→ bin\radar-server.exe" -ForegroundColor Green
     }
     "build-client" {
-        Write-Host "客户端（Wails）构建脚本待补：需要 wails.json、前端产物与图标。" -ForegroundColor Yellow
-        Write-Host "参考 RFERP 的做法：npm run build:embed → go build -tags desktop,production。" -ForegroundColor Yellow
+        # 桌面端不需要 wails CLI，也不需要把前端单独拷一份：
+        # 窗口里的页面由内嵌服务提供（internal/webassets 里那份产物）。
+        New-Item -ItemType Directory -Force -Path "bin" | Out-Null
+        go build -tags "desktop,production" -trimpath `
+            -ldflags "-H windowsgui -s -w -X main.version=dev" -o "bin\zhihai-radar.exe" ./cmd/desktop
+        Write-Host "→ bin\zhihai-radar.exe（同目录放 rferp-server.exe 即自动托管）" -ForegroundColor Green
     }
     "web" {
         # 起 Vite dev server;-Addr 同时作为代理目标(RADAR_DEV_URL),默认 127.0.0.1:8090。

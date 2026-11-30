@@ -13,6 +13,7 @@ package reefhost
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -21,6 +22,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -51,6 +53,11 @@ var ErrPortsExhausted = errors.New("端口 8080–8084 全部被占用")
 type Options struct {
 	Bin  string // 运行环境可执行文件路径
 	Port int    // 期望端口，0 表示 8080
+
+	// DataDir 是运行环境的私有数据目录。设置后会在其中写一份最小配置
+	// （SQLite + 独立 db 文件），避免子进程读到用户机器上既有 RFERP 的
+	// 配置——否则演示数据会写进别人的业务库。
+	DataDir string
 
 	// Logf 接收子进程的脱敏输出；nil 时用标准 log。
 	Logf func(format string, args ...any)
@@ -140,7 +147,19 @@ func Start(opts Options) (*Managed, error) {
 		cmd = opts.Cmd(addr)
 	}
 	if cmd == nil {
-		cmd = exec.Command(opts.Bin, "-addr", addr)
+		args := []string{"-addr", addr}
+		dataDir := strings.TrimSpace(opts.DataDir)
+		if dataDir != "" {
+			cfgPath, err := writeConfig(dataDir)
+			if err != nil {
+				return nil, err
+			}
+			args = append([]string{"-config", cfgPath}, args...)
+		}
+		cmd = exec.Command(opts.Bin, args...)
+		if dataDir != "" {
+			cmd.Dir = dataDir
+		}
 	}
 	scanner := newFingerprintScanner()
 	mw := io.MultiWriter(&scrubWriter{logf: logf}, scanner)
@@ -307,4 +326,29 @@ func (w *scrubWriter) Write(p []byte) (int, error) {
 		}
 	}
 	return len(p), nil
+}
+
+// writeConfig 在私有目录写一份最小配置，并返回其路径。
+//
+// 只写四个字段：运行环境的配置项很多，写全等于把它整套默认值固化下来，
+// 以后上游改默认值我们反而跟不上；写最小集则保持"没写的就是默认"。
+func writeConfig(dir string) (string, error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return "", fmt.Errorf("创建运行环境数据目录失败：%w", err)
+	}
+	path := filepath.Join(dir, "config.json")
+	body := map[string]any{
+		"storage":    "sqlite",
+		"sqlitePath": filepath.ToSlash(filepath.Join(dir, "rferp.db")),
+		"dataDir":    filepath.ToSlash(dir),
+		"autoUpdate": false,
+	}
+	raw, err := json.MarshalIndent(body, "", "  ")
+	if err != nil {
+		return "", fmt.Errorf("序列化运行环境配置失败：%w", err)
+	}
+	if err := os.WriteFile(path, raw, 0o644); err != nil {
+		return "", fmt.Errorf("写入运行环境配置失败：%w", err)
+	}
+	return path, nil
 }

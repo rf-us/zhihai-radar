@@ -1,6 +1,7 @@
 package reefhost
 
 import (
+	"encoding/json"
 	"fmt"
 	"net"
 	"os"
@@ -208,5 +209,33 @@ func TestStartFailsWithoutBinary(t *testing.T) {
 	_, err := Start(Options{})
 	if err == nil || !strings.Contains(err.Error(), "REEF_BIN") {
 		t.Fatalf("缺少二进制应报 REEF_BIN，got %v", err)
+	}
+}
+
+func TestWriteConfigUsesPrivateSQLite(t *testing.T) {
+	dir := t.TempDir()
+	path, err := writeConfig(filepath.Join(dir, "rferp"))
+	if err != nil {
+		t.Fatalf("writeConfig: %v", err)
+	}
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("读取配置失败：%v", err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(raw, &got); err != nil {
+		t.Fatalf("配置不是合法 JSON：%v", err)
+	}
+	if got["storage"] != "sqlite" {
+		t.Fatalf("storage 应为 sqlite，得到 %v", got["storage"])
+	}
+	sqlitePath, _ := got["sqlitePath"].(string)
+	if !strings.Contains(sqlitePath, "rferp") || !strings.HasSuffix(sqlitePath, "rferp.db") {
+		t.Fatalf("sqlitePath 应指向私有目录内的 rferp.db，得到 %q", sqlitePath)
+	}
+	// 关键：库文件必须落在传进来的私有目录里，而不是用户既有的 RFERP 配置目录。
+	base := filepath.ToSlash(filepath.Join(dir, "rferp"))
+	if !strings.HasPrefix(sqlitePath, base) {
+		t.Fatalf("sqlitePath 应在私有目录 %q 内，得到 %q", base, sqlitePath)
 	}
 }

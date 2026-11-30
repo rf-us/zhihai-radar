@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"embed"
 	"log"
 	"os"
 	"strings"
@@ -15,9 +14,6 @@ import (
 
 var version = "dev"
 
-//go:embed all:frontend/dist
-var assets embed.FS
-
 func main() {
 	app := NewApp(version)
 
@@ -27,13 +23,19 @@ func main() {
 		Height:    800,
 		MinWidth:  1024,
 		MinHeight: 700,
+		// 窗口里的页面由内嵌服务提供，与 /api 同源。
+		// 这样前端只有 internal/webassets 一份产物，桌面壳不再单独拷一份。
 		AssetServer: &assetserver.Options{
-			Assets: assets,
+			Handler: app.Handler(),
 		},
 		BackgroundColour: &options.RGBA{R: 247, G: 247, B: 245, A: 1},
 		OnStartup: func(ctx context.Context) {
 			app.SetContext(ctx)
 			app.Startup()
+		},
+		// 关窗即清理：否则运行环境子进程会留在后台，卸载时还会因为文件占用删不掉。
+		OnShutdown: func(context.Context) {
+			app.Cleanup()
 		},
 		SingleInstanceLock: &options.SingleInstanceLock{
 			UniqueId: "zhihai-radar-desktop",

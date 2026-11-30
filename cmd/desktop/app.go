@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"html"
 	"log"
 	"net"
 	"net/http"
@@ -26,6 +27,7 @@ type App struct {
 
 	mu      sync.Mutex
 	server  *http.Server
+	handler http.Handler
 	managed *reefhost.Managed
 	st      *store.Store
 	baseURL string
@@ -35,6 +37,39 @@ type App struct {
 }
 
 func NewApp(version string) *App { return &App{version: version} }
+
+// Handler 返回内嵌服务的入口，供 Wails 当作 AssetServer 使用。
+//
+// 窗口里的页面与 /api 请求走同一个 handler，天然同源：前端产物只保留一份
+// （internal/webassets 里那份），不需要拷到桌面壳，也不需要给内嵌服务加 CORS。
+func (a *App) Handler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// 首帧可能早于 Startup 完成，给最多 15 秒宽限，避免 WebView 先拿到 404。
+		deadline := time.Now().Add(15 * time.Second)
+		for {
+			a.mu.Lock()
+			h, ready, msg := a.handler, a.ready, a.errMsg
+			a.mu.Unlock()
+			if ready && h != nil {
+				h.ServeHTTP(w, r)
+				return
+			}
+			if msg != "" || !time.Now().Before(deadline) {
+				if msg == "" {
+					msg = "内嵌服务启动超时"
+				}
+				w.Header().Set("Content-Type", "text/html; charset=utf-8")
+				w.WriteHeader(http.StatusServiceUnavailable)
+				fmt.Fprintf(w, `<!doctype html><meta charset="utf-8"><title>启动失败</title>
+<body style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;padding:48px;line-height:1.7">
+<h2>启动失败</h2><p>%s</p><p style="color:#666">数据目录：%s</p></body>`,
+					html.EscapeString(msg), html.EscapeString(desktopDataDir()))
+				return
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
+	})
+}
 
 // startupResult 是前端启动页拿到的状态。
 type startupResult struct {
@@ -57,6 +92,12 @@ func (a *App) Startup() startupResult {
 	cfg := config.Load()
 	// 桌面端固定用本地数据目录，与服务端部署区分。
 	dir := desktopDataDir()
+	// 数据目录由客户端自己建：安装包刻意不创建它，免得卸载器把它当成
+	// "安装器创建的目录"而在卸载时一并清理。
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		a.errMsg = "创建数据目录失败：" + err.Error()
+		return a.snapshot()
+	}
 	cfg.DataDir = dir
 	// 桌面端默认 fixture（断网可用）；用户可设 RADAR_SOURCE=zhihu。
 	if os.Getenv("RADAR_SOURCE") == "" {
@@ -64,9 +105,24 @@ func (a *App) Startup() startupResult {
 	}
 	// 桌面端托管运行环境（#2）；没有配置二进制时不强制，允许纯离线演示。
 	cfg.ReefManaged = cfg.ReefManaged || os.Getenv("REEF_BIN") != ""
+	// 安装包把 rferp-server.exe 放在客户端同目录：不做任何配置也能自动托管，
+	// 否则评委会看到一个只有前端、点采纳就报错的界面。
+	if !cfg.ReefManaged {
+		if exe, err := os.Executable(); err == nil {
+			cand := filepath.Join(filepath.Dir(exe), "rferp-server.exe")
+			if _, statErr := os.Stat(cand); statErr == nil {
+				cfg.ReefManaged = true
+				cfg.ReefBin = cand
+			}
+		}
+	}
 
 	if cfg.ReefManaged {
-		m, err := reefhost.Start(reefhost.Options{Bin: cfg.ReefBin, Port: cfg.ReefPort})
+		m, err := reefhost.Start(reefhost.Options{
+			Bin:     cfg.ReefBin,
+			Port:    cfg.ReefPort,
+			DataDir: filepath.Join(dir, "rferp"),
+		})
 		if err != nil {
 			a.errMsg = "运行环境启动失败：" + err.Error()
 			log.Println(a.errMsg)
@@ -100,8 +156,10 @@ func (a *App) Startup() startupResult {
 	}
 	port := ln.Addr().(*net.TCPAddr).Port
 	a.baseURL = "http://127.0.0.1:" + strconv.Itoa(port)
+	h := httpapi.New(cfg, st).Handler()
+	a.handler = h
 	srv := &http.Server{
-		Handler:           httpapi.New(cfg, st).Handler(),
+		Handler:           h,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	a.server = srv
@@ -137,8 +195,12 @@ func (a *App) BaseURL() string {
 	return a.baseURL
 }
 
-// Quit 由前端退出时调用：关服务、关库、终止运行环境子进程。
-func (a *App) Quit() {
+// Cleanup 释放资源：关服务、关库、终止运行环境子进程。
+//
+// 与 Quit 分开是因为退出有两条路：前端点"退出"走 Quit（清理 + 退进程），
+// 用户直接关窗走 Wails 的 OnShutdown（只能清理，进程由框架接管）。
+// 早先只实现了前者，导致关窗后 rferp-server 变成孤儿进程。
+func (a *App) Cleanup() {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	if a.server != nil {
@@ -154,6 +216,11 @@ func (a *App) Quit() {
 			log.Printf("关闭运行环境失败：%v", err)
 		}
 	}
+}
+
+// Quit 由前端退出时调用：先清理，再让 Wails 退出进程。
+func (a *App) Quit() {
+	a.Cleanup()
 	// 只有 Wails 注入过生命周期 context 才能调 runtime.Quit；
 	// 单测里没有 GUI context，此时只清理资源，不退出进程。
 	if a.ctx != nil {
