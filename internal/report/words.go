@@ -19,6 +19,9 @@ var stopWords = map[string]bool{
 	"什么": true, "怎么": true, "这样": true, "那样": true, "一下": true,
 	"现在": true, "之后": true, "开始": true, "可能": true, "一定": true,
 	"使用": true, "用起来": true,
+	"个月": true, "三个月": true, "两个月": true,
+	"半年": true, "一年": true, "之前": true,
+	"时候": true, "东西": true,
 }
 
 var sellingLexicon = []string{
