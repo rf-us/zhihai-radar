@@ -23,24 +23,28 @@ func TestAssembleFixedAndConditionalSections(t *testing.T) {
 	if doc.Meta.Market != "北美" || doc.Meta.Source != "离线快照" || doc.Meta.SnapshotAt != "2026-11-27" {
 		t.Fatalf("报告应保留对话市场与本次分析的数据批次：%+v", doc.Meta)
 	}
-	if len(doc.Sections) != 6 {
-		t.Fatalf("无条件章节应为 6 节，got %d", len(doc.Sections))
+	// 固定章节：结论 / 需求 / 文本洞察 / 竞争 / 成本 / 供应链 / 风险，共 7 节。
+	if len(doc.Sections) != 7 {
+		t.Fatalf("无条件章节应为 7 节，got %d", len(doc.Sections))
+	}
+	if doc.Sections[2].Key != "words" {
+		t.Fatalf("应含文本洞察章节：%+v", doc.Sections[2].Key)
 	}
 	// 无成本时必须说"未测算"，不能编 0。
-	costSection := doc.Sections[3]
+	costSection := doc.Sections[4]
 	if !strings.Contains(costSection.Lead, "未测算") {
 		t.Fatalf("缺成本应写未测算：%s", costSection.Lead)
 	}
 
 	withCond := Assemble(AssembleInput{Opportunity: opp, Now: now, Sections: []string{"compliance", "logistics"}})
-	if len(withCond.Sections) != 8 {
-		t.Fatalf("两个条件章节应为 8 节，got %d", len(withCond.Sections))
+	if len(withCond.Sections) != 9 {
+		t.Fatalf("两个条件章节应为 9 节，got %d", len(withCond.Sections))
 	}
-	if withCond.Sections[6].Key != "compliance" || withCond.Sections[7].Key != "logistics" {
-		t.Fatalf("条件章节顺序错误：%+v", withCond.Sections[6:])
+	if withCond.Sections[7].Key != "compliance" || withCond.Sections[8].Key != "logistics" {
+		t.Fatalf("条件章节顺序错误：%+v", withCond.Sections[7:])
 	}
-	if !strings.Contains(withCond.Sections[6].Lead, "认证门槛") {
-		t.Fatalf("条件章节应写明触发理由：%s", withCond.Sections[6].Lead)
+	if !strings.Contains(withCond.Sections[7].Lead, "认证门槛") {
+		t.Fatalf("条件章节应写明触发理由：%s", withCond.Sections[7].Lead)
 	}
 }
 

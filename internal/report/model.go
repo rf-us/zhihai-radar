@@ -27,8 +27,35 @@ type Section struct {
 	Lead        string
 	Bullets     []string
 	Table       *Table
+	Chart       *Chart // 可选矢量图（雷达 / 成本 / 价格 / 词频）
 	Evidence    []EvidenceRef
 	Conditional bool // 由问答顾虑触发的条件章节
+}
+
+// Chart 是一张矢量图表。Type 决定绘制方式，其余字段是各图的统一数据载体：
+//   - radar：Labels 五维名，Values 0–100；
+//   - cost：Labels 成本项，Values 金额；
+//   - price：Labels 供应商名，Values 价格；
+//   - words：Labels 高频词，Values 词频。
+type Chart struct {
+	Type   string // radar / cost / price / words
+	Title  string
+	Labels []string
+	Values []float64
+}
+
+// WordInsight 是一次文本洞察的结果：高频词、卖点词、痛点词。
+// 全部来自证据的标题与摘要，不编造语料。
+type WordInsight struct {
+	HotWords   []WordCount // 评论高频词（按出现次数）
+	Selling    []WordCount // 卖点词（正面描述）
+	PainPoints []WordCount // 痛点词（抱怨描述）
+}
+
+// WordCount 是一个词及其出现次数。
+type WordCount struct {
+	Word  string
+	Count int
 }
 
 // Table 是简单表格：首行是表头，跨页时复制表头。

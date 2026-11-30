@@ -89,6 +89,9 @@ func Render(doc Document) (RenderResult, error) {
 		for _, b := range sec.Bullets {
 			r.drawBullet(b)
 		}
+		if sec.Chart != nil {
+			r.drawChart(*sec.Chart)
+		}
 		if sec.Table != nil {
 			r.drawTable(*sec.Table)
 		}
@@ -145,18 +148,29 @@ type runner struct {
 func (r *runner) addPage() {
 	r.pdf.AddPage()
 	r.pages++
-	r.pdf.SetXY(marginL, 30)
+	// 页眉：细色带 + 标题与日期（封面页也一致）。
+	r.pdf.SetFillColor(31, 31, 29)
+	r.pdf.Rectangle(0, 0, pageW, 6, "F", 0, 0)
+	r.pdf.SetTextColor(107, 107, 102)
+	r.pdf.SetXY(marginL, 22)
 	_ = r.pdf.SetFontSize(8)
-	_ = r.cell(fmt.Sprintf("%s · %s", r.doc.Title, r.doc.Meta.GeneratedAt))
+	_ = r.cell(truncate(fmt.Sprintf("%s · %s", r.doc.Title, r.doc.Meta.SnapshotAt), 60))
+	r.pdf.SetTextColor(31, 31, 29)
 	_ = r.pdf.SetFontSize(bodySize)
 	r.y = marginT
 }
 
 // drawFooter 在当前页底部写页码。调用时机：换页前与全文收尾，均对应当前 r.pages。
 func (r *runner) drawFooter() {
-	r.pdf.SetXY(marginL, pageH-28)
+	// 页脚：细分隔线 + 灰色说明文字。
+	r.pdf.SetStrokeColor(230, 230, 225)
+	r.pdf.SetLineWidth(0.5)
+	r.pdf.Line(marginL, pageH-32, pageW-marginR, pageH-32)
+	r.pdf.SetTextColor(138, 138, 131)
+	r.pdf.SetXY(marginL, pageH-26)
 	_ = r.pdf.SetFontSize(8)
-	_ = r.cell(fmt.Sprintf("知海选品雷达 · 生成于 %s · 第 %d 页", r.doc.Meta.GeneratedAt, r.pages))
+	_ = r.cell(fmt.Sprintf("知海选品雷达 · 数据快照 %s · 第 %d 页", r.doc.Meta.SnapshotAt, r.pages))
+	r.pdf.SetTextColor(31, 31, 29)
 	_ = r.pdf.SetFontSize(bodySize)
 }
 
@@ -178,40 +192,75 @@ func (r *runner) cell(text string) error {
 	return r.pdf.Cell(&gopdf.Rect{W: pageW - marginL - marginR, H: lineH}, text)
 }
 
-// drawCover 画首页标题区。砍单后不画目录与指标卡，只保留标题与可回溯元信息。
+// drawCover 画封面：深色标题块 + 元信息卡 + 目录。
+// 封面的信息密度刻意克制——给非技术受众一眼能读完的"这是什么、什么时候的数据"。
 func (r *runner) drawCover() {
+	// 标题块：深色底 + 白字。
+	top := r.y
+	r.pdf.SetFillColor(31, 31, 29)
+	r.pdf.Rectangle(marginL, top, pageW-marginR, top+78, "F", 6, 4)
+	r.pdf.SetTextColor(255, 255, 255)
 	r.setFont(20)
-	r.pdf.SetXY(marginL, r.y+10)
-	_ = r.cell(truncate(r.doc.Title, 32))
-	r.y += lineH * 2.2
-
+	r.pdf.SetXY(marginL+14, top+22)
+	_ = r.cell(truncate(r.doc.Title, 24))
 	r.setFont(10)
-	lines := []string{}
-	if r.doc.Meta.Keyword != "" {
-		lines = append(lines, "关键词："+r.doc.Meta.Keyword)
+	r.pdf.SetXY(marginL+14, top+52)
+	_ = r.cell("出海选品调研 · 知海选品雷达")
+	r.pdf.SetTextColor(31, 31, 29)
+	r.y = top + 78 + 18
+
+	// 元信息卡：四宫格，浅底细边。
+	meta := [][2]string{
+		{"关键词", r.doc.Meta.Keyword},
+		{"目标市场", r.doc.Meta.Market},
+		{"数据来源", r.doc.Meta.Source},
+		{"数据快照", r.doc.Meta.SnapshotAt},
 	}
-	if r.doc.Meta.Market != "" {
-		lines = append(lines, "目标市场："+r.doc.Meta.Market)
+	cellW := (pageW - marginL - marginR) / 2
+	r.pdf.SetFillColor(247, 247, 245)
+	for i, item := range meta {
+		col, row := i%2, i/2
+		x := marginL + float64(col)*cellW
+		y := r.y + float64(row)*30
+		// cell() 内部会重置填充色，每次画卡片前都要重设，否则后续格子变黑。
+		r.pdf.SetFillColor(247, 247, 245)
+		r.pdf.Rectangle(x, y, x+cellW-8, y+26, "F", 4, 2)
+		r.setFont(8)
+		r.pdf.SetTextColor(138, 138, 131)
+		r.pdf.SetXY(x+8, y+4)
+		_ = r.cell(item[0])
+		r.setFont(10)
+		r.pdf.SetTextColor(31, 31, 29)
+		r.pdf.SetXY(x+44, y+4)
+		_ = r.cell(truncate(item[1], 16))
 	}
-	if r.doc.Meta.Source != "" {
-		lines = append(lines, "数据来源："+r.doc.Meta.Source)
+	r.pdf.SetTextColor(31, 31, 29)
+	r.y += 72
+
+	// 目录：列出章节标题，方便非技术受众跳读。
+	r.setFont(12)
+	r.pdf.SetXY(marginL, r.y)
+	_ = r.cell("目录")
+	r.y += lineH + 2
+	r.setFont(9)
+	for _, sec := range r.doc.Sections {
+		r.ensureSpace(lineH)
+		r.pdf.SetXY(marginL+8, r.y)
+		_ = r.cell(truncate(sec.Heading, 32))
+		r.y += lineH * 0.9
 	}
-	if r.doc.Meta.SnapshotAt != "" {
-		lines = append(lines, "数据快照："+r.doc.Meta.SnapshotAt)
-	}
-	for _, line := range lines {
-		r.pdf.SetXY(marginL, r.y)
-		_ = r.cell(truncate(line, 70))
-		r.y += lineH
-	}
+	r.setFont(bodySize)
 	r.y += paraGap
 }
 
 func (r *runner) drawHeading(text string) {
+	// 章节标题：左侧竖色条 + 深色文字，和界面章节样式呼应。
+	r.pdf.SetFillColor(31, 31, 29)
+	r.pdf.Rectangle(marginL, r.y+2, marginL+3, r.y+lineH-2, "F", 0, 0)
 	r.setFont(14)
-	r.pdf.SetXY(marginL, r.y)
-	_ = r.cell(truncate(text, 60))
-	r.y += lineH + 4
+	r.pdf.SetXY(marginL+10, r.y)
+	_ = r.cell(truncate(text, 56))
+	r.y += lineH + 6
 	r.setFont(bodySize)
 }
 
@@ -277,12 +326,22 @@ func (r *runner) drawTable(t Table) {
 		h := float64(lines)*lineH + 4
 		r.ensureSpace(h)
 		if header {
+			// 表头：浅灰底，和正文区分。
+			r.pdf.SetFillColor(241, 241, 236)
+			r.pdf.Rectangle(marginL, r.y, pageW-marginR, r.y+h, "F", 0, 0)
 			r.setFont(10)
 		}
 		x := marginL
 		for _, c := range cells {
 			r.pdf.SetXY(x+4, r.y+4)
-			_ = r.cell(truncate(c, 40))
+			// 单元格宽度受限：按列宽限制字符数，避免长文本溢出到页边。
+			maxRunes := int((colW - 10) / (bodySize * 0.62))
+			if maxRunes < 6 {
+				maxRunes = 6
+			}
+			// cell 用整页宽 Rect；逐格先用独立窄 Rect 才是真正的列裁剪。
+			r.pdf.SetXY(x+4, r.y+4)
+			_ = r.pdf.Cell(&gopdf.Rect{W: colW - 8, H: lineH}, truncate(c, maxRunes))
 			x += colW
 		}
 		r.y += h
@@ -372,6 +431,12 @@ func substituteMissing(doc Document) (Document, map[rune]int) {
 		s.Lead = subst(s.Lead)
 		for j := range s.Bullets {
 			s.Bullets[j] = subst(s.Bullets[j])
+		}
+		if s.Chart != nil {
+			s.Chart.Title = subst(s.Chart.Title)
+			for j := range s.Chart.Labels {
+				s.Chart.Labels[j] = subst(s.Chart.Labels[j])
+			}
 		}
 		if s.Table != nil {
 			for j := range s.Table.Headers {
