@@ -17,10 +17,12 @@
   var SELF = (document.currentScript && document.currentScript.src) || location.href
   var SELF_DIR = new URL('./', SELF).href
   var DEMO_ROOT = new URL('./', SELF).pathname
+  // 静态托管没有 SPA 回退：让前端改用 hash 路由，刷新/直链都不会 404。
+  window.__RADAR_HASH_ROUTER__ = true
   var bootParams = new URLSearchParams(location.search)
   var deep = bootParams.get('p')
   if (deep && deep.charAt(0) === '/') {
-    try { history.replaceState(null, '', deep) } catch (e) { /* 忽略 */ }
+    try { history.replaceState(null, '', DEMO_ROOT + '#' + deep) } catch (e) { /* 忽略 */ }
   }
   var params = new URLSearchParams(location.search)
   var state = {

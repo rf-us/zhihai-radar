@@ -32,6 +32,8 @@ const fallback = `<!doctype html>
     var parts = location.pathname.split('/')
     var i = parts.indexOf('demo')
     var root = i >= 0 ? parts.slice(0, i + 1).join('/') + '/' : '/'
+    // 防循环：search 已带 p= 却仍显示本页，说明回退没成功，直接回根。
+    if (location.search.indexOf('p=') === 0) { location.replace(root); return }
     var rest = location.pathname.slice(root.length - 1)
     location.replace(root + '?p=' + encodeURIComponent(rest + location.search))
   })()

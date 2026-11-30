@@ -11,6 +11,13 @@ import {
 
 // 很小的 history 路由:只覆盖本项目的三条业务路由与登录页,
 // 不引入第三方路由库。刷新不 404 由服务端的 SPA 回退负责(见 internal/httpapi/static.go)。
+//
+// 例外:纯静态回放站(GitHub Pages)没有服务端回退,由 demo/replay.js 在启动前
+// 设置 __RADAR_HASH_ROUTER__,改用 hash 路由——刷新、直链、分享都不会 404。
+
+const HASH_MODE =
+  typeof window !== 'undefined' &&
+  (window as { __RADAR_HASH_ROUTER__?: boolean }).__RADAR_HASH_ROUTER__ === true
 
 export type Location = { pathname: string; search: string }
 
@@ -22,6 +29,11 @@ type RouterValue = {
 const RouterContext = createContext<RouterValue | null>(null)
 
 function readLocation(): Location {
+  if (HASH_MODE) {
+    const raw = window.location.hash.replace(/^#/, '')
+    const [path, search = ''] = raw.split('?')
+    return { pathname: path || '/', search: search ? `?${search}` : '' }
+  }
   return { pathname: window.location.pathname, search: window.location.search }
 }
 
@@ -30,13 +42,15 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPop = () => setLocation(readLocation())
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    const event = HASH_MODE ? 'hashchange' : 'popstate'
+    window.addEventListener(event, onPop)
+    return () => window.removeEventListener(event, onPop)
   }, [])
 
   const navigate = useCallback((to: string, opts?: { replace?: boolean }) => {
-    if (opts?.replace) window.history.replaceState(null, '', to)
-    else window.history.pushState(null, '', to)
+    const target = HASH_MODE ? `#${to}` : to
+    if (opts?.replace) window.history.replaceState(null, '', target)
+    else window.history.pushState(null, '', target)
     setLocation(readLocation())
   }, [])
 
@@ -67,7 +81,7 @@ export function Link({
   const { navigate } = useRouter()
   return (
     <a
-      href={to}
+      href={HASH_MODE ? `#${to}` : to}
       className={className}
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
         // 保留浏览器默认行为(新标签页、下载等),其余交给客户端路由。
