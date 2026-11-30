@@ -209,6 +209,15 @@ input:focus {
   font-size: var(--fs-sm);
 }
 
+.login__setup-hint {
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-3);
+  border-radius: var(--radius-sm);
+  background: var(--c-warn-soft, #fdf6e3);
+  color: var(--c-text);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
 .login__next {
   margin: var(--sp-2) 0 0;
   color: var(--c-text-muted);

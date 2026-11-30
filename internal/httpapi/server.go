@@ -110,6 +110,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/auth/zhihu/callback", s.handleZhihuAuthCallback)
 	mux.HandleFunc("GET /healthz", s.handleHealth)
 	mux.HandleFunc("GET /readyz", s.handleReady)
+	mux.HandleFunc("GET /api/setup/status", s.handleSetupStatus)
+	mux.HandleFunc("POST /api/setup/admin", s.handleSetupAdmin)
 	mux.HandleFunc("POST /api/session", s.handleLogin)
 	mux.HandleFunc("GET /api/session", s.handleSession)
 	mux.HandleFunc("DELETE /api/session", s.handleLogout)
@@ -194,33 +196,7 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	ctx, cancel := context.WithTimeout(r.Context(), loginTimeout)
-	defer cancel()
-
-	res, err := s.reef.Login(ctx, body.Username, body.Password)
-	if err != nil {
-		writeReefErr(w, err)
-		return
-	}
-
-	id, err := newSessionID()
-	if err != nil {
-		writeErr(w, http.StatusInternalServerError, "session unavailable")
-		return
-	}
-	s.mu.Lock()
-	s.sessions[id] = &session{token: res.Token, user: res.User, expires: s.now().Add(sessionTTL)}
-	s.mu.Unlock()
-
-	http.SetCookie(w, &http.Cookie{
-		Name:     cookieName,
-		Value:    id,
-		Path:     "/",
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-		MaxAge:   int(sessionTTL.Seconds()),
-	})
-	writeJSON(w, http.StatusOK, map[string]any{"user": res.User, "reefBase": s.cfg.ReefBase})
+	s.loginAndRespond(w, r, body.Username, body.Password)
 }
 
 func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {

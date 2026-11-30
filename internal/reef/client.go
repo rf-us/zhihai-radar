@@ -155,6 +155,12 @@ func (c *Client) GetBOM(ctx context.Context, token string, productID int64) ([]B
 }
 
 func (c *Client) do(ctx context.Context, op, method, path, token string, in any) ([]byte, error) {
+	return c.doWith(ctx, op, method, path, token, in, nil)
+}
+
+// doWith 在 do 的基础上追加请求头。首启创建管理员要带一次性令牌，
+// 那是唯一需要自定义头的接口，不值得为它改整个调用链。
+func (c *Client) doWith(ctx context.Context, op, method, path, token string, in any, headers map[string]string) ([]byte, error) {
 	if c.base == "" {
 		return nil, fmt.Errorf("reef: %s: base url is empty", op)
 	}
@@ -175,6 +181,9 @@ func (c *Client) do(ctx context.Context, op, method, path, token string, in any)
 	}
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	for k, v := range headers {
+		req.Header.Set(k, v)
 	}
 	if c.deviceID != "" {
 		req.Header.Set("X-RFERP-Device-ID", c.deviceID)

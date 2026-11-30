@@ -13,6 +13,8 @@ export type AuthState =
 type AuthValue = {
   state: AuthState
   login: (username: string, password: string) => Promise<void>
+  /** 首启建管理员：成功后直接进入已登录状态，不用再输一次密码。 */
+  setupAdmin: (username: string, password: string, displayName: string) => Promise<void>
   logout: () => Promise<void>
 }
 
@@ -52,6 +54,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: 'authed', user: res.user, reefBase: res.reefBase })
   }, [])
 
+  const setupAdmin = useCallback(async (username: string, password: string, displayName: string) => {
+    const res = await api.post<SessionResponse>(
+      '/api/setup/admin',
+      { username, password, display_name: displayName },
+      { skipAuthRedirect: true, timeoutMs: LOGIN_TIMEOUT_MS },
+    )
+    setState({ status: 'authed', user: res.user, reefBase: res.reefBase })
+  }, [])
+
   const logout = useCallback(async () => {
     // 只有服务端确认会话已删除才切到未登录。失败时保留真实状态,
     // 由界面提示原因并允许重试 —— 否则刷新就会"复活"一个仍有效的会话。
@@ -59,7 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: 'anon' })
   }, [])
 
-  const value = useMemo<AuthValue>(() => ({ state, login, logout }), [state, login, logout])
+  const value = useMemo<AuthValue>(() => ({ state, login, setupAdmin, logout }), [state, login, setupAdmin, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
