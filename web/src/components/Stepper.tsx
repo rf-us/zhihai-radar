@@ -12,35 +12,35 @@ import { STAGES, stageState, type StageKey } from './stepperState'
 // 状态推导在 stepperState.ts，是纯函数，有单测覆盖。
 
 type Props = {
-	id: string
-	current: StageKey
-	costDone?: boolean
-	supplyDone?: boolean
-	adopted?: boolean
+  id: string
+  current: StageKey
+  costDone?: boolean
+  supplyDone?: boolean
+  adopted?: boolean
 }
 
 export default function Stepper({ id, current, costDone, supplyDone, adopted }: Props) {
-	const base = `/opportunity/${encodeURIComponent(id)}`
-	return (
-		<nav className="stepper" aria-label="选品流程进度">
-			<ol>
-				{STAGES.map((stage) => {
-					const state = stageState(stage.key, { current, costDone, supplyDone, adopted })
-					return (
-						<li key={stage.key} className={`stepper__item stepper__item--${state}`}>
-							<Link to={`${base}/${stage.key}`}>
-								<span className="stepper__dot" aria-hidden="true">
-									{state === 'done' ? '✓' : stage.num}
-								</span>
-								<span className="stepper__text">
-									<span className="stepper__label">{stage.label}</span>
-									<span className="stepper__hint">{stage.hint}</span>
-								</span>
-							</Link>
-						</li>
-					)
-				})}
-			</ol>
-		</nav>
-	)
+  const base = `/opportunity/${encodeURIComponent(id)}`
+  return (
+    <nav className="stepper" aria-label="选品流程进度">
+      <ol>
+        {STAGES.map((stage) => {
+          const state = stageState(stage.key, { current, costDone, supplyDone, adopted })
+          return (
+            <li key={stage.key} className={`stepper__item stepper__item--${state}`}>
+              <Link to={`${base}/${stage.key}`}>
+                <span className="stepper__dot" aria-hidden="true">
+                  {state === 'done' ? '✓' : stage.num}
+                </span>
+                <span className="stepper__text">
+                  <span className="stepper__label">{stage.label}</span>
+                  <span className="stepper__hint">{stage.hint}</span>
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
+  )
 }
