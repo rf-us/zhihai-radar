@@ -82,6 +82,12 @@
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
   cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.dialogue__examples button:hover:not(:disabled) {
+  border-color: var(--c-border-strong);
+  box-shadow: var(--shadow-sm);
 }
 
 .dialogue__examples button span:first-of-type {
@@ -120,6 +126,7 @@
   padding: var(--sp-2) var(--sp-3);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   overflow-wrap: anywhere;
 }
 
@@ -153,6 +160,14 @@
   font: inherit;
   color: var(--c-text);
   background: var(--c-surface);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.dialogue textarea:focus,
+.dialogue select:focus {
+  outline: none;
+  border-color: var(--c-text-subtle);
+  box-shadow: 0 0 0 3px var(--c-ring);
 }
 
 .dialogue textarea {
