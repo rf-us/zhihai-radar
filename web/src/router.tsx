@@ -15,7 +15,7 @@ import {
 // 例外:纯静态回放站(GitHub Pages)没有服务端回退,由 demo/replay.js 在启动前
 // 设置 __RADAR_HASH_ROUTER__,改用 hash 路由——刷新、直链、分享都不会 404。
 
-const HASH_MODE =
+export const HASH_MODE =
   typeof window !== 'undefined' &&
   (window as { __RADAR_HASH_ROUTER__?: boolean }).__RADAR_HASH_ROUTER__ === true
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { api } from '../api/client'
 import { useAuth } from '../auth'
-import { Link, useRouter } from '../router'
+import { HASH_MODE, Link, useRouter } from '../router'
 import SourcePanel from './SourcePanel'
 import type { ReefStatus } from '../types'
 
@@ -105,11 +105,15 @@ export default function Shell({ children }: { children: ReactNode }) {
 
       <footer className="footer">
         <span className="muted">知乎黑客松 S3 · 赛道 03「AI × 出海」</span>
-        <span className="footer__links">
-          <a href="https://rf-us.github.io/zhihai-radar/demo/" target="_blank" rel="noopener noreferrer">实际体验（网页版）</a>
-          <a href="https://www.rferp.cn/" target="_blank" rel="noopener noreferrer">www.rferp.cn</a>
-        </span>
-        <span className="muted">本产品基于 RFERP 的能力构建，出自同一团队。</span>
+        {!HASH_MODE && (
+          <>
+            <span className="footer__links">
+              <a href="https://rf-us.github.io/zhihai-radar/demo/" target="_blank" rel="noopener noreferrer">浏览器录制回放</a>
+              <a href="https://www.rferp.cn/" target="_blank" rel="noopener noreferrer">RFERP 官网</a>
+            </span>
+            <span className="muted">知海选品雷达基于 RFERP 的能力构建，两者由同一团队开发。</span>
+          </>
+        )}
       </footer>
     </div>
   )

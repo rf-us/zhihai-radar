@@ -35,11 +35,10 @@
 
 ## 在线 Demo
 
-不装东西也能点：<https://rf-us.github.io/zhihai-radar/demo/>
+浏览器录制回放见 <https://rf-us.github.io/zhihai-radar/demo/>。
 
-它是**静态回放站**——真实后端跑出的三个品类（便携咖啡机 / 折叠露营灯 / 宠物饮水机）的完整流程，
-响应被录下来由原版前端重放。不连后端、不写任何系统，参数不可改。
-要看真家伙请用下面的客户端或服务器版本。
+静态站在浏览器中重放 100 个内置品类的分析流程和采纳结果，参数固定，采纳结果仅作展示。
+要调整参数或运行新的分析，可以使用下面的客户端或服务器版本。
 
 ## 快速开始
 
@@ -81,6 +80,8 @@ cp -r fixtures          installer\stage\
 ```
 
 安装包免管理员（装到 `%LocalAppData%`），卸载默认保留用户数据。
+
+也可以在构建前端和桌面客户端后执行 `python -X utf8 scripts/make-release-bundle.py`，生成 `release/zhihai-radar-bundle-v<版本>.zip`。打包前将 `rferp-server.exe` 放入 `bin/`。ZIP 含两个可执行文件、`fixtures/*.json` 离线快照和启动说明。完整解压后双击 `zhihai-radar.exe`，按启动页提示登录，即可用示例品类离线分析。
 
 ## 环境变量
 
