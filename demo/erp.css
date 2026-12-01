@@ -1,0 +1,9 @@
+body { margin:0; font-family: system-ui, "Microsoft YaHei", sans-serif; color:#1f1f1d; background:#f7f7f5; }
+.erp-mock { min-height: 90vh; padding: 24px; }
+.erp-mock__head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e6e6e1; padding-bottom:12px; }
+.erp-mock__back { color:inherit; text-decoration:none; }
+.erp-mock__body { max-width:720px; margin:32px auto; }
+.erp-mock__note, .erp-mock__tip { color:#6b6b66; font-size:13px; }
+.erp-mock__table { width:100%; border-collapse:collapse; margin:20px 0; }
+.erp-mock__table th, .erp-mock__table td { border:1px solid #e6e6e1; padding:10px 12px; text-align:left; font-size:14px; }
+.erp-mock__table th { background:#f1f1ec; width:120px; }

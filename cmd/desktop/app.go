@@ -30,10 +30,11 @@ type App struct {
 	handler http.Handler
 	managed *reefhost.Managed
 	st      *store.Store
-	baseURL string
-	version string
-	ready   bool
-	errMsg  string
+	baseURL  string
+	reefBase string
+	version  string
+	ready    bool
+	errMsg   string
 }
 
 func NewApp(version string) *App { return &App{version: version} }
@@ -145,6 +146,7 @@ func (a *App) Startup() startupResult {
 		}
 		cfg.ReefBase = m.Base()
 	}
+	a.reefBase = cfg.ReefBase
 
 	st, err := store.Open(filepath.Join(dir, "radar.db"))
 	if err != nil {
@@ -214,6 +216,24 @@ func (a *App) BaseURL() string {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	return a.baseURL
+}
+
+// OpenReef 在采纳成功后打开 RFERP 的本地管理地址，让用户直接看到刚写入的产品/BOM。
+// RFERP 是独立桌面程序、没有 web UI，这里用系统浏览器打开它监听的本地地址；
+// 打不开时用户仍可切到 RFERP 窗口查看（radar 的写回已经完成）。
+func (a *App) OpenReef() string {
+	a.mu.Lock()
+	base := a.reefBase
+	ctx := a.ctx
+	a.mu.Unlock()
+	if base == "" {
+		return "RFERP 地址未配置"
+	}
+	if ctx == nil {
+		return "应用尚未就绪"
+	}
+	wailsruntime.BrowserOpenURL(ctx, base)
+	return ""
 }
 
 // Cleanup 释放资源：关服务、关库、终止运行环境子进程。

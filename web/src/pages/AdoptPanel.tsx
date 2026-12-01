@@ -102,11 +102,30 @@ export default function AdoptPanel({ id }: { id: string }) {
 
           {result ? (
             <div className={result.status === 'failed' ? 'notice notice--danger' : 'notice notice--ok'} role="status">
-              {result.status === 'exists'
-                ? `之前已采纳过，未重复创建（产品 ID ${result.product_id}）。`
-                : result.status === 'failed'
-                  ? `写回失败：${result.message || '已回滚'}`
-                  : `已写入 ERP：产品 ID ${result.product_id}，新建 BOM ${result.bom_created} 行，跳过 ${result.bom_skipped} 行，新建零件 ${result.parts_created ?? 0} 个。`}
+              <p>
+                {result.status === 'exists'
+                  ? `之前已采纳过，未重复创建（产品 ID ${result.product_id}）。`
+                  : result.status === 'failed'
+                    ? `写回失败：${result.message || '已回滚'}`
+                    : `已写入 ERP：产品 ID ${result.product_id}，新建 BOM ${result.bom_created} 行，跳过 ${result.bom_skipped} 行，新建零件 ${result.parts_created ?? 0} 个。`}
+              </p>
+              {result.status !== 'failed' ? (
+                <div className="row adopt-actions">
+                  <button className="btn btn--sm" type="button" onClick={() => {
+                    // 桌面端：Wails 绑定的 OpenReef 打开 RFERP 本地地址；
+                    // 静态站：没有 Wails 绑定，跳到模拟 ERP 页面。
+                    const open = (window as unknown as {
+                      go?: { main?: { App?: { OpenReef?: () => Promise<string> } } }
+                    }).go?.main?.App?.OpenReef
+                    if (typeof open === 'function') {
+                      void open().catch(() => { window.location.href = 'erp.html' })
+                    } else {
+                      window.location.href = 'erp.html'
+                    }
+                  }}>在 RFERP 中查看 →</button>
+                  <a className="btn btn--ghost btn--sm" href="erp.html">打开 ERP 视图</a>
+                </div>
+              ) : null}
             </div>
           ) : null}
         </section>
