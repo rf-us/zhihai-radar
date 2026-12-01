@@ -44,6 +44,8 @@ jobs:
         run: npm run build -- --base=./ --outDir ../demo/app --emptyOutDir
 
       - name: 生成入口与 404 回退
+        env:
+          RADAR_EXPERIENCE_URL: ${{ vars.RADAR_EXPERIENCE_URL }}
         run: node scripts/make-demo-index.mjs
 
       - name: 组装站点（保留 /demo/ 路径，根路径给一个跳转）

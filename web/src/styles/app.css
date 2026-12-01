@@ -377,7 +377,14 @@ input:focus {
   max-width: var(--page-max);
   margin: 0 auto;
   padding: var(--sp-5) var(--sp-5) var(--sp-8);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-xs);
 }
+.footer__links { display: inline-flex; gap: var(--sp-3); }
+.footer__links a { color: var(--c-text-muted); text-underline-offset: 0.2em; }
 
 .splash {
   min-height: 100vh;

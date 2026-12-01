@@ -30,7 +30,29 @@
 }
 .demo-bar__chip:hover { border-color: #6b7280; color: #fff; }
 .demo-bar__chip--on { background: #f0f1f3; border-color: #f0f1f3; color: #14161a; font-weight: 600; }
-.demo-bar__note { margin-left: auto; min-width: 0; color: #9198a1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-bar__controls,
+.demo-bar__links,
+.demo-bar__notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.demo-bar__links { margin-left: auto; }
+.demo-bar__links a {
+  color: #e9eaec;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.demo-bar__links .demo-bar__experience { color: #fff; font-weight: 600; }
+.demo-bar__links a:focus-visible,
+.demo-bar__select:focus-visible { outline: 2px solid #e9eaec; outline-offset: 2px; }
+.demo-bar__notes { gap: 2px 12px; color: #bdc3cc; font-size: 12px; }
+
+@media (max-width: 600px) {
+  .demo-bar__links { margin-left: 0; }
+  .demo-bar__notes { width: 100%; }
+}
 
 /* 左上角不展示产品名：演示站以品类为先（issue #37 反馈）。 */
 .brand__name { display: none; }
@@ -45,4 +67,3 @@
   color: #c9cdd4;
   font: inherit;
 }
-.demo-bar__select:focus { outline: none; border-color: #6b7280; }
