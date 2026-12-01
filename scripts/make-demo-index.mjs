@@ -7,8 +7,10 @@ const src = new URL('../demo/app/index.html', import.meta.url)
 const out = new URL('../demo/index.html', import.meta.url)
 
 let html = readFileSync(src, 'utf8')
-// 产物在 demo/app/ 下，入口在 demo/：把 ./assets/ 重写为 ./app/assets/
+// 产物在 demo/app/ 下，入口在 demo/：把资源路径重写为 ./app/assets/。
+// Vite 产物可能是 ./assets/ 或 /assets/（绝对路径在子路径部署下会 404），两种都处理。
 html = html.replaceAll('./assets/', './app/assets/')
+html = html.replaceAll('/assets/', './app/assets/')
 if (!html.includes('replay.js')) {
   html = html.replace(
     '</head>',
