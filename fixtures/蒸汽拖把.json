@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "蒸汽拖把",
+ "zhihu": [
+  {
+   "title": "蒸汽拖把值得买吗？",
+   "snippet": "优点是包装完整，到货体验好，但拖布三个月就硬确实要注意。",
+   "url": "https://www.zhihu.com/question/2645/answer/7645",
+   "votes": 205,
+   "comments": 140,
+   "authority": 3,
+   "published_at": "2026-09-08T00:00:00Z"
+  },
+  {
+   "title": "蒸汽拖把百元档和高端档差距大吗？",
+   "snippet": "对比了三款，最后留了蒸汽拖把——包装完整，到货体验好。水箱加热要等三分钟这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/2646/answer/7646",
+   "votes": 310,
+   "comments": 86,
+   "authority": 2,
+   "published_at": "2026-09-09T00:00:00Z"
+  },
+  {
+   "title": "为什么蒸汽拖把突然火了？",
+   "snippet": "值不值看需求，包装完整，到货体验好是真的，木地板拖完留水痕也是真的。",
+   "url": "https://www.zhihu.com/question/2647/answer/7647",
+   "votes": 323,
+   "comments": 40,
+   "authority": 3,
+   "published_at": "2026-10-10T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的家居小家电？",
+   "snippet": "最近蒸汽拖把讨论度很高，包装完整，到货体验好；不过评论区都在说手柄接缝漏水。",
+   "url": "https://www.zhihu.com/question/2648/answer/7648",
+   "votes": 505,
+   "comments": 28,
+   "authority": 2,
+   "published_at": "2026-10-11T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a home appliance worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/4745",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-09T00:00:00Z"
+  },
+  {
+   "title": "home appliance comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/4746",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "Best home appliance 2026",
+   "snippet": "Top pick under $90 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/4747",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "蒸汽拖把销量翻倍，家居小家电赛道升温",
+   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/6745",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"拖布三个月就硬\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2645/answer/7645\"}, {\"text\": \"水箱加热要等三分钟\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2646/answer/7646\"}, {\"text\": \"木地板拖完留水痕\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2647/answer/7647\"}]}",
+ "collected_at": "2026-11-26"
+}

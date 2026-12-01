@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RFERP · 仁风仓库管理系统（演示）</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --line: #e2e4e8; --ink: #1d2129;
+    --muted: #86909c; --brand: #165dff; --ok: #00b42a; --warn: #ff7d00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px;
+    background: #1d2129; color: #fff;
+  }
+  .topbar__logo { font-weight: 700; letter-spacing: .5px; }
+  .topbar__logo small { color: #86909c; font-weight: 400; margin-left: 8px; }
+  .topbar__back {
+    margin-left: auto; padding: 4px 14px; border: 1px solid #4e5561; border-radius: 6px;
+    background: transparent; color: #c9cdd4; font: inherit; cursor: pointer; text-decoration: none;
+  }
+  .topbar__back:hover { border-color: #86909c; color: #fff; }
+  .layout { display: flex; min-height: calc(100vh - 52px); }
+  .side { width: 180px; background: var(--panel); border-right: 1px solid var(--line); padding: 12px 8px; }
+  .side a {
+    display: block; padding: 9px 14px; border-radius: 6px; color: #4e5561;
+    text-decoration: none; cursor: pointer;
+  }
+  .side a:hover { background: #f2f3f5; }
+  .side a.on { background: #e8f0ff; color: var(--brand); font-weight: 600; }
+  .main { flex: 1; min-width: 0; padding: 20px 24px; }
+  .banner {
+    margin-bottom: 16px; padding: 9px 14px; border: 1px solid #ffe4ba; border-radius: 6px;
+    background: #fff7e8; color: #a66a00; font-size: 13px;
+  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
+  .card__hd {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600;
+  }
+  .card__hd small { color: var(--muted); font-weight: 400; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; background: #fafbfc; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f7f8fa; }
+  tbody tr.on { background: #e8f0ff; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; }
+  .tag--ok { background: #e8ffea; color: var(--ok); }
+  .tag--warn { background: #fff3e8; color: var(--warn); }
+  .kpi { display: flex; gap: 12px; padding: 14px 16px; flex-wrap: wrap; }
+  .kpi > div { flex: 1; min-width: 140px; background: #fafbfc; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .kpi b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .kpi span { color: var(--muted); font-size: 12px; }
+  .empty { padding: 40px; text-align: center; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 12px; padding: 0 16px 12px; }
+  @media (max-width: 760px) { .side { display: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="topbar__logo">RFERP<small>仁风仓库管理系统 · 演示</small></span>
+  <a class="topbar__back" id="back" href="./">← 返回知海选品雷达</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main class="main">
+    <div class="banner">
+      模拟 RFERP 界面 · 仅支持部分功能演示：产品 / BOM / 报价可查看，生产批次与库存未开放。
+      完整功能见 RFERP 桌面版（www.rferp.cn），与知海选品雷达出自同一团队。
+    </div>
+    <div id="content"><div class="empty">加载中…</div></div>
+  </main>
+</div>
+<script>
+;(function () {
+  'use strict'
+  var params = new URLSearchParams(location.search)
+  var current = params.get('c') || ''
+  var DATA = null
+
+  var NAV = ['产品', '零件', 'BOM', '生产批次', '库存', '操作记录']
+  var OPEN = { '产品': true, 'BOM': true }
+
+  function money(v) {
+    return '¥ ' + Number(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  }
+
+  function renderSide() {
+    var nav = document.getElementById('side')
+    nav.innerHTML = ''
+    NAV.forEach(function (name) {
+      var a = document.createElement('a')
+      a.textContent = name + (OPEN[name] ? '' : ' 🔒')
+      if (name === '产品') a.className = 'on'
+      a.onclick = function () {
+        if (OPEN[name]) return
+        document.getElementById('content').innerHTML =
+          '<div class="empty">演示版未开放「' + name + '」。<br>完整功能见 RFERP 桌面版。</div>'
+        Array.prototype.forEach.call(nav.children, function (el) { el.classList.remove('on') })
+        a.classList.add('on')
+      }
+      nav.appendChild(a)
+    })
+  }
+
+  function adopted(c) {
+    return c.adopt_result && c.adopt_result.status && c.adopt_result.status !== 'failed'
+  }
+
+  function productRow(c) {
+    var o = c.detail.opportunity
+    var pre = c.adopt_preview || {}
+    var res = c.adopt_result || {}
+    return '<tr data-id="' + c.id + '" class="' + (c.id === current ? 'on' : '') + '">' +
+      '<td>' + (pre.code || 'OPP-' + o.id) + '</td>' +
+      '<td>' + o.keyword + '</td>' +
+      '<td>' + (o.category || '-') + '</td>' +
+      '<td class="num">' + (res.bom_created != null ? res.bom_created : '-') + ' 行</td>' +
+      '<td><span class="tag tag--ok">已写入</span></td>' +
+      '<td>' + (res.message || '产品 #' + res.product_id) + '</td>' +
+      '</tr>'
+  }
+
+  function renderProducts() {
+    var adoptedAll = DATA.categories.filter(adopted)
+    var rows = adoptedAll.map(productRow).join('')
+    document.getElementById('content').innerHTML =
+      '<div class="card"><div class="card__hd">产品列表 <small>来自选品雷达采纳写回（模拟）</small></div>' +
+      '<table><thead><tr><th>产品编码</th><th>名称</th><th>品类</th><th>BOM</th><th>状态</th><th>写入结果</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>' +
+      '<p class="hint">点击行查看 BOM 与报价。</p>' +
+      '<div id="detail"></div>'
+    Array.prototype.forEach.call(document.querySelectorAll('tr[data-id]'), function (tr) {
+      tr.onclick = function () { showDetail(tr.getAttribute('data-id')) }
+    })
+    if (current && adoptedAll.some(function (c) { return c.id === current })) showDetail(current)
+  }
+
+  function showDetail(id) {
+    var c = null
+    DATA.categories.forEach(function (x) { if (x.id === id) c = x })
+    if (!c) return
+    var box = document.getElementById('detail')
+    if (!box) return
+    Array.prototype.forEach.call(document.querySelectorAll('tr[data-id]'), function (tr) {
+      tr.classList.toggle('on', tr.getAttribute('data-id') === id)
+    })
+    var o = c.detail.opportunity
+    var costRec = (c.cost && c.cost.cost) || c.cost || {}
+    var bom = costRec.bom || []
+    var quotes = c.quotes || []
+    var rec = (c.compare || []).filter(function (x) { return x.recommended })[0]
+    var cost = costRec.breakdown || {}
+    var bomRows = bom.map(function (b) {
+      return '<tr><td>' + b.part_name + '</td><td class="num">×' + b.qty + '</td>' +
+        '<td class="num">' + money(b.unit_price) + '</td><td class="num">' + b.loss_rate + '%</td></tr>'
+    }).join('') || '<tr><td colspan="4">未测算</td></tr>'
+    var quoteRows = quotes.map(function (q) {
+      return '<tr><td>' + q.supplier_name + '</td><td>' + q.part_name + '</td>' +
+        '<td class="num">' + money(q.unit_price) + '</td>' +
+        '<td class="num">MOQ ' + q.moq + '</td><td class="num">' + q.lead_time_days + ' 天</td>' +
+        '<td>' + (q.selected ? '<span class="tag tag--ok">已选定</span>' : '') + '</td></tr>'
+    }).join('') || '<tr><td colspan="6">无报价</td></tr>'
+    box.innerHTML =
+      '<div class="card"><div class="card__hd">' + o.keyword + ' <small>' + (c.adopt_preview && c.adopt_preview.code || '') + '</small></div>' +
+      '<div class="kpi">' +
+      '<div><span>单台成本</span><b>' + (cost.total_cost != null ? money(cost.total_cost) : '-') + '</b></div>' +
+      '<div><span>建议售价</span><b>' + (cost.suggested_price != null ? money(cost.suggested_price) : '-') + '</b></div>' +
+      '<div><span>毛利率</span><b>' + (cost.margin != null ? (cost.margin * 100).toFixed(1) + '%' : '-') + '</b></div>' +
+      '<div><span>推荐报价</span><b>' + (rec ? rec.supplier_name : '-') + '</b></div>' +
+      '</div></div>' +
+      '<div class="card"><div class="card__hd">BOM 清单 <small>损耗率按零件单独设置</small></div>' +
+      '<table><thead><tr><th>零件</th><th>用量</th><th>单价</th><th>损耗率</th></tr></thead><tbody>' + bomRows + '</tbody></table></div>' +
+      '<div class="card"><div class="card__hd">报价记录 <small>' + quotes.length + ' 条</small></div>' +
+      '<table><thead><tr><th>供应商</th><th>零件</th><th>单价</th><th>起订量</th><th>交期</th><th>状态</th></tr></thead><tbody>' + quoteRows + '</tbody></table></div>'
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
+
+  fetch('./data/replay.json')
+    .then(function (r) { return r.json() })
+    .then(function (data) {
+      DATA = data
+      if (!current) current = data.categories[0].id
+      renderSide()
+      renderProducts()
+    })
+    .catch(function (err) {
+      document.getElementById('content').innerHTML = '<div class="empty">数据加载失败：' + err + '</div>'
+    })
+})()
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 ; 知海选品雷达 · Inno Setup 6 安装包
 ; 目标：评委双击安装、免管理员、卸载时程序与数据分离。
 ;
-; 构建前置：仓库根目录先执行
-;   go build -ldflags "-X main.version=0.1.0" -o installer/stage/zhihai-radar.exe ./cmd/desktop
+; 构建前置：仓库根目录先执行（必须带 desktop,production 标签，
+; 否则 Wails 启动时弹 "Wails applications will not build without the correct build tags"）
+;   go build -tags "desktop,production" -ldflags "-X main.version=0.1.0" -o installer/stage/zhihai-radar.exe ./cmd/desktop
 ;   把 rferp-server.exe 放到 installer/stage/rferp-server.exe（运行环境，只发二进制）
 ;   把离线快照复制到 installer/stage/fixtures/（三个品类）
 ; 然后：ISCC installer/zhihai-radar.iss
@@ -32,6 +33,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; 卸载程序也放程序目录，避免写 System32
 Uninstallable=yes
 CreateAppDir=yes
+; 安装程序/卸载程序图标（与 Wails 窗口、favicon 同一套，见 build/appicon.png 源）
+SetupIconFile="..\build\windows\icon.ico"
 
 [Languages]
 Name: "chinese"; MessagesFile: ".\ChineseSimplified.isl"

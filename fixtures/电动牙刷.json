@@ -1,0 +1,75 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "电动牙刷",
+ "zhihu": [
+  {
+   "title": "为什么电动牙刷突然火了？",
+   "snippet": "电动牙刷用了半年，细节设计比同价位用心。日常完全够用。",
+   "url": "https://www.zhihu.com/question/6562/answer/1562",
+   "votes": 522,
+   "comments": 127,
+   "authority": 2,
+   "published_at": "2026-09-05T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的个护健康？",
+   "snippet": "优点是细节设计比同价位用心，但手柄进水后罢工确实要注意。",
+   "url": "https://www.zhihu.com/question/6563/answer/1563",
+   "votes": 590,
+   "comments": 115,
+   "authority": 3,
+   "published_at": "2026-09-06T00:00:00Z"
+  },
+  {
+   "title": "电动牙刷怎么选不踩坑？",
+   "snippet": "对比了三款，最后留了电动牙刷——细节设计比同价位用心。震动强度只有一档真响这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/6564/answer/1564",
+   "votes": 238,
+   "comments": 80,
+   "authority": 2,
+   "published_at": "2026-10-07T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a personal care device worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/2662",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-02T00:00:00Z"
+  },
+  {
+   "title": "Best personal care device 2026",
+   "snippet": "Top pick under $45 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/2663",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-03T00:00:00Z"
+  },
+  {
+   "title": "personal care device buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/2664",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-04T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "电动牙刷成热销新宠",
+   "snippet": "北美市场带动，售后与退换是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/662",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"刷头两个月就炸毛\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/6562/answer/1562\"}, {\"text\": \"手柄进水后罢工\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/6563/answer/1563\"}, {\"text\": \"震动强度只有一档真响\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/6564/answer/1564\"}]}",
+ "collected_at": "2026-11-26"
+}

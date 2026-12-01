@@ -26,10 +26,11 @@
   }
   var params = new URLSearchParams(location.search)
   var state = {
-    catId: params.get('c') || 'coffee',
+    catId: params.get('c') || '',
     phase: 'start', // start | ready | analyzing | done
     costSaved: false,
     polled: 0,
+    q1Batch: 0,
     snap: null,
     lastText: ''
   }
@@ -71,12 +72,33 @@
 
   function snapshotFor(name) {
     var c = cat()
-    if (name === 'start') return JSON.parse(JSON.stringify(c.start))
-    if (name === 'ready') return JSON.parse(JSON.stringify(c.after_turn))
-    return JSON.parse(JSON.stringify(c.done))
+    var snap
+    if (name === 'start') snap = JSON.parse(JSON.stringify(c.start))
+    else if (name === 'ready') snap = JSON.parse(JSON.stringify(c.after_turn))
+    else snap = JSON.parse(JSON.stringify(c.done))
+    trimQ1(snap)
+    return snap
   }
 
-  // 用户输入了三个内置品类以外的词：给一条明确的拒答，不假装分析。
+  // Q1（品类方向）选项在采集时已清空（避免快照里内嵌上百条）；
+  // 回放层按当前批次动态生成 9 条，新会话轮换（配合对话页「换一批」）。
+  function trimQ1(snap) {
+    var qs = snap.questions || []
+    for (var i = 0; i < qs.length; i++) {
+      if (qs[i].key !== 'direction') continue
+      var base = state.q1Batch * Q1_BATCH % DATA.categories.length
+      var batch = []
+      for (var k = 0; k < Q1_BATCH; k++) {
+        var c = DATA.categories[(base + k) % DATA.categories.length]
+        batch.push({ value: c.id, label: c.keyword, hint: c.detail.opportunity.category || '' })
+      }
+      qs[i].options = batch
+      break
+    }
+  }
+  var Q1_BATCH = 9
+
+  // 用户输入了内置品类以外的词：给一条明确的拒答，不假装分析。
   function refused(text) {
     var snap = snapshotFor('start')
     snap.revision += 1
@@ -85,8 +107,8 @@
       { kind: 'user', text: text },
       {
         kind: 'refused',
-        text: '这是静态演示站，只内置了三个品类（便携咖啡机 / 折叠露营灯 / 宠物饮水机）。' +
-          '点顶部的品类按钮切换，或回到真实客户端体验任意品类。'
+        text: '这个和选品无关，我就不展开了。内置了 100 个品类示例，可以点「换一批」浏览，' +
+          '或直接说一个品类、目标市场、售价和供应链。'
       }
     ]
     return snap
@@ -134,6 +156,7 @@
     // --- 对话 ---
     if (path === '/api/dialogue/sessions' && method === 'POST') {
       if (state.phase === 'analyzing') return json(state.snap, 200)
+      state.q1Batch += 1 // 新会话换一批品类选项，配合对话页的「换一批」
       state.snap = snapshotFor(state.phase === 'ready' ? 'ready' : 'start')
       return json(state.snap, 200)
     }
@@ -264,6 +287,7 @@
   }, true)
 
   // --- 顶部演示条 ---
+  // 100 个品类放不下一排 chips，改用下拉选择 + 说明。
   function mountBanner() {
     var bar = document.createElement('div')
     bar.className = 'demo-bar'
@@ -272,27 +296,37 @@
     label.textContent = '静态回放站'
     bar.appendChild(label)
 
+    var select = document.createElement('select')
+    select.className = 'demo-bar__select'
+    select.setAttribute('aria-label', '选择演示品类')
     DATA.categories.forEach(function (c) {
-      var b = document.createElement('button')
-      b.type = 'button'
-      b.className = 'demo-bar__chip' + (c.id === state.catId ? ' demo-bar__chip--on' : '')
-      b.textContent = c.keyword
-      b.onclick = function () { location.href = DEMO_ROOT + '?c=' + c.id }
-      bar.appendChild(b)
+      var o = document.createElement('option')
+      o.value = c.id
+      o.textContent = c.keyword + ' · ' + (c.detail && c.detail.opportunity && c.detail.opportunity.category || '')
+      if (c.id === state.catId) o.selected = true
+      select.appendChild(o)
     })
+    select.onchange = function () {
+      location.href = DEMO_ROOT + '?c=' + encodeURIComponent(select.value)
+    }
+    bar.appendChild(select)
 
     var note = document.createElement('span')
     note.className = 'demo-bar__note'
-    note.textContent = '数据来自真实运行；回放不写回任何系统，参数不可改'
+    note.textContent = DATA.categories.length + ' 个品类 · 数据来自真实运行；回放不写回任何系统，参数不可改'
     bar.appendChild(note)
     document.body.insertBefore(bar, document.body.firstChild)
     document.documentElement.style.setProperty('--demo-bar-h', '44px')
+
+    // 采纳成功后的「打开 ERP 界面」跳到模拟页（携带当前品类）。
+    window.__RADAR_ERP_URL__ = 'erp.html?c=' + encodeURIComponent(state.catId)
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
     .then(function (r) { return r.json() })
     .then(function (data) {
       DATA = data
+      if (!state.catId) state.catId = data.categories[0].id
       state.snap = snapshotFor('start')
       mountBanner()
       readyResolve()

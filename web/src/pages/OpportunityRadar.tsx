@@ -48,13 +48,26 @@ export default function OpportunityRadar({ scores }: { scores: OpportunityScores
             className="opportunity-radar__axis" strokeDasharray={missing ? '4 4' : undefined} />
         )
       })}
-      {hasMissing ? vertices.map((vertex, index) => {
-        const next = vertices[(index + 1) % vertices.length]
-        return vertex && next ? (
-          <line key={dimensions[index].key} className="opportunity-radar__profile"
-            x1={vertex.x} y1={vertex.y} x2={next.x} y2={next.y} />
-        ) : null
-      }) : (
+      {hasMissing ? (() => {
+        const measured = vertices.filter((vertex) => vertex !== null)
+        return (
+          <>
+            {/* 已测算维度间的实线段 */}
+            {vertices.map((vertex, index) => {
+              const next = vertices[(index + 1) % vertices.length]
+              return vertex && next ? (
+                <line key={dimensions[index].key} className="opportunity-radar__profile"
+                  x1={vertex.x} y1={vertex.y} x2={next.x} y2={next.y} />
+              ) : null
+            })}
+            {/* 跨过缺失维度的闭合轮廓：虚线 + 极淡填充，暗示"形状还未合拢" */}
+            {measured.length >= 3 && (
+              <polygon className="opportunity-radar__profile opportunity-radar__profile--partial"
+                points={measured.map((vertex) => coordinates(vertex)).join(' ')} />
+            )}
+          </>
+        )
+      })() : (
         <polygon className="opportunity-radar__profile opportunity-radar__profile--closed"
           points={vertices.flatMap((vertex) => vertex ? [coordinates(vertex)] : []).join(' ')} />
       )}
@@ -64,7 +77,7 @@ export default function OpportunityRadar({ scores }: { scores: OpportunityScores
         const text = point(index, 139)
         return (
           <g key={key} data-dimension={key}>
-            {vertex && <circle cx={vertex.x} cy={vertex.y} r="4" stroke={color} fill={color} strokeWidth="2" />}
+            {vertex && <circle cx={vertex.x} cy={vertex.y} r="4.5" stroke="var(--c-surface)" strokeWidth="2" fill={color} />}
             <text x={text.x} y={text.y} textAnchor="middle" className="opportunity-radar__label">
               {label}
               <tspan x={text.x} dy="18" fill={score === null ? 'var(--c-text-muted)' : color}>

@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "电动指甲刀",
+ "zhihu": [
+  {
+   "title": "电动指甲刀值得买吗？",
+   "snippet": "优点是售后响应快，换新不扯皮，但磨完边缘有毛刺确实要注意。",
+   "url": "https://www.zhihu.com/question/2189/answer/7189",
+   "votes": 229,
+   "comments": 44,
+   "authority": 3,
+   "published_at": "2026-09-12T00:00:00Z"
+  },
+  {
+   "title": "电动指甲刀怎么选不踩坑？",
+   "snippet": "对比了三款，最后留了电动指甲刀——售后响应快，换新不扯皮。碎甲进不到收集盒里这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/2190/answer/7190",
+   "votes": 253,
+   "comments": 62,
+   "authority": 2,
+   "published_at": "2026-09-13T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的个护健康？",
+   "snippet": "值不值看需求，售后响应快，换新不扯皮是真的，老人按不住按钮也是真的。",
+   "url": "https://www.zhihu.com/question/2191/answer/7191",
+   "votes": 196,
+   "comments": 131,
+   "authority": 3,
+   "published_at": "2026-10-14T00:00:00Z"
+  },
+  {
+   "title": "新手入手电动指甲刀有什么建议？",
+   "snippet": "最近电动指甲刀讨论度很高，售后响应快，换新不扯皮；不过评论区都在说刀头不可换，钝了就整机报废。",
+   "url": "https://www.zhihu.com/question/2192/answer/7192",
+   "votes": 429,
+   "comments": 51,
+   "authority": 3,
+   "published_at": "2026-10-15T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "personal care device buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/1289",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-03T00:00:00Z"
+  },
+  {
+   "title": "personal care device comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/1290",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-04T00:00:00Z"
+  },
+  {
+   "title": "Best personal care device 2026",
+   "snippet": "Top pick under $28 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/1291",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-05T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "电动指甲刀销量翻倍，个护健康赛道升温",
+   "snippet": "日本市场带动，售后与退换是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/6289",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"磨完边缘有毛刺\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2189/answer/7189\"}, {\"text\": \"碎甲进不到收集盒里\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2190/answer/7190\"}, {\"text\": \"老人按不住按钮\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2191/answer/7191\"}]}",
+ "collected_at": "2026-11-26"
+}

@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "收纳箱",
+ "zhihu": [
+  {
+   "title": "有哪些买了不后悔的家居收纳？",
+   "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独装重物底就塌希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/3813/answer/6813",
+   "votes": 173,
+   "comments": 38,
+   "authority": 3,
+   "published_at": "2026-09-16T00:00:00Z"
+  },
+  {
+   "title": "为什么收纳箱突然火了？",
+   "snippet": "收纳箱用了半年，售后响应快，换新不扯皮。日常完全够用。",
+   "url": "https://www.zhihu.com/question/3814/answer/6814",
+   "votes": 486,
+   "comments": 28,
+   "authority": 2,
+   "published_at": "2026-09-17T00:00:00Z"
+  },
+  {
+   "title": "收纳箱怎么选不踩坑？",
+   "snippet": "优点是售后响应快，换新不扯皮，但盖子合不严落灰确实要注意。",
+   "url": "https://www.zhihu.com/question/3815/answer/6815",
+   "votes": 405,
+   "comments": 58,
+   "authority": 3,
+   "published_at": "2026-10-18T00:00:00Z"
+  },
+  {
+   "title": "新手入手收纳箱有什么建议？",
+   "snippet": "对比了三款，最后留了收纳箱——售后响应快，换新不扯皮。叠三层就压歪这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/3816/answer/6816",
+   "votes": 455,
+   "comments": 130,
+   "authority": 2,
+   "published_at": "2026-10-19T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a storage organizer worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/3913",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-07T00:00:00Z"
+  },
+  {
+   "title": "Best storage organizer 2026",
+   "snippet": "Top pick under $30 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/3914",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-08T00:00:00Z"
+  },
+  {
+   "title": "storage organizer buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/3915",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-09T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买收纳箱",
+   "snippet": "北美市场带动，物流成本是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/5913",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"装重物底就塌\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3813/answer/6813\"}, {\"text\": \"提手缝线开线\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3814/answer/6814\"}, {\"text\": \"盖子合不严落灰\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/3815/answer/6815\"}]}",
+ "collected_at": "2026-11-26"
+}

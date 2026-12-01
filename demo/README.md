@@ -14,11 +14,18 @@
 
 ## 内置品类
 
-- 便携咖啡机（北美，$50，长期代工，关注认证与售后）
-- 折叠露营灯（欧洲，$35，自有工厂）
-- 宠物饮水机（日本，$40，无固定供应商）
+内置 100 个品类（`assets/catalog.json` 是唯一数据源）：97 个由
+`scripts/make_fixtures.py` 生成的离线快照，外加 3 个真实录制的首发品类
+（便携咖啡机 / 折叠露营灯 / 宠物饮水机）。对话页示例问句「换一批」轮换浏览，
+顶部演示条下拉可直达任意品类。
 
-输入这三个以外的词会得到明确的拒答，不会假装分析。
+输入内置品类以外的词会得到明确的拒答，不会假装分析。
+
+## 模拟 ERP
+
+采纳成功后「打开 ERP 界面」进入 `erp.html`：模拟 RFERP（仁风仓库管理系统）
+的界面，可查看产品 / BOM / 报价；生产批次与库存未开放。与知海选品雷达出自
+同一团队，完整功能见 RFERP 桌面版（www.rferp.cn）。
 
 ## 本地预览
 
@@ -30,11 +37,14 @@ python -m http.server 8099        # 只验证内部跳转
 
 ## 重新录制
 
-数据不是手写的，全部来自真实运行：
+数据不是手写的，全部来自真实运行（fixture 模式 + 托管 RFERP）：
 
-1. 起一台带运行环境的 radar（`REEF_BASE` 指向它）；
-2. 跑 `.tmp-ui/capture_demo.py`（仓库外的一次性脚本，逻辑见 `data/replay.json` 结构）；
-3. 产物落到 `data/`，再重新构建前端：
+1. 生成快照与目录：`PYTHONUTF8=1 python scripts/make_fixtures.py`；
+2. 编译服务端：`go build -o .tmp/capture/radar-server.exe ./cmd/radar`；
+3. 起服务（fixture 模式，REEF_MANAGED=1 指向 rferp-server.exe）；
+4. 跑 `PYTHONUTF8=1 python scripts/capture_replay.py`（逐品类走完
+   对话 → 分析 → 比价 → 成本 → 报告 PDF → 采纳写回）；
+5. 产物落到 `data/`，再重新构建前端：
 
 ```bash
 cd web
