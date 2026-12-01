@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { dialogueApi, type Dialogue, type Question, type SlotKey, type SourceKey, type SourceProgress } from '../api/dialogue'
 import { Link } from '../router'
 import { useDialogue } from './useDialogue'
+import { CATALOG } from '../data/catalog.generated'
 import '../styles/dialogue.css'
 
 const slots: { key: SlotKey; title: string }[] = [
@@ -13,11 +14,9 @@ const slots: { key: SlotKey; title: string }[] = [
   { key: 'depth', title: '验证深度' },
 ]
 
-const examples = [
-  ['便携咖啡机', '便携咖啡机卖到北美，定价 $50，长期代工，想重点看认证和售后。'],
-  ['折叠露营灯', '想把折叠露营灯卖到欧洲，售价 $35，自有工厂。'],
-  ['宠物饮水机', '宠物饮水机卖到日本，售价 $40，还没有固定供应商。'],
-]
+// 示例问句来自静态产品目录（assets/catalog.json 生成）：一屏展示一批，
+// 「换一批」轮换。示例句即真实可分析的输入，点一下直接进输入框。
+const EXAMPLE_BATCH = 6
 
 const sources: { key: SourceKey; label: string }[] = [
   { key: 'zhihu_search', label: '知乎搜索' },
@@ -34,6 +33,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled)
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
+  const [exampleBatch, setExampleBatch] = useState(0)
   const input = useRef<HTMLTextAreaElement>(null)
   const thread = useRef<HTMLDivElement>(null)
   const messages = snapshot?.messages
@@ -88,19 +88,29 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               <div className="dialogue__empty">
                 <h2>这次想验证什么产品？</h2>
                 <p className="muted">可以直接说品类、目标市场、售价和供应链，也可以从下面的例子开始。</p>
+                <div className="dialogue__empty-head">
+                  <span className="muted">内置 {CATALOG.length} 个品类示例</span>
+                  <button type="button" className="btn btn--ghost btn--sm" disabled={!editable}
+                    onClick={() => setExampleBatch((batch) => batch + 1)}>
+                    换一批 ↻
+                  </button>
+                </div>
                 <ul className="dialogue__examples" aria-label="示例问句">
-                  {examples.map(([label, text]) => (
-                    <li key={label}>
-                      <button type="button" disabled={!editable} onClick={() => {
-                        setDraft(text)
-                        input.current?.focus()
-                      }}>
-                        <strong>{label}</strong>
-                        <span>{text}</span>
-                        <span className="dialogue__example-arrow" aria-hidden="true">↗</span>
-                      </button>
-                    </li>
-                  ))}
+                  {Array.from({ length: Math.min(EXAMPLE_BATCH, CATALOG.length) }, (_, i) => {
+                    const item = CATALOG[(exampleBatch * EXAMPLE_BATCH + i) % CATALOG.length]
+                    return (
+                      <li key={item.keyword}>
+                        <button type="button" disabled={!editable} onClick={() => {
+                          setDraft(item.sentence)
+                          input.current?.focus()
+                        }}>
+                          <strong>{item.keyword}</strong>
+                          <span>{item.sentence}</span>
+                          <span className="dialogue__example-arrow" aria-hidden="true">↗</span>
+                        </button>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             )}

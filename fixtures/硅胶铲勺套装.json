@@ -1,0 +1,75 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "硅胶铲勺套装",
+ "zhihu": [
+  {
+   "title": "有哪些买了不后悔的厨房用具？",
+   "snippet": "硅胶铲勺套装用了半年，包装完整，到货体验好。日常完全够用。",
+   "url": "https://www.zhihu.com/question/9226/answer/2226",
+   "votes": 546,
+   "comments": 151,
+   "authority": 2,
+   "published_at": "2026-09-09T00:00:00Z"
+  },
+  {
+   "title": "硅胶铲勺套装怎么选不踩坑？",
+   "snippet": "优点是包装完整，到货体验好，但铲头三个月翻边确实要注意。",
+   "url": "https://www.zhihu.com/question/9227/answer/2227",
+   "votes": 473,
+   "comments": 121,
+   "authority": 3,
+   "published_at": "2026-09-10T00:00:00Z"
+  },
+  {
+   "title": "硅胶铲勺套装百元档和高端档差距大吗？",
+   "snippet": "对比了三款，最后留了硅胶铲勺套装——包装完整，到货体验好。手柄接缝藏油这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/9228/answer/2228",
+   "votes": 524,
+   "comments": 81,
+   "authority": 2,
+   "published_at": "2026-10-11T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a kitchenware worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/6326",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-02T00:00:00Z"
+  },
+  {
+   "title": "Best kitchenware 2026",
+   "snippet": "Top pick under $25 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/6327",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-03T00:00:00Z"
+  },
+  {
+   "title": "kitchenware comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/6328",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-04T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "硅胶铲勺套装成热销新宠",
+   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/1326",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"硅胶味高温就冒\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9226/answer/2226\"}, {\"text\": \"铲头三个月翻边\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9227/answer/2227\"}, {\"text\": \"手柄接缝藏油\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9228/answer/2228\"}]}",
+ "collected_at": "2026-11-26"
+}

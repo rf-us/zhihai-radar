@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "花盆",
+ "zhihu": [
+  {
+   "title": "新手入手花盆有什么建议？",
+   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独吸水绳三天就烂希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/2781/answer/4781",
+   "votes": 221,
+   "comments": 76,
+   "authority": 3,
+   "published_at": "2026-09-04T00:00:00Z"
+  },
+  {
+   "title": "花盆怎么选不踩坑？",
+   "snippet": "花盆用了半年，包装完整，到货体验好。日常完全够用。",
+   "url": "https://www.zhihu.com/question/2782/answer/4782",
+   "votes": 312,
+   "comments": 70,
+   "authority": 2,
+   "published_at": "2026-09-05T00:00:00Z"
+  },
+  {
+   "title": "为什么花盆突然火了？",
+   "snippet": "优点是包装完整，到货体验好，但冬天户外冻裂确实要注意。",
+   "url": "https://www.zhihu.com/question/2783/answer/4783",
+   "votes": 144,
+   "comments": 101,
+   "authority": 3,
+   "published_at": "2026-10-06T00:00:00Z"
+  },
+  {
+   "title": "花盆值得买吗？",
+   "snippet": "对比了三款，最后留了花盆——包装完整，到货体验好。白色盆身晒黄这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/2784/answer/4784",
+   "votes": 123,
+   "comments": 109,
+   "authority": 2,
+   "published_at": "2026-10-07T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "garden tool buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/5881",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-19T00:00:00Z"
+  },
+  {
+   "title": "Is a garden tool worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/5882",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-20T00:00:00Z"
+  },
+  {
+   "title": "Best garden tool 2026",
+   "snippet": "Top pick under $20 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/5883",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-21T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买花盆",
+   "snippet": "日本市场带动，物流成本是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/3881",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"吸水绳三天就烂\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2781/answer/4781\"}, {\"text\": \"托盘浅溢水\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2782/answer/4782\"}, {\"text\": \"冬天户外冻裂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2783/answer/4783\"}]}",
+ "collected_at": "2026-11-26"
+}

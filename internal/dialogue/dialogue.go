@@ -6,10 +6,37 @@
 package dialogue
 
 import (
+	"embed"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
 )
+
+//go:embed catalog.generated.json
+var catalogFS embed.FS
+
+type catalogEntry struct {
+	Keyword  string `json:"keyword"`
+	Category string `json:"category"`
+	Hint     string `json:"hint"`
+}
+
+var catalogEntries = mustLoadCatalog()
+
+func mustLoadCatalog() []catalogEntry {
+	raw, err := catalogFS.ReadFile("catalog.generated.json")
+	if err != nil {
+		panic("dialogue: " + err.Error())
+	}
+	var doc struct {
+		Products []catalogEntry `json:"products"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		panic("dialogue: catalog.generated.json: " + err.Error())
+	}
+	return doc.Products
+}
 
 type Option struct {
 	Value string `json:"value"`
@@ -33,19 +60,38 @@ type Question struct {
 
 func f(v float64) *float64 { return &v }
 
+// firstDirectionOptions 是首批品类的固定选项：value 沿用历史语义 id，
+// 已有会话与快照里的答案（coffee/lamp/pet/massage）继续有效。
+func firstDirectionOptions() map[string]Option {
+	return map[string]Option{
+		"便携咖啡机": {Value: "coffee", Label: "便携咖啡机", Hint: "家居小家电", Category: "家居小家电", Keyword: "便携咖啡机"},
+		"折叠露营灯": {Value: "lamp", Label: "折叠露营灯", Hint: "户外装备", Category: "户外装备", Keyword: "折叠露营灯"},
+		"宠物饮水机": {Value: "pet", Label: "宠物饮水机", Hint: "宠物用品", Category: "宠物用品", Keyword: "宠物饮水机"},
+		"筋膜枪":  {Value: "massage", Label: "筋膜枪", Hint: "个护健康", Category: "个护健康", Keyword: "筋膜枪"},
+	}
+}
+
 // Questions 返回固定题库。顺序即界面顺序，不要随意调整——
 // 报告章节的触发依赖 Q5 的取值。
+//
+// Q1 的品类选项来自静态产品目录（assets/catalog.json，生成到
+// catalog.generated.json）：首批四个沿用语义 value，其余 value = 关键词。
 func Questions() []Question {
+	aliases := firstDirectionOptions()
+	q1 := Question{
+		Key: "direction", Title: "品类方向", Prompt: "你这次想看哪个方向？", FreeText: true,
+	}
+	for _, e := range catalogEntries {
+		if o, ok := aliases[e.Keyword]; ok {
+			q1.Options = append(q1.Options, o)
+			continue
+		}
+		q1.Options = append(q1.Options, Option{
+			Value: e.Keyword, Label: e.Keyword, Hint: e.Hint, Category: e.Category, Keyword: e.Keyword,
+		})
+	}
 	return []Question{
-		{
-			Key: "direction", Title: "品类方向", Prompt: "你这次想看哪个方向？", FreeText: true,
-			Options: []Option{
-				{Value: "coffee", Label: "便携咖啡机", Hint: "家居小家电", Category: "家居小家电", Keyword: "便携咖啡机"},
-				{Value: "lamp", Label: "折叠露营灯", Hint: "户外装备", Category: "户外装备", Keyword: "折叠露营灯"},
-				{Value: "pet", Label: "宠物饮水机", Hint: "宠物用品", Category: "宠物用品", Keyword: "宠物饮水机"},
-				{Value: "massage", Label: "筋膜枪", Hint: "个护健康", Category: "个护健康", Keyword: "筋膜枪"},
-			},
-		},
+		q1,
 		{
 			Key: "market", Title: "目标市场", Prompt: "主要卖到哪个市场？",
 			Options: []Option{

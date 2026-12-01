@@ -1,0 +1,3189 @@
+{
+ "_note": "静态产品目录：demo 与对话题库的唯一数据源。sentence/bom/pain_points 供 fixture 生成与回放采集使用；三个首发品类与 fixtures/ 里的真实录制快照对应，字段不可随意改。",
+ "products": [
+  {
+   "keyword": "便携咖啡机",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "北美",
+   "price_usd": 50,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "便携咖啡机卖到北美，定价 $50，长期代工，想重点看认证和售后。",
+   "pain_points": [
+    "清洗麻烦，滤网难拆",
+    "密封不好容易漏水",
+    "水箱太小一次只够一杯",
+    "磨豆声音大，早上不敢用"
+   ],
+   "bom": [
+    {
+     "part_name": "不锈钢滤网",
+     "qty": 1,
+     "unit_price": 11.2,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "食品级 PP 外壳",
+     "qty": 1,
+     "unit_price": 6.4,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "折叠露营灯",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "欧洲",
+   "price_usd": 35,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "想把折叠露营灯卖到欧洲，售价 $35，自有工厂。",
+   "pain_points": [
+    "亮度不够，撑不起整顶帐篷",
+    "电池盖松，摔一次就接触不良",
+    "挂绳太短，树杈上挂不住",
+    "冬天低温下电池掉电快"
+   ],
+   "bom": [
+    {
+     "part_name": "ABS 灯壳",
+     "qty": 1,
+     "unit_price": 4.8,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "LED 灯板",
+     "qty": 1,
+     "unit_price": 7.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "宠物饮水机",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "日本",
+   "price_usd": 40,
+   "supply": "none",
+   "concerns": [
+    "aftersales",
+    "logistics"
+   ],
+   "sentence": "宠物饮水机卖到日本，售价 $40，还没有固定供应商。",
+   "pain_points": [
+    "水泵用两个月就变响",
+    "水位看不到，不知道什么时候加",
+    "缝隙藏污垢，猫总抓翻",
+    "插头占两个插座位"
+   ],
+   "bom": [
+    {
+     "part_name": "微型水泵",
+     "qty": 1,
+     "unit_price": 9.6,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "陶瓷滤芯",
+     "qty": 1,
+     "unit_price": 5.2,
+     "loss_rate": 0
+    },
+    {
+     "part_name": "PP 储水桶",
+     "qty": 1,
+     "unit_price": 8.8,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "筋膜枪",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "北美",
+   "price_usd": 65,
+   "supply": "oem",
+   "concerns": [
+    "competition",
+    "certification"
+   ],
+   "sentence": "筋膜枪卖到北美，定价 $65，长期代工，担心竞争太卷和认证门槛。",
+   "pain_points": [
+    "高挡位噪音像电钻",
+    "用十分钟电机发烫",
+    "按摩头装拆费力",
+    "续航虚标，两天一充"
+   ],
+   "bom": [
+    {
+     "part_name": "无刷电机",
+     "qty": 1,
+     "unit_price": 18.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝合金外壳",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "锂电池组 2500mAh",
+     "qty": 1,
+     "unit_price": 15.8,
+     "loss_rate": 1
+    }
+   ]
+  },
+  {
+   "keyword": "电动指甲刀",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "日本",
+   "price_usd": 28,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "电动指甲刀卖到日本，定价 $28，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "磨完边缘有毛刺",
+    "碎甲进不到收集盒里",
+    "老人按不住按钮",
+    "刀头不可换，钝了就整机报废"
+   ],
+   "bom": [
+    {
+     "part_name": "微型偏心电机",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "ABS 保护罩",
+     "qty": 1,
+     "unit_price": 3.2,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "迷你投影仪",
+   "category": "消费电子",
+   "hint": "消费电子",
+   "market": "北美",
+   "price_usd": 120,
+   "supply": "oem",
+   "concerns": [
+    "competition",
+    "logistics"
+   ],
+   "sentence": "迷你投影仪卖到北美，定价 $120，长期代工，担心竞争和物流成本。",
+   "pain_points": [
+    "白天画面发灰看不清",
+    "风扇声盖过台词",
+    "投墙十分钟就虚焦",
+    "遥控器配对老失败"
+   ],
+   "bom": [
+    {
+     "part_name": "DLP 光机模组",
+     "qty": 1,
+     "unit_price": 42.0,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "散热风扇",
+     "qty": 2,
+     "unit_price": 4.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "钣金支架",
+     "qty": 1,
+     "unit_price": 8.6,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "无线吸尘器",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "欧洲",
+   "price_usd": 95,
+   "supply": "own",
+   "concerns": [
+    "logistics",
+    "aftersales"
+   ],
+   "sentence": "无线吸尘器卖到欧洲，售价 $95，自有工厂，主要顾虑物流和售后。",
+   "pain_points": [
+    "吸地毯吸力骤降",
+    "尘杯打开一手灰",
+    "续航标 40 分钟实得 18",
+    "地刷缠头发要剪刀拆"
+   ],
+   "bom": [
+    {
+     "part_name": "高速数码电机",
+     "qty": 1,
+     "unit_price": 24.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "HEPA 滤芯",
+     "qty": 1,
+     "unit_price": 5.6,
+     "loss_rate": 0
+    },
+    {
+     "part_name": "PC 透明尘杯",
+     "qty": 1,
+     "unit_price": 7.8,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "空气炸锅",
+   "category": "厨房电器",
+   "hint": "厨房电器",
+   "market": "北美",
+   "price_usd": 80,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "logistics"
+   ],
+   "sentence": "空气炸锅卖到北美，定价 $80，长期代工，重点看认证和物流。",
+   "pain_points": [
+    "涂层三个月就起皮",
+    "上色不均要中途翻面",
+    "工作起来台面全热",
+    "炸篮卡扣太紧难拉开"
+   ],
+   "bom": [
+    {
+     "part_name": "发热管 1500W",
+     "qty": 1,
+     "unit_price": 9.2,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "不粘涂层炸篮",
+     "qty": 1,
+     "unit_price": 11.5,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "温控器组件",
+     "qty": 1,
+     "unit_price": 6.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "加湿器",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "日本",
+   "price_usd": 45,
+   "supply": "own",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "加湿器卖到日本，售价 $45，自有工厂，重点看售后与退换。",
+   "pain_points": [
+    "白粉落满桌面",
+    "水箱缝发霉难刷",
+    "雾量档位形同虚设",
+    "缺水不停机烧底座"
+   ],
+   "bom": [
+    {
+     "part_name": "超声波雾化片",
+     "qty": 1,
+     "unit_price": 7.4,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "ABS 水箱",
+     "qty": 1,
+     "unit_price": 9.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "电热毯",
+   "category": "家居纺织",
+   "hint": "家居纺织",
+   "market": "欧洲",
+   "price_usd": 55,
+   "supply": "oem",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "电热毯卖到欧洲，定价 $55，长期代工，最担心认证门槛。",
+   "pain_points": [
+    "局部过热像烙铁",
+    "控制器旋钮一年就失灵",
+    "毯面洗一次就变形",
+    "定时关不掉半夜热醒"
+   ],
+   "bom": [
+    {
+     "part_name": "碳纤维发热线",
+     "qty": 1,
+     "unit_price": 13.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "法兰绒毯面",
+     "qty": 1,
+     "unit_price": 10.8,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "温控插头",
+     "qty": 1,
+     "unit_price": 7.2,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "儿童保温杯",
+   "category": "母婴用品",
+   "hint": "母婴用品",
+   "market": "北美",
+   "price_usd": 22,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "儿童保温杯卖到北美，定价 $22，自有工厂，重点看认证。",
+   "pain_points": [
+    "吸管一咬就瘪",
+    "杯口漏水泡书包",
+    "保温六小时就凉",
+    "杯套味道大"
+   ],
+   "bom": [
+    {
+     "part_name": "316 不锈钢内胆",
+     "qty": 1,
+     "unit_price": 8.4,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "食品级吸管",
+     "qty": 1,
+     "unit_price": 1.6,
+     "loss_rate": 8
+    },
+    {
+     "part_name": "PP 杯盖",
+     "qty": 1,
+     "unit_price": 3.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "婴儿辅食机",
+   "category": "母婴用品",
+   "hint": "母婴用品",
+   "market": "欧洲",
+   "price_usd": 75,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "婴儿辅食机卖到欧洲，定价 $75，长期代工，看认证和售后。",
+   "pain_points": [
+    "打不细腻还有颗粒",
+    "蒸煮一体但蒸汽漏水",
+    "刀组清洗割手",
+    "噪音吓到宝宝"
+   ],
+   "bom": [
+    {
+     "part_name": "微型搅拌电机",
+     "qty": 1,
+     "unit_price": 11.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PP 搅拌杯",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "猫砂盆",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "北美",
+   "price_usd": 60,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "全自动猫砂盆卖到北美，定价 $60，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "猫不肯进去用",
+    "铲屎电机卡珠",
+    "集便袋一周就破",
+    "异味外溢比开放式还大"
+   ],
+   "bom": [
+    {
+     "part_name": "减速电机",
+     "qty": 1,
+     "unit_price": 10.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PP 盆体",
+     "qty": 1,
+     "unit_price": 14.0,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "红外感应器",
+     "qty": 1,
+     "unit_price": 3.8,
+     "loss_rate": 1
+    }
+   ]
+  },
+  {
+   "keyword": "狗狗牵引绳",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "欧洲",
+   "price_usd": 25,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "狗狗牵引绳卖到欧洲，售价 $25，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "伸缩卡顿回弹猛",
+    "大型犬一冲就断",
+    "握把磨手起泡",
+    "反光线洗两次就掉"
+   ],
+   "bom": [
+    {
+     "part_name": "涤纶织带",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "伸缩卷轴",
+     "qty": 1,
+     "unit_price": 6.8,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "锌合金钩扣",
+     "qty": 1,
+     "unit_price": 2.9,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "露营折叠桌",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "北美",
+   "price_usd": 42,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "露营折叠桌卖到北美，定价 $42，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "桌面晃，放杯子就洒",
+    "铝合金管磕碰全是坑",
+    "收纳袋拉链两个月坏",
+    "桌腿插销冬天打不开"
+   ],
+   "bom": [
+    {
+     "part_name": "铝合金管架",
+     "qty": 1,
+     "unit_price": 12.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "牛津布桌面",
+     "qty": 1,
+     "unit_price": 8.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "睡袋",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "欧洲",
+   "price_usd": 48,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "信封式睡袋卖到欧洲，定价 $48，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "标 5 度实际 12 度冷醒",
+    "拉链一拉就咬布",
+    "压缩后还是占半个背包",
+    "里料闷汗不透气"
+   ],
+   "bom": [
+    {
+     "part_name": "仿棉绒里料",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "涤纶填充棉",
+     "qty": 1,
+     "unit_price": 11.0,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "蓝牙耳机",
+   "category": "消费电子",
+   "hint": "消费电子",
+   "market": "北美",
+   "price_usd": 30,
+   "supply": "oem",
+   "concerns": [
+    "competition",
+    "aftersales"
+   ],
+   "sentence": "蓝牙耳机卖到北美，定价 $30，长期代工，担心竞争和售后。",
+   "pain_points": [
+    "单耳两小时就断连",
+    "跑步一出汗就滑落",
+    "充电仓盖磁力太弱",
+    "通话对方说有回声"
+   ],
+   "bom": [
+    {
+     "part_name": "蓝牙主控芯片",
+     "qty": 1,
+     "unit_price": 8.5,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "锂电池 45mAh",
+     "qty": 2,
+     "unit_price": 2.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "智能手表",
+   "category": "消费电子",
+   "hint": "消费电子",
+   "market": "欧洲",
+   "price_usd": 55,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "智能手表卖到欧洲，定价 $55，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "睡眠监测永远在打盹",
+    "表带一个月就脱胶",
+    "心率一运动就乱跳",
+    "充电触点氧化充不进"
+   ],
+   "bom": [
+    {
+     "part_name": "AMOLED 屏模组",
+     "qty": 1,
+     "unit_price": 16.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "心率传感器",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 1
+    }
+   ]
+  },
+  {
+   "keyword": "手机支架",
+   "category": "手机配件",
+   "hint": "手机配件",
+   "market": "北美",
+   "price_usd": 15,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "车载手机支架卖到北美，定价 $15，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "过减速带手机就点头",
+    "出风口夹叶一夹就断",
+    "夏天暴晒背胶失效",
+    "夹臂夹不住带壳手机"
+   ],
+   "bom": [
+    {
+     "part_name": "锌合金底座",
+     "qty": 1,
+     "unit_price": 4.2,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "ABS 夹臂",
+     "qty": 1,
+     "unit_price": 2.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "充电宝",
+   "category": "手机配件",
+   "hint": "手机配件",
+   "market": "日本",
+   "price_usd": 38,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "logistics"
+   ],
+   "sentence": "充电宝卖到日本，定价 $38，长期代工，看认证和物流。",
+   "pain_points": [
+    "标 2 万毫安实际充两回",
+    "给笔记本充电到 60% 就停",
+    "机身发热烫手",
+    "电量数字永远不准"
+   ],
+   "bom": [
+    {
+     "part_name": "锂聚合物电芯",
+     "qty": 4,
+     "unit_price": 5.2,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "PCB 快充板",
+     "qty": 1,
+     "unit_price": 8.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "瑜伽垫",
+   "category": "运动健身",
+   "hint": "运动健身",
+   "market": "北美",
+   "price_usd": 32,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "TPE 瑜伽垫卖到北美，定价 $32，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "汗一多就打滑",
+    "三个月压痕回不去",
+    "铺开卷边翘角",
+    "塑料味散一周"
+   ],
+   "bom": [
+    {
+     "part_name": "TPE 发泡卷材",
+     "qty": 1,
+     "unit_price": 9.8,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "跳绳",
+   "category": "运动健身",
+   "hint": "运动健身",
+   "market": "欧洲",
+   "price_usd": 18,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "计数跳绳卖到欧洲，定价 $18，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "计数永远多跳一半",
+    "钢丝绳甩一天手就红",
+    "手柄打滑出汗握不住",
+    "轴承一个月就吱呀响"
+   ],
+   "bom": [
+    {
+     "part_name": "钢丝外包绳",
+     "qty": 1,
+     "unit_price": 2.2,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "ABS 手柄",
+     "qty": 2,
+     "unit_price": 1.8,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "行李箱",
+   "category": "旅行用品",
+   "hint": "旅行用品",
+   "market": "北美",
+   "price_usd": 110,
+   "supply": "own",
+   "concerns": [
+    "logistics",
+    "aftersales"
+   ],
+   "sentence": "20 寸行李箱卖到北美，定价 $110，自有工厂，顾虑物流和售后。",
+   "pain_points": [
+    "轮子三个月一个原地打转",
+    "拉杆摇晃收不回",
+    "拉链爆箱",
+    "提手缝线开线"
+   ],
+   "bom": [
+    {
+     "part_name": "PC 硬壳面板",
+     "qty": 2,
+     "unit_price": 15.0,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "万向静音轮",
+     "qty": 4,
+     "unit_price": 4.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝合金拉杆",
+     "qty": 1,
+     "unit_price": 9.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "颈枕",
+   "category": "旅行用品",
+   "hint": "旅行用品",
+   "market": "日本",
+   "price_usd": 26,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "U 型颈枕卖到日本，定价 $26，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "撑不住下巴照样垂头",
+    "记忆棉夏天闷汗",
+    "可拆洗但洗完变形",
+    "挂钩一扯就断"
+   ],
+   "bom": [
+    {
+     "part_name": "记忆棉芯",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "天鹅绒外套",
+     "qty": 1,
+     "unit_price": 3.8,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "收纳箱",
+   "category": "家居收纳",
+   "hint": "家居收纳",
+   "market": "北美",
+   "price_usd": 30,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "布艺收纳箱卖到北美，定价 $30，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "装重物底就塌",
+    "提手缝线开线",
+    "盖子合不严落灰",
+    "叠三层就压歪"
+   ],
+   "bom": [
+    {
+     "part_name": "无纺布箱体",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "钢架骨架",
+     "qty": 1,
+     "unit_price": 4.8,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "桌面文件架",
+   "category": "家居收纳",
+   "hint": "家居收纳",
+   "market": "欧洲",
+   "price_usd": 24,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "桌面文件架卖到欧洲，定价 $24，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "层板间距放不进 A4",
+    "网片边缘刮手",
+    "底座太轻头重脚轻",
+    "漆面磕一下就锈"
+   ],
+   "bom": [
+    {
+     "part_name": "金属网片",
+     "qty": 5,
+     "unit_price": 2.2,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "ABS 底座",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "香薰机",
+   "category": "家居香氛",
+   "hint": "家居香氛",
+   "market": "日本",
+   "price_usd": 36,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "超声波香薰机卖到日本，定价 $36，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "香氛越用越淡",
+    "雾口凝水滴湿桌面",
+    "夜灯闪得没法睡",
+    "水垢糊住雾化片"
+   ],
+   "bom": [
+    {
+     "part_name": "雾化片 20mm",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "PP 水箱",
+     "qty": 1,
+     "unit_price": 6.2,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "蜡烛礼盒",
+   "category": "家居香氛",
+   "hint": "家居香氛",
+   "market": "欧洲",
+   "price_usd": 28,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "大豆蜡烛礼盒卖到欧洲，定价 $28，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "烛芯歪烧出不 Memory 环",
+    "香味刺鼻不像宣称调性",
+    "杯壁熏黑难洗",
+    "运输碎杯率一成"
+   ],
+   "bom": [
+    {
+     "part_name": "大豆蜡",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "玻璃杯",
+     "qty": 1,
+     "unit_price": 5.0,
+     "loss_rate": 8
+    }
+   ]
+  },
+  {
+   "keyword": "电动牙刷",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "北美",
+   "price_usd": 45,
+   "supply": "oem",
+   "concerns": [
+    "aftersales",
+    "competition"
+   ],
+   "sentence": "声波电动牙刷卖到北美，定价 $45，长期代工，看售后和竞争。",
+   "pain_points": [
+    "刷头两个月就炸毛",
+    "手柄进水后罢工",
+    "震动强度只有一档真响",
+    "底座充不进电"
+   ],
+   "bom": [
+    {
+     "part_name": "微型振动电机",
+     "qty": 1,
+     "unit_price": 6.8,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "无线充电模组",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "冲牙器",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "欧洲",
+   "price_usd": 50,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "便携冲牙器卖到欧洲，定价 $50，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "水压三挡都太冲",
+    "水箱发霉没法拆",
+    "充一次电用五天",
+    "喷嘴密封漏水"
+   ],
+   "bom": [
+    {
+     "part_name": "微型隔膜泵",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PC 水箱",
+     "qty": 1,
+     "unit_price": 5.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "蒸汽眼罩",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "日本",
+   "price_usd": 20,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "蒸汽眼罩卖到日本，定价 $20，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "温度 40 度只热十分钟",
+    "耳挂勒耳朵",
+    "发热片位移烫眼皮",
+    "每片包装塑料太多"
+   ],
+   "bom": [
+    {
+     "part_name": "发热片",
+     "qty": 1,
+     "unit_price": 1.8,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "无纺布罩体",
+     "qty": 1,
+     "unit_price": 0.9,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "电热水壶",
+   "category": "厨房电器",
+   "hint": "厨房电器",
+   "market": "欧洲",
+   "price_usd": 40,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "恒温电热水壶卖到欧洲，定价 $40，自有工厂，重点看认证。",
+   "pain_points": [
+    "温控差五度",
+    "壶嘴倒水漏水",
+    "内壁水垢难除",
+    "底座接触不良要转着放"
+   ],
+   "bom": [
+    {
+     "part_name": "304 不锈钢壶体",
+     "qty": 1,
+     "unit_price": 10.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "温控器",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "咖啡手磨",
+   "category": "厨房电器",
+   "hint": "厨房电器",
+   "market": "北美",
+   "price_usd": 55,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "咖啡手磨卖到北美，定价 $55，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "细粉多手冲发涩",
+    "摇柄打滑空转",
+    "轴承三个月就旷",
+    "粉仓静电挂壁"
+   ],
+   "bom": [
+    {
+     "part_name": "不锈钢磨芯",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "铝合金机身",
+     "qty": 1,
+     "unit_price": 14.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "砧板",
+   "category": "厨房用具",
+   "hint": "厨房用具",
+   "market": "北美",
+   "price_usd": 35,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "乌檀木整木砧板卖到北美，定价 $35，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "三个月开裂渗水",
+    "发霉黑线洗不掉",
+    "切完端起来太沉",
+    "边缘掉木屑"
+   ],
+   "bom": [
+    {
+     "part_name": "乌檀木整板",
+     "qty": 1,
+     "unit_price": 14.0,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "硅胶铲勺套装",
+   "category": "厨房用具",
+   "hint": "厨房用具",
+   "market": "欧洲",
+   "price_usd": 25,
+   "supply": "oem",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "硅胶铲勺套装卖到欧洲，定价 $25，长期代工，重点看认证。",
+   "pain_points": [
+    "硅胶味高温就冒",
+    "铲头三个月翻边",
+    "手柄接缝藏油",
+    "挂孔太小挂不上架"
+   ],
+   "bom": [
+    {
+     "part_name": "食品级硅胶头",
+     "qty": 5,
+     "unit_price": 1.9,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "尼龙手柄",
+     "qty": 5,
+     "unit_price": 1.2,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "保温饭盒",
+   "category": "厨房用具",
+   "hint": "厨房用具",
+   "market": "日本",
+   "price_usd": 32,
+   "supply": "own",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "多层保温饭盒卖到日本，定价 $32，自有工厂，重点看售后与退换。",
+   "pain_points": [
+    "汤格到中午就凉",
+    "密封圈洗完装回漏水",
+    "盖扣两年就断",
+    "内胆涂层刮花"
+   ],
+   "bom": [
+    {
+     "part_name": "304 内胆",
+     "qty": 3,
+     "unit_price": 5.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "PP 外壳",
+     "qty": 1,
+     "unit_price": 4.8,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "儿童积木",
+   "category": "玩具",
+   "hint": "玩具",
+   "market": "北美",
+   "price_usd": 45,
+   "supply": "oem",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "儿童积木套装卖到北美，定价 $45，长期代工，重点看认证。",
+   "pain_points": [
+    "颗粒公差大插不牢",
+    "说明书跳步看不懂",
+    "小零件缺失两块",
+    "塑料味重"
+   ],
+   "bom": [
+    {
+     "part_name": "ABS 积木颗粒",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "铜版纸说明书",
+     "qty": 1,
+     "unit_price": 1.5,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "遥控车",
+   "category": "玩具",
+   "hint": "玩具",
+   "market": "欧洲",
+   "price_usd": 38,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "越野遥控车卖到欧洲，定价 $38，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "遥控距离标 80 米实得 20",
+    "电池盖螺丝滑丝",
+    "草地模式爬不上坡",
+    "轮胎一个月脱胶"
+   ],
+   "bom": [
+    {
+     "part_name": "370 有刷电机",
+     "qty": 2,
+     "unit_price": 4.2,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "ABS 车壳",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "拼图",
+   "category": "玩具",
+   "hint": "玩具",
+   "market": "日本",
+   "price_usd": 22,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "一千片艺术拼图卖到日本，定价 $22，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "拼片切模有毛边",
+    "缺片两块售后扯皮",
+    "图印刷偏色",
+    "纸质太薄翘曲"
+   ],
+   "bom": [
+    {
+     "part_name": "灰板纸拼片",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "露营椅",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "北美",
+   "price_usd": 45,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "折叠露营椅卖到北美，定价 $45，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "管壁薄坐两次就弯",
+    "布面承重 90 公斤就脱线",
+    "收纳后还是太长",
+    "交叉脚在软地陷下去"
+   ],
+   "bom": [
+    {
+     "part_name": "铝合金椅架",
+     "qty": 1,
+     "unit_price": 11.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "600D 牛津布",
+     "qty": 1,
+     "unit_price": 7.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "野餐垫",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "欧洲",
+   "price_usd": 28,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "加厚野餐垫卖到欧洲，定价 $28，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "草地潮气返到垫面",
+    "收纳绑带一扯就断",
+    "四角压不住被风掀",
+    "背面铝膜两个月脱层"
+   ],
+   "bom": [
+    {
+     "part_name": "XPE 发泡层",
+     "qty": 1,
+     "unit_price": 6.0,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "涤纶面料",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "水壶",
+   "category": "户外装备",
+   "hint": "户外装备",
+   "market": "北美",
+   "price_usd": 30,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "大容量运动水壶卖到北美，定价 $30，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "吸嘴咬两次漏气",
+    "杯底锈斑洗不掉",
+    "冰块四小时就化",
+    "壶身摔一下凹一块"
+   ],
+   "bom": [
+    {
+     "part_name": "316 内胆",
+     "qty": 1,
+     "unit_price": 8.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PP 壶盖",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "台灯",
+   "category": "家居照明",
+   "hint": "家居照明",
+   "market": "北美",
+   "price_usd": 42,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "护眼台灯卖到北美，定价 $42，自有工厂，重点看认证。",
+   "pain_points": [
+    "频闪看十分钟眼酸",
+    "灯臂阻尼松自己低头",
+    "色温偏蓝不护眼",
+    "触控键误触"
+   ],
+   "bom": [
+    {
+     "part_name": "LED 灯板",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝灯臂",
+     "qty": 1,
+     "unit_price": 8.0,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "感应夜灯",
+   "category": "家居照明",
+   "hint": "家居照明",
+   "market": "日本",
+   "price_usd": 16,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "人体感应夜灯卖到日本，定价 $16，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "灵敏度太低走过不亮",
+    "电池仓盖一碰就开",
+    "光太刺眼不像夜灯",
+    "三个月后感应失灵"
+   ],
+   "bom": [
+    {
+     "part_name": "PIR 传感器",
+     "qty": 1,
+     "unit_price": 2.5,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "LED 灯珠板",
+     "qty": 1,
+     "unit_price": 1.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "落地灯",
+   "category": "家居照明",
+   "hint": "家居照明",
+   "market": "欧洲",
+   "price_usd": 85,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "客厅落地灯卖到欧洲，定价 $85，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "灯罩薄一压就裂",
+    "底座轻一碰就晃",
+    "组装孔位对不上",
+    "调光档位跳变"
+   ],
+   "bom": [
+    {
+     "part_name": "亚克力灯罩",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 8
+    },
+    {
+     "part_name": "铁艺灯杆",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "床上四件套",
+   "category": "家居纺织",
+   "hint": "家居纺织",
+   "market": "北美",
+   "price_usd": 60,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "水洗棉床上四件套卖到北美，定价 $60，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "洗一次起球",
+    "被套内里搓板感",
+    "枕套拉链卡布",
+    "实物比图偏灰"
+   ],
+   "bom": [
+    {
+     "part_name": "水洗棉面料",
+     "qty": 1,
+     "unit_price": 18.0,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "记忆棉枕头",
+   "category": "家居纺织",
+   "hint": "家居纺织",
+   "market": "欧洲",
+   "price_usd": 40,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "记忆棉枕头卖到欧洲，定价 $40，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "半年就塌没有支撑",
+    "味大通风一周不散",
+    "枕套洗缩水套不回",
+    "夏天睡脖子出汗"
+   ],
+   "bom": [
+    {
+     "part_name": "记忆棉芯",
+     "qty": 1,
+     "unit_price": 10.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "遮光窗帘",
+   "category": "家居纺织",
+   "hint": "家居纺织",
+   "market": "北美",
+   "price_usd": 55,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "遮光窗帘卖到北美，定价 $55，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "缝隙漏光像白条",
+    "窗帘一洗全皱",
+    "挂钩配不齐",
+    "布面味道大"
+   ],
+   "bom": [
+    {
+     "part_name": "遮光涂层面料",
+     "qty": 2,
+     "unit_price": 12.5,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "落地衣架",
+   "category": "家居收纳",
+   "hint": "家居收纳",
+   "market": "欧洲",
+   "price_usd": 38,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "落地衣架卖到欧洲，定价 $38，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "挂两件厚外套就歪",
+    "轮子刮木地板",
+    "翼架折叠夹手",
+    "横杆两个月生锈"
+   ],
+   "bom": [
+    {
+     "part_name": "碳钢烤漆管",
+     "qty": 1,
+     "unit_price": 9.0,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "ABS 接头",
+     "qty": 8,
+     "unit_price": 1.2,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "免打孔置物架",
+   "category": "家居收纳",
+   "hint": "家居收纳",
+   "market": "北美",
+   "price_usd": 26,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "免打孔置物架卖到北美，定价 $26，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "承重两公斤就掉",
+    "背胶撕不掉留印",
+    "层板薄放锅就弯",
+    "贴不平整歪斜"
+   ],
+   "bom": [
+    {
+     "part_name": "铝板层架",
+     "qty": 1,
+     "unit_price": 8.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "3M 背贴",
+     "qty": 4,
+     "unit_price": 1.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "花盆",
+   "category": "园艺",
+   "hint": "园艺",
+   "market": "日本",
+   "price_usd": 20,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "自动吸水花盆卖到日本，定价 $20，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "吸水绳三天就烂",
+    "托盘浅溢水",
+    "冬天户外冻裂",
+    "白色盆身晒黄"
+   ],
+   "bom": [
+    {
+     "part_name": "PP 盆体",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "棉纤吸水绳",
+     "qty": 1,
+     "unit_price": 0.8,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "园艺工具套装",
+   "category": "园艺",
+   "hint": "园艺",
+   "market": "北美",
+   "price_usd": 34,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "园艺工具套装卖到北美，定价 $34，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "剪枝剪弹簧两个月疲",
+    "铲头锈得快",
+    "握把胶套脱胶",
+    "剪刀卡顿剪不断枝"
+   ],
+   "bom": [
+    {
+     "part_name": "SK5 刀头",
+     "qty": 2,
+     "unit_price": 5.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝柄",
+     "qty": 3,
+     "unit_price": 3.2,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "运动水杯",
+   "category": "运动健身",
+   "hint": "运动健身",
+   "market": "北美",
+   "price_usd": 24,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "吨吨桶运动水杯卖到北美，定价 $24，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "刻度三个月磨掉",
+    "杯盖密封圈漏水",
+    "提环一拉就断",
+    "夏日晒后水有塑料味"
+   ],
+   "bom": [
+    {
+     "part_name": "Tritan 杯体",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "PP 杯盖",
+     "qty": 1,
+     "unit_price": 2.8,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "护膝",
+   "category": "运动健身",
+   "hint": "运动健身",
+   "market": "欧洲",
+   "price_usd": 22,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "篮球护膝卖到欧洲，定价 $22，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "打两场就下滑",
+    "髌骨孔压得疼",
+    "洗两次就松",
+    "闷汗起疹"
+   ],
+   "bom": [
+    {
+     "part_name": "锦纶针织筒料",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "硅胶防滑条",
+     "qty": 2,
+     "unit_price": 1.2,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "健身弹力带",
+   "category": "运动健身",
+   "hint": "运动健身",
+   "market": "日本",
+   "price_usd": 18,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "乳胶健身弹力带套装卖到日本，定价 $18，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "一个月边缘起裂纹",
+    "拉伸时有刺鼻味",
+    "阻力档位标错",
+    "回弹时崩手"
+   ],
+   "bom": [
+    {
+     "part_name": "天然乳胶管",
+     "qty": 5,
+     "unit_price": 1.8,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "电动升降桌",
+   "category": "办公家具",
+   "hint": "办公家具",
+   "market": "北美",
+   "price_usd": 220,
+   "supply": "own",
+   "concerns": [
+    "logistics",
+    "aftersales"
+   ],
+   "sentence": "电动升降桌卖到北美，定价 $220，自有工厂，顾虑物流和售后。",
+   "pain_points": [
+    "升降三个月电机异响",
+    "桌腿焊点开裂",
+    "记忆高度漂移",
+    "桌板薄打字共振"
+   ],
+   "bom": [
+    {
+     "part_name": "升降电机总成",
+     "qty": 2,
+     "unit_price": 32.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "钢制桌腿",
+     "qty": 2,
+     "unit_price": 18.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "竹桌板",
+     "qty": 1,
+     "unit_price": 28.0,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "人体工学椅",
+   "category": "办公家具",
+   "hint": "办公家具",
+   "market": "欧洲",
+   "price_usd": 180,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "人体工学椅卖到欧洲，定价 $180，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "气棒三个月下沉",
+    "网布边缘割大腿",
+    "扶手螺丝松晃",
+    "滚轮刮地板"
+   ],
+   "bom": [
+    {
+     "part_name": "尼龙网布",
+     "qty": 1,
+     "unit_price": 22.0,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "升降气棒",
+     "qty": 1,
+     "unit_price": 12.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "尼龙五星脚",
+     "qty": 1,
+     "unit_price": 15.0,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "显示器支架",
+   "category": "办公家具",
+   "hint": "办公家具",
+   "market": "北美",
+   "price_usd": 65,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "双屏显示器支架卖到北美，定价 $65，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "气压臂半年撑不住屏",
+    "VESA 孔位公差装不上",
+    "理线槽太小",
+    "夹桌夹滑丝"
+   ],
+   "bom": [
+    {
+     "part_name": "气压弹簧臂",
+     "qty": 2,
+     "unit_price": 14.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝合金立柱",
+     "qty": 1,
+     "unit_price": 10.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "键盘",
+   "category": "手机配件",
+   "hint": "手机配件",
+   "market": "北美",
+   "price_usd": 75,
+   "supply": "oem",
+   "concerns": [
+    "competition",
+    "aftersales"
+   ],
+   "sentence": "机械键盘卖到北美，定价 $75，长期代工，看竞争和售后。",
+   "pain_points": [
+    "两个月轴体连击",
+    "键帽字一磨就掉",
+    "空格键噪音大",
+    "蓝牙延迟打字卡"
+   ],
+   "bom": [
+    {
+     "part_name": "热插拔轴体",
+     "qty": 87,
+     "unit_price": 0.55,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PBT 键帽",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "PCB 主板",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 1
+    }
+   ]
+  },
+  {
+   "keyword": "鼠标",
+   "category": "手机配件",
+   "hint": "手机配件",
+   "market": "欧洲",
+   "price_usd": 35,
+   "supply": "oem",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "无线鼠标卖到欧洲，定价 $35，长期代工，担心竞争太卷。",
+   "pain_points": [
+    "滚轮一个月双击",
+    "微动咔哒变闷",
+    "脚贴磨穿后阻力大",
+    "断连重连两秒卡"
+   ],
+   "bom": [
+    {
+     "part_name": "光学传感器",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "微动开关",
+     "qty": 2,
+     "unit_price": 0.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "平板支架",
+   "category": "手机配件",
+   "hint": "手机配件",
+   "market": "日本",
+   "price_usd": 28,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "平板支架卖到日本，定价 $28，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "承重不行平板点头",
+    "铰链松档位立不住",
+    "底座垫刮桌面",
+    "夹板挡到充电口"
+   ],
+   "bom": [
+    {
+     "part_name": "铝合金支板",
+     "qty": 2,
+     "unit_price": 6.0,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "钢制铰链",
+     "qty": 2,
+     "unit_price": 2.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "防晒帽",
+   "category": "服饰配件",
+   "hint": "服饰配件",
+   "market": "日本",
+   "price_usd": 20,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "渔夫防晒帽卖到日本，定价 $20，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "UPF 标 50 实测 15",
+    "帽檐软塌一风吹",
+    "汗带味重",
+    "洗一次帽型全毁"
+   ],
+   "bom": [
+    {
+     "part_name": "锦纶防晒面料",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "防晒衣",
+   "category": "服饰配件",
+   "hint": "服饰配件",
+   "market": "北美",
+   "price_usd": 32,
+   "supply": "oem",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "UPF 防晒衣卖到北美，定价 $32，长期代工，重点看认证。",
+   "pain_points": [
+    "洗十次防晒衰减一半",
+    "面料闷汗不透气",
+    "袖口松一活动就卷",
+    "机洗一次起球"
+   ],
+   "bom": [
+    {
+     "part_name": "锦氨防晒面料",
+     "qty": 1,
+     "unit_price": 9.0,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "雨伞",
+   "category": "服饰配件",
+   "hint": "服饰配件",
+   "market": "日本",
+   "price_usd": 25,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "十骨全自动雨伞卖到日本，定价 $25，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "八级风伞骨外翻",
+    "自动伞开三次卡死",
+    "伞面一晒褪色",
+    "伞柄握两天开裂"
+   ],
+   "bom": [
+    {
+     "part_name": "玻纤伞骨",
+     "qty": 10,
+     "unit_price": 0.8,
+     "loss_rate": 3
+    },
+    {
+     "part_name": "碰击布伞面",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "袜子",
+   "category": "服饰配件",
+   "hint": "服饰配件",
+   "market": "北美",
+   "price_usd": 15,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "运动袜子五双装卖到北美，定价 $15，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "穿三次后跟磨破",
+    "洗两次松紧失效",
+    "脚趾缝线硌脚",
+    "闷汗不吸湿"
+   ],
+   "bom": [
+    {
+     "part_name": "精梳棉纱",
+     "qty": 1,
+     "unit_price": 2.2,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "书包",
+   "category": "箱包",
+   "hint": "箱包",
+   "market": "北美",
+   "price_usd": 45,
+   "supply": "oem",
+   "concerns": [
+    "aftersales",
+    "logistics"
+   ],
+   "sentence": "减负书包卖到北美，定价 $45，长期代工，看售后和物流。",
+   "pain_points": [
+    "背带三个月脱线",
+    "拉链两周卡死",
+    "底部磨白破洞",
+    "自重比书还沉"
+   ],
+   "bom": [
+    {
+     "part_name": "600D 尼龙面料",
+     "qty": 1,
+     "unit_price": 10.5,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "YKK 拉链",
+     "qty": 3,
+     "unit_price": 2.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "化妆包",
+   "category": "箱包",
+   "hint": "箱包",
+   "market": "欧洲",
+   "price_usd": 18,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "大开口化妆包卖到欧洲，定价 $18，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "开口立不住收口",
+    "内衬一擦掉色",
+    "拉链头掉漆",
+    "隔层少粉饼压碎"
+   ],
+   "bom": [
+    {
+     "part_name": "PU 革面料",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "护照包",
+   "category": "箱包",
+   "hint": "箱包",
+   "market": "北美",
+   "price_usd": 22,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "旅行护照包卖到北美，定价 $22，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "护照塞进去鼓包",
+    "RFID 袋没效果",
+    "卡位太紧抽不出",
+    "磁扣吸力弱"
+   ],
+   "bom": [
+    {
+     "part_name": "涤纶面料",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "RFID 隔层布",
+     "qty": 1,
+     "unit_price": 1.8,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "除螨仪",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "日本",
+   "price_usd": 70,
+   "supply": "oem",
+   "concerns": [
+    "aftersales",
+    "competition"
+   ],
+   "sentence": "除螨仪卖到日本，定价 $70，长期代工，看售后和竞争。",
+   "pain_points": [
+    "拍打频率虚标",
+    "紫外线灯两周就灭",
+    "尘盒满感应失灵",
+    "噪音大得像电钻"
+   ],
+   "bom": [
+    {
+     "part_name": "偏心拍打电机",
+     "qty": 1,
+     "unit_price": 8.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "UV-C 灯管",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "蒸汽拖把",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "欧洲",
+   "price_usd": 90,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "蒸汽拖把卖到欧洲，定价 $90，长期代工，看认证和售后。",
+   "pain_points": [
+    "拖布三个月就硬",
+    "水箱加热要等三分钟",
+    "木地板拖完留水痕",
+    "手柄接缝漏水"
+   ],
+   "bom": [
+    {
+     "part_name": "蒸汽锅炉组件",
+     "qty": 1,
+     "unit_price": 16.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "拖布头",
+     "qty": 2,
+     "unit_price": 3.5,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "洗地机",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "北美",
+   "price_usd": 180,
+   "supply": "oem",
+   "concerns": [
+    "aftersales",
+    "competition"
+   ],
+   "sentence": "无线洗地机卖到北美，定价 $180，长期代工，看售后和竞争。",
+   "pain_points": [
+    "滚刷缠发要拆半天",
+    "污水箱味重洗不净",
+    "自清洁后滚刷还是臭",
+    "边角吸不到"
+   ],
+   "bom": [
+    {
+     "part_name": "无刷吸水电机",
+     "qty": 1,
+     "unit_price": 22.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "滚刷组件",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "空气净化器",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "北美",
+   "price_usd": 130,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "logistics"
+   ],
+   "sentence": "空气净化器卖到北美，定价 $130，长期代工，看认证和物流。",
+   "pain_points": [
+    "滤芯三个月一换太贵",
+    "睡眠档仍有可闻噪音",
+    "App 联不上网",
+    "CADR 虚标房间没感觉"
+   ],
+   "bom": [
+    {
+     "part_name": "离心风机",
+     "qty": 1,
+     "unit_price": 18.0,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "HEPA 滤网",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "香薰蜡烛灯",
+   "category": "家居照明",
+   "hint": "家居照明",
+   "market": "欧洲",
+   "price_usd": 30,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "仿真香薰蜡烛灯卖到欧洲，定价 $30，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "火焰闪烁规律感强",
+    "蜡油质感廉价",
+    "遥控失灵",
+    "电池仓锈蚀"
+   ],
+   "bom": [
+    {
+     "part_name": "LED 灯珠",
+     "qty": 1,
+     "unit_price": 1.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "石蜡外壳",
+     "qty": 1,
+     "unit_price": 4.0,
+     "loss_rate": 6
+    }
+   ]
+  },
+  {
+   "keyword": "壁挂镜",
+   "category": "家居装饰",
+   "hint": "家居装饰",
+   "market": "北美",
+   "price_usd": 48,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "玄关壁挂镜卖到北美，定价 $48，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "镜面成像发晃",
+    "背板挂扣脱落",
+    "边框接缝黑线",
+    "运输碎裂率高"
+   ],
+   "bom": [
+    {
+     "part_name": "银镜玻璃",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 10
+    },
+    {
+     "part_name": "MDF 背板",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "挂画",
+   "category": "家居装饰",
+   "hint": "家居装饰",
+   "market": "北美",
+   "price_usd": 42,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "现代抽象挂画卖到北美，定价 $42，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "画框四角不齐",
+    "画布翘边",
+    "颜色与详情页偏差大",
+    "背板受潮变形"
+   ],
+   "bom": [
+    {
+     "part_name": "PS 发泡画框",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "帆布打印画芯",
+     "qty": 1,
+     "unit_price": 8.0,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "门厅挂钩",
+   "category": "家居装饰",
+   "hint": "家居装饰",
+   "market": "欧洲",
+   "price_usd": 18,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "门厅挂钩排卖到欧洲，定价 $18，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "挂大衣整排脱落",
+    "钩尖刮伤衣物",
+    "背胶只撑一周",
+    "漆面三天掉光"
+   ],
+   "bom": [
+    {
+     "part_name": "锌合金钩体",
+     "qty": 5,
+     "unit_price": 1.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "狗狗玩具",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "北美",
+   "price_usd": 15,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "耐咬狗狗玩具卖到北美，定价 $15，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "大型犬十分钟咬碎",
+    "碎块被吞有风险",
+    "橡胶味大狗不碰",
+    "发声器一天就哑"
+   ],
+   "bom": [
+    {
+     "part_name": "天然橡胶胚体",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "猫爬架",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "欧洲",
+   "price_usd": 65,
+   "supply": "own",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "猫爬架卖到欧洲，定价 $65，自有工厂，顾虑物流成本。",
+   "pain_points": [
+    "剑麻柱两周散架",
+    "底座轻猫一跳就晃",
+    "绒面板掉毛",
+    "螺丝孔错位装不上"
+   ],
+   "bom": [
+    {
+     "part_name": "刨花板层板",
+     "qty": 5,
+     "unit_price": 4.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "剑麻柱",
+     "qty": 3,
+     "unit_price": 3.8,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "鱼缸过滤器",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "日本",
+   "price_usd": 30,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "鱼缸过滤器卖到日本，定价 $30，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "两个月水泵衰减",
+    "水流声大影响睡眠",
+    "滤仓小两周堵",
+    "管件接口漏水"
+   ],
+   "bom": [
+    {
+     "part_name": "潜水泵",
+     "qty": 1,
+     "unit_price": 8.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "过滤棉",
+     "qty": 4,
+     "unit_price": 0.8,
+     "loss_rate": 0
+    }
+   ]
+  },
+  {
+   "keyword": "婴儿背带",
+   "category": "母婴用品",
+   "hint": "母婴用品",
+   "market": "北美",
+   "price_usd": 55,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "婴儿背带卖到北美，定价 $55，长期代工，看认证和售后。",
+   "pain_points": [
+    "肩带勒肩不分压",
+    "卡扣难拆吓到宝宝",
+    "腰撑塌腰疼",
+    "面料闷宝宝起疹"
+   ],
+   "bom": [
+    {
+     "part_name": "高密织带",
+     "qty": 4,
+     "unit_price": 2.8,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "EVA 腰撑",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "安抚玩偶",
+   "category": "母婴用品",
+   "hint": "母婴用品",
+   "market": "欧洲",
+   "price_usd": 25,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "安抚玩偶卖到欧洲，定价 $25，自有工厂，重点看认证。",
+   "pain_points": [
+    "洗一次棉花结块",
+    "眼睛配件易脱落",
+    "线头多宝宝扯",
+    "味道两周不散"
+   ],
+   "bom": [
+    {
+     "part_name": "PP 棉填充",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 4
+    },
+    {
+     "part_name": "短毛绒面料",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "奶瓶消毒锅",
+   "category": "母婴用品",
+   "hint": "母婴用品",
+   "market": "日本",
+   "price_usd": 48,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "奶瓶消毒锅带烘干卖到日本，定价 $48，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "烘干后还有水珠",
+    "加热盘水垢难除",
+    "容量小奶瓶放不下",
+    "塑料味高温更重"
+   ],
+   "bom": [
+    {
+     "part_name": "蒸汽发热盘",
+     "qty": 1,
+     "unit_price": 7.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PP 消毒仓",
+     "qty": 1,
+     "unit_price": 9.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "暖手宝",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "日本",
+   "price_usd": 22,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "充电暖手宝卖到日本，定价 $22，长期代工，看认证和售后。",
+   "pain_points": [
+    "一个月后面充不进",
+    "局部温度不均烫手",
+    "外壳接缝开裂",
+    "容量虚标两小时就凉"
+   ],
+   "bom": [
+    {
+     "part_name": "锂电池 5000mAh",
+     "qty": 1,
+     "unit_price": 6.5,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "铝合金发热壳",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "泡脚桶",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "北美",
+   "price_usd": 60,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "折叠泡脚桶卖到北美，定价 $60，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "折叠缝渗水",
+    "加热到 42 度要半小时",
+    "桶底太浅没过脚背",
+    "遥控配对失败"
+   ],
+   "bom": [
+    {
+     "part_name": "TPU 折叠桶体",
+     "qty": 1,
+     "unit_price": 12.0,
+     "loss_rate": 5
+    },
+    {
+     "part_name": "加热底座",
+     "qty": 1,
+     "unit_price": 11.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "睫毛仪",
+   "category": "美妆个护",
+   "hint": "美妆个护",
+   "market": "日本",
+   "price_usd": 35,
+   "supply": "oem",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "电热睫毛仪卖到日本，定价 $35，长期代工，重点看认证。",
+   "pain_points": [
+    "温控不稳烫眼皮",
+    "加热慢要等两分钟",
+    "梳齿拉扯睫毛",
+    "充电口氧化失灵"
+   ],
+   "bom": [
+    {
+     "part_name": "PTC 发热芯",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "陶瓷梳齿",
+     "qty": 1,
+     "unit_price": 3.0,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "化妆镜",
+   "category": "美妆个护",
+   "hint": "美妆个护",
+   "market": "北美",
+   "price_usd": 40,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "LED 化妆镜卖到北美，定价 $40，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "灯珠色温偏黄",
+    "触控半年失灵",
+    "镜面四周边缘畸变",
+    "底座夹力不够"
+   ],
+   "bom": [
+    {
+     "part_name": "银镜玻璃",
+     "qty": 1,
+     "unit_price": 7.5,
+     "loss_rate": 6
+    },
+    {
+     "part_name": "LED 灯条",
+     "qty": 2,
+     "unit_price": 3.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "美妆冰箱",
+   "category": "美妆个护",
+   "hint": "美妆个护",
+   "market": "北美",
+   "price_usd": 58,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "logistics"
+   ],
+   "sentence": "迷你美妆冰箱卖到北美，定价 $58，长期代工，看认证和物流。",
+   "pain_points": [
+    "制冷温差达不到标称",
+    "运行噪音嗡嗡响",
+    "门封两个月松",
+    "内胆结霜"
+   ],
+   "bom": [
+    {
+     "part_name": "半导体制冷片",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PS 内胆",
+     "qty": 1,
+     "unit_price": 6.0,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "洗鼻器",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "欧洲",
+   "price_usd": 30,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "电动洗鼻器卖到欧洲，定价 $30，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "水压忽大忽小",
+    "鼻腔呛水难忍",
+    "水箱刻度模糊",
+    "喷头三个月堵塞"
+   ],
+   "bom": [
+    {
+     "part_name": "微型水泵",
+     "qty": 1,
+     "unit_price": 7.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "硅胶喷头",
+     "qty": 2,
+     "unit_price": 1.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "火锅底料礼盒",
+   "category": "食品",
+   "hint": "食品",
+   "market": "北美",
+   "price_usd": 25,
+   "supply": "own",
+   "concerns": [
+    "certification",
+    "logistics"
+   ],
+   "sentence": "火锅底料礼盒卖到北美，定价 $25，自有工厂，看认证和物流。",
+   "pain_points": [
+    "夏季运输化油",
+    "辣度与宣称不符",
+    "包装胀袋",
+    "批次口味不稳定"
+   ],
+   "bom": [
+    {
+     "part_name": "铝箔复合袋",
+     "qty": 4,
+     "unit_price": 0.8,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "速食米线",
+   "category": "食品",
+   "hint": "食品",
+   "market": "欧洲",
+   "price_usd": 20,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "速食米线卖到欧洲，定价 $20，自有工厂，重点看认证。",
+   "pain_points": [
+    "泡五分钟还有硬芯",
+    "料包咸到齁",
+    "粉包受潮结块",
+    "批次口感差异大"
+   ],
+   "bom": [
+    {
+     "part_name": "米线砖",
+     "qty": 4,
+     "unit_price": 1.5,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "茶叶礼盒",
+   "category": "食品",
+   "hint": "食品",
+   "market": "日本",
+   "price_usd": 45,
+   "supply": "own",
+   "concerns": [
+    "certification",
+    "competition"
+   ],
+   "sentence": "茶叶礼盒卖到日本，定价 $45，自有工厂，看认证和竞争。",
+   "pain_points": [
+    "碎茶比例高",
+    "香气两泡就空",
+    "罐内衬锡纸味",
+    "批次之间差异明显"
+   ],
+   "bom": [
+    {
+     "part_name": "马口铁罐",
+     "qty": 2,
+     "unit_price": 3.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "宠物零食",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "北美",
+   "price_usd": 18,
+   "supply": "own",
+   "concerns": [
+    "certification"
+   ],
+   "sentence": "冻干宠物零食卖到北美，定价 $18，自有工厂，重点看认证。",
+   "pain_points": [
+    "碎渣多底部全是粉",
+    "猫咪吃两口不碰",
+    "袋子漏气变质",
+    "批次颜色不一致"
+   ],
+   "bom": [
+    {
+     "part_name": "铝箔袋",
+     "qty": 1,
+     "unit_price": 0.6,
+     "loss_rate": 2
+    }
+   ]
+  },
+  {
+   "keyword": "猫草种植盒",
+   "category": "宠物用品",
+   "hint": "宠物用品",
+   "market": "日本",
+   "price_usd": 12,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "猫草种植盒卖到日本，定价 $12，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "发芽率不到五成",
+    "基质发霉",
+    "猫闻了一下就走",
+    "说明书写得像谜语"
+   ],
+   "bom": [
+    {
+     "part_name": "PP 种植盒",
+     "qty": 1,
+     "unit_price": 2.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "汽车脚垫",
+   "category": "车品",
+   "hint": "车品",
+   "market": "北美",
+   "price_usd": 55,
+   "supply": "oem",
+   "concerns": [
+    "logistics"
+   ],
+   "sentence": "TPE 汽车脚垫卖到北美，定价 $55，长期代工，顾虑物流成本。",
+   "pain_points": [
+    "车型适配差边角翘",
+    "冬天冻硬变脆",
+    "异味重晒后更明显",
+    "防滑纹磨平"
+   ],
+   "bom": [
+    {
+     "part_name": "TPE 脚垫片",
+     "qty": 4,
+     "unit_price": 8.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "行车记录仪",
+   "category": "车品",
+   "hint": "车品",
+   "market": "欧洲",
+   "price_usd": 68,
+   "supply": "oem",
+   "concerns": [
+    "aftersales",
+    "competition"
+   ],
+   "sentence": "4K 行车记录仪卖到欧洲，定价 $68，长期代工，看售后和竞争。",
+   "pain_points": [
+    "夜拍全是噪点",
+    "停车监控两天耗空电瓶",
+    "App 传视频转圈",
+    "高温死机黑屏"
+   ],
+   "bom": [
+    {
+     "part_name": "图像传感器",
+     "qty": 1,
+     "unit_price": 14.0,
+     "loss_rate": 1
+    },
+    {
+     "part_name": "铝合金散热壳",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 3
+    }
+   ]
+  },
+  {
+   "keyword": "车载充电器",
+   "category": "车品",
+   "hint": "车品",
+   "market": "北美",
+   "price_usd": 25,
+   "supply": "own",
+   "concerns": [
+    "competition",
+    "certification"
+   ],
+   "sentence": "双口快充车载充电器卖到北美，定价 $25，自有工厂，看竞争和认证。",
+   "pain_points": [
+    "点烟器一颠簸断电",
+    "金属壳夏天烫手",
+    "快充协议不识别",
+    "三个月后接触不良"
+   ],
+   "bom": [
+    {
+     "part_name": "车充 PCB",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "铝合金外壳",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 4
+    }
+   ]
+  },
+  {
+   "keyword": "收纳袋",
+   "category": "家居收纳",
+   "hint": "家居收纳",
+   "market": "日本",
+   "price_usd": 16,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "旅行收纳袋七件套卖到日本，定价 $16，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "网面一装就破",
+    "拉链一拉就裂齿",
+    "洗一次缩水关不上",
+    "提手织带脱线"
+   ],
+   "bom": [
+    {
+     "part_name": "涤纶网布",
+     "qty": 7,
+     "unit_price": 0.9,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "挂烫机",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "欧洲",
+   "price_usd": 42,
+   "supply": "oem",
+   "concerns": [
+    "aftersales"
+   ],
+   "sentence": "手持挂烫机卖到欧洲，定价 $42，长期代工，重点看售后与退换。",
+   "pain_points": [
+    "蒸汽预热要等一分钟",
+    "水箱漏水平板烫不了",
+    "喷头结水垢三个月停摆",
+    "烫衬衫还是得熨斗"
+   ],
+   "bom": [
+    {
+     "part_name": "蒸汽发生器",
+     "qty": 1,
+     "unit_price": 9.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "PC 水箱",
+     "qty": 1,
+     "unit_price": 4.5,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "超声波驱蚊器",
+   "category": "个护健康",
+   "hint": "个护健康",
+   "market": "日本",
+   "price_usd": 18,
+   "supply": "own",
+   "concerns": [
+    "competition"
+   ],
+   "sentence": "超声波驱蚊器卖到日本，定价 $18，自有工厂，担心竞争太卷。",
+   "pain_points": [
+    "实际驱蚊效果存疑",
+    "晚上发出耳鸣声",
+    "电池仓盖松脱",
+    "宣称范围虚标"
+   ],
+   "bom": [
+    {
+     "part_name": "超声波发声模块",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "ABS 外壳",
+     "qty": 1,
+     "unit_price": 2.2,
+     "loss_rate": 5
+    }
+   ]
+  },
+  {
+   "keyword": "桌面暖风机",
+   "category": "家居小家电",
+   "hint": "家居小家电",
+   "market": "北美",
+   "price_usd": 28,
+   "supply": "oem",
+   "concerns": [
+    "certification",
+    "aftersales"
+   ],
+   "sentence": "桌面暖风机卖到北美，定价 $28，长期代工，看认证和售后。",
+   "pain_points": [
+    "吹半米就没热感",
+    "倾倒不自动断电",
+    "三周后异响",
+    "PTC 味道大"
+   ],
+   "bom": [
+    {
+     "part_name": "PTC 加热片",
+     "qty": 1,
+     "unit_price": 5.5,
+     "loss_rate": 2
+    },
+    {
+     "part_name": "微型风扇",
+     "qty": 1,
+     "unit_price": 3.5,
+     "loss_rate": 2
+    }
+   ]
+  }
+ ]
+}

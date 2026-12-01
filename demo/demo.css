@@ -31,3 +31,18 @@
 .demo-bar__chip:hover { border-color: #6b7280; color: #fff; }
 .demo-bar__chip--on { background: #f0f1f3; border-color: #f0f1f3; color: #14161a; font-weight: 600; }
 .demo-bar__note { margin-left: auto; min-width: 0; color: #9198a1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 左上角不展示产品名：演示站以品类为先（issue #37 反馈）。 */
+.brand__name { display: none; }
+
+/* 演示条品类下拉：100 个品类放不下一排 chips，改用 select。 */
+.demo-bar__select {
+  max-width: 180px;
+  padding: 3px 8px;
+  border: 1px solid #3a3f47;
+  border-radius: 6px;
+  background: #1c1f24;
+  color: #c9cdd4;
+  font: inherit;
+}
+.demo-bar__select:focus { outline: none; border-color: #6b7280; }

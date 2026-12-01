@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "拼图",
+ "zhihu": [
+  {
+   "title": "新手入手拼图有什么建议？",
+   "snippet": "对比了三款，最后留了拼图——做工和用料对得起价格。拼片切模有毛边这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/1044/answer/4044",
+   "votes": 284,
+   "comments": 39,
+   "authority": 2,
+   "published_at": "2026-09-07T00:00:00Z"
+  },
+  {
+   "title": "拼图百元档和高端档差距大吗？",
+   "snippet": "值不值看需求，做工和用料对得起价格是真的，缺片两块售后扯皮也是真的。",
+   "url": "https://www.zhihu.com/question/1045/answer/4045",
+   "votes": 380,
+   "comments": 126,
+   "authority": 2,
+   "published_at": "2026-09-08T00:00:00Z"
+  },
+  {
+   "title": "拼图值得买吗？",
+   "snippet": "最近拼图讨论度很高，做工和用料对得起价格；不过评论区都在说图印刷偏色。",
+   "url": "https://www.zhihu.com/question/1046/answer/4046",
+   "votes": 152,
+   "comments": 115,
+   "authority": 3,
+   "published_at": "2026-10-09T00:00:00Z"
+  },
+  {
+   "title": "为什么拼图突然火了？",
+   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独纸质太薄翘曲希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/1047/answer/4047",
+   "votes": 484,
+   "comments": 47,
+   "authority": 2,
+   "published_at": "2026-10-10T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Best toy 2026",
+   "snippet": "Top pick under $22 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/4144",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "toy comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/4145",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  },
+  {
+   "title": "Is a toy worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/4146",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买拼图",
+   "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/3144",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"拼片切模有毛边\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1044/answer/4044\"}, {\"text\": \"缺片两块售后扯皮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1045/answer/4045\"}, {\"text\": \"图印刷偏色\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1046/answer/4046\"}]}",
+ "collected_at": "2026-11-26"
+}

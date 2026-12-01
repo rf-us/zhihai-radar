@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "门厅挂钩",
+ "zhihu": [
+  {
+   "title": "有哪些买了不后悔的家居装饰？",
+   "snippet": "对比了三款，最后留了门厅挂钩——细节设计比同价位用心。挂大衣整排脱落这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/8388/answer/5388",
+   "votes": 188,
+   "comments": 113,
+   "authority": 2,
+   "published_at": "2026-09-11T00:00:00Z"
+  },
+  {
+   "title": "门厅挂钩值得买吗？",
+   "snippet": "值不值看需求，细节设计比同价位用心是真的，钩尖刮伤衣物也是真的。",
+   "url": "https://www.zhihu.com/question/8389/answer/5389",
+   "votes": 308,
+   "comments": 112,
+   "authority": 2,
+   "published_at": "2026-09-12T00:00:00Z"
+  },
+  {
+   "title": "新手入手门厅挂钩有什么建议？",
+   "snippet": "最近门厅挂钩讨论度很高，细节设计比同价位用心；不过评论区都在说背胶只撑一周。",
+   "url": "https://www.zhihu.com/question/8390/answer/5390",
+   "votes": 143,
+   "comments": 79,
+   "authority": 3,
+   "published_at": "2026-10-13T00:00:00Z"
+  },
+  {
+   "title": "门厅挂钩怎么选不踩坑？",
+   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独漆面三天掉光希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/8391/answer/5391",
+   "votes": 182,
+   "comments": 38,
+   "authority": 2,
+   "published_at": "2026-10-14T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "home decor comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/5488",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "home decor buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/5489",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  },
+  {
+   "title": "Is a home decor worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/5490",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买门厅挂钩",
+   "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/4488",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"挂大衣整排脱落\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8388/answer/5388\"}, {\"text\": \"钩尖刮伤衣物\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8389/answer/5389\"}, {\"text\": \"背胶只撑一周\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8390/answer/5390\"}]}",
+ "collected_at": "2026-11-26"
+}

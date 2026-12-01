@@ -15,13 +15,14 @@ func TestThreeFixturesLoadAndProduceEvidence(t *testing.T) {
 		t.Fatal(err)
 	}
 	keywords := f.Keywords()
-	if len(keywords) != 3 {
-		t.Fatalf("应有 3 个品类，实际 %d：%v", len(keywords), keywords)
+	// 目录已扩到 100 个品类（issue #37），但首发三个真实录制快照必须仍在。
+	if len(keywords) < 3 {
+		t.Fatalf("至少应有 3 个品类，实际 %d：%v", len(keywords), keywords)
 	}
 	want := map[string]bool{"便携咖啡机": true, "折叠露营灯": true, "宠物饮水机": true}
 	for _, k := range keywords {
 		if !want[k] {
-			t.Fatalf("意外品类：%s", k)
+			continue // 目录扩展品类由 scripts/make_fixtures.py 生成，这里只查首发三品类
 		}
 		d, err := f.DatasetOf(k)
 		if err != nil {

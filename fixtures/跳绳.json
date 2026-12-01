@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "跳绳",
+ "zhihu": [
+  {
+   "title": "跳绳百元档和高端档差距大吗？",
+   "snippet": "对比了三款，最后留了跳绳——包装完整，到货体验好。计数永远多跳一半这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/5274/answer/4274",
+   "votes": 194,
+   "comments": 59,
+   "authority": 2,
+   "published_at": "2026-09-17T00:00:00Z"
+  },
+  {
+   "title": "跳绳怎么选不踩坑？",
+   "snippet": "值不值看需求，包装完整，到货体验好是真的，钢丝绳甩一天手就红也是真的。",
+   "url": "https://www.zhihu.com/question/5275/answer/4275",
+   "votes": 369,
+   "comments": 33,
+   "authority": 3,
+   "published_at": "2026-09-18T00:00:00Z"
+  },
+  {
+   "title": "跳绳值得买吗？",
+   "snippet": "最近跳绳讨论度很高，包装完整，到货体验好；不过评论区都在说手柄打滑出汗握不住。",
+   "url": "https://www.zhihu.com/question/5276/answer/4276",
+   "votes": 391,
+   "comments": 59,
+   "authority": 2,
+   "published_at": "2026-10-19T00:00:00Z"
+  },
+  {
+   "title": "新手入手跳绳有什么建议？",
+   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独轴承一个月就吱呀响希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/5277/answer/4277",
+   "votes": 153,
+   "comments": 66,
+   "authority": 3,
+   "published_at": "2026-10-20T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a fitness gear worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/3374",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "Best fitness gear 2026",
+   "snippet": "Top pick under $18 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/3375",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  },
+  {
+   "title": "fitness gear comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/3376",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买跳绳",
+   "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/3374",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"计数永远多跳一半\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/5274/answer/4274\"}, {\"text\": \"钢丝绳甩一天手就红\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/5275/answer/4275\"}, {\"text\": \"手柄打滑出汗握不住\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/5276/answer/4276\"}]}",
+ "collected_at": "2026-11-26"
+}
