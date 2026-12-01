@@ -48,7 +48,7 @@ export default function Stepper({ id, current, costDone, supplyDone, adopted }: 
           const state = stateOf(stage.key, { id, current, costDone, supplyDone, adopted })
           return (
             <li key={stage.key} className={`stepper__item stepper__item--${state}`}>
-              <Link to={`${base}/${stage.key}`}>
+              <Link to={stage.key === 'validate' ? base : `${base}/${stage.key}`}>
                 <span className="stepper__dot" aria-hidden="true">
                   {state === 'done' ? '✓' : stage.num}
                 </span>
