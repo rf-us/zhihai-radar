@@ -105,6 +105,11 @@ export default function Shell({ children }: { children: ReactNode }) {
 
       <footer className="footer">
         <span className="muted">知乎黑客松 S3 · 赛道 03「AI × 出海」</span>
+        <span className="footer__links">
+          <a href="https://rf-us.github.io/zhihai-radar/demo/" target="_blank" rel="noopener noreferrer">实际体验（网页版）</a>
+          <a href="https://www.rferp.cn/" target="_blank" rel="noopener noreferrer">www.rferp.cn</a>
+        </span>
+        <span className="muted">本产品基于 RFERP 的能力构建，出自同一团队。</span>
       </footer>
     </div>
   )
