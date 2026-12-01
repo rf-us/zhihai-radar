@@ -33,3 +33,4 @@ config.local.json
 installer/Output/
 installer/*.exe
 installer/stage/
+cmd/desktop/icon.syso

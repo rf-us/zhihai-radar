@@ -41,23 +41,37 @@
 
 .opportunity-radar__grid {
   fill: none;
-  stroke: var(--c-border-strong);
+  stroke: var(--c-border);
+  stroke-width: 1;
+}
+
+.opportunity-radar__grid:last-of-type {
+  stroke: var(--c-border-strong); /* 最外圈稍重,撑住轮廓 */
 }
 
 .opportunity-radar__axis {
-  opacity: 0.55;
+  opacity: 0.45;
 }
 
 .opportunity-radar__profile {
   fill: none;
-  stroke: var(--c-text);
+  stroke: var(--c-accent);
   stroke-width: 2;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
 
 .opportunity-radar__profile--closed {
-  fill: var(--c-text);
-  fill-opacity: 0.08;
+  fill: var(--c-accent);
+  fill-opacity: 0.06;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.08));
+}
+
+.opportunity-radar__profile--partial {
+  fill: var(--c-accent);
+  fill-opacity: 0.04;
+  stroke-dasharray: 5 5;
+  stroke-opacity: 0.55;
 }
 
 .opportunity-radar__label {
@@ -82,7 +96,9 @@
 .opportunity__total strong {
   font-size: calc(var(--fs-2xl) * 1.5);
   line-height: 1.2;
+  font-weight: var(--fw-semibold);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .opportunity__coverage,
