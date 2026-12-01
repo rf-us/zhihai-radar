@@ -15,6 +15,7 @@ type Props = { id: string }
 const SECTION_TITLES: Record<string, string> = {
   summary: '结论摘要',
   demand: '需求与痛点',
+  words: '文本洞察',
   competition: '竞争格局',
   cost: '成本与定价',
   supply: '供应链方案',
@@ -42,7 +43,8 @@ export default function ReportPage({ id }: Props) {
   const urlRef = useRef<string | null>(null)
 
   const sections = useMemo<ReportSection[]>(() => {
-    const fixed = ['summary', 'demand', 'competition', 'cost', 'supply', 'risk']
+    // 与后端 Assemble 的固定章节顺序保持一致（含 #28 新增的文本洞察）。
+    const fixed = ['summary', 'demand', 'words', 'competition', 'cost', 'supply', 'risk']
     const cond = sectionsParam.split(',').map((s) => s.trim()).filter(Boolean)
     return [...fixed, ...cond].map((key) => ({
       key,

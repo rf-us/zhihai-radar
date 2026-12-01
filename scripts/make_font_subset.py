@@ -7,9 +7,13 @@
 产物写入 assets/font/NotoSansSC-Regular.ttf 并入库；CI 不跑本脚本，
 评委环境不需要 Python/fonttools。
 
-字符集 = GB2312 一级汉字（3755 字，覆盖"常用 3500 字"要求）
+字符集 = GB2312 全量汉字（6763 字，含一级与二级）
        + fixtures/ 与 docs/ 里出现的全部字符（真实语料回归）
        + ASCII 与常用标点/货币符号。
+
+用全量的原因：报告里会出现供应商地名等二级字（如"东莞"的"莞"），
+只有一级字时这些字会显示成 □，达不到"可直接对外分享"的要求。
+实测全量子集约 2.1MB，仍低于 3MB 上限。
 """
 
 from __future__ import annotations
@@ -33,10 +37,10 @@ DEFAULT_OUTPUT = "internal/report/assets/font/NotoSansSC-Regular.ttf"
 MAX_BYTES = 3 * 1024 * 1024
 
 
-def gb2312_level1() -> set[str]:
-    """GB2312 一级汉字区 0xB0A1–0xD7F9，共 3755 字。"""
+def gb2312_full() -> set[str]:
+    """GB2312 全量汉字区 0xB0A1–0xF7FE，共 6763 字（一级 + 二级）。"""
     chars: set[str] = set()
-    for high in range(0xB0, 0xD8):
+    for high in range(0xB0, 0xF8):
         for low in range(0xA1, 0xFF):
             try:
                 chars.add(bytes([high, low]).decode("gb2312"))
@@ -79,7 +83,7 @@ def main() -> int:
     output = root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    charset = gb2312_level1() | corpus_chars(root) | base_chars()
+    charset = gb2312_full() | corpus_chars(root) | base_chars()
     # fontTools subset 需要 unicode codepoint 集合。
     unicodes = {ord(c) for c in charset if c.isprintable()}
     print(f"字符集大小：{len(unicodes)} 个 codepoint")
