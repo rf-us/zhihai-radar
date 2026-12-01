@@ -80,7 +80,7 @@ export default function LoginPage() {
     <div className="login">
       <div className="login__card">
         <div className="brand">
-          <span className="brand__mark" aria-hidden="true">知</span>
+          <img className="brand__mark" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
           <div>
             <h1 className="brand__name">知海选品雷达</h1>
             <p className="brand__tagline">把知乎上的真实讨论,变成可验证的出海选品结论。</p>

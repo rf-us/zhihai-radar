@@ -202,8 +202,19 @@
   margin-top: var(--sp-2);
 }
 
-.dialogue__composer-bottom .btn {
+.dialogue__composer-bottom button[type='submit'] {
   min-width: 76px;
+}
+
+.dialogue__ready-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.dialogue__ready-actions + .dialogue__composer {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .dialogue__new {

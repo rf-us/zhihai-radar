@@ -378,6 +378,7 @@ func (r *runner) drawHeading(text string) {
 	r.setFont(15)
 	r.pdf.SetTextColor(31, 31, 29)
 	r.pdf.SetXY(marginL, r.y)
+	r.pdf.AddOutlineWithPosition(text)
 	_ = r.cell(truncate(text, 40))
 	r.y += r.lineH + 3
 	// 标题下的一条细线，比竖色条克制。

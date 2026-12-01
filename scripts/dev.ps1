@@ -39,8 +39,16 @@ switch ($Task) {
         # 桌面端不需要 wails CLI，也不需要把前端单独拷一份：
         # 窗口里的页面由内嵌服务提供（internal/webassets 里那份产物）。
         New-Item -ItemType Directory -Force -Path "bin" | Out-Null
+        Push-Location build/windows
+        try {
+            windres --preprocessor "cmd.exe /d /c type" -i icon.rc -O coff -o ../../cmd/desktop/icon.syso
+            if ($LASTEXITCODE -ne 0) { throw "Windows 图标资源生成失败（windres）" }
+        } finally {
+            Pop-Location
+        }
         go build -tags "desktop,production" -trimpath `
             -ldflags "-H windowsgui -s -w -X main.version=$Version" -o "bin\zhihai-radar.exe" ./cmd/desktop
+        if ($LASTEXITCODE -ne 0) { throw "桌面客户端构建失败（go build）" }
         Write-Host "→ bin\zhihai-radar.exe（同目录放 rferp-server.exe 即自动托管）" -ForegroundColor Green
     }
     "web" {

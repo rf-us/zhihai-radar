@@ -34,7 +34,10 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
   const [exampleBatch, setExampleBatch] = useState(0)
+  const [supplementing, setSupplementing] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
+  const supplementButton = useRef<HTMLButtonElement>(null)
+  const analyzeButton = useRef<HTMLButtonElement>(null)
   const thread = useRef<HTMLDivElement>(null)
   const messages = snapshot?.messages
   const phase = snapshot?.status ?? 'collecting'
@@ -53,6 +56,19 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
     if (!text || !editable) return
     if (await action((session) => dialogueApi.turn(session, text))) {
       setDraft('')
+      setSupplementing(false)
+      requestAnimationFrame(() => {
+        const nextFocus = input.current ?? (phase === 'ready' ? supplementButton.current : analyzeButton.current)
+        nextFocus?.focus()
+      })
+    }
+  }
+
+  async function reset() {
+    if (await action(dialogueApi.reset)) {
+      setDraft('')
+      setEditing(null)
+      setSupplementing(false)
       requestAnimationFrame(() => input.current?.focus())
     }
   }
@@ -124,7 +140,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                   {analysis?.mode === 'fixture' && <span className="muted">数据来源 · 离线快照</span>}
                 </div>
                 {phase === 'ready' && (
-                  <button className="btn btn--primary" type="button" disabled={!editable}
+                  <button className="btn btn--primary" type="button" ref={analyzeButton} disabled={!editable}
                     onClick={() => void action(dialogueApi.analyze, true)}>
                     {analysis?.status === 'failed' || analysis?.status === 'canceled' ? '重试分析' : '开始分析'}
                   </button>
@@ -158,11 +174,25 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               <button className="btn btn--ghost" type="button" disabled={busy || recovering}
                 onClick={() => void action(dialogueApi.next)}>新建对话</button>
             </div>
-          ) : (
+          ) : null}
+
+          {phase === 'ready' && (
+            <div className="dialogue__composer dialogue__ready-actions">
+              <button className="btn btn--ghost btn--sm" type="button" ref={supplementButton} disabled={!editable}
+                aria-expanded={supplementing} onClick={() => {
+                  setSupplementing(!supplementing)
+                  if (!supplementing) requestAnimationFrame(() => input.current?.focus())
+                }}>{supplementing ? '收起输入' : '继续补充'}</button>
+              <button className="btn btn--ghost btn--sm" type="button" disabled={!editable}
+                onClick={() => void reset()}>重置对话</button>
+            </div>
+          )}
+
+          {phase !== 'done' && (phase !== 'ready' || supplementing) && (
             <form className="dialogue__composer" onSubmit={(event) => void send(event)}>
-              <textarea aria-label="描述你的选品想法" ref={input} value={draft}
+              <textarea aria-label={phase === 'ready' ? '补充选品条件' : '描述你的选品想法'} ref={input} value={draft}
                 rows={2} maxLength={1000} disabled={!editable}
-                placeholder="例如：我想看看便携咖啡机，主要卖到北美……"
+                placeholder={phase === 'ready' ? '还想补充哪些选品条件？' : '例如：我想看看便携咖啡机，主要卖到北美……'}
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || event.keyCode === 229) return
@@ -171,7 +201,8 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                 }} />
               <div className="dialogue__composer-bottom">
                 <span className="muted">Enter 发送 · Shift + Enter 换行</span>
-                <button className="btn btn--primary" type="submit" disabled={!draft.trim() || !editable}>发送</button>
+                <button className={`btn${phase === 'ready' ? ' btn--ghost' : ' btn--primary'}`}
+                  type="submit" disabled={!draft.trim() || !editable}>发送</button>
               </div>
             </form>
           )}

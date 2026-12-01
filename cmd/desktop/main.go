@@ -9,6 +9,7 @@ import (
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v2/pkg/options/windows"
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
@@ -28,7 +29,18 @@ func main() {
 		AssetServer: &assetserver.Options{
 			Handler: app.Handler(),
 		},
-		BackgroundColour: &options.RGBA{R: 247, G: 247, B: 245, A: 1},
+		BackgroundColour: options.NewRGB(247, 247, 245),
+		Windows: &windows.Options{
+			Theme: windows.Light,
+			CustomTheme: &windows.ThemeSettings{
+				LightModeTitleBar:          windows.RGB(247, 247, 245),
+				LightModeTitleBarInactive:  windows.RGB(247, 247, 245),
+				LightModeTitleText:         windows.RGB(31, 31, 29),
+				LightModeTitleTextInactive: windows.RGB(107, 107, 102),
+				LightModeBorder:            windows.RGB(190, 190, 181),
+				LightModeBorderInactive:    windows.RGB(214, 214, 208),
+			},
+		},
 		OnStartup: func(ctx context.Context) {
 			app.SetContext(ctx)
 			app.Startup()
