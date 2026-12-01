@@ -44,9 +44,10 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 
 	freq := map[string]int{}
 	trim := map[string]int{} // 词典词命中，优先作为完整词
-	// 中文 2/3/4-gram：更长的组合更可能是完整词，后续去掉被长词覆盖的子串。
+	// 中文 2–6 gram：产品名常达五字（便携咖啡机/宠物饮水机），
+	// 上限取到 6 才能让完整品名入选；更长的组合由去重兜底。
 	runes := []rune(all)
-	for n := 2; n <= 4; n++ {
+	for n := 2; n <= 6; n++ {
 		for i := 0; i+n <= len(runes); i++ {
 			gram := string(runes[i : i+n])
 			if !isChineseWord(gram) || stopWords[gram] {
@@ -66,7 +67,12 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	for w, c := range trim {
 		freq[w] += c
 	}
-	// 去掉被更长高频词包含的短词，避免"洗麻/清洗麻/麻烦"同时出现。
+	// 去掉被更长高频词包含、且几乎没有独立出现的短词（长词碎片）。
+	// 例："便携咖啡机"出现 6 次时，"携咖啡"作为其子串也恰好出现 6 次、
+	// 独立 0 次，是切分碎片；而"咖啡机"若另有独立提及（7 次 > 6 次）
+	// 则保留。独立次数按 频次差 长词频次 估算，阈值 2 与入选门槛一致。
+	// 两条豁免：跨词边界的低证据长词（频次 1 且非词典词）没有删除权，
+	// 否则会反杀真词；词典整词是人工整理的，不作为碎片删除。
 	words := make([]string, 0, len(freq))
 	for w := range freq {
 		words = append(words, w)
@@ -74,14 +80,20 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	sort.Slice(words, func(i, j int) bool { return utf8.RuneCountInString(words[i]) > utf8.RuneCountInString(words[j]) })
 	for _, long := range words {
 		lc := utf8.RuneCountInString(long)
-		if freq[long] < 2 && lc < 3 && trim[long] == 0 {
+		if freq[long] < 2 && trim[long] == 0 {
 			continue
 		}
 		for _, short := range words {
 			if utf8.RuneCountInString(short) >= lc {
 				continue
 			}
-			if strings.Contains(long, short) && freq[long] >= freq[short] {
+			if trim[short] > 0 {
+				continue
+			}
+			if !strings.Contains(long, short) {
+				continue
+			}
+			if freq[short]-freq[long] < 2 {
 				delete(freq, short)
 			}
 		}
@@ -100,13 +112,14 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	}
 
 	return WordInsight{
-		HotWords:   topWords(freq, topN),
-		Selling:    topWords(selling, topN/2+1),
-		PainPoints: topWords(pain, topN/2+1),
+		HotWords:   topWords(freq, topN, trim),
+		Selling:    topWords(selling, topN/2+1, trim),
+		PainPoints: topWords(pain, topN/2+1, trim),
 	}
 }
 
 // isChineseWord 只保留全汉字片段，跳过空格、数字、标点与ASCII。
+
 func isChineseWord(s string) bool {
 	for _, r := range s {
 		if !unicode.Is(unicode.Han, r) {
@@ -116,10 +129,12 @@ func isChineseWord(s string) bool {
 	return true
 }
 
-func topWords(m map[string]int, limit int) []WordCount {
+func topWords(m map[string]int, limit int, trim map[string]int) []WordCount {
 	out := make([]WordCount, 0, len(m))
 	for w, c := range m {
-		if c >= 2 || len(w) >= 3 { // 单词至少出现 2 次，或 3 字词出现 1 次也可入选
+		// 单次出现基本是跨词边界的噪声切片，只有词典整词（人工整理）
+		// 出现一次也承认；普通 gram 需出现至少 2 次。
+		if c >= 2 || trim[w] > 0 {
 			out = append(out, WordCount{Word: w, Count: c})
 		}
 	}

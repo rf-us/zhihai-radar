@@ -40,6 +40,34 @@ func TestAnalyzeWordsExtractsSellingAndPain(t *testing.T) {
 	}
 }
 
+// 碎片词回归（review 发现）："便携咖啡机"多次出现时，其子串"携咖啡"
+// 频次与长词相同、独立 0 次，不应入选；而"咖啡机"另有独立提及则保留。
+func TestAnalyzeWordsDropsFragments(t *testing.T) {
+	insight := AnalyzeWords([]string{
+		"便携咖啡机很好用",
+		"便携咖啡机值得买",
+		"咖啡机销量高",
+		"咖啡机热度不错",
+	}, 8)
+	has := func(word string) bool {
+		for _, w := range insight.HotWords {
+			if w.Word == word {
+				return true
+			}
+		}
+		return false
+	}
+	if has("携咖啡") {
+		t.Fatalf("碎片词「携咖啡」不应入选：%+v", insight.HotWords)
+	}
+	if !has("便携咖啡机") {
+		t.Fatalf("完整词「便携咖啡机」应保留：%+v", insight.HotWords)
+	}
+	if !has("咖啡机") {
+		t.Fatalf("有独立提及的「咖啡机」应保留：%+v", insight.HotWords)
+	}
+}
+
 func TestAssembleChartsAndWordsSection(t *testing.T) {
 	now := time.Date(2026, 11, 30, 12, 0, 0, 0, time.UTC)
 	costValue := 80.0
