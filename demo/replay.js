@@ -31,7 +31,8 @@
     costSaved: false,
     polled: 0,
     snap: null,
-    lastText: ''
+    lastText: '',
+    batch: 0 // 顶部品类分页：第几批（每批 8 个）
   }
 
   function cat() {
@@ -85,8 +86,8 @@
       { kind: 'user', text: text },
       {
         kind: 'refused',
-        text: '这是静态演示站，只内置了三个品类（便携咖啡机 / 折叠露营灯 / 宠物饮水机）。' +
-          '点顶部的品类按钮切换，或回到真实客户端体验任意品类。'
+        text: '这是静态演示站，内置了 100 个演示品类。' +
+          '点顶部的品类按钮切换，或点「换一批」看更多。'
       }
     ]
     return snap
@@ -265,6 +266,8 @@
 
   // --- 顶部演示条 ---
   function mountBanner() {
+    var old = document.querySelector('.demo-bar')
+    if (old) old.remove()
     var bar = document.createElement('div')
     bar.className = 'demo-bar'
     var label = document.createElement('span')
@@ -272,7 +275,10 @@
     label.textContent = '静态回放站'
     bar.appendChild(label)
 
-    DATA.categories.forEach(function (c) {
+    var PAGE = 8 // 一次展示 8 个品类，避免 100 个把顶栏挤爆
+    var start = state.batch * PAGE
+    var page = DATA.categories.slice(start, start + PAGE)
+    page.forEach(function (c) {
       var b = document.createElement('button')
       b.type = 'button'
       b.className = 'demo-bar__chip' + (c.id === state.catId ? ' demo-bar__chip--on' : '')
@@ -280,10 +286,21 @@
       b.onclick = function () { location.href = DEMO_ROOT + '?c=' + c.id }
       bar.appendChild(b)
     })
+    if (DATA.categories.length > PAGE) {
+      var more = document.createElement('button')
+      more.type = 'button'
+      more.className = 'demo-bar__chip demo-bar__chip--more'
+      more.textContent = '换一批 →'
+      more.onclick = function () {
+        state.batch = (state.batch + 1) % Math.ceil(DATA.categories.length / PAGE)
+        mountBanner() // 重画顶部，不刷新页面
+      }
+      bar.appendChild(more)
+    }
 
     var note = document.createElement('span')
     note.className = 'demo-bar__note'
-    note.textContent = '数据来自真实运行；回放不写回任何系统，参数不可改'
+    note.textContent = '内置 100 个演示品类；回放不写回任何系统，参数不可改'
     bar.appendChild(note)
     document.body.insertBefore(bar, document.body.firstChild)
     document.documentElement.style.setProperty('--demo-bar-h', '44px')

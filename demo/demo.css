@@ -31,3 +31,15 @@
 .demo-bar__chip:hover { border-color: #6b7280; color: #fff; }
 .demo-bar__chip--on { background: #f0f1f3; border-color: #f0f1f3; color: #14161a; font-weight: 600; }
 .demo-bar__note { margin-left: auto; min-width: 0; color: #9198a1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 静态站模拟 RFERP 视图 */
+.erp-mock { min-height: 70vh; padding: 24px; }
+.erp-mock__head { display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--c-border, #e6e6e1); padding-bottom: 12px; }
+.erp-mock__back { color: inherit; text-decoration: none; }
+.erp-mock__body { max-width: 720px; margin: 32px auto; }
+.erp-mock__note, .erp-mock__tip { color: var(--c-text-muted, #6b6b66); font-size: 13px; }
+.erp-mock__table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+.erp-mock__table th, .erp-mock__table td { border: 1px solid var(--c-border, #e6e6e1);
+  padding: 10px 12px; text-align: left; font-size: 14px; }
+.erp-mock__table th { background: var(--c-surface-muted, #f1f1ec); width: 120px; }
