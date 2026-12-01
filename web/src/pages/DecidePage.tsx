@@ -169,17 +169,16 @@ export default function ReportPage({ id }: Props) {
           </div>
         )}
 
-      </div>
-
-      <section className="card decide-actions" aria-label="决策动作区">
+        <section className="card decide-actions" aria-label="决策动作区">
         <h2 className="card__title">决策</h2>
         <p className="muted">报告是依据，采纳是动作：确认后依次创建产品、零件与 BOM 并写回 ERP。
           暂不推进可挂起，随时回来继续。</p>
         <AdoptPanel id={id} />
-        <p className="muted decide-actions__back">
-          <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
-        </p>
-      </section>
+          <p className="muted decide-actions__back">
+            <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
+          </p>
+        </section>
+      </div>
     </section>
   )
 }
