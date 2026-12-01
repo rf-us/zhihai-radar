@@ -1,0 +1,75 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "冲牙器",
+ "zhihu": [
+  {
+   "title": "冲牙器怎么选不踩坑？",
+   "snippet": "冲牙器用了半年，做工和用料对得起价格。日常完全够用。",
+   "url": "https://www.zhihu.com/question/1402/answer/4402",
+   "votes": 162,
+   "comments": 127,
+   "authority": 2,
+   "published_at": "2026-09-05T00:00:00Z"
+  },
+  {
+   "title": "新手入手冲牙器有什么建议？",
+   "snippet": "优点是做工和用料对得起价格，但水箱发霉没法拆确实要注意。",
+   "url": "https://www.zhihu.com/question/1403/answer/4403",
+   "votes": 305,
+   "comments": 115,
+   "authority": 3,
+   "published_at": "2026-09-06T00:00:00Z"
+  },
+  {
+   "title": "冲牙器百元档和高端档差距大吗？",
+   "snippet": "对比了三款，最后留了冲牙器——做工和用料对得起价格。充一次电用五天这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/1404/answer/4404",
+   "votes": 443,
+   "comments": 47,
+   "authority": 2,
+   "published_at": "2026-10-07T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "personal care device comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/3502",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-08T00:00:00Z"
+  },
+  {
+   "title": "Is a personal care device worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/3503",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-09T00:00:00Z"
+  },
+  {
+   "title": "Best personal care device 2026",
+   "snippet": "Top pick under $50 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/3504",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "冲牙器成热销新宠",
+   "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/3502",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"水压三挡都太冲\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1402/answer/4402\"}, {\"text\": \"水箱发霉没法拆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1403/answer/4403\"}, {\"text\": \"充一次电用五天\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1404/answer/4404\"}]}",
+ "collected_at": "2026-11-26"
+}

@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "露营椅",
+ "zhihu": [
+  {
+   "title": "露营椅怎么选不踩坑？",
+   "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独管壁薄坐两次就弯希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/8589/answer/6589",
+   "votes": 269,
+   "comments": 124,
+   "authority": 3,
+   "published_at": "2026-09-12T00:00:00Z"
+  },
+  {
+   "title": "为什么露营椅突然火了？",
+   "snippet": "露营椅用了半年，售后响应快，换新不扯皮。日常完全够用。",
+   "url": "https://www.zhihu.com/question/8590/answer/6590",
+   "votes": 258,
+   "comments": 82,
+   "authority": 2,
+   "published_at": "2026-09-13T00:00:00Z"
+  },
+  {
+   "title": "露营椅百元档和高端档差距大吗？",
+   "snippet": "优点是售后响应快，换新不扯皮，但收纳后还是太长确实要注意。",
+   "url": "https://www.zhihu.com/question/8591/answer/6591",
+   "votes": 437,
+   "comments": 104,
+   "authority": 3,
+   "published_at": "2026-10-14T00:00:00Z"
+  },
+  {
+   "title": "新手入手露营椅有什么建议？",
+   "snippet": "对比了三款，最后留了露营椅——售后响应快，换新不扯皮。交叉脚在软地陷下去这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/8592/answer/6592",
+   "votes": 339,
+   "comments": 142,
+   "authority": 2,
+   "published_at": "2026-10-15T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "outdoor gear comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/6689",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-13T00:00:00Z"
+  },
+  {
+   "title": "Is a outdoor gear worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/6690",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-14T00:00:00Z"
+  },
+  {
+   "title": "outdoor gear buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/6691",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-15T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买露营椅",
+   "snippet": "北美市场带动，物流成本是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/5689",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"管壁薄坐两次就弯\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8589/answer/6589\"}, {\"text\": \"布面承重 90 公斤就脱线\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8590/answer/6590\"}, {\"text\": \"收纳后还是太长\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/8591/answer/6591\"}]}",
+ "collected_at": "2026-11-26"
+}

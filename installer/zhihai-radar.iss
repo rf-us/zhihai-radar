@@ -1,7 +1,7 @@
 ; 知海选品雷达 · Inno Setup 6 安装包
 ; 目标：评委双击安装、免管理员、卸载时程序与数据分离。
 ;
-; 构建前置：仓库根目录先执行
+; 构建前置：仓库根目录先执行（desktop,production 标签用于 Wails 正式启动）
 ;   go build -tags "desktop,production" -trimpath ^
 ;     -ldflags "-H windowsgui -s -w -X main.version=0.1.0" ^
 ;     -o installer/stage/zhihai-radar.exe ./cmd/desktop
@@ -35,6 +35,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; 卸载程序也放程序目录，避免写 System32
 Uninstallable=yes
 CreateAppDir=yes
+; 安装程序/卸载程序图标（与 Wails 窗口、favicon 同一套，见 build/appicon.png 源）
+SetupIconFile="..\build\windows\icon.ico"
 
 [Languages]
 Name: "chinese"; MessagesFile: ".\ChineseSimplified.isl"

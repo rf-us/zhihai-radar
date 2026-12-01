@@ -96,6 +96,8 @@ func (f *Fixture) SearchGlobal(_ context.Context, keyword string, count int) ([]
 
 func (f *Fixture) Hot(_ context.Context, limitN int) ([]Post, error) {
 	// 热榜与关键词无关：把所有快照的 hot 合并去重即可。
+	// 合并按 URL 排序后再截断：map 遍历序随机，截断结果不稳定会让
+	// 同一品类两次分析出现不同的热榜命中（100 品类后必现）。
 	seen := map[string]bool{}
 	var out []Post
 	for _, d := range f.data {
@@ -107,17 +109,43 @@ func (f *Fixture) Hot(_ context.Context, limitN int) ([]Post, error) {
 			out = append(out, p)
 		}
 	}
+	sort.Slice(out, func(i, j int) bool { return out[i].URL < out[j].URL })
 	return limit(tag(out, "hot"), limitN), nil
 }
 
-func (f *Fixture) Ask(_ context.Context, _ string) (string, error) {
-	// fixture 模式下由调用方按关键词取答案；这里返回第一个非空答案兜底。
+func (f *Fixture) Ask(_ context.Context, prompt string) (string, error) {
+	// 直答按 prompt 里的关键词取答案。经 Dynamic 包装后 analyzer 走的是
+	// Ask(prompt) 路径（类型断言 *Fixture 失效），此前"返回第一个非空答案"
+	// 会拿到随机品类的痛点，导致 D2 全为 0（issue #37 扩到 100 品类后必现）。
+	if kw := keywordFromPrompt(prompt); kw != "" {
+		if d, err := f.get(kw); err == nil && strings.TrimSpace(d.Answer) != "" {
+			return d.Answer, nil
+		}
+	}
+	// 兜底：prompt 里出现过的品类关键词。
+	for _, d := range f.data {
+		if strings.TrimSpace(prompt) != "" && strings.Contains(prompt, d.Keyword) {
+			return d.Answer, nil
+		}
+	}
+	// 最后兜底：第一个非空答案（保持旧行为，保证不为空）。
 	for _, d := range f.data {
 		if strings.TrimSpace(d.Answer) != "" {
 			return d.Answer, nil
 		}
 	}
 	return `{"pain_points":[]}`, nil
+}
+
+// keywordFromPrompt 取 buildPrompt 里「…」中的关键词。
+func keywordFromPrompt(prompt string) string {
+	i := strings.Index(prompt, "「")
+	j := strings.Index(prompt, "」")
+	if i >= 0 && j > i+1 {
+		runes := []rune(prompt)
+		return string(runes[i+1 : j])
+	}
+	return ""
 }
 
 // AnswerFor 让 service 在 fixture 模式下取到与关键词匹配的答案。

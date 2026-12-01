@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "猫草种植盒",
+ "zhihu": [
+  {
+   "title": "猫草种植盒值得买吗？",
+   "snippet": "优点是做工和用料对得起价格，但发芽率不到五成确实要注意。",
+   "url": "https://www.zhihu.com/question/3527/answer/2527",
+   "votes": 367,
+   "comments": 132,
+   "authority": 3,
+   "published_at": "2026-09-10T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的宠物用品？",
+   "snippet": "对比了三款，最后留了猫草种植盒——做工和用料对得起价格。基质发霉这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/3528/answer/2528",
+   "votes": 390,
+   "comments": 116,
+   "authority": 3,
+   "published_at": "2026-09-11T00:00:00Z"
+  },
+  {
+   "title": "猫草种植盒百元档和高端档差距大吗？",
+   "snippet": "值不值看需求，做工和用料对得起价格是真的，猫闻了一下就走也是真的。",
+   "url": "https://www.zhihu.com/question/3529/answer/2529",
+   "votes": 573,
+   "comments": 80,
+   "authority": 3,
+   "published_at": "2026-10-12T00:00:00Z"
+  },
+  {
+   "title": "新手入手猫草种植盒有什么建议？",
+   "snippet": "最近猫草种植盒讨论度很高，做工和用料对得起价格；不过评论区都在说说明书写得像谜语。",
+   "url": "https://www.zhihu.com/question/3530/answer/2530",
+   "votes": 356,
+   "comments": 38,
+   "authority": 2,
+   "published_at": "2026-10-13T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a pet supply worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/5627",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-09T00:00:00Z"
+  },
+  {
+   "title": "Best pet supply 2026",
+   "snippet": "Top pick under $12 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/5628",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "pet supply comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/5629",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "猫草种植盒销量翻倍，宠物用品赛道升温",
+   "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/1627",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"发芽率不到五成\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3527/answer/2527\"}, {\"text\": \"基质发霉\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3528/answer/2528\"}, {\"text\": \"猫闻了一下就走\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/3529/answer/2529\"}]}",
+ "collected_at": "2026-11-26"
+}

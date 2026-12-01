@@ -63,6 +63,23 @@ export default function AdoptPanel({ id }: { id: string }) {
     }
   }
 
+  // 采纳成功后跳转 ERP 界面。静态回放站通过 __RADAR_ERP_URL__ 指向模拟页；
+  // 真实客户端从会话里取 RFERP 地址（托管模式即本机 rferp-server 的 web UI）。
+  async function openErp() {
+    const hook = (window as unknown as { __RADAR_ERP_URL__?: string }).__RADAR_ERP_URL__
+    if (hook) {
+      window.open(hook, '_blank')
+      return
+    }
+    try {
+      const session = await api.get<{ reefBase?: string }>('/api/session')
+      if (session.reefBase) window.open(session.reefBase, '_blank')
+      else setError('未配置运行环境地址，无法打开 ERP 界面')
+    } catch {
+      setError('无法获取 ERP 界面地址')
+    }
+  }
+
   return (
     <>
       <button className="btn btn--ghost" type="button" onClick={() => void loadPreview()} disabled={busy}>
@@ -101,13 +118,22 @@ export default function AdoptPanel({ id }: { id: string }) {
           ) : null}
 
           {result ? (
-            <div className={result.status === 'failed' ? 'notice notice--danger' : 'notice notice--ok'} role="status">
-              {result.status === 'exists'
-                ? `之前已采纳过，未重复创建（产品 ID ${result.product_id}）。`
-                : result.status === 'failed'
-                  ? `写回失败：${result.message || '已回滚'}`
-                  : `已写入 ERP：产品 ID ${result.product_id}，新建 BOM ${result.bom_created} 行，跳过 ${result.bom_skipped} 行，新建零件 ${result.parts_created ?? 0} 个。`}
-            </div>
+            <>
+              <div className={result.status === 'failed' ? 'notice notice--danger' : 'notice notice--ok'} role="status">
+                {result.status === 'exists'
+                  ? `之前已采纳过，未重复创建（产品 ID ${result.product_id}）。`
+                  : result.status === 'failed'
+                    ? `写回失败：${result.message || '已回滚'}`
+                    : `已写入 ERP：产品 ID ${result.product_id}，新建 BOM ${result.bom_created} 行，跳过 ${result.bom_skipped} 行，新建零件 ${result.parts_created ?? 0} 个。`}
+              </div>
+              {result.status !== 'failed' && (
+                <div className="row">
+                  <button className="btn btn--primary" type="button" onClick={() => void openErp()}>
+                    打开 ERP 界面 ↗
+                  </button>
+                </div>
+              )}
+            </>
           ) : null}
         </section>
       ) : null}

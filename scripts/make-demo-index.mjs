@@ -1,7 +1,7 @@
 // 由 demo/app/index.html 生成 demo/index.html：插入回放脚本与演示样式。
 //
 // 为什么要生成而不是手写：前端产物带内容哈希，手写 index.html 每次构建都得改。
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 
 const src = new URL('../demo/app/index.html', import.meta.url)
 const out = new URL('../demo/index.html', import.meta.url)
@@ -9,12 +9,19 @@ const out = new URL('../demo/index.html', import.meta.url)
 let html = readFileSync(src, 'utf8')
 // 产物在 demo/app/ 下，入口在 demo/：把 ./assets/ 重写为 ./app/assets/
 html = html.replaceAll('./assets/', './app/assets/')
+// favicon/触摸图标已在 demo/ 根引用（./favicon.*），从产物复制过来
+for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png']) {
+  try {
+    copyFileSync(new URL(`../demo/app/${f}`, import.meta.url), new URL(`../demo/${f}`, import.meta.url))
+  } catch {
+    // 前端产物缺失该文件时跳过，不阻塞回放站生成
+  }
+}
 if (!html.includes('replay.js')) {
   html = html.replace(
     '</head>',
     '    <link rel="stylesheet" href="./demo.css" />\n' +
       '    <script src="./replay.js"></script>\n' +
-      '    <link rel="icon" href="data:," />\n' +
       '  </head>',
   )
 }

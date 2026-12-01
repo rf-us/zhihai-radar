@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "电热水壶",
+ "zhihu": [
+  {
+   "title": "电热水壶怎么选不踩坑？",
+   "snippet": "对比了三款，最后留了电热水壶——包装完整，到货体验好。温控差五度这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/2178/answer/8178",
+   "votes": 578,
+   "comments": 33,
+   "authority": 2,
+   "published_at": "2026-09-21T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的厨房电器？",
+   "snippet": "值不值看需求，包装完整，到货体验好是真的，壶嘴倒水漏水也是真的。",
+   "url": "https://www.zhihu.com/question/2179/answer/8179",
+   "votes": 297,
+   "comments": 59,
+   "authority": 3,
+   "published_at": "2026-09-22T00:00:00Z"
+  },
+  {
+   "title": "电热水壶百元档和高端档差距大吗？",
+   "snippet": "最近电热水壶讨论度很高，包装完整，到货体验好；不过评论区都在说内壁水垢难除。",
+   "url": "https://www.zhihu.com/question/2180/answer/8180",
+   "votes": 442,
+   "comments": 33,
+   "authority": 2,
+   "published_at": "2026-10-23T00:00:00Z"
+  },
+  {
+   "title": "为什么电热水壶突然火了？",
+   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独底座接触不良要转着放希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/2181/answer/8181",
+   "votes": 160,
+   "comments": 27,
+   "authority": 3,
+   "published_at": "2026-10-24T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Best kitchen appliance 2026",
+   "snippet": "Top pick under $40 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/1278",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-10T00:00:00Z"
+  },
+  {
+   "title": "kitchen appliance comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/1279",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-11T00:00:00Z"
+  },
+  {
+   "title": "Is a kitchen appliance worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/1280",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买电热水壶",
+   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/7278",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"温控差五度\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2178/answer/8178\"}, {\"text\": \"壶嘴倒水漏水\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2179/answer/8179\"}, {\"text\": \"内壁水垢难除\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2180/answer/8180\"}]}",
+ "collected_at": "2026-11-26"
+}

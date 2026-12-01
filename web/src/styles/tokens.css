@@ -1,31 +1,39 @@
 /*
  * 设计令牌(浅色主题)。这里是唯一来源:页面只用 var(--token),不写死颜色/字号/间距。
  * 令牌的用途与五维颜色语义见仓库根目录 DESIGN.md。
+ *
+ * 视觉参照(shadcn/ui "New York" 中性面板 + Tremor 数据展示):
+ * 近白底、白卡片、1px 细边框、极轻的三级阴影;强调色仍是深近黑。
  */
 
 :root {
   color-scheme: light;
 
-  /* 中性色:暖白底 + 白卡片 + 细边框 */
-  --c-bg: #f7f7f5;
+  /* 中性色:近白底 + 白卡片 + 细边框(zinc 系,冷灰但不过冷) */
+  --c-bg: #fafafa;
   --c-surface: #ffffff;
-  --c-surface-muted: #f1f1ec;
-  --c-border: #e6e6e1;
-  --c-border-strong: #d6d6d0;
-  --c-text: #1f1f1d;
-  --c-text-muted: #6b6b66;
-  --c-text-subtle: #8a8a83;
+  --c-surface-muted: #f4f4f5;
+  --c-border: #e4e4e7;
+  --c-border-strong: #d4d4d8;
+  --c-text: #18181b;
+  --c-text-muted: #52525b;
+  --c-text-subtle: #71717a;
 
   /* 语义色 */
-  --c-accent: #1f1f1d;
-  --c-accent-contrast: #ffffff;
-  --c-focus: #cfe0f5;
+  --c-accent: #18181b;
+  --c-accent-hover: #3f3f46;
+  --c-accent-contrast: #fafafa;
+  --c-ring: rgb(24 24 27 / 0.18);          /* 输入框/控件聚焦环 */
+  --c-focus: #cfe0f5;                       /* 键盘导航焦点(a11y) */
   --c-ok: #1d7a52;
   --c-ok-soft: #e7f4ee;
+  --c-ok-border: #bfe3d3;
   --c-warn: #8a5a00;
   --c-warn-soft: #fdf3e0;
+  --c-warn-border: #eed9ac;
   --c-danger: #a33333;
   --c-danger-soft: #fbeaea;
+  --c-danger-border: #ecc4c4;
 
   /* 五维固定配色:全站一致,只用于标签/图表/雷达 */
   --dim-demand: #c2410c;  /* 需求热度 */
@@ -42,6 +50,10 @@
   --fs-xl: 20px;
   --fs-2xl: 26px;
 
+  /* 字重 */
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
   /* 间距(4 的倍数) */
   --sp-1: 4px;
   --sp-2: 8px;
@@ -56,8 +68,10 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  /* 阴影 */
-  --shadow-sm: 0 1px 2px rgba(31, 31, 29, 0.05);
+  /* 阴影:极轻三级,只表达层级,不做装饰 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
 
   /* 布局 */
   --page-max: 1040px;

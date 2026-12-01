@@ -15,9 +15,6 @@ import (
 var version = "dev"
 
 func main() {
-	// 隐藏可能附带的控制台窗口（Windows GUI 构建 -H windowsgui 之外的兜底）。
-	hideConsoleWindow()
-
 	app := NewApp(version)
 
 	err := wails.Run(&options.App{

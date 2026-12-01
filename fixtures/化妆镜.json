@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "化妆镜",
+ "zhihu": [
+  {
+   "title": "有哪些买了不后悔的美妆个护？",
+   "snippet": "最近化妆镜讨论度很高，细节设计比同价位用心；不过评论区都在说灯珠色温偏黄。",
+   "url": "https://www.zhihu.com/question/4574/answer/7574",
+   "votes": 454,
+   "comments": 39,
+   "authority": 2,
+   "published_at": "2026-09-17T00:00:00Z"
+  },
+  {
+   "title": "为什么化妆镜突然火了？",
+   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独触控半年失灵希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/4575/answer/7575",
+   "votes": 461,
+   "comments": 28,
+   "authority": 3,
+   "published_at": "2026-09-18T00:00:00Z"
+  },
+  {
+   "title": "化妆镜百元档和高端档差距大吗？",
+   "snippet": "化妆镜用了半年，细节设计比同价位用心。日常完全够用。",
+   "url": "https://www.zhihu.com/question/4576/answer/7576",
+   "votes": 342,
+   "comments": 25,
+   "authority": 3,
+   "published_at": "2026-10-19T00:00:00Z"
+  },
+  {
+   "title": "新手入手化妆镜有什么建议？",
+   "snippet": "优点是细节设计比同价位用心，但底座夹力不够确实要注意。",
+   "url": "https://www.zhihu.com/question/4577/answer/7577",
+   "votes": 507,
+   "comments": 57,
+   "authority": 3,
+   "published_at": "2026-10-20T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "beauty tool buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/5674",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  },
+  {
+   "title": "Is a beauty tool worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/5675",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-13T00:00:00Z"
+  },
+  {
+   "title": "Best beauty tool 2026",
+   "snippet": "Top pick under $40 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/5676",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-14T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "化妆镜销量翻倍，美妆个护赛道升温",
+   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/6674",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"灯珠色温偏黄\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4574/answer/7574\"}, {\"text\": \"触控半年失灵\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4575/answer/7575\"}, {\"text\": \"镜面四周边缘畸变\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4576/answer/7576\"}]}",
+ "collected_at": "2026-11-26"
+}

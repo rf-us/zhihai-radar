@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "安抚玩偶",
+ "zhihu": [
+  {
+   "title": "安抚玩偶怎么选不踩坑？",
+   "snippet": "优点是上手简单，老人也会用，但洗一次棉花结块确实要注意。",
+   "url": "https://www.zhihu.com/question/7547/answer/6547",
+   "votes": 547,
+   "comments": 72,
+   "authority": 3,
+   "published_at": "2026-09-10T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的母婴用品？",
+   "snippet": "对比了三款，最后留了安抚玩偶——上手简单，老人也会用。眼睛配件易脱落这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/7548/answer/6548",
+   "votes": 533,
+   "comments": 101,
+   "authority": 3,
+   "published_at": "2026-09-11T00:00:00Z"
+  },
+  {
+   "title": "安抚玩偶百元档和高端档差距大吗？",
+   "snippet": "值不值看需求，上手简单，老人也会用是真的，线头多宝宝扯也是真的。",
+   "url": "https://www.zhihu.com/question/7549/answer/6549",
+   "votes": 471,
+   "comments": 141,
+   "authority": 2,
+   "published_at": "2026-10-12T00:00:00Z"
+  },
+  {
+   "title": "新手入手安抚玩偶有什么建议？",
+   "snippet": "最近安抚玩偶讨论度很高，上手简单，老人也会用；不过评论区都在说味道两周不散。",
+   "url": "https://www.zhihu.com/question/7550/answer/6550",
+   "votes": 403,
+   "comments": 86,
+   "authority": 3,
+   "published_at": "2026-10-13T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a baby product worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/647",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-15T00:00:00Z"
+  },
+  {
+   "title": "Best baby product 2026",
+   "snippet": "Top pick under $25 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/648",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-16T00:00:00Z"
+  },
+  {
+   "title": "baby product comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/649",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-17T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "安抚玩偶销量翻倍，母婴用品赛道升温",
+   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/5647",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"洗一次棉花结块\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7547/answer/6547\"}, {\"text\": \"眼睛配件易脱落\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7548/answer/6548\"}, {\"text\": \"线头多宝宝扯\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7549/answer/6549\"}]}",
+ "collected_at": "2026-11-26"
+}
