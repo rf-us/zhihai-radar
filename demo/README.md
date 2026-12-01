@@ -46,14 +46,25 @@ python -m http.server 8099        # 只验证内部跳转
 3. 起服务（fixture 模式，REEF_MANAGED=1 指向 rferp-server.exe）；
 4. 跑 `PYTHONUTF8=1 python scripts/capture_replay.py`（逐品类走完
    对话 → 分析 → 比价 → 成本 → 报告 PDF → 采纳写回）；
-5. 产物落到 `data/`，再重新构建前端：
+5. 产物落到 `data/`，再按下节重新构建静态前端。
+
+## 重新构建静态前端
+
+CI 和 Pages 使用 Node.js 22。前端依赖由 `web/package-lock.json` 锁定。
+从仓库根目录运行：
 
 ```bash
 cd web
+npm ci
 npm run build -- --base=./ --outDir ../demo/app --emptyOutDir
 cd ..
+rm -f -- demo/favicon.ico demo/favicon.svg demo/apple-touch-icon.png
 node scripts/make-demo-index.mjs
 ```
+
+`make-demo-index.mjs` 读取 `demo/app/index.html` 及其中的站点图标，生成
+`demo/index.html`、`demo/404.html` 和 `demo/` 根目录的图标副本。
+CI 将这些文件和整个 `demo/app/` 与当前提交比较。更新前端后，请一并提交生成文件的增删改。
 
 ## 部署
 
