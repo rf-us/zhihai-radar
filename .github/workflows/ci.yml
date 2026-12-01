@@ -43,6 +43,37 @@ jobs:
       - name: build single binary with embedded assets
         run: go build ./cmd/radar
 
+  demo-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: install frontend dependencies
+        working-directory: web
+        run: npm ci
+      - name: build demo frontend with relative paths
+        working-directory: web
+        run: npm run build -- --base=./ --outDir ../demo/app --emptyOutDir
+      - name: generate demo entry and fallback
+        run: |
+          rm -f -- demo/favicon.ico demo/favicon.svg demo/apple-touch-icon.png
+          node scripts/make-demo-index.mjs
+      - name: check regenerated demo against Git HEAD
+        shell: bash
+        run: |
+          outputs=(demo/app demo/index.html demo/404.html demo/favicon.ico demo/favicon.svg demo/apple-touch-icon.png)
+          tracked_changes="$(git diff --name-status --no-renames HEAD -- "${outputs[@]}")"
+          untracked_files="$(git ls-files --others -- "${outputs[@]}")"
+          if [[ -n "$tracked_changes" || -n "$untracked_files" ]]; then
+            printf 'Tracked changes:\n%s\nUntracked files:\n%s\n' "$tracked_changes" "$untracked_files"
+            echo '::error::Demo artifacts differ from Git HEAD. Regenerate and commit them using demo/README.md.'
+            exit 1
+          fi
+
   # 真 RFERP 的契约测试。需要仓库 secret REEF_BASE / REEF_USER / REEF_PASS。
   # 没有配置时整步跳过——默认 CI 只跑 httptest 假 RFERP。
   contract-live:

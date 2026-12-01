@@ -5,6 +5,18 @@ import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 
 const src = new URL('../demo/app/index.html', import.meta.url)
 const out = new URL('../demo/index.html', import.meta.url)
+const experienceSetting = process.env.RADAR_EXPERIENCE_URL?.trim()
+const experienceUrl = experienceSetting ? new URL(experienceSetting) : null
+if (experienceUrl && (experienceUrl.protocol !== 'https:' || experienceUrl.username || experienceUrl.password)) {
+  throw new Error('RADAR_EXPERIENCE_URL 必须是无需内嵌凭证的 HTTPS 地址')
+}
+if (experienceUrl?.origin === 'https://rf-us.github.io' &&
+    /^\/zhihai-radar(?:\/demo)?\/?$/.test(experienceUrl.pathname)) {
+  throw new Error('RADAR_EXPERIENCE_URL 应指向实际服务，不能指向静态回放站')
+}
+const experienceLink = experienceUrl
+  ? `<a class="demo-bar__experience" href="${experienceUrl.href.replaceAll('&', '&amp;')}">实际体验（网页版）</a>`
+  : '<a class="demo-bar__experience" href="https://github.com/rf-us/zhihai-radar#桌面客户端与安装包">本地体验指南</a>'
 
 let html = readFileSync(src, 'utf8')
 // 产物在 demo/app/ 下，入口在 demo/：把 ./assets/ 重写为 ./app/assets/
@@ -25,7 +37,21 @@ if (!html.includes('replay.js')) {
       '  </head>',
   )
 }
-html = html.replace('<body>', '<body>\n    <noscript>这是静态回放站，需要启用 JavaScript。</noscript>')
+html = html.replace('<body>', () => `<body>
+    <header class="demo-bar">
+      <div class="demo-bar__controls">
+        <span class="demo-bar__label">静态回放站</span>
+      </div>
+      <nav class="demo-bar__links" aria-label="体验与相关产品">
+        ${experienceLink}
+        <a href="https://www.rferp.cn/">RFERP 官网</a>
+      </nav>
+      <div class="demo-bar__notes">
+        <span>回放参数固定，采纳结果仅作展示。</span>
+        <span>知海选品雷达基于 RFERP 的能力构建，两者由同一团队开发。</span>
+      </div>
+    </header>
+    <noscript>这是静态回放站，需要启用 JavaScript。</noscript>`)
 
 writeFileSync(out, html)
 

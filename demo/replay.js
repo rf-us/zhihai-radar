@@ -4,7 +4,7 @@
  * 路径、状态码和状态机回放——看到的 UI 就是产品本身。
  *
  * 限制（页面上也会写明）：
- *   - 只内置三个品类；输入别的词会得到"示例站点不覆盖"的回复；
+ *   - 只分析已录制的品类；输入别的词会得到"示例站点不覆盖"的回复；
  *   - 参数不可改（成本、报价都是录制值），采纳写回是回放结果。
  */
 ;(function () {
@@ -287,15 +287,8 @@
   }, true)
 
   // --- 顶部演示条 ---
-  // 100 个品类放不下一排 chips，改用下拉选择 + 说明。
+  // 使用下拉选择定位已录制的品类。
   function mountBanner() {
-    var bar = document.createElement('div')
-    bar.className = 'demo-bar'
-    var label = document.createElement('span')
-    label.className = 'demo-bar__label'
-    label.textContent = '静态回放站'
-    bar.appendChild(label)
-
     var select = document.createElement('select')
     select.className = 'demo-bar__select'
     select.setAttribute('aria-label', '选择演示品类')
@@ -309,14 +302,7 @@
     select.onchange = function () {
       location.href = DEMO_ROOT + '?c=' + encodeURIComponent(select.value)
     }
-    bar.appendChild(select)
-
-    var note = document.createElement('span')
-    note.className = 'demo-bar__note'
-    note.textContent = DATA.categories.length + ' 个品类 · 数据来自真实运行；回放不写回任何系统，参数不可改'
-    bar.appendChild(note)
-    document.body.insertBefore(bar, document.body.firstChild)
-    document.documentElement.style.setProperty('--demo-bar-h', '44px')
+    document.querySelector('.demo-bar__controls').appendChild(select)
 
     // 采纳成功后的「打开 ERP 界面」跳到模拟页（携带当前品类）。
     window.__RADAR_ERP_URL__ = 'erp.html?c=' + encodeURIComponent(state.catId)
