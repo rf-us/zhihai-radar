@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- 知海选品雷达 · 应用图标
+       深色圆角方块上的五边形雷达：五个顶点即五个评分维度
+       (需求热度/痛点强度/趋势信号/竞争供给/成本可行性)，与站内五维配色一致。 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2b30"/>
+      <stop offset="1" stop-color="#0c0c0e"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fafafa" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fafafa" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- 雷达网格：两层内环 + 轴线 -->
+  <polygon points="512,388 629.9,473.7 584.9,612.3 439.1,612.3 394.1,473.7"
+    fill="none" stroke="#fafafa" stroke-opacity="0.10" stroke-width="10" stroke-linejoin="round"/>
+  <polygon points="512,295 718.4,444.9 639.6,687.6 384.4,687.6 305.6,444.9"
+    fill="none" stroke="#fafafa" stroke-opacity="0.16" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#fafafa" stroke-opacity="0.10" stroke-width="8">
+    <line x1="512" y1="512" x2="512" y2="202"/>
+    <line x1="512" y1="512" x2="806.8" y2="416.2"/>
+    <line x1="512" y1="512" x2="694.2" y2="762.8"/>
+    <line x1="512" y1="512" x2="329.8" y2="762.8"/>
+    <line x1="512" y1="512" x2="217.2" y2="416.2"/>
+  </g>
+  <!-- 扫描微光 -->
+  <polygon points="512,512 512,202 806.8,416.2" fill="url(#sweep)"/>
+
+  <!-- 数据轮廓 -->
+  <polygon points="512,227 694.6,452.7 654.2,707.8 439.1,612.3 305.6,444.9"
+    fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-opacity="0.92"
+    stroke-width="26" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 五维顶点 -->
+  <g stroke="#0c0c0e" stroke-width="14">
+    <circle cx="512"   cy="227"   r="36" fill="#f97316"/>
+    <circle cx="694.6" cy="452.7" r="36" fill="#ef4444"/>
+    <circle cx="654.2" cy="707.8" r="36" fill="#14b8a6"/>
+    <circle cx="439.1" cy="612.3" r="36" fill="#3b82f6"/>
+    <circle cx="305.6" cy="444.9" r="36" fill="#8b5cf6"/>
+  </g>
+  <circle cx="512" cy="512" r="22" fill="#fafafa"/>
+</svg>

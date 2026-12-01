@@ -32,6 +32,8 @@ ArchitecturesInstallIn64BitMode=x64compatible
 ; 卸载程序也放程序目录，避免写 System32
 Uninstallable=yes
 CreateAppDir=yes
+; 安装程序/卸载程序图标（与 Wails 窗口、favicon 同一套，见 build/appicon.png 源）
+SetupIconFile="..\build\windows\icon.ico"
 
 [Languages]
 Name: "chinese"; MessagesFile: ".\ChineseSimplified.isl"
