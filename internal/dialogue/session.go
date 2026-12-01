@@ -43,6 +43,7 @@ const (
 )
 
 // 与选品相关的词。用来判断"该不该接这句话"，而不是用来理解语义。
+// 静态目录里的全部关键词与品类名会在 init 里并入，保证目录内品类都可聊。
 var domainWords = []string{
 	"选品", "品类", "产品", "卖", "出海", "跨境", "市场", "价格", "定价", "成本",
 	"供应商", "工厂", "代工", "采购", "毛利", "竞品", "认证", "物流", "报关",
@@ -59,6 +60,39 @@ var categoryHints = []struct {
 	{[]string{"宠物", "猫", "狗"}, "宠物饮水机", "宠物用品"},
 	{[]string{"筋膜", "按摩"}, "筋膜枪", "个护健康"},
 	{[]string{"小家电", "家电"}, "小家电", "家居小家电"},
+}
+
+// catalogHints 是目录品类的识别规则：文本包含完整关键词即命中。
+// 关键词按长度降序匹配，更具体的词优先（"儿童保温杯"先于泛称）。
+// 放在手工规则之后兜底，"咖啡"这类泛称仍走老规则。
+var catalogHints = buildCatalogHints()
+
+func buildCatalogHints() []struct {
+	words    []string
+	keyword  string
+	category string
+} {
+	entries := append([]catalogEntry{}, catalogEntries...)
+	for i := 0; i < len(entries); i++ {
+		for j := i + 1; j < len(entries); j++ {
+			if len(entries[j].Keyword) > len(entries[i].Keyword) {
+				entries[i], entries[j] = entries[j], entries[i]
+			}
+		}
+	}
+	hints := make([]struct {
+		words    []string
+		keyword  string
+		category string
+	}, 0, len(entries))
+	for _, e := range entries {
+		hints = append(hints, struct {
+			words    []string
+			keyword  string
+			category string
+		}{[]string{e.Keyword}, e.Keyword, e.Category})
+	}
+	return hints
 }
 
 var marketHints = []struct {
@@ -207,6 +241,14 @@ func (s *Session) extract(text string) {
 				}
 			}
 		}
+		if s.slots.Keyword == "" {
+			for _, h := range catalogHints {
+				if containsAny(lower, h.words) {
+					s.slots.Keyword, s.slots.Category = h.keyword, h.category
+					break
+				}
+			}
+		}
 	}
 	if s.slots.Market == "" {
 		for _, h := range marketHints {
@@ -328,6 +370,11 @@ func detectPrice(text string) string {
 
 func looksOnTopic(text string) bool {
 	lower := strings.ToLower(text)
+	for _, h := range catalogHints {
+		if strings.Contains(lower, h.keyword) {
+			return true
+		}
+	}
 	for _, w := range domainWords {
 		if strings.Contains(lower, w) {
 			return true

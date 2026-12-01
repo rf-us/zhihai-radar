@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "猫砂盆",
+ "zhihu": [
+  {
+   "title": "新手入手猫砂盆有什么建议？",
+   "snippet": "对比了三款，最后留了猫砂盆——做工和用料对得起价格。猫不肯进去用这点被吐槽最多。",
+   "url": "https://www.zhihu.com/question/4278/answer/3278",
+   "votes": 158,
+   "comments": 53,
+   "authority": 2,
+   "published_at": "2026-09-21T00:00:00Z"
+  },
+  {
+   "title": "猫砂盆值得买吗？",
+   "snippet": "值不值看需求，做工和用料对得起价格是真的，铲屎电机卡珠也是真的。",
+   "url": "https://www.zhihu.com/question/4279/answer/3279",
+   "votes": 244,
+   "comments": 64,
+   "authority": 3,
+   "published_at": "2026-09-22T00:00:00Z"
+  },
+  {
+   "title": "有哪些买了不后悔的宠物用品？",
+   "snippet": "最近猫砂盆讨论度很高，做工和用料对得起价格；不过评论区都在说集便袋一周就破。",
+   "url": "https://www.zhihu.com/question/4280/answer/3280",
+   "votes": 135,
+   "comments": 67,
+   "authority": 3,
+   "published_at": "2026-10-23T00:00:00Z"
+  },
+  {
+   "title": "为什么猫砂盆突然火了？",
+   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独异味外溢比开放式还大希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/4281/answer/3281",
+   "votes": 361,
+   "comments": 100,
+   "authority": 2,
+   "published_at": "2026-10-24T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "pet supply comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/1378",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-04T00:00:00Z"
+  },
+  {
+   "title": "pet supply buying guide",
+   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+   "url": "https://example.com/reviews/1379",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-05T00:00:00Z"
+  },
+  {
+   "title": "Is a pet supply worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/1380",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-06T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "年轻人为什么都在买猫砂盆",
+   "snippet": "北美市场带动，物流成本是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/2378",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"猫不肯进去用\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4278/answer/3278\"}, {\"text\": \"铲屎电机卡珠\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4279/answer/3279\"}, {\"text\": \"集便袋一周就破\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4280/answer/3280\"}]}",
+ "collected_at": "2026-11-26"
+}

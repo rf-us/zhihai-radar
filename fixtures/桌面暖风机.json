@@ -1,0 +1,84 @@
+{
+ "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+ "keyword": "桌面暖风机",
+ "zhihu": [
+  {
+   "title": "有哪些买了不后悔的家居小家电？",
+   "snippet": "最近桌面暖风机讨论度很高，包装完整，到货体验好；不过评论区都在说吹半米就没热感。",
+   "url": "https://www.zhihu.com/question/4250/answer/8250",
+   "votes": 490,
+   "comments": 45,
+   "authority": 2,
+   "published_at": "2026-09-13T00:00:00Z"
+  },
+  {
+   "title": "新手入手桌面暖风机有什么建议？",
+   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独倾倒不自动断电希望下一代改掉。",
+   "url": "https://www.zhihu.com/question/4251/answer/8251",
+   "votes": 466,
+   "comments": 127,
+   "authority": 3,
+   "published_at": "2026-09-14T00:00:00Z"
+  },
+  {
+   "title": "桌面暖风机怎么选不踩坑？",
+   "snippet": "桌面暖风机用了半年，包装完整，到货体验好。日常完全够用。",
+   "url": "https://www.zhihu.com/question/4252/answer/8252",
+   "votes": 403,
+   "comments": 148,
+   "authority": 2,
+   "published_at": "2026-10-15T00:00:00Z"
+  },
+  {
+   "title": "为什么桌面暖风机突然火了？",
+   "snippet": "优点是包装完整，到货体验好，但PTC 味道大确实要注意。",
+   "url": "https://www.zhihu.com/question/4253/answer/8253",
+   "votes": 215,
+   "comments": 88,
+   "authority": 2,
+   "published_at": "2026-10-16T00:00:00Z"
+  }
+ ],
+ "global": [
+  {
+   "title": "Is a home appliance worth it?",
+   "snippet": "What buyers praise and complain about after 6 months.",
+   "url": "https://example.com/reviews/6350",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-12T00:00:00Z"
+  },
+  {
+   "title": "Best home appliance 2026",
+   "snippet": "Top pick under $28 — hands-on review and long-term notes.",
+   "url": "https://example.com/reviews/6351",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-13T00:00:00Z"
+  },
+  {
+   "title": "home appliance comparison",
+   "snippet": "Five models compared on build quality, price and reliability.",
+   "url": "https://example.com/reviews/6352",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-14T00:00:00Z"
+  }
+ ],
+ "hot": [
+  {
+   "title": "桌面暖风机销量翻倍，家居小家电赛道升温",
+   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+   "url": "https://www.zhihu.com/hot/7350",
+   "votes": 0,
+   "comments": 0,
+   "authority": 1,
+   "published_at": "2026-11-24T00:00:00Z"
+  }
+ ],
+ "answer": "{\"pain_points\": [{\"text\": \"吹半米就没热感\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4250/answer/8250\"}, {\"text\": \"倾倒不自动断电\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4251/answer/8251\"}, {\"text\": \"三周后异响\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4252/answer/8252\"}]}",
+ "collected_at": "2026-11-26"
+}

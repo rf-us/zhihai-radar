@@ -1,0 +1,505 @@
+{
+ "_note": "由 scripts/make_fixtures.py 从 assets/catalog.json 生成，勿手改。",
+ "products": [
+  {
+   "keyword": "便携咖啡机",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "折叠露营灯",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "宠物饮水机",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "筋膜枪",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "电动指甲刀",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "迷你投影仪",
+   "category": "消费电子",
+   "hint": "消费电子"
+  },
+  {
+   "keyword": "无线吸尘器",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "空气炸锅",
+   "category": "厨房电器",
+   "hint": "厨房电器"
+  },
+  {
+   "keyword": "加湿器",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "电热毯",
+   "category": "家居纺织",
+   "hint": "家居纺织"
+  },
+  {
+   "keyword": "儿童保温杯",
+   "category": "母婴用品",
+   "hint": "母婴用品"
+  },
+  {
+   "keyword": "婴儿辅食机",
+   "category": "母婴用品",
+   "hint": "母婴用品"
+  },
+  {
+   "keyword": "猫砂盆",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "狗狗牵引绳",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "露营折叠桌",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "睡袋",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "蓝牙耳机",
+   "category": "消费电子",
+   "hint": "消费电子"
+  },
+  {
+   "keyword": "智能手表",
+   "category": "消费电子",
+   "hint": "消费电子"
+  },
+  {
+   "keyword": "手机支架",
+   "category": "手机配件",
+   "hint": "手机配件"
+  },
+  {
+   "keyword": "充电宝",
+   "category": "手机配件",
+   "hint": "手机配件"
+  },
+  {
+   "keyword": "瑜伽垫",
+   "category": "运动健身",
+   "hint": "运动健身"
+  },
+  {
+   "keyword": "跳绳",
+   "category": "运动健身",
+   "hint": "运动健身"
+  },
+  {
+   "keyword": "行李箱",
+   "category": "旅行用品",
+   "hint": "旅行用品"
+  },
+  {
+   "keyword": "颈枕",
+   "category": "旅行用品",
+   "hint": "旅行用品"
+  },
+  {
+   "keyword": "收纳箱",
+   "category": "家居收纳",
+   "hint": "家居收纳"
+  },
+  {
+   "keyword": "桌面文件架",
+   "category": "家居收纳",
+   "hint": "家居收纳"
+  },
+  {
+   "keyword": "香薰机",
+   "category": "家居香氛",
+   "hint": "家居香氛"
+  },
+  {
+   "keyword": "蜡烛礼盒",
+   "category": "家居香氛",
+   "hint": "家居香氛"
+  },
+  {
+   "keyword": "电动牙刷",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "冲牙器",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "蒸汽眼罩",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "电热水壶",
+   "category": "厨房电器",
+   "hint": "厨房电器"
+  },
+  {
+   "keyword": "咖啡手磨",
+   "category": "厨房电器",
+   "hint": "厨房电器"
+  },
+  {
+   "keyword": "砧板",
+   "category": "厨房用具",
+   "hint": "厨房用具"
+  },
+  {
+   "keyword": "硅胶铲勺套装",
+   "category": "厨房用具",
+   "hint": "厨房用具"
+  },
+  {
+   "keyword": "保温饭盒",
+   "category": "厨房用具",
+   "hint": "厨房用具"
+  },
+  {
+   "keyword": "儿童积木",
+   "category": "玩具",
+   "hint": "玩具"
+  },
+  {
+   "keyword": "遥控车",
+   "category": "玩具",
+   "hint": "玩具"
+  },
+  {
+   "keyword": "拼图",
+   "category": "玩具",
+   "hint": "玩具"
+  },
+  {
+   "keyword": "露营椅",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "野餐垫",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "水壶",
+   "category": "户外装备",
+   "hint": "户外装备"
+  },
+  {
+   "keyword": "台灯",
+   "category": "家居照明",
+   "hint": "家居照明"
+  },
+  {
+   "keyword": "感应夜灯",
+   "category": "家居照明",
+   "hint": "家居照明"
+  },
+  {
+   "keyword": "落地灯",
+   "category": "家居照明",
+   "hint": "家居照明"
+  },
+  {
+   "keyword": "床上四件套",
+   "category": "家居纺织",
+   "hint": "家居纺织"
+  },
+  {
+   "keyword": "记忆棉枕头",
+   "category": "家居纺织",
+   "hint": "家居纺织"
+  },
+  {
+   "keyword": "遮光窗帘",
+   "category": "家居纺织",
+   "hint": "家居纺织"
+  },
+  {
+   "keyword": "落地衣架",
+   "category": "家居收纳",
+   "hint": "家居收纳"
+  },
+  {
+   "keyword": "免打孔置物架",
+   "category": "家居收纳",
+   "hint": "家居收纳"
+  },
+  {
+   "keyword": "花盆",
+   "category": "园艺",
+   "hint": "园艺"
+  },
+  {
+   "keyword": "园艺工具套装",
+   "category": "园艺",
+   "hint": "园艺"
+  },
+  {
+   "keyword": "运动水杯",
+   "category": "运动健身",
+   "hint": "运动健身"
+  },
+  {
+   "keyword": "护膝",
+   "category": "运动健身",
+   "hint": "运动健身"
+  },
+  {
+   "keyword": "健身弹力带",
+   "category": "运动健身",
+   "hint": "运动健身"
+  },
+  {
+   "keyword": "电动升降桌",
+   "category": "办公家具",
+   "hint": "办公家具"
+  },
+  {
+   "keyword": "人体工学椅",
+   "category": "办公家具",
+   "hint": "办公家具"
+  },
+  {
+   "keyword": "显示器支架",
+   "category": "办公家具",
+   "hint": "办公家具"
+  },
+  {
+   "keyword": "键盘",
+   "category": "手机配件",
+   "hint": "手机配件"
+  },
+  {
+   "keyword": "鼠标",
+   "category": "手机配件",
+   "hint": "手机配件"
+  },
+  {
+   "keyword": "平板支架",
+   "category": "手机配件",
+   "hint": "手机配件"
+  },
+  {
+   "keyword": "防晒帽",
+   "category": "服饰配件",
+   "hint": "服饰配件"
+  },
+  {
+   "keyword": "防晒衣",
+   "category": "服饰配件",
+   "hint": "服饰配件"
+  },
+  {
+   "keyword": "雨伞",
+   "category": "服饰配件",
+   "hint": "服饰配件"
+  },
+  {
+   "keyword": "袜子",
+   "category": "服饰配件",
+   "hint": "服饰配件"
+  },
+  {
+   "keyword": "书包",
+   "category": "箱包",
+   "hint": "箱包"
+  },
+  {
+   "keyword": "化妆包",
+   "category": "箱包",
+   "hint": "箱包"
+  },
+  {
+   "keyword": "护照包",
+   "category": "箱包",
+   "hint": "箱包"
+  },
+  {
+   "keyword": "除螨仪",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "蒸汽拖把",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "洗地机",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "空气净化器",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "香薰蜡烛灯",
+   "category": "家居照明",
+   "hint": "家居照明"
+  },
+  {
+   "keyword": "壁挂镜",
+   "category": "家居装饰",
+   "hint": "家居装饰"
+  },
+  {
+   "keyword": "挂画",
+   "category": "家居装饰",
+   "hint": "家居装饰"
+  },
+  {
+   "keyword": "门厅挂钩",
+   "category": "家居装饰",
+   "hint": "家居装饰"
+  },
+  {
+   "keyword": "狗狗玩具",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "猫爬架",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "鱼缸过滤器",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "婴儿背带",
+   "category": "母婴用品",
+   "hint": "母婴用品"
+  },
+  {
+   "keyword": "安抚玩偶",
+   "category": "母婴用品",
+   "hint": "母婴用品"
+  },
+  {
+   "keyword": "奶瓶消毒锅",
+   "category": "母婴用品",
+   "hint": "母婴用品"
+  },
+  {
+   "keyword": "暖手宝",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "泡脚桶",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "睫毛仪",
+   "category": "美妆个护",
+   "hint": "美妆个护"
+  },
+  {
+   "keyword": "化妆镜",
+   "category": "美妆个护",
+   "hint": "美妆个护"
+  },
+  {
+   "keyword": "美妆冰箱",
+   "category": "美妆个护",
+   "hint": "美妆个护"
+  },
+  {
+   "keyword": "洗鼻器",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "火锅底料礼盒",
+   "category": "食品",
+   "hint": "食品"
+  },
+  {
+   "keyword": "速食米线",
+   "category": "食品",
+   "hint": "食品"
+  },
+  {
+   "keyword": "茶叶礼盒",
+   "category": "食品",
+   "hint": "食品"
+  },
+  {
+   "keyword": "宠物零食",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "猫草种植盒",
+   "category": "宠物用品",
+   "hint": "宠物用品"
+  },
+  {
+   "keyword": "汽车脚垫",
+   "category": "车品",
+   "hint": "车品"
+  },
+  {
+   "keyword": "行车记录仪",
+   "category": "车品",
+   "hint": "车品"
+  },
+  {
+   "keyword": "车载充电器",
+   "category": "车品",
+   "hint": "车品"
+  },
+  {
+   "keyword": "收纳袋",
+   "category": "家居收纳",
+   "hint": "家居收纳"
+  },
+  {
+   "keyword": "挂烫机",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  },
+  {
+   "keyword": "超声波驱蚊器",
+   "category": "个护健康",
+   "hint": "个护健康"
+  },
+  {
+   "keyword": "桌面暖风机",
+   "category": "家居小家电",
+   "hint": "家居小家电"
+  }
+ ]
+}

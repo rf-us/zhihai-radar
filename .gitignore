@@ -7,6 +7,10 @@
 # 本地数据与缓存
 /data/
 /tmp/
+.tmp/
+
+# 本地构建中间产物（windres 生成）
+cmd/desktop/icon.syso
 *.db
 *.db-shm
 *.db-wal
