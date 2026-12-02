@@ -311,8 +311,9 @@
       document.documentElement.style.setProperty('--demo-bar-height', banner.offsetHeight + 'px')
     }).observe(banner)
 
-    // 采纳成功后的「打开 ERP 界面」跳到模拟页（携带当前品类）。
-    window.__RADAR_ERP_URL__ = 'erp.html?c=' + encodeURIComponent(state.catId)
+    // 采纳成功后的「打开 ERP 界面」跳到 RFERP 真实 UI 的演示页（携带当前品类）。
+    // 旧 erp.html 保留为降级入口，但默认走真实构建产物版本。
+    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(state.catId)
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
