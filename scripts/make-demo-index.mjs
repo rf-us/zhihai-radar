@@ -18,7 +18,7 @@ const experienceLink = experienceUrl
   ? `<a class="demo-bar__experience" href="${experienceUrl.href.replaceAll('&', '&amp;')}">实际体验（网页版）</a>`
   : '<a class="demo-bar__experience" href="https://github.com/rf-us/zhihai-radar#桌面客户端与安装包">本地体验指南</a>'
 
-let html = readFileSync(src, 'utf8')
+let html = readFileSync(src, 'utf8').replace(/\r/g, '')
 // 产物在 demo/app/ 下，入口在 demo/：把 ./assets/ 重写为 ./app/assets/
 html = html.replaceAll('./assets/', './app/assets/')
 // favicon/触摸图标已在 demo/ 根引用（./favicon.*），从产物复制过来

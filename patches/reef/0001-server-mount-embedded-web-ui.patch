@@ -1,0 +1,22 @@
+diff --git a/cmd/server/main.go b/cmd/server/main.go
+index 61d809b..7836736 100644
+--- a/cmd/server/main.go
++++ b/cmd/server/main.go
+@@ -39,6 +39,7 @@ import (
+ 	"app/internal/singleinstance"
+ 	"app/internal/svcrun"
+ 	"app/internal/usecase"
++	"app/internal/webassets"
+ )
+ 
+ var version = "dev"
+@@ -164,6 +165,9 @@ func serve(ctx context.Context, markReady func(), cfg *config.Config, listen, lo
+ 
+ 	srv := api.New(res.Apps, api.WithVersion(version), api.WithReadiness(readiness(res)),
+ 		api.WithDeviceGuard(deviceGuardOf(res.Apps)), api.WithBootstrapToken(tok),
++		// 挂载内嵌 web UI：浏览器（经 radar 的本地代理注入主机指纹）可以直接
++		// 使用完整界面；此前根路径只回 JSON 提示，UI 仅桌面客户端可见。
++		api.WithStaticFS(webassets.FS(), webassets.Dir),
+ 		api.WithMinClientVersion(cfg.MinClientVersion))
+ 
+ 	httpSrv := &http.Server{

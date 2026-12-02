@@ -26,7 +26,12 @@ func (s *Server) handleAdoptPreview(w http.ResponseWriter, r *http.Request, sess
 		writeAdoptErr(w, err)
 		return
 	}
-	out, err := s.reef.AdoptPreview(r.Context(), sess.token, in)
+	var out reef.AdoptPreview
+	err = s.retryReef(sess, func() error {
+		var callErr error
+		out, callErr = s.reef.AdoptPreview(r.Context(), sess.token, in)
+		return callErr
+	})
 	if err != nil {
 		writeReefErr(w, err)
 		return
@@ -50,7 +55,12 @@ func (s *Server) handleAdopt(w http.ResponseWriter, r *http.Request, sess *sessi
 		writeAdoptErr(w, err)
 		return
 	}
-	res, err := s.reef.Adopt(r.Context(), sess.token, in)
+	var res reef.AdoptResult
+	err = s.retryReef(sess, func() error {
+		var callErr error
+		res, callErr = s.reef.Adopt(r.Context(), sess.token, in)
+		return callErr
+	})
 
 	// 无论成败都记一条 adoption，便于回查（ok 有部分唯一索引挡重复）。
 	status := "failed"
