@@ -14,3 +14,14 @@ radar 捆绑的 rferp-server.exe 在纯净 reef 源码上叠加的本地补丁�
   主机设备指纹——未导入授权的 server 只放行主机指纹，浏览器自己没有设备头。
 - 该改动应上游到 rf-us/reef（对桌面客户端形态无影响：desktop-wails 本来
   就挂同一份 dist）。
+
+## 0002-radar-demo-edition.patch
+
+新增「选品演示版」（构建代号 `radar`，业务模式 `radar`）：只开放目录域
+（产品/零件/BOM）与只读概览，销售/采购/财务/生产/委外/设备/系统等模块的
+入口与接口一并上锁（issue #45「用不到的功能上锁，直接关闭接口」）。
+
+- 前端不需要改：导航由 /api/me/permissions 的 modules 驱动，后端返回
+  none 的模块自动隐藏
+- 构建：`go build -ldflags "-X main.editionCode=radar" ./cmd/server`
+- 被锁接口返回 403 `business_mode_disabled`（与其他版本模式同一契约）

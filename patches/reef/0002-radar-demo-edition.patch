@@ -1,0 +1,75 @@
+diff --git a/internal/api/allow.go b/internal/api/allow.go
+index abe561e..1ee4583 100644
+--- a/internal/api/allow.go
++++ b/internal/api/allow.go
+@@ -18,6 +18,16 @@ func (s *Server) modeAllows(module string) bool {
+ 	if err != nil {
+ 		return true
+ 	}
++	// 选品演示版：只有目录域（产品/零件/BOM）与只读概览可用，
++	// 销售/采购/财务/生产/系统等全部上锁（issue #45）。
++	if bm.Mode == usecase.BusinessModeRadar {
++		switch module {
++		case auth.ModuleProducts, auth.ModuleParts, auth.ModuleBOM,
++			auth.ModuleDashboard, auth.ModuleStats:
++			return true
++		}
++		return false
++	}
+ 	switch module {
+ 	case auth.ModuleParts, auth.ModuleBOM, auth.ModuleBatch, auth.ModuleRouting:
+ 		// 工艺路线（#42）属生产域：商贸版没有工序，入口与接口一起关。
+diff --git a/internal/edition/edition.go b/internal/edition/edition.go
+index ebfde61..b68ad34 100644
+--- a/internal/edition/edition.go
++++ b/internal/edition/edition.go
+@@ -41,9 +41,15 @@ var (
+ 		Code: "trial", Name: "试用版", EnglishName: "Trial Edition",
+ 		Mode: "manufacturing", Trial: true,
+ 	}
++	// Radar 是知海选品雷达捆绑的演示版：只开放目录域（产品/零件/BOM），
++	// 其余模块入口与接口全部上锁（issue #45「用不到的功能上锁」）。
++	Radar = Info{
++		Code: "radar", Name: "选品演示版", EnglishName: "Radar Demo Edition",
++		Mode: "radar",
++	}
+ )
+ 
+-var known = []Info{Manufacturing, Commerce, IndustryTrade, Trial}
++var known = []Info{Manufacturing, Commerce, IndustryTrade, Trial, Radar}
+ 
+ // All 返回四个版本的稳定顺序（制造、商贸、工贸、试用）。
+ func All() []Info { return append([]Info(nil), known...) }
+@@ -64,6 +70,8 @@ func Parse(code string) (Info, bool) {
+ 		return IndustryTrade, true
+ 	case "trial":
+ 		return Trial, true
++	case "radar":
++		return Radar, true
+ 	}
+ 	return Manufacturing, false
+ }
+diff --git a/internal/usecase/business_mode.go b/internal/usecase/business_mode.go
+index 47e7336..cacf55f 100644
+--- a/internal/usecase/business_mode.go
++++ b/internal/usecase/business_mode.go
+@@ -11,6 +11,10 @@ const (
+ 	BusinessModeManufacturing = "manufacturing"
+ 	BusinessModeTrading       = "trading"
+ 	BusinessModeAll           = "all"
++	// BusinessModeRadar 是知海雷达捆绑的演示形态：只开放目录域
++	// （产品/零件/BOM）与只读概览，销售/采购/财务/生产等入口与接口一并关闭。
++	// 由构建期版本（edition）固定，运行时不切换。
++	BusinessModeRadar = "radar"
+ )
+ 
+ // CodeBusinessModeDisabled 是版本域闸 403 的稳定错误码（{error, code} 契约，
+@@ -19,7 +23,7 @@ const CodeBusinessModeDisabled = "business_mode_disabled"
+ 
+ // ValidBusinessMode 判定模式字面量；空串不是合法值。
+ func ValidBusinessMode(m string) bool {
+-	return m == BusinessModeManufacturing || m == BusinessModeTrading || m == BusinessModeAll
++	return m == BusinessModeManufacturing || m == BusinessModeTrading || m == BusinessModeAll || m == BusinessModeRadar
+ }
+ 
+ // BusinessModeSetting 是设置页的只读版本信息 + 委外开关。
