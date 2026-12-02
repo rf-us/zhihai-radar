@@ -1,0 +1,26 @@
+diff --git a/web/src/screens/LoginScreen.tsx b/web/src/screens/LoginScreen.tsx
+index 567ef66..26a51d6 100644
+--- a/web/src/screens/LoginScreen.tsx
++++ b/web/src/screens/LoginScreen.tsx
+@@ -74,9 +74,19 @@ export function LoginScreen({
+ 
+ }) {
+ 
+-  const [username, setUsername] = useState('')
++// 构建期演示凭据（VITE_DEMO_LOGIN="user:pass"）：评委不用手输账号密码。
++// 只在我们自己的演示构建里注入，生产构建不设该变量 → 行为与上游一致。
++function demoLogin(): { user: string; pass: string } | null {
++  const raw = (import.meta.env.VITE_DEMO_LOGIN as string | undefined)?.trim()
++  if (!raw) return null
++  const i = raw.indexOf(':')
++  if (i <= 0) return null
++  return { user: raw.slice(0, i), pass: raw.slice(i + 1) }
++}
++
++  const [username, setUsername] = useState(() => demoLogin()?.user ?? '')
+ 
+-  const [password, setPassword] = useState('')
++  const [password, setPassword] = useState(() => demoLogin()?.pass ?? '')
+ 
+   const [rememberMe, setRememberMe] = useState(false)
+   const [rememberAllowed, setRememberAllowed] = useState(true)

@@ -25,3 +25,15 @@ radar 捆绑的 rferp-server.exe 在纯净 reef 源码上叠加的本地补丁�
   none 的模块自动隐藏
 - 构建：`go build -ldflags "-X main.editionCode=radar" ./cmd/server`
 - 被锁接口返回 403 `business_mode_disabled`（与其他版本模式同一契约）
+
+## 0003-demo-login-prefill.patch
+
+构建期演示凭据预填：`VITE_DEMO_LOGIN="admin:zhihai2026"` 时登录页
+（桌面客户端与浏览器版同一个 dist）自动填好账号密码，评委只需点「登录」。
+生产构建不设该变量，行为与上游一致。
+
+构建：
+```
+cd web && VITE_DEMO_LOGIN="admin:zhihai2026" npm run build
+cp -r web/dist internal/webassets/dist
+```
