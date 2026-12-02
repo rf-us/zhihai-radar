@@ -5,7 +5,7 @@
 
 前置：
   - cd web && npm run build
-  - go build -tags "desktop,production" -trimpath -ldflags "-H windowsgui -s -w" -o bin/zhihai-radar.exe ./cmd/desktop
+  - 在 PowerShell 运行 .\\scripts\\dev.ps1 -Task build-client -Version 0.1.0
   - 把 RFERP 运行环境二进制放到 bin/rferp-server.exe（只发二进制，不发源码）
   - 离线快照从 fixtures/*.json 自动带上
 

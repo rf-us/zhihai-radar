@@ -16,6 +16,7 @@ func builtFS() fs.FS {
 	return fstest.MapFS{
 		"index.html":    {Data: testIndex},
 		"assets/app.js": {Data: []byte("console.log(1)")},
+		"favicon.svg":   {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"/>`)},
 	}
 }
 
@@ -58,6 +59,11 @@ func TestStaticAssetSemantics(t *testing.T) {
 	}
 	if got := rec.Body.String(); got != "console.log(1)" {
 		t.Errorf("existing asset body = %q", got)
+	}
+
+	rec = do(t, h, http.MethodGet, "/favicon.svg")
+	if rec.Code != http.StatusOK || rec.Header().Get("Content-Type") != "image/svg+xml" {
+		t.Errorf("SVG asset: status = %d, content-type = %q", rec.Code, rec.Header().Get("Content-Type"))
 	}
 
 	rec = do(t, h, http.MethodGet, "/assets/missing.js")

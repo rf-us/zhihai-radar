@@ -51,6 +51,9 @@ func newStaticHandler(dist fs.FS, indexHTML, fallback []byte) http.Handler {
 		case !built:
 			http.NotFound(w, r)
 		case fileExists(dist, p):
+			if path.Ext(p) == ".svg" {
+				w.Header().Set("Content-Type", "image/svg+xml")
+			}
 			assets.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -73,6 +74,31 @@ func waitDialogue(t *testing.T, handler http.Handler, path string, ready func(di
 			t.Fatalf("did not see expected dialogue state: %+v", view.Analysis)
 		}
 		time.Sleep(10 * time.Millisecond)
+	}
+}
+
+func TestDialogueResetClearsReadySnapshot(t *testing.T) {
+	_, handler := newDialogueTestServer(t, nil)
+	view := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	emptySlots := view.Slots
+	path := dialogueURL + "/" + view.ID
+	callDialogue(t, handler, "first", http.MethodPost, path+"/reset", dialogueRevision{view.Revision}, http.StatusConflict)
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/turns",
+		map[string]any{"revision": view.Revision, "text": coffeeMessage}, http.StatusOK)
+	if view.Status != "ready" {
+		t.Fatal(view)
+	}
+	callDialogue(t, handler, "first", http.MethodPost, path+"/next", dialogueRevision{view.Revision}, http.StatusConflict)
+	callDialogue(t, handler, "first", http.MethodPost, path+"/reset", dialogueRevision{view.Revision - 1}, http.StatusConflict)
+	callDialogue(t, handler, "second", http.MethodPost, path+"/reset", dialogueRevision{view.Revision}, http.StatusNotFound)
+	reset := callDialogue(t, handler, "first", http.MethodPost, path+"/reset", dialogueRevision{view.Revision}, http.StatusOK)
+	if reset.ID != view.ID || reset.Revision != view.Revision+1 {
+		t.Fatal(reset)
+	}
+	fresh := callDialogue(t, handler, "first", http.MethodGet, path, nil, http.StatusOK)
+	if fresh.Status != "collecting" || fresh.Messages == nil || len(fresh.Messages) != 0 ||
+		!maps.Equal(fresh.Slots, emptySlots) || fresh.Analysis != nil || fresh.OpportunityID != 0 {
+		t.Fatal(fresh)
 	}
 }
 
@@ -241,6 +267,7 @@ func TestDialogueCancelFailureAndRetry(t *testing.T) {
 	}
 	callDialogue(t, handler, "first", http.MethodPost, path+"/cancel", dialogueRevision{view.Revision - 1}, http.StatusOK)
 	callDialogue(t, handler, "first", http.MethodPost, path+"/analyze", dialogueRevision{view.Revision}, http.StatusConflict)
+	callDialogue(t, handler, "first", http.MethodPost, path+"/reset", dialogueRevision{view.Revision}, http.StatusConflict)
 	path = fmt.Sprintf("%s/%s/next", dialogueURL, view.ID)
 	next := callDialogue(t, handler, "first", http.MethodPost, path, dialogueRevision{view.Revision}, http.StatusCreated)
 	if next.ID == view.ID || next.Status != "collecting" {

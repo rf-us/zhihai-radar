@@ -28,6 +28,7 @@
   var state = {
     catId: params.get('c') || '',
     phase: 'start', // start | ready | analyzing | done
+    revisionOffset: 0,
     costSaved: false,
     polled: 0,
     q1Batch: 0,
@@ -77,6 +78,7 @@
     else if (name === 'ready') snap = JSON.parse(JSON.stringify(c.after_turn))
     else snap = JSON.parse(JSON.stringify(c.done))
     trimQ1(snap)
+    snap.revision += state.revisionOffset
     return snap
   }
 
@@ -177,6 +179,7 @@
     if (mTurns && method === 'POST') {
       var text = (body && body.text) || ''
       var hit = catByKeyword(text)
+      if (!hit && state.phase === 'ready') return json({ error: '静态回放使用固定选品条件' }, 400)
       if (!hit) return json(refused(text))
       state.catId = hit.id
       state.phase = 'ready'
@@ -202,8 +205,19 @@
       // 202 也要带快照：前端会把返回值当成当前会话状态，空体会报 session_id undefined。
       return json(state.snap, 202)
     }
+    var mReset = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/reset$/)
+    if (mReset && method === 'POST') {
+      if (state.phase !== 'ready' || !body || body.revision !== state.snap.revision) {
+        return json({ error: '当前无法重置对话' }, 409)
+      }
+      state.revisionOffset = state.snap.revision + 1 - c.start.revision
+      state.phase = 'start'
+      state.snap = snapshotFor('start')
+      return json(state.snap)
+    }
     var mNext = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/next$/)
     if (mNext && method === 'POST') {
+      state.revisionOffset = state.snap.revision + 1 - c.start.revision
       state.phase = 'start'
       state.polled = 0
       state.costSaved = false
@@ -235,11 +249,8 @@
     if (/^\/api\/opportunities\/\d+\/quotes\/\d+\/select$/.test(path)) return json({ status: 'ok' })
     var mReport = path.match(/^\/api\/opportunities\/(\d+)\/report$/)
     if (mReport) {
-      // 报告页把 PDF 取成 blob 再塞进 iframe，所以这里要回真正的字节。
       var target = catByOpportunity(mReport[1]) || c
       return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
-        .then(function (r) { return r.blob() })
-        .then(function (b) { return new Response(b, { status: 200, headers: { 'Content-Type': 'application/pdf' } }) })
     }
     if (/^\/api\/opportunities\/\d+\/adopt\/preview$/.test(path)) return json(c.adopt_preview)
     if (/^\/api\/opportunities\/\d+\/adopt$/.test(path)) return json(c.adopt_result)
@@ -259,7 +270,7 @@
     return ready.then(function () { return route(path, method, body) })
   }
 
-  // 报告 PDF 走的是 iframe / 下载链接，不经过 fetch，单独映射到静态文件。
+  // 下载链接跳过 fetch，单独映射到同一个录制 PDF。
   function mapReport(value) {
     if (typeof value === 'string' && value.indexOf('/api/opportunities/') === 0 && value.indexOf('/report') > 0) {
       var m = value.match(/opportunities\/(\d+)\/report/)
@@ -267,14 +278,6 @@
       return new URL('data/' + (target || cat()).report, SELF_DIR).href
     }
     return value
-  }
-  var iframeDesc = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'src')
-  if (iframeDesc && iframeDesc.set) {
-    Object.defineProperty(HTMLIFrameElement.prototype, 'src', {
-      configurable: true,
-      get: iframeDesc.get,
-      set: function (v) { iframeDesc.set.call(this, mapReport(v)) }
-    })
   }
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
@@ -289,6 +292,7 @@
   // --- 顶部演示条 ---
   // 使用下拉选择定位已录制的品类。
   function mountBanner() {
+    var banner = document.querySelector('.demo-bar')
     var select = document.createElement('select')
     select.className = 'demo-bar__select'
     select.setAttribute('aria-label', '选择演示品类')
@@ -302,7 +306,10 @@
     select.onchange = function () {
       location.href = DEMO_ROOT + '?c=' + encodeURIComponent(select.value)
     }
-    document.querySelector('.demo-bar__controls').appendChild(select)
+    banner.querySelector('.demo-bar__controls').appendChild(select)
+    new ResizeObserver(function () {
+      document.documentElement.style.setProperty('--demo-bar-height', banner.offsetHeight + 'px')
+    }).observe(banner)
 
     // 采纳成功后的「打开 ERP 界面」跳到模拟页（携带当前品类）。
     window.__RADAR_ERP_URL__ = 'erp.html?c=' + encodeURIComponent(state.catId)

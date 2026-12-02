@@ -368,6 +368,31 @@ func (sess *session) closeDialogue() {
 	}
 }
 
+func (s *Server) resetDialogue(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
+	var body dialogueRevision
+	if !decodeDialogue(w, r, &body) {
+		return
+	}
+	conversation.mu.Lock()
+	defer conversation.mu.Unlock()
+	if !conversation.checkRevision(w, body.Revision) {
+		return
+	}
+	view := &conversation.view
+	if view.Status != "ready" {
+		writeErr(w, http.StatusConflict, "仅可重置待分析的对话")
+		return
+	}
+	conversation.inputs = dialogue.Session{}
+	view.Slots = conversation.inputs.Answers()
+	view.Messages = []dialogueMessage{}
+	view.Analysis = nil
+	view.OpportunityID = 0
+	view.Status = "collecting"
+	view.Revision++
+	writeJSON(w, http.StatusOK, *view)
+}
+
 func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *session) {
 	w.Header().Set("Cache-Control", "no-store")
 	var body dialogueRevision
