@@ -62,6 +62,8 @@ jobs:
         run: |
           rm -f -- demo/favicon.ico demo/favicon.svg demo/apple-touch-icon.png
           node scripts/make-demo-index.mjs
+      - name: check evidence links
+        run: node --test scripts/check-evidence-links.test.mjs
       - name: check regenerated demo against Git HEAD
         shell: bash
         run: |
