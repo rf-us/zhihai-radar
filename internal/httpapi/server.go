@@ -190,6 +190,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/session", s.handleSession)
 	mux.HandleFunc("DELETE /api/session", s.handleLogout)
 	mux.HandleFunc("GET /api/reef/status", s.requireSession(s.handleReefStatus))
+	mux.HandleFunc("POST /api/reef/open-ui", s.requireSession(s.handleOpenERPUI))
 	mux.HandleFunc("GET /api/reef/parts", s.requireSession(s.handleParts))
 	mux.HandleFunc("POST /api/analyze", s.withAnalyzeRateLimit(s.requireSession(s.handleAnalyze)))
 	mux.HandleFunc("POST /api/dialogue/sessions", s.requireSession(s.openDialogue))
