@@ -41,6 +41,8 @@ jobs:
         run: node scripts/sync-demo.mjs
       - name: verify demo matches build
         run: diff -rq internal/webassets/dist demo/app
+      - name: check evidence links
+        run: node scripts/check-evidence-links.mjs
       - uses: actions/setup-go@v5
         with:
           go-version: '1.26'
