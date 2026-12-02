@@ -55,7 +55,13 @@ export default function AdoptPanel({ id }: { id: string }) {
     try {
       const res = await api.post<Result>(`/api/opportunities/${encodeURIComponent(id)}/adopt`, {})
       setResult(res)
-      if (res.status === 'failed') setError(res.message || '写回失败，已回滚')
+      if (res.status === 'failed') {
+        setError(res.message || '写回失败，已回滚')
+      } else {
+        // 采纳成功即跳转 ERP：写回的产品与 BOM 立刻能看到。
+        // 桌面 WebView 里 window.open 会被拦，走后端开系统默认浏览器。
+        void openErp()
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : '采纳失败')
     } finally {
@@ -63,9 +69,9 @@ export default function AdoptPanel({ id }: { id: string }) {
     }
   }
 
-  // 采纳成功后跳转 ERP 界面。静态回放站通过 __RADAR_ERP_URL__ 指向模拟页；
-  // 真实客户端优先取托管模式的浏览器代理地址（注入主机指纹，浏览器才能登录
-  // 进完整 RFERP web UI），外部模式退回 reefBase（已导入授权的真实部署）。
+  // 打开 ERP 界面。静态回放站通过 __RADAR_ERP_URL__ 指向模拟页；
+  // 真实客户端请求后端 /api/reef/open-ui——托管模式下后端会打开浏览器代理
+  // 地址（注入主机指纹，完整 RFERP web UI），外部模式退回运行环境地址。
   async function openErp() {
     const hook = (window as unknown as { __RADAR_ERP_URL__?: string }).__RADAR_ERP_URL__
     if (hook) {
@@ -73,12 +79,20 @@ export default function AdoptPanel({ id }: { id: string }) {
       return
     }
     try {
-      const status = await api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
-      const url = status.uiBase || status.reefBase
-      if (url) window.open(url, '_blank')
-      else setError('未配置运行环境地址，无法打开 ERP 界面')
-    } catch {
-      setError('无法获取 ERP 界面地址')
+      await api.post<{ opened: string }>('/api/reef/open-ui', {})
+    } catch (err) {
+      // 后端开浏览器失败时退回前端 window.open，至少浏览器形态还能用。
+      try {
+        const status = await api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
+        const url = status.uiBase || status.reefBase
+        if (url) {
+          window.open(url, '_blank')
+          return
+        }
+      } catch {
+        /* 忽略，走统一报错 */
+      }
+      setError(err instanceof Error ? err.message : '无法打开 ERP 界面')
     }
   }
 
