@@ -55,9 +55,13 @@ go run ./cmd/radar
 
 ### 桌面客户端与安装包
 
-客户端不需要 wails CLI，也不需要单独构建前端——窗口里的页面由内嵌服务提供：
+客户端使用内嵌前端构建产物。桌面构建需要 Go 和目标架构的 MinGW 工具链（含 `gcc` 和 `windres`），无需 Wails CLI：
 
 ```powershell
+Push-Location web
+npm ci
+npm run build
+Pop-Location
 .\scripts\dev.ps1 -Task build-client -Version 0.1.0   # → bin\zhihai-radar.exe
 ```
 

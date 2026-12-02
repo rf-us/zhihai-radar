@@ -14,6 +14,7 @@
 | `PUT /{id}/slots/{slot}` | `{"revision":3,"value":"eu"}`。值为空字符串时清空。方向支持自填，顾虑多选以逗号分隔，其余使用 `questions[].options` 中的值。 |
 | `POST /{id}/analyze` | `{"revision":4}`。只有 `ready` 可启动，返回 `202`，用 `GET /{id}` 观察结果。 |
 | `POST /{id}/cancel` | `{"revision":5}`。取消本次取数并保留已填槽位。若机会已提交，返回对应的 `done` 快照。 |
+| `POST /{id}/reset` | `{"revision":6}`。当前对话为 `ready` 时清空消息、条件和分析状态，保留会话 ID，递增版本并返回 `200`。 |
 | `POST /{id}/next` | `{"revision":6}`。当前对话 `done` 后开启新对话，返回 `201`。 |
 
 快照字段包括 `session_id`、`revision`、`status`、`slots`、`questions` 和 `messages`。四项必填是品类方向、目标市场、目标零售价、供应链基础。主要顾虑与验证深度可选，后者默认先看结论。`messages[].kind` 为 `user`、`question`、`ready` 或 `refused`，`changed` 提供可直接展示的槽位回执。

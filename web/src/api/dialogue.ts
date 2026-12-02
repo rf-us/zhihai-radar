@@ -44,6 +44,8 @@ export const dialogueApi = {
     api.post<Dialogue>(`${sessions}/${session.session_id}/analyze`, { revision: session.revision }),
   cancel: (session: Dialogue) =>
     api.post<Dialogue>(`${sessions}/${session.session_id}/cancel`, { revision: session.revision }),
+  reset: (session: Dialogue) =>
+    api.post<Dialogue>(`${sessions}/${session.session_id}/reset`, { revision: session.revision }),
   next: (session: Dialogue) =>
     api.post<Dialogue>(`${sessions}/${session.session_id}/next`, { revision: session.revision }),
 }

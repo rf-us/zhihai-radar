@@ -56,7 +56,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       <header className="topbar">
         <div className="topbar__inner">
           <Link to="/" className="brand brand--sm">
-            <span className="brand__mark" aria-hidden="true">知</span>
+            <img className="brand__mark" src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
             <span className="brand__name">知海选品雷达</span>
           </Link>
           <nav className="nav">

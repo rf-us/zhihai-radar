@@ -1,11 +1,9 @@
 ; 知海选品雷达 · Inno Setup 6 安装包
 ; 目标：评委双击安装、免管理员、卸载时程序与数据分离。
 ;
-; 构建前置：仓库根目录先执行（desktop,production 标签用于 Wails 正式启动）
-;   go build -tags "desktop,production" -trimpath ^
-;     -ldflags "-H windowsgui -s -w -X main.version=0.1.0" ^
-;     -o installer/stage/zhihai-radar.exe ./cmd/desktop
-;   -H windowsgui 必须保留：否则双击桌面快捷方式会弹出一个黑色命令行窗口。
+; 构建前置：按 README 构建 Web，然后在仓库根目录执行
+;   .\scripts\dev.ps1 -Task build-client -Version 0.1.0
+;   Copy-Item bin/zhihai-radar.exe installer/stage/
 ;   把 rferp-server.exe 放到 installer/stage/rferp-server.exe（运行环境，只发二进制）
 ;   把离线快照复制到 installer/stage/fixtures/（三个品类）
 ; 然后：ISCC installer/zhihai-radar.iss
