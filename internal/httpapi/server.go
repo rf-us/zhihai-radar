@@ -39,9 +39,38 @@ type session struct {
 	user    reef.User
 	expires time.Time
 
+	// reef 凭据仅存内存（与 token 同生命周期），用于 reef 返回 401 时自动
+	// 重登一次：用户在浏览器代理里登录 RFERP 会顶掉本会话的 reef 会话
+	// （同设备同账号的单会话规则），没有重登兜底的话采纳链路会假死。
+	reefName string
+	reefPass string
+
 	dialogueMu sync.Mutex
 	dialogue   *dialogueSession
 	closed     bool
+}
+
+// retryReef 在 reef 返回 401 时用会话里保存的凭据重登一次再重试。
+// 没存凭据（理论上不会发生）或重登仍失败时原样返回首次错误。
+func (s *Server) retryReef(sess *session, call func() error) error {
+	err := call()
+	if err == nil {
+		return nil
+	}
+	var apiErr *reef.APIError
+	if !errors.As(err, &apiErr) || !apiErr.IsUnauthorized() || sess.reefName == "" {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), loginTimeout)
+	defer cancel()
+	res, loginErr := s.reef.Login(ctx, sess.reefName, sess.reefPass)
+	if loginErr != nil {
+		return err // 登录失败时展示原始错误更贴近现场
+	}
+	s.mu.Lock()
+	sess.token = res.Token
+	s.mu.Unlock()
+	return call()
 }
 
 type Server struct {
@@ -304,7 +333,12 @@ func (s *Server) handleParts(w http.ResponseWriter, r *http.Request, sess *sessi
 	ctx, cancel := context.WithTimeout(r.Context(), 15*time.Second)
 	defer cancel()
 
-	parts, err := s.reef.ListParts(ctx, sess.token)
+	var parts []reef.Part
+	err := s.retryReef(sess, func() error {
+		var callErr error
+		parts, callErr = s.reef.ListParts(ctx, sess.token)
+		return callErr
+	})
 	if err != nil {
 		writeReefErr(w, err)
 		return

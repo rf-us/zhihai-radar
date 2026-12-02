@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -74,13 +75,19 @@ func main() {
 	if managed != nil {
 		apiServer = httpapi.NewWithOptions(cfg, st, httpapi.WithReefStatus(func() map[string]any {
 			st := managed.GetStatus()
-			return map[string]any{
+			out := map[string]any{
 				"managed":  st.Managed,
 				"state":    st.State,
 				"port":     st.Port,
 				"deviceId": st.DeviceID, // 仅前 8 位
 				"exitCode": st.ExitCode,
 			}
+			// 浏览器代理地址：前端「打开 ERP 界面」优先用它（代理注入主机指纹，
+			// 浏览器才能登录进完整 RFERP web UI）。
+			if st.UIPort > 0 {
+				out["uiBase"] = fmt.Sprintf("http://127.0.0.1:%d/", st.UIPort)
+			}
+			return out
 		}))
 	}
 	// 首启建号在对外服务之前完成（仅 RADAR_AUTO_BOOTSTRAP=1 时生效）。

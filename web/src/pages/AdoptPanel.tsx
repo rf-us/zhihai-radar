@@ -64,7 +64,8 @@ export default function AdoptPanel({ id }: { id: string }) {
   }
 
   // 采纳成功后跳转 ERP 界面。静态回放站通过 __RADAR_ERP_URL__ 指向模拟页；
-  // 真实客户端从会话里取 RFERP 地址（托管模式即本机 rferp-server 的 web UI）。
+  // 真实客户端优先取托管模式的浏览器代理地址（注入主机指纹，浏览器才能登录
+  // 进完整 RFERP web UI），外部模式退回 reefBase（已导入授权的真实部署）。
   async function openErp() {
     const hook = (window as unknown as { __RADAR_ERP_URL__?: string }).__RADAR_ERP_URL__
     if (hook) {
@@ -72,8 +73,9 @@ export default function AdoptPanel({ id }: { id: string }) {
       return
     }
     try {
-      const session = await api.get<{ reefBase?: string }>('/api/session')
-      if (session.reefBase) window.open(session.reefBase, '_blank')
+      const status = await api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
+      const url = status.uiBase || status.reefBase
+      if (url) window.open(url, '_blank')
       else setError('未配置运行环境地址，无法打开 ERP 界面')
     } catch {
       setError('无法获取 ERP 界面地址')

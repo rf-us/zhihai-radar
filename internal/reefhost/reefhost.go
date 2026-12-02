@@ -73,6 +73,8 @@ type Managed struct {
 	deviceID string
 	port     int
 
+	ui *uiProxy // 浏览器代理（只绑 127.0.0.1），nil 表示未启动
+
 	cmd  *exec.Cmd
 	done chan struct{}
 
@@ -90,6 +92,14 @@ func (m *Managed) DeviceID() string { return m.deviceID }
 // Port 返回实际使用的端口。
 func (m *Managed) Port() int { return m.port }
 
+// UIBase 返回浏览器代理地址（带完整 RFERP web UI）；未启动返回空串。
+func (m *Managed) UIBase() string {
+	if m.ui == nil {
+		return ""
+	}
+	return m.ui.Base()
+}
+
 // MaskedDeviceID 返回可安全展示的指纹前缀（仅前 8 位）。
 func (m *Managed) MaskedDeviceID() string {
 	id := m.deviceID
@@ -106,6 +116,7 @@ type Status struct {
 	Port     int    `json:"port"`
 	DeviceID string `json:"deviceId,omitempty"` // 仅前 8 位
 	ExitCode int    `json:"exitCode,omitempty"`
+	UIPort   int    `json:"uiPort,omitempty"` // 浏览器代理端口，0 表示未启动
 }
 
 // GetStatus 返回当前进程状态，不阻塞。
@@ -113,6 +124,9 @@ func (m *Managed) GetStatus() Status {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	out := Status{Managed: true, Port: m.port, DeviceID: m.MaskedDeviceID()}
+	if m.ui != nil {
+		out.UIPort = m.ui.port
+	}
 	if m.exited {
 		out.State = "down"
 		out.ExitCode = m.exitCode
@@ -219,11 +233,22 @@ func Start(opts Options) (*Managed, error) {
 
 	m.deviceID = fingerprint
 	logf("reefhost: 运行环境就绪 base=%s 指纹=%s（完整指纹仅存内存）", base, m.MaskedDeviceID())
+
+	// 浏览器代理：让本机浏览器也能打开完整 RFERP web UI（BOM、库存等）。
+	// 失败不阻塞主流程——UI 代理是增强，核心链路（采纳写回）直连 server。
+	ui, err := startUIProxy(base, fingerprint)
+	if err != nil {
+		logf("reefhost: 浏览器代理未启动（不影响数据链路）：%v", err)
+	} else {
+		m.ui = ui
+		logf("reefhost: 浏览器代理就绪 %s（RFERP 完整 web UI）", ui.Base())
+	}
 	return m, nil
 }
 
 // Close 终止子进程并等到 Wait 完成，确保不留孤儿。
 func (m *Managed) Close() error {
+	m.ui.shutdown() // 先停代理，浏览器侧不再有新请求进来
 	m.mu.Lock()
 	exited := m.exited
 	cmd := m.cmd
