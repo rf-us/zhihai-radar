@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const data = JSON.parse(readFileSync(join(root, 'demo', 'data', 'replay.json'), 'utf8'))
+const dataPath = process.env.REPLAY_DATA || join(root, 'demo', 'data', 'replay.json')
+const data = JSON.parse(readFileSync(dataPath, 'utf8'))
 
 let checked = 0
 const errors = []
