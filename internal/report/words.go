@@ -35,6 +35,14 @@ var painLexicon = []string{
 }
 
 // AnalyzeWords 汇总证据文本，返回高频词/卖点词/痛点词（各最多 topN）。
+//
+// 高频词不用"2–6 gram 硬切 + 频次差去碎片"（旧实现）：那会把一句话切成
+// 多个同频重叠窗口（「做工和用料对/和用料对得起/…」），也会漏掉同为 6 字
+// 的互相重叠变体。现在改为**极大重复串 + 短语切分**：
+//  1. 统计 2–maxPhraseGram 的所有子串频次；
+//  2. 若一个串向左或向右扩展后频次不变，它只是更长重复串的切片，丢弃；
+//  3. 剩下的极大重复串按标点/停用词/虚词切成短语，过长的句子自然被切开；
+//  4. 最终列表保证任意两词不互为子串。
 func AnalyzeWords(texts []string, topN int) WordInsight {
 	if topN <= 0 {
 		topN = 8
@@ -42,21 +50,10 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	all := strings.Join(texts, " ")
 	low := strings.ToLower(all)
 
-	freq := map[string]int{}
-	trim := map[string]int{} // 词典词命中，优先作为完整词
-	// 中文 2–6 gram：产品名常达五字（便携咖啡机/宠物饮水机），
-	// 上限取到 6 才能让完整品名入选；更长的组合由去重兜底。
-	runes := []rune(all)
-	for n := 2; n <= 6; n++ {
-		for i := 0; i+n <= len(runes); i++ {
-			gram := string(runes[i : i+n])
-			if !isChineseWord(gram) || stopWords[gram] {
-				continue
-			}
-			freq[gram]++
-		}
-	}
-	// 词典词是人工整理的完整词，直接入选并去掉其所有子串。
+	freq := countGramFreq(all)
+	hanRunes := allHanRunes(freq)
+	// 词典词是人工整理的完整词：直接承认（即使只出现一次），并去掉其子串。
+	trim := map[string]int{}
 	for _, dict := range [][]string{sellingLexicon, painLexicon} {
 		for _, w := range dict {
 			if utf8.RuneCountInString(w) >= 2 && strings.Contains(low, strings.ToLower(w)) {
@@ -67,37 +64,27 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	for w, c := range trim {
 		freq[w] += c
 	}
-	// 去掉被更长高频词包含、且几乎没有独立出现的短词（长词碎片）。
-	// 例："便携咖啡机"出现 6 次时，"携咖啡"作为其子串也恰好出现 6 次、
-	// 独立 0 次，是切分碎片；而"咖啡机"若另有独立提及（7 次 > 6 次）
-	// 则保留。独立次数按 频次差 长词频次 估算，阈值 2 与入选门槛一致。
-	// 两条豁免：跨词边界的低证据长词（频次 1 且非词典词）没有删除权，
-	// 否则会反杀真词；词典整词是人工整理的，不作为碎片删除。
-	words := make([]string, 0, len(freq))
-	for w := range freq {
-		words = append(words, w)
-	}
-	sort.Slice(words, func(i, j int) bool { return utf8.RuneCountInString(words[i]) > utf8.RuneCountInString(words[j]) })
-	for _, long := range words {
-		lc := utf8.RuneCountInString(long)
-		if freq[long] < 2 && trim[long] == 0 {
-			continue
+
+	hot := map[string]int{}
+	for w, c := range freq {
+		if c < 2 && trim[w] == 0 {
+			continue // 单次出现多是跨词噪声，词典整词例外
 		}
-		for _, short := range words {
-			if utf8.RuneCountInString(short) >= lc {
+		if !isMaximalRepeat(w, freq, hanRunes) {
+			continue // 更快长重复串的切片，交给长串切分
+		}
+		for _, phrase := range splitPhrases(w) {
+			if utf8.RuneCountInString(phrase) < 2 || stopWords[phrase] {
 				continue
 			}
-			if trim[short] > 0 {
-				continue
-			}
-			if !strings.Contains(long, short) {
-				continue
-			}
-			if freq[short]-freq[long] < 2 {
-				delete(freq, short)
+			if hot[phrase] < c {
+				hot[phrase] = c
 			}
 		}
 	}
+	// 保证任意两词不互为子串：短词只有"独立出现次数更高"才保留。
+	dropFragments(hot)
+
 	// 词典词命中：卖点/痛点按整词计数，作为更强的信号。
 	selling, pain := map[string]int{}, map[string]int{}
 	for _, w := range sellingLexicon {
@@ -112,9 +99,188 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	}
 
 	return WordInsight{
-		HotWords:   topWords(freq, topN, trim),
+		HotWords:   topWords(hot, topN, trim),
 		Selling:    topWords(selling, topN/2+1, trim),
 		PainPoints: topWords(pain, topN/2+1, trim),
+	}
+}
+
+const maxPhraseGram = 60 // 重复串上限：覆盖整条标题/短句，再由短语切分收敛
+
+// countGramFreq 统计所有 2..maxPhraseGram 字的子串出现次数。
+//
+// 语料是证据标题与摘要（每篇报告十几条、每条一两百字），平方级枚举
+// （每条文本 O(L×maxPhraseGram)）完全够用，不需要后缀自动机。
+func countGramFreq(text string) map[string]int {
+	freq := map[string]int{}
+	runes := []rune(text)
+	for i := 0; i < len(runes); i++ {
+		for n := 2; n <= maxPhraseGram && i+n <= len(runes); n++ {
+			gram := string(runes[i : i+n])
+			if !isChineseWord(gram) {
+				break // 含标点/数字/ASCII：从这里开始的更长串也不合规
+			}
+			freq[gram]++
+		}
+	}
+	return freq
+}
+
+// isMaximalRepeat 判断 w 是否为极大重复：左右任意扩展一字符后频次不变，
+// 说明 w 只是更长重复串的一段切片。
+func isMaximalRepeat(w string, freq map[string]int, hanRunes []rune) bool {
+	c := freq[w]
+	runes := []rune(w)
+	for _, ext := range []string{
+		string(runes[0:len(runes)]), /*占位，下面分别构造*/
+	} {
+		_ = ext
+	}
+	// 左扩展：语料里存在 x+w 且频次相同
+	for _, r := range allHanRunes(freq) {
+		if freq[string(r)+w] == c && c > 0 {
+			return false
+		}
+	}
+	// 右扩展：w+x 频次相同
+	for _, r := range allHanRunes(freq) {
+		if freq[w+string(r)] == c && c > 0 {
+			return false
+		}
+	}
+	return true
+}
+
+// allHanRunes 返回语料里出现过的汉字集合（用于试扩展），只算一次。
+func allHanRunes(freq map[string]int) []rune {
+	seen := map[rune]bool{}
+	out := make([]rune, 0, 3000)
+	for w := range freq {
+		for _, r := range w {
+			if !seen[r] {
+				seen[r] = true
+				out = append(out, r)
+			}
+		}
+	}
+	return out
+}
+
+// phraseBreakers 是短语切分点：停用词与常见虚词/口语连接词。
+// 只用于把"极大重复串"切成可展示的词条，不影响卖点/痛点词典。
+var phraseBreakers = []string{
+	"为什么", "都在", "这是", "就是", "但是", "而且", "因为", "所以", "如果",
+	"已经", "可以", "没有", "还是", "自己", "大家", "觉得", "感觉", "真的",
+	"非常", "比较", "不过", "什么", "怎么", "这样", "那样", "一下", "现在",
+	"之后", "开始", "可能", "一定",
+	// 只切"词汇边界"性质的虚词；否定词（不/没）、程度副词（很/太）、
+	// 「对」不切——否则「不耐用」变「耐用」、「对得起」被拆成「得起」。
+	"是", "的", "了", "和", "与", "在", "都", "也", "就",
+	"把", "被", "让", "给", "而", "但", "并", "或", "等", "们",
+	"吗", "呢", "吧", "啊", "这", "那", "有", "我", "你", "他", "它",
+	"要", "会", "能", "可", "想", "说", "看",
+}
+
+// leadingVerbs 是句首常见的单字动词：切分后若残留在词头，去掉。
+var leadingVerbs = []rune{'买', '卖', '看', '说', '选', '想', '要'}
+
+// keepPrefixes 是本身就以单字动词开头的常用词，前缀不能当动词剥掉。
+var keepPrefixes = []string{"买家", "卖家", "买手", "买入", "卖出", "看法", "说法", "用法", "做法", "想法"}
+
+func containsString(list []string, s string) bool {
+	for _, v := range list {
+		if v == s {
+			return true
+		}
+	}
+	return false
+}
+
+// maxPhraseLen 是词条最大长度：超过 8 个字的段落更像句子，不进词云。
+const maxPhraseLen = 8
+
+// edgeJunk 是词条首尾常见的虚词/代词/语气词：切段后从两端反复剥掉。
+var edgeJunk = []rune{'的', '了', '是', '和', '与', '在', '都', '也', '就', '把', '被',
+	'让', '给', '对', '而', '但', '并', '或', '等', '们', '吗', '呢', '吧', '啊',
+	'我', '你', '他', '她', '它', '这', '那', '有', '没', '不', '很', '太', '又',
+	'要', '会', '能', '可', '想', '说', '看'}
+
+// trimEdgeChars 反复剥掉词条两端的虚词，直到两端都是实词字。
+func trimEdgeChars(s string) string {
+	runes := []rune(s)
+	for len(runes) > 0 && containsRune(edgeJunk, runes[0]) {
+		runes = runes[1:]
+	}
+	for len(runes) > 0 && containsRune(edgeJunk, runes[len(runes)-1]) {
+		runes = runes[:len(runes)-1]
+	}
+	return string(runes)
+}
+
+// splitPhrases 把一个重复串切成短语：先按标点断句，再按停用词/虚词切段，
+// 去掉句首单字动词与句尾语气词。
+func splitPhrases(s string) []string {
+	// 标点与空白一律当分隔符
+	parts := strings.FieldsFunc(s, func(r rune) bool {
+		return !unicode.Is(unicode.Han, r)
+	})
+	out := make([]string, 0, len(parts)*2)
+	for _, part := range parts {
+		rest := part
+		for _, breaker := range phraseBreakers {
+			rest = strings.ReplaceAll(rest, breaker, "|")
+		}
+		for _, seg := range strings.Split(rest, "|") {
+			seg = strings.TrimSpace(seg)
+			runes := []rune(seg)
+			// 去掉句首单字动词（"买筋膜枪" → "筋膜枪"），但「买家/卖家」
+			// 这类词本身就带这个字，不能拆。
+			if len(runes) >= 3 && containsRune(leadingVerbs, runes[0]) &&
+				!containsString(keepPrefixes, string(runes[:2])) {
+				runes = runes[1:]
+				seg = string(runes)
+			}
+			seg = trimEdgeChars(seg)
+			if n := utf8.RuneCountInString(seg); n >= 2 && n <= maxPhraseLen {
+				out = append(out, seg)
+			}
+		}
+	}
+	return out
+}
+
+func containsRune(rs []rune, r rune) bool {
+	for _, x := range rs {
+		if x == r {
+			return true
+		}
+	}
+	return false
+}
+
+// dropFragments 保证列表内任意两词不互为子串：短词只有在"独立出现次数
+// 明显更高"（差 ≥ 2）时才保留——否则它就是长词的切片。
+func dropFragments(m map[string]int) {
+	words := make([]string, 0, len(m))
+	for w := range m {
+		words = append(words, w)
+	}
+	sort.Slice(words, func(i, j int) bool {
+		return utf8.RuneCountInString(words[i]) > utf8.RuneCountInString(words[j])
+	})
+	for _, long := range words {
+		lc := utf8.RuneCountInString(long)
+		for _, short := range words {
+			if utf8.RuneCountInString(short) >= lc {
+				continue
+			}
+			if !strings.Contains(long, short) {
+				continue
+			}
+			if m[short]-m[long] < 2 {
+				delete(m, short)
+			}
+		}
 	}
 }
 
