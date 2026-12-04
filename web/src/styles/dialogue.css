@@ -405,6 +405,12 @@
 
 .dialogue__message-editor textarea {
   width: 100%;
-  min-height: 56px;
+  min-height: 84px;
   resize: vertical;
+}
+
+/* 编辑态：气泡默认按文字收缩，textarea 的 100% 没有可撑开的父宽度，
+ * 会缩成一条带横向滚动条的小框。这里给编辑态一个确定宽度。 */
+.dialogue__bubble--editing {
+  width: min(90%, 560px);
 }

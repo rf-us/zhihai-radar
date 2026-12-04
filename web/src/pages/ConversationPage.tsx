@@ -106,11 +106,11 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                 {messages.map((message, index) => (
                   <li className={`dialogue__message dialogue__message--${message.kind}`} key={`${index}-${message.text}`}>
                     <span className="dialogue__speaker">{message.kind === 'user' ? '你' : '选品雷达'}</span>
-                    <div className="dialogue__bubble">
+                    <div className={`dialogue__bubble${editingMessage === index ? ' dialogue__bubble--editing' : ''}`}>
                       {message.kind === 'user' && editingMessage === index ? (
                         <form className="dialogue__message-editor"
                           onSubmit={(event) => { event.preventDefault(); void saveMessage(index) }}>
-                          <textarea aria-label="编辑这条消息" rows={2} maxLength={1000} value={messageDraft}
+                          <textarea aria-label="编辑这条消息" rows={3} maxLength={1000} value={messageDraft}
                             onChange={(event) => setMessageDraft(event.target.value)} disabled={!editable} />
                           <div className="dialogue__slot-actions">
                             <button className="btn btn--ghost btn--sm" type="button"
