@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>report lab - page view</title>
+<style>
+  :root{
+    --bg:#f5f5f3;--surface:#fff;--muted:#f0f0ee;--border:#e6e6e2;--border-2:#d2d2cc;
+    --text:#20201e;--text-2:#6b6b66;--text-3:#9c9c96;--accent:#20201e;--focus:#2563eb;
+    --r:6px;--rl:16px;--s:8px;--rail:176px;--max:1240px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:24px 24px 80px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+  .logo i{width:26px;height:26px;border-radius:var(--r);background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+  .steps{display:flex;gap:2px;background:var(--muted);border-radius:999px;padding:4px}
+  .steps span{padding:4px 12px;font-size:12px;color:var(--text-3);border-radius:999px}
+  .steps span.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px #00000010}
+  h1{font-size:28px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px;line-height:1.3}
+  .sub{color:var(--text-2);font-size:13px;margin:0 0 8px}
+  .meta{display:flex;gap:20px;align-items:baseline;margin-bottom:24px;flex-wrap:wrap}
+  .score{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+  .meta small{font-size:12px;color:var(--text-3)}
+  .pill{display:inline-block;border:1px solid var(--border-2);border-radius:999px;padding:0 8px;font-size:11px;color:var(--text-2);vertical-align:middle;margin-left:8px}
+  .reader{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:32px;align-items:start}
+  .rail{position:sticky;top:16px}
+  .rail h2{font-size:11px;letter-spacing:.08em;color:var(--text-3);margin:0 0 12px;font-weight:600}
+  .rail a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin:1px 0;border-radius:var(--r);font-size:13px;color:var(--text-2);text-decoration:none;border-left:2px solid transparent}
+  .rail a:hover{background:var(--muted)}
+  .rail a.active{background:var(--muted);color:var(--text);font-weight:650;border-left-color:var(--accent)}
+  .rail a em{font-style:normal;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .rail .sep{height:1px;background:var(--border);margin:16px 0 12px}
+  .rail .download{display:flex;justify-content:center;border:1px solid var(--border-2);border-radius:var(--r);padding:8px;font-size:12px;font-weight:500}
+  .rail .hint{font-size:11px;color:var(--text-3);margin-top:12px;line-height:1.5}
+
+  .stage{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 1px 2px #00000008,0 8px 28px #0000000f;overflow:hidden}
+  .stage-head{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-2)}
+  .stage-head b{font-weight:600;color:var(--text)}
+  .canvas{padding:32px;background:linear-gradient(180deg,#fbfbfa,#f6f6f4);min-height:70vh}
+  .paper{width:min(760px,100%);margin:0 auto;line-height:0;filter:drop-shadow(0 6px 24px #00000018)}
+  .paper img{width:100%;height:auto;display:block;background:#fff}
+  .paper-nav{display:flex;justify-content:space-between;align-items:center;width:min(760px,100%);margin:24px auto 0;font-size:12px;color:var(--text-3)}
+  .paper-nav button{border:1px solid var(--border-2);background:var(--surface);border-radius:var(--r);padding:6px 12px;color:var(--text-2)}
+  .paper-nav button:disabled{opacity:.4;cursor:default}
+  .actions{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px 24px}
+  .actions h2{font-size:16px;margin:0 0 4px}
+  .actions p{margin:0 0 16px;color:var(--text-2);font-size:13px}
+  .btn{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:8px 16px;border-radius:var(--r);font-weight:500}
+  .btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border-2)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (max-width:900px){
+    .wrap{padding:16px 12px 60px}
+    .reader{grid-template-columns:1fr;gap:16px}
+    .rail{position:static;display:flex;flex-wrap:wrap;gap:4px}
+    .rail h2,.rail .sep,.rail .download,.rail .hint{width:100%}
+    .rail a{border:1px solid var(--border);flex:1 1 31%}
+    .canvas{padding:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><i>◈</i>知海选品雷达</div>
+    <div class="steps"><span>对话</span><span>验证</span><span>测算</span><span>比价</span><span class="on">决策</span></div>
+  </div>
+  <p class="sub">选品机会 › 决策 · 报告与采纳</p>
+  <h1>便携咖啡机<span class="pill">需进一步验证</span></h1>
+  <p class="sub">北美 · 目标价 US$55 · 长期代工 · 数据快照 2026-11-27</p>
+  <div class="meta"><span class="score">69.11</span><small>综合分</small><small>覆盖权重 100%</small><small>五维评分完整 · 建议小批量试单</small></div>
+
+  <div class="reader">
+    <nav class="rail" aria-label="报告目录">
+      <h2>报告目录</h2>
+      <a href="#p1" data-page="1" class="active">结论摘要 <em>01</em></a>
+      <a href="#p1" data-page="1">市场信号 <em>01</em></a>
+      <a href="#p2" data-page="2">用户在说什么 <em>02</em></a>
+      <a href="#p2" data-page="2">竞争与供给 <em>02</em></a>
+      <a href="#p2" data-page="2">成本结构 <em>02</em></a>
+      <a href="#p3" data-page="3">供应链方案 <em>03</em></a>
+      <a href="#p3" data-page="3">风险与下一步 <em>03</em></a>
+      <div class="sep"></div>
+      <a href="real-report/report-p-101d4fbd-0.pdf" download class="download">下载 PDF ↓</a>
+      <p class="hint">点目录切换到对应 PDF 页，不再停在半截。</p>
+    </nav>
+
+    <main>
+      <div class="stage">
+        <div class="stage-head"><span><b>选品调研报告</b> · PDF 分页预览</span><span id="page-indicator">第 1 页 / 共 3 页</span></div>
+        <div class="canvas">
+          <div class="paper"><img id="paper-img" src="real-report/page-1.png" alt="报告当前页"></div>
+          <div class="paper-nav">
+            <button id="prev" type="button" disabled>← 上一页</button>
+            <span id="nav-label">结论摘要 · 市场信号</span>
+            <button id="next" type="button">下一页 →</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="actions">
+        <h2>决策</h2>
+        <p>报告是依据，采纳是动作：确认后依次创建产品、零件与 BOM 并写回 ERP。</p>
+        <button class="btn" type="button">采纳到 ERP</button>
+        <button class="btn ghost" type="button">重新生成预览</button>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  const pageInfo = {
+    1: '结论摘要 · 市场信号',
+    2: '用户在说什么 · 竞争与供给 · 成本结构',
+    3: '供应链方案 · 风险与下一步'
+  };
+  let current = 1;
+  const img = document.getElementById('paper-img');
+  const indicator = document.getElementById('page-indicator');
+  const label = document.getElementById('nav-label');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const links = [...document.querySelectorAll('.rail a[data-page]')];
+  function show(n, clicked) {
+    current = n;
+    img.src = `real-report/page-${n}.png`;
+    img.alt = `报告第 ${n} 页`;
+    indicator.textContent = `第 ${n} 页 / 共 3 页`;
+    label.textContent = pageInfo[n];
+    prev.disabled = n === 1;
+    next.disabled = n === 3;
+    links.forEach(a => a.classList.toggle('active', clicked ? a === clicked : Number(a.dataset.page) === n));
+    history.replaceState(null, '', '#p' + n);
+  }
+  links.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); show(Number(a.dataset.page), a); }));
+  prev.addEventListener('click', () => show(Math.max(1, current - 1)));
+  next.addEventListener('click', () => show(Math.min(3, current + 1)));
+  const initial = Number((location.hash.match(/p(\d)/) || [])[1] || 1);
+  show(initial >= 1 && initial <= 3 ? initial : 1, links[0]);
+</script>
+</body>
+</html>
