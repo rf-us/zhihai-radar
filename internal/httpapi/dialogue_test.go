@@ -274,3 +274,60 @@ func TestDialogueCancelFailureAndRetry(t *testing.T) {
 		t.Fatal(next)
 	}
 }
+
+// issue #58：分析完成后允许改选品条件——退回 ready、保留历史与机会，可直接重新分析。
+func TestDialogueEditAfterDone(t *testing.T) {
+	fixture, err := source.LoadFixtureDir("../../fixtures")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, handler := newDialogueTestServer(t, fixture)
+	s.limiter.sessionWindow = 0
+	view := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	path := dialogueURL + "/" + view.ID
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/turns",
+		map[string]any{"revision": view.Revision, "text": coffeeMessage}, http.StatusOK)
+	if view.Status != "ready" {
+		t.Fatalf("expected ready, got %s", view.Status)
+	}
+	msgCount := len(view.Messages)
+
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/analyze",
+		dialogueRevision{view.Revision}, http.StatusAccepted)
+	view = waitDialogue(t, handler, path, func(v dialogueView) bool { return v.Status == "done" })
+	if view.Status != "done" {
+		t.Fatalf("analysis not done: %s", view.Status)
+	}
+	opportunityID := view.OpportunityID
+
+	// done 阶段改槽位：应退回 ready，保留消息与 opportunity_id，且 revision 前进。
+	edited := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "jp"}, http.StatusOK)
+	if edited.Status != "ready" || edited.Analysis != nil {
+		t.Fatalf("expected ready with cleared analysis after edit: %+v", edited)
+	}
+	if edited.Slots["market"] != "jp" {
+		t.Fatalf("slot not updated: %+v", edited.Slots)
+	}
+	if len(edited.Messages) <= msgCount {
+		t.Fatalf("history lost: before=%d after=%d", msgCount, len(edited.Messages))
+	}
+	if edited.OpportunityID != opportunityID {
+		t.Fatalf("opportunity id changed: %d -> %d", opportunityID, edited.OpportunityID)
+	}
+	if edited.Revision <= view.Revision {
+		t.Fatalf("revision not advanced: %d -> %d", view.Revision, edited.Revision)
+	}
+
+	// 旧 revision 必须被拒（并发保护仍生效）。
+	callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "eu"}, http.StatusConflict)
+
+	// 改完可直接重新分析，不必 reset。
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/analyze",
+		dialogueRevision{edited.Revision}, http.StatusAccepted)
+	if view.Status != "analyzing" {
+		t.Fatalf("re-analyze not started: %+v", view)
+	}
+	_ = s
+}

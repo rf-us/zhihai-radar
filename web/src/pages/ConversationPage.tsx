@@ -41,7 +41,8 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const thread = useRef<HTMLDivElement>(null)
   const messages = snapshot?.messages
   const phase = snapshot?.status ?? 'collecting'
-  const editable = enabled && !recovering && !busy && !syncError && (phase === 'collecting' || phase === 'ready')
+  // done 阶段也允许修改选品条件（issue #58）：改完后端退回 ready 可直接重新分析。
+  const editable = enabled && !recovering && !busy && !syncError && (phase === 'collecting' || phase === 'ready' || phase === 'done')
   const analysis = snapshot?.analysis
   const filled = slots.slice(0, 4).filter(({ key }) => snapshot?.slots[key]).length
 

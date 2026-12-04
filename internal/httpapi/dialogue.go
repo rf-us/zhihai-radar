@@ -129,8 +129,11 @@ func (conversation *dialogueSession) editable(w http.ResponseWriter, revision ui
 	if !conversation.checkRevision(w, revision) {
 		return false
 	}
-	if conversation.view.Status != "collecting" && conversation.view.Status != "ready" {
-		writeErr(w, http.StatusConflict, "当前无法修改对话")
+	// analyzing 仍在跑任务，不能改；collecting/ready/done 都允许编辑。
+	// done 阶段编辑后由 editDialogue 把状态退回 ready，保留历史消息与机会，
+	// 不强制 reset——用户从报告返回改条件后可以直接重新分析（issue #58）。
+	if conversation.view.Status == "analyzing" {
+		writeErr(w, http.StatusConflict, "分析进行中，无法修改对话")
 		return false
 	}
 	return true
@@ -190,7 +193,18 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	conversation.applyReply(conversation.inputs.Reply())
+	// 已完成的分析被改动后退回 ready，让用户可以重新分析。
+	// 保留历史消息与 opportunity_id：这是对旧结果的分叉，不是 reset（issue #58）。
+	// 重新分析成功后 analyzeDialogue 会用新机会 ID 覆写，届时报告页链接才更新。
+	if conversation.view.Status == "done" {
+		conversation.view.Status = "ready"
+		conversation.view.Analysis = nil
+	}
+	reply := conversation.inputs.Reply()
+	if reply.Kind == dialogue.KindReady && reply.Plan != nil {
+		conversation.view.Status = "ready"
+	}
+	conversation.applyReply(reply)
 	writeJSON(w, http.StatusOK, conversation.view)
 }
 

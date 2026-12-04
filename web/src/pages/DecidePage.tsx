@@ -151,6 +151,8 @@ export default function ReportPage({ id }: Props) {
           <AdoptPanel id={id} />
           <p className="muted decide-actions__back">
             <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
+            <span aria-hidden="true"> · </span>
+            <Link to="/">修改选品条件 →</Link>
           </p>
         </section>
       </div>
