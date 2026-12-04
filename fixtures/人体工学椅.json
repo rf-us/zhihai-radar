@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "人体工学椅",
- "zhihu": [
-  {
-   "title": "为什么人体工学椅突然火了？",
-   "snippet": "对比了三款，最后留了人体工学椅——包装完整，到货体验好。气棒三个月下沉这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8628/answer/3628",
-   "votes": 188,
-   "comments": 153,
-   "authority": 2,
-   "published_at": "2026-09-11T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的办公家具？",
-   "snippet": "值不值看需求，包装完整，到货体验好是真的，网布边缘割大腿也是真的。",
-   "url": "https://www.zhihu.com/question/8629/answer/3629",
-   "votes": 488,
-   "comments": 122,
-   "authority": 2,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "人体工学椅百元档和高端档差距大吗？",
-   "snippet": "最近人体工学椅讨论度很高，包装完整，到货体验好；不过评论区都在说扶手螺丝松晃。",
-   "url": "https://www.zhihu.com/question/8630/answer/3630",
-   "votes": 346,
-   "comments": 49,
-   "authority": 3,
-   "published_at": "2026-10-13T00:00:00Z"
-  },
-  {
-   "title": "人体工学椅值得买吗？",
-   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独滚轮刮地板希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8631/answer/3631",
-   "votes": 328,
-   "comments": 31,
-   "authority": 2,
-   "published_at": "2026-10-14T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "office furniture comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4728",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "Is a office furniture worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4729",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "office furniture buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/4730",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买人体工学椅",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/2728",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"气棒三个月下沉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8628/answer/3628\"}, {\"text\": \"网布边缘割大腿\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8629/answer/3629\"}, {\"text\": \"扶手螺丝松晃\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8630/answer/3630\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "人体工学椅",
+  "zhihu": [
+    {
+      "title": "为什么人体工学椅突然火了？",
+      "snippet": "对比了三款，最后留了人体工学椅——包装完整，到货体验好。气棒三个月下沉这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85",
+      "votes": 188,
+      "comments": 153,
+      "authority": 2,
+      "published_at": "2026-09-11T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的办公家具？",
+      "snippet": "值不值看需求，包装完整，到货体验好是真的，网布边缘割大腿也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85%20%E9%81%BF%E5%9D%91",
+      "votes": 488,
+      "comments": 122,
+      "authority": 2,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "人体工学椅百元档和高端档差距大吗？",
+      "snippet": "最近人体工学椅讨论度很高，包装完整，到货体验好；不过评论区都在说扶手螺丝松晃。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85%20%E6%8E%A8%E8%8D%90",
+      "votes": 346,
+      "comments": 49,
+      "authority": 3,
+      "published_at": "2026-10-13T00:00:00Z"
+    },
+    {
+      "title": "人体工学椅值得买吗？",
+      "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独滚轮刮地板希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85%20%E6%B5%8B%E8%AF%84",
+      "votes": 328,
+      "comments": 31,
+      "authority": 2,
+      "published_at": "2026-10-14T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "office furniture comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=office%20furniture%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "Is a office furniture worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20office%20furniture%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "office furniture buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=office%20furniture%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "年轻人为什么都在买人体工学椅",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E9%83%BD%E5%9C%A8%E4%B9%B0%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"气棒三个月下沉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85\"}, {\"text\": \"网布边缘割大腿\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"扶手螺丝松晃\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%BA%BA%E4%BD%93%E5%B7%A5%E5%AD%A6%E6%A4%85%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

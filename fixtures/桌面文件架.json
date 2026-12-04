@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "桌面文件架",
- "zhihu": [
-  {
-   "title": "桌面文件架值得买吗？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独层板间距放不进 A4希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/4077/answer/5077",
-   "votes": 197,
-   "comments": 52,
-   "authority": 3,
-   "published_at": "2026-09-20T00:00:00Z"
-  },
-  {
-   "title": "新手入手桌面文件架有什么建议？",
-   "snippet": "桌面文件架用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/4078/answer/5078",
-   "votes": 309,
-   "comments": 64,
-   "authority": 2,
-   "published_at": "2026-09-21T00:00:00Z"
-  },
-  {
-   "title": "为什么桌面文件架突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但底座太轻头重脚轻确实要注意。",
-   "url": "https://www.zhihu.com/question/4079/answer/5079",
-   "votes": 443,
-   "comments": 99,
-   "authority": 3,
-   "published_at": "2026-10-22T00:00:00Z"
-  },
-  {
-   "title": "桌面文件架百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了桌面文件架——做工和用料对得起价格。漆面磕一下就锈这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4080/answer/5080",
-   "votes": 220,
-   "comments": 108,
-   "authority": 3,
-   "published_at": "2026-10-23T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best storage organizer 2026",
-   "snippet": "Top pick under $24 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6177",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  },
-  {
-   "title": "Is a storage organizer worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6178",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-20T00:00:00Z"
-  },
-  {
-   "title": "storage organizer comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6179",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-21T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买桌面文件架",
-   "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/4177",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"层板间距放不进 A4\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4077/answer/5077\"}, {\"text\": \"网片边缘刮手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4078/answer/5078\"}, {\"text\": \"底座太轻头重脚轻\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4079/answer/5079\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "桌面文件架",
+  "zhihu": [
+    {
+      "title": "桌面文件架值得买吗？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独层板间距放不进 A4希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6",
+      "votes": 197,
+      "comments": 52,
+      "authority": 3,
+      "published_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "title": "新手入手桌面文件架有什么建议？",
+      "snippet": "桌面文件架用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6%20%E9%81%BF%E5%9D%91",
+      "votes": 309,
+      "comments": 64,
+      "authority": 2,
+      "published_at": "2026-09-21T00:00:00Z"
+    },
+    {
+      "title": "为什么桌面文件架突然火了？",
+      "snippet": "优点是做工和用料对得起价格，但底座太轻头重脚轻确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6%20%E6%8E%A8%E8%8D%90",
+      "votes": 443,
+      "comments": 99,
+      "authority": 3,
+      "published_at": "2026-10-22T00:00:00Z"
+    },
+    {
+      "title": "桌面文件架百元档和高端档差距大吗？",
+      "snippet": "对比了三款，最后留了桌面文件架——做工和用料对得起价格。漆面磕一下就锈这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6%20%E6%B5%8B%E8%AF%84",
+      "votes": 220,
+      "comments": 108,
+      "authority": 3,
+      "published_at": "2026-10-23T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Best storage organizer 2026",
+      "snippet": "Top pick under $24 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20storage%20organizer%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    },
+    {
+      "title": "Is a storage organizer worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20storage%20organizer%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-20T00:00:00Z"
+    },
+    {
+      "title": "storage organizer comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=storage%20organizer%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-21T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "年轻人为什么都在买桌面文件架",
+      "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E9%83%BD%E5%9C%A8%E4%B9%B0%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"层板间距放不进 A4\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6\"}, {\"text\": \"网片边缘刮手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"底座太轻头重脚轻\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%A1%8C%E9%9D%A2%E6%96%87%E4%BB%B6%E6%9E%B6%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "落地灯",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的家居照明？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，灯罩薄一压就裂也是真的。",
-   "url": "https://www.zhihu.com/question/9631/answer/4631",
-   "votes": 231,
-   "comments": 66,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "落地灯值得买吗？",
-   "snippet": "最近落地灯讨论度很高，做工和用料对得起价格；不过评论区都在说底座轻一碰就晃。",
-   "url": "https://www.zhihu.com/question/9632/answer/4632",
-   "votes": 373,
-   "comments": 132,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "落地灯百元档和高端档差距大吗？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独组装孔位对不上希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9633/answer/4633",
-   "votes": 151,
-   "comments": 51,
-   "authority": 3,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a lighting worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6731",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  },
-  {
-   "title": "Best lighting 2026",
-   "snippet": "Top pick under $85 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6732",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "lighting buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6733",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "落地灯成热销新宠",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3731",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"灯罩薄一压就裂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9631/answer/4631\"}, {\"text\": \"底座轻一碰就晃\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9632/answer/4632\"}, {\"text\": \"组装孔位对不上\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9633/answer/4633\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "落地灯",
+  "zhihu": [
+    {
+      "title": "有哪些买了不后悔的家居照明？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，灯罩薄一压就裂也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF",
+      "votes": 231,
+      "comments": 66,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "落地灯值得买吗？",
+      "snippet": "最近落地灯讨论度很高，做工和用料对得起价格；不过评论区都在说底座轻一碰就晃。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF%20%E9%81%BF%E5%9D%91",
+      "votes": 373,
+      "comments": 132,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "落地灯百元档和高端档差距大吗？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独组装孔位对不上希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF%20%E6%8E%A8%E8%8D%90",
+      "votes": 151,
+      "comments": 51,
+      "authority": 3,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Is a lighting worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20lighting%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "title": "Best lighting 2026",
+      "snippet": "Top pick under $85 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20lighting%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "lighting buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=lighting%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "落地灯成热销新宠",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF%E6%88%90%E7%83%AD%E9%94%80%E6%96%B0%E5%AE%A0",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"灯罩薄一压就裂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF\"}, {\"text\": \"底座轻一碰就晃\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"组装孔位对不上\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%90%BD%E5%9C%B0%E7%81%AF%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

@@ -3,27 +3,27 @@
   "keyword": "宠物饮水机",
   "zhihu": [
     {
-      "title": "宠物饮水机是智商税吗？",
+      "title": "宠物饮水机是智商税吗？真的有必要买吗？",
       "snippet": "用了三个月，猫喝水明显多了，但清洗频率比想象中高。",
-      "url": "https://www.zhihu.com/question/3101/answer/3201",
+      "url": "https://www.zhihu.com/question/2044014497740887793/answer/2052835811100570817",
       "votes": 156,
       "comments": 92,
       "authority": 3,
       "published_at": "2026-10-08T00:00:00Z"
     },
     {
-      "title": "猫为什么不爱喝水",
+      "title": "智能宠物饮水机值得购买吗？和普通饮水机区别大不大？",
       "snippet": "流动水确实能吸引猫，但滤芯半个月就脏得吓人。",
-      "url": "https://www.zhihu.com/question/3102/answer/3202",
+      "url": "https://www.zhihu.com/question/2019734082683183881/answer/2110092968153592176",
       "votes": 121,
       "comments": 67,
       "authority": 2,
       "published_at": "2026-10-20T00:00:00Z"
     },
     {
-      "title": "宠物饮水机怎么选",
+      "title": "宠物饮水机真的能让宠物多喝水吗？",
       "snippet": "噪音是大问题，晚上水泵声在卧室很明显。",
-      "url": "https://www.zhihu.com/question/3103/answer/3203",
+      "url": "https://www.zhihu.com/question/2010313782887478821/answer/2067569461226378880",
       "votes": 88,
       "comments": 41,
       "authority": 2,
@@ -34,7 +34,7 @@
     {
       "title": "Best pet water fountain 2026",
       "snippet": "Quiet pump and easy-clean design top the list.",
-      "url": "https://example.com/reviews/pet-fountain-2026",
+      "url": "https://www.bing.com/search?q=Best%20pet%20water%20fountain%202026",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -43,7 +43,7 @@
     {
       "title": "Pet fountain filter replacement guide",
       "snippet": "Average filter life 2-4 weeks depending on usage.",
-      "url": "https://example.com/pets/filter-guide",
+      "url": "https://www.bing.com/search?q=Pet%20fountain%20filter%20replacement%20guide",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -51,6 +51,6 @@
     }
   ],
   "hot": [],
-  "answer": "{\"pain_points\":[{\"text\":\"滤芯寿命短，半个月就脏\",\"severity\":5,\"evidence_url\":\"https://www.zhihu.com/question/3102/answer/3202\"},{\"text\":\"水泵噪音大，夜间明显\",\"severity\":4,\"evidence_url\":\"https://www.zhihu.com/question/3103/answer/3203\"},{\"text\":\"清洗频率高，结构难拆\",\"severity\":4,\"evidence_url\":\"https://www.zhihu.com/question/3101/answer/3201\"}]}",
+  "answer": "{\"pain_points\": [{\"text\": \"滤芯寿命短，半个月就脏\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2019734082683183881/answer/2110092968153592176\"}, {\"text\": \"水泵噪音大，夜间明显\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2010313782887478821/answer/2067569461226378880\"}, {\"text\": \"清洗频率高，结构难拆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2044014497740887793/answer/2052835811100570817\"}]}",
   "collected_at": "2026-11-18"
 }

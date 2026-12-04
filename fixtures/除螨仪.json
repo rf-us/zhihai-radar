@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "除螨仪",
- "zhihu": [
-  {
-   "title": "除螨仪怎么选不踩坑？",
-   "snippet": "最近除螨仪讨论度很高，做工和用料对得起价格；不过评论区都在说拍打频率虚标。",
-   "url": "https://www.zhihu.com/question/7148/answer/4148",
-   "votes": 388,
-   "comments": 113,
-   "authority": 2,
-   "published_at": "2026-09-11T00:00:00Z"
-  },
-  {
-   "title": "为什么除螨仪突然火了？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独紫外线灯两周就灭希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/7149/answer/4149",
-   "votes": 153,
-   "comments": 112,
-   "authority": 2,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "新手入手除螨仪有什么建议？",
-   "snippet": "除螨仪用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/7150/answer/4150",
-   "votes": 244,
-   "comments": 111,
-   "authority": 3,
-   "published_at": "2026-10-13T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居小家电？",
-   "snippet": "优点是做工和用料对得起价格，但噪音大得像电钻确实要注意。",
-   "url": "https://www.zhihu.com/question/7151/answer/4151",
-   "votes": 255,
-   "comments": 79,
-   "authority": 3,
-   "published_at": "2026-10-14T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best home appliance 2026",
-   "snippet": "Top pick under $70 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3248",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "home appliance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/3249",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "home appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3250",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "除螨仪销量翻倍，家居小家电赛道升温",
-   "snippet": "日本市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3248",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"拍打频率虚标\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7148/answer/4148\"}, {\"text\": \"紫外线灯两周就灭\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7149/answer/4149\"}, {\"text\": \"尘盒满感应失灵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7150/answer/4150\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "除螨仪",
+  "zhihu": [
+    {
+      "title": "除螨仪怎么选不踩坑？",
+      "snippet": "最近除螨仪讨论度很高，做工和用料对得起价格；不过评论区都在说拍打频率虚标。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA",
+      "votes": 388,
+      "comments": 113,
+      "authority": 2,
+      "published_at": "2026-09-11T00:00:00Z"
+    },
+    {
+      "title": "为什么除螨仪突然火了？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独紫外线灯两周就灭希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%20%E9%81%BF%E5%9D%91",
+      "votes": 153,
+      "comments": 112,
+      "authority": 2,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "新手入手除螨仪有什么建议？",
+      "snippet": "除螨仪用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%20%E6%8E%A8%E8%8D%90",
+      "votes": 244,
+      "comments": 111,
+      "authority": 3,
+      "published_at": "2026-10-13T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的家居小家电？",
+      "snippet": "优点是做工和用料对得起价格，但噪音大得像电钻确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%20%E6%B5%8B%E8%AF%84",
+      "votes": 255,
+      "comments": 79,
+      "authority": 3,
+      "published_at": "2026-10-14T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Best home appliance 2026",
+      "snippet": "Top pick under $70 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20home%20appliance%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "home appliance comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "home appliance buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "除螨仪销量翻倍，家居小家电赛道升温",
+      "snippet": "日本市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%E9%94%80%E9%87%8F%E7%BF%BB%E5%80%8D%EF%BC%8C%E5%AE%B6%E5%B1%85%E5%B0%8F%E5%AE%B6%E7%94%B5%E8%B5%9B%E9%81%93%E5%8D%87%E6%B8%A9",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"拍打频率虚标\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA\"}, {\"text\": \"紫外线灯两周就灭\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"尘盒满感应失灵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%99%A4%E8%9E%A8%E4%BB%AA%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

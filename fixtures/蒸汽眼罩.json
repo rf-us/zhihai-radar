@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "蒸汽眼罩",
- "zhihu": [
-  {
-   "title": "蒸汽眼罩怎么选不踩坑？",
-   "snippet": "优点是做工和用料对得起价格，但温度 40 度只热十分钟确实要注意。",
-   "url": "https://www.zhihu.com/question/6491/answer/7491",
-   "votes": 211,
-   "comments": 76,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "蒸汽眼罩百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了蒸汽眼罩——做工和用料对得起价格。耳挂勒耳朵这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/6492/answer/7492",
-   "votes": 371,
-   "comments": 37,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的个护健康？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，发热片位移烫眼皮也是真的。",
-   "url": "https://www.zhihu.com/question/6493/answer/7493",
-   "votes": 511,
-   "comments": 60,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  },
-  {
-   "title": "蒸汽眼罩值得买吗？",
-   "snippet": "最近蒸汽眼罩讨论度很高，做工和用料对得起价格；不过评论区都在说每片包装塑料太多。",
-   "url": "https://www.zhihu.com/question/6494/answer/7494",
-   "votes": 588,
-   "comments": 66,
-   "authority": 3,
-   "published_at": "2026-10-17T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "personal care device buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6591",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-03T00:00:00Z"
-  },
-  {
-   "title": "Is a personal care device worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6592",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "personal care device comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6593",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "蒸汽眼罩销量翻倍，个护健康赛道升温",
-   "snippet": "日本市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6591",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"温度 40 度只热十分钟\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/6491/answer/7491\"}, {\"text\": \"耳挂勒耳朵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/6492/answer/7492\"}, {\"text\": \"发热片位移烫眼皮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6493/answer/7493\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "蒸汽眼罩",
+  "zhihu": [
+    {
+      "title": "蒸汽眼罩怎么选不踩坑？",
+      "snippet": "优点是做工和用料对得起价格，但温度 40 度只热十分钟确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9",
+      "votes": 211,
+      "comments": 76,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "蒸汽眼罩百元档和高端档差距大吗？",
+      "snippet": "对比了三款，最后留了蒸汽眼罩——做工和用料对得起价格。耳挂勒耳朵这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%20%E9%81%BF%E5%9D%91",
+      "votes": 371,
+      "comments": 37,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的个护健康？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，发热片位移烫眼皮也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%20%E6%8E%A8%E8%8D%90",
+      "votes": 511,
+      "comments": 60,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    },
+    {
+      "title": "蒸汽眼罩值得买吗？",
+      "snippet": "最近蒸汽眼罩讨论度很高，做工和用料对得起价格；不过评论区都在说每片包装塑料太多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%20%E6%B5%8B%E8%AF%84",
+      "votes": 588,
+      "comments": 66,
+      "authority": 3,
+      "published_at": "2026-10-17T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "personal care device buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=personal%20care%20device%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-03T00:00:00Z"
+    },
+    {
+      "title": "Is a personal care device worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20personal%20care%20device%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "personal care device comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=personal%20care%20device%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "蒸汽眼罩销量翻倍，个护健康赛道升温",
+      "snippet": "日本市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%E9%94%80%E9%87%8F%E7%BF%BB%E5%80%8D%EF%BC%8C%E4%B8%AA%E6%8A%A4%E5%81%A5%E5%BA%B7%E8%B5%9B%E9%81%93%E5%8D%87%E6%B8%A9",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"温度 40 度只热十分钟\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9\"}, {\"text\": \"耳挂勒耳朵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"发热片位移烫眼皮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E8%92%B8%E6%B1%BD%E7%9C%BC%E7%BD%A9%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

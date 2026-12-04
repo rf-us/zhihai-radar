@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "加湿器",
- "zhihu": [
-  {
-   "title": "为什么加湿器突然火了？",
-   "snippet": "对比了三款，最后留了加湿器——做工和用料对得起价格。白粉落满桌面这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8238/answer/5238",
-   "votes": 518,
-   "comments": 43,
-   "authority": 2,
-   "published_at": "2026-09-21T00:00:00Z"
-  },
-  {
-   "title": "加湿器怎么选不踩坑？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，水箱缝发霉难刷也是真的。",
-   "url": "https://www.zhihu.com/question/8239/answer/5239",
-   "votes": 169,
-   "comments": 94,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居小家电？",
-   "snippet": "最近加湿器讨论度很高，做工和用料对得起价格；不过评论区都在说雾量档位形同虚设。",
-   "url": "https://www.zhihu.com/question/8240/answer/5240",
-   "votes": 246,
-   "comments": 139,
-   "authority": 3,
-   "published_at": "2026-10-23T00:00:00Z"
-  },
-  {
-   "title": "加湿器值得买吗？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独缺水不停机烧底座希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8241/answer/5241",
-   "votes": 315,
-   "comments": 151,
-   "authority": 3,
-   "published_at": "2026-10-24T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best home appliance 2026",
-   "snippet": "Top pick under $45 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2338",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "home appliance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2339",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "home appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2340",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买加湿器",
-   "snippet": "日本市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/4338",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"白粉落满桌面\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8238/answer/5238\"}, {\"text\": \"水箱缝发霉难刷\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/8239/answer/5239\"}, {\"text\": \"雾量档位形同虚设\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/8240/answer/5240\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "加湿器",
+  "zhihu": [
+    {
+      "title": "为什么加湿器突然火了？",
+      "snippet": "对比了三款，最后留了加湿器——做工和用料对得起价格。白粉落满桌面这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8",
+      "votes": 518,
+      "comments": 43,
+      "authority": 2,
+      "published_at": "2026-09-21T00:00:00Z"
+    },
+    {
+      "title": "加湿器怎么选不踩坑？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，水箱缝发霉难刷也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8%20%E9%81%BF%E5%9D%91",
+      "votes": 169,
+      "comments": 94,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的家居小家电？",
+      "snippet": "最近加湿器讨论度很高，做工和用料对得起价格；不过评论区都在说雾量档位形同虚设。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8%20%E6%8E%A8%E8%8D%90",
+      "votes": 246,
+      "comments": 139,
+      "authority": 3,
+      "published_at": "2026-10-23T00:00:00Z"
+    },
+    {
+      "title": "加湿器值得买吗？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独缺水不停机烧底座希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8%20%E6%B5%8B%E8%AF%84",
+      "votes": 315,
+      "comments": 151,
+      "authority": 3,
+      "published_at": "2026-10-24T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Best home appliance 2026",
+      "snippet": "Top pick under $45 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20home%20appliance%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "home appliance comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "home appliance buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "年轻人为什么都在买加湿器",
+      "snippet": "日本市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E9%83%BD%E5%9C%A8%E4%B9%B0%E5%8A%A0%E6%B9%BF%E5%99%A8",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"白粉落满桌面\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8\"}, {\"text\": \"水箱缝发霉难刷\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"雾量档位形同虚设\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%8A%A0%E6%B9%BF%E5%99%A8%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

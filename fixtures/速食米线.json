@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "速食米线",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的食品？",
-   "snippet": "对比了三款，最后留了速食米线——做工和用料对得起价格。泡五分钟还有硬芯这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/6072/answer/8072",
-   "votes": 152,
-   "comments": 57,
-   "authority": 2,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "速食米线百元档和高端档差距大吗？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，料包咸到齁也是真的。",
-   "url": "https://www.zhihu.com/question/6073/answer/8073",
-   "votes": 124,
-   "comments": 33,
-   "authority": 2,
-   "published_at": "2026-09-16T00:00:00Z"
-  },
-  {
-   "title": "为什么速食米线突然火了？",
-   "snippet": "最近速食米线讨论度很高，做工和用料对得起价格；不过评论区都在说粉包受潮结块。",
-   "url": "https://www.zhihu.com/question/6074/answer/8074",
-   "votes": 240,
-   "comments": 27,
-   "authority": 2,
-   "published_at": "2026-10-17T00:00:00Z"
-  },
-  {
-   "title": "速食米线值得买吗？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独批次口感差异大希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/6075/answer/8075",
-   "votes": 495,
-   "comments": 25,
-   "authority": 2,
-   "published_at": "2026-10-18T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "food buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/5172",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "Is a food worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/5173",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "Best food 2026",
-   "snippet": "Top pick under $20 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/5174",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买速食米线",
-   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7172",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"泡五分钟还有硬芯\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6072/answer/8072\"}, {\"text\": \"料包咸到齁\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6073/answer/8073\"}, {\"text\": \"粉包受潮结块\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6074/answer/8074\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "速食米线",
+  "zhihu": [
+    {
+      "title": "有哪些买了不后悔的食品？",
+      "snippet": "对比了三款，最后留了速食米线——做工和用料对得起价格。泡五分钟还有硬芯这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF",
+      "votes": 152,
+      "comments": 57,
+      "authority": 2,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "速食米线百元档和高端档差距大吗？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，料包咸到齁也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF%20%E9%81%BF%E5%9D%91",
+      "votes": 124,
+      "comments": 33,
+      "authority": 2,
+      "published_at": "2026-09-16T00:00:00Z"
+    },
+    {
+      "title": "为什么速食米线突然火了？",
+      "snippet": "最近速食米线讨论度很高，做工和用料对得起价格；不过评论区都在说粉包受潮结块。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF%20%E6%8E%A8%E8%8D%90",
+      "votes": 240,
+      "comments": 27,
+      "authority": 2,
+      "published_at": "2026-10-17T00:00:00Z"
+    },
+    {
+      "title": "速食米线值得买吗？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独批次口感差异大希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF%20%E6%B5%8B%E8%AF%84",
+      "votes": 495,
+      "comments": 25,
+      "authority": 2,
+      "published_at": "2026-10-18T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "food buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=food%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "Is a food worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20food%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "Best food 2026",
+      "snippet": "Top pick under $20 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20food%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "年轻人为什么都在买速食米线",
+      "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E9%83%BD%E5%9C%A8%E4%B9%B0%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"泡五分钟还有硬芯\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF\"}, {\"text\": \"料包咸到齁\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"粉包受潮结块\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E9%80%9F%E9%A3%9F%E7%B1%B3%E7%BA%BF%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

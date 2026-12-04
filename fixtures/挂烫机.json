@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "挂烫机",
- "zhihu": [
-  {
-   "title": "挂烫机百元档和高端档差距大吗？",
-   "snippet": "值不值看需求，包装完整，到货体验好是真的，蒸汽预热要等一分钟也是真的。",
-   "url": "https://www.zhihu.com/question/9061/answer/6061",
-   "votes": 381,
-   "comments": 106,
-   "authority": 3,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "挂烫机怎么选不踩坑？",
-   "snippet": "最近挂烫机讨论度很高，包装完整，到货体验好；不过评论区都在说水箱漏水平板烫不了。",
-   "url": "https://www.zhihu.com/question/9062/answer/6062",
-   "votes": 512,
-   "comments": 110,
-   "authority": 2,
-   "published_at": "2026-09-05T00:00:00Z"
-  },
-  {
-   "title": "挂烫机值得买吗？",
-   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独喷头结水垢三个月停摆希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9063/answer/6063",
-   "votes": 529,
-   "comments": 111,
-   "authority": 3,
-   "published_at": "2026-10-06T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a home appliance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2161",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "home appliance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2162",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  },
-  {
-   "title": "home appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2163",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "挂烫机成热销新宠",
-   "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5161",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"蒸汽预热要等一分钟\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9061/answer/6061\"}, {\"text\": \"水箱漏水平板烫不了\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9062/answer/6062\"}, {\"text\": \"喷头结水垢三个月停摆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9063/answer/6063\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "挂烫机",
+  "zhihu": [
+    {
+      "title": "挂烫机百元档和高端档差距大吗？",
+      "snippet": "值不值看需求，包装完整，到货体验好是真的，蒸汽预热要等一分钟也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA",
+      "votes": 381,
+      "comments": 106,
+      "authority": 3,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "挂烫机怎么选不踩坑？",
+      "snippet": "最近挂烫机讨论度很高，包装完整，到货体验好；不过评论区都在说水箱漏水平板烫不了。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA%20%E9%81%BF%E5%9D%91",
+      "votes": 512,
+      "comments": 110,
+      "authority": 2,
+      "published_at": "2026-09-05T00:00:00Z"
+    },
+    {
+      "title": "挂烫机值得买吗？",
+      "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独喷头结水垢三个月停摆希望下一代改掉。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA%20%E6%8E%A8%E8%8D%90",
+      "votes": 529,
+      "comments": 111,
+      "authority": 3,
+      "published_at": "2026-10-06T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Is a home appliance worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20home%20appliance%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "home appliance comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "title": "home appliance buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=home%20appliance%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "挂烫机成热销新宠",
+      "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA%E6%88%90%E7%83%AD%E9%94%80%E6%96%B0%E5%AE%A0",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"蒸汽预热要等一分钟\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA\"}, {\"text\": \"水箱漏水平板烫不了\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"喷头结水垢三个月停摆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%8C%82%E7%83%AB%E6%9C%BA%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

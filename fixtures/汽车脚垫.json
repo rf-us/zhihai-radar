@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "汽车脚垫",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的车品？",
-   "snippet": "优点是售后响应快，换新不扯皮，但车型适配差边角翘确实要注意。",
-   "url": "https://www.zhihu.com/question/9779/answer/6779",
-   "votes": 139,
-   "comments": 34,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "汽车脚垫怎么选不踩坑？",
-   "snippet": "对比了三款，最后留了汽车脚垫——售后响应快，换新不扯皮。冬天冻硬变脆这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/9780/answer/6780",
-   "votes": 482,
-   "comments": 59,
-   "authority": 3,
-   "published_at": "2026-09-23T00:00:00Z"
-  },
-  {
-   "title": "汽车脚垫百元档和高端档差距大吗？",
-   "snippet": "值不值看需求，售后响应快，换新不扯皮是真的，异味重晒后更明显也是真的。",
-   "url": "https://www.zhihu.com/question/9781/answer/6781",
-   "votes": 585,
-   "comments": 66,
-   "authority": 2,
-   "published_at": "2026-10-24T00:00:00Z"
-  },
-  {
-   "title": "汽车脚垫值得买吗？",
-   "snippet": "最近汽车脚垫讨论度很高，售后响应快，换新不扯皮；不过评论区都在说防滑纹磨平。",
-   "url": "https://www.zhihu.com/question/9782/answer/6782",
-   "votes": 538,
-   "comments": 100,
-   "authority": 2,
-   "published_at": "2026-10-25T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "car accessory buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/5879",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "Is a car accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/5880",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "Best car accessory 2026",
-   "snippet": "Top pick under $55 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/5881",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "汽车脚垫销量翻倍，车品赛道升温",
-   "snippet": "北美市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5879",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"车型适配差边角翘\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9779/answer/6779\"}, {\"text\": \"冬天冻硬变脆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9780/answer/6780\"}, {\"text\": \"异味重晒后更明显\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9781/answer/6781\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "汽车脚垫",
+  "zhihu": [
+    {
+      "title": "有哪些买了不后悔的车品？",
+      "snippet": "优点是售后响应快，换新不扯皮，但车型适配差边角翘确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB",
+      "votes": 139,
+      "comments": 34,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "汽车脚垫怎么选不踩坑？",
+      "snippet": "对比了三款，最后留了汽车脚垫——售后响应快，换新不扯皮。冬天冻硬变脆这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%20%E9%81%BF%E5%9D%91",
+      "votes": 482,
+      "comments": 59,
+      "authority": 3,
+      "published_at": "2026-09-23T00:00:00Z"
+    },
+    {
+      "title": "汽车脚垫百元档和高端档差距大吗？",
+      "snippet": "值不值看需求，售后响应快，换新不扯皮是真的，异味重晒后更明显也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%20%E6%8E%A8%E8%8D%90",
+      "votes": 585,
+      "comments": 66,
+      "authority": 2,
+      "published_at": "2026-10-24T00:00:00Z"
+    },
+    {
+      "title": "汽车脚垫值得买吗？",
+      "snippet": "最近汽车脚垫讨论度很高，售后响应快，换新不扯皮；不过评论区都在说防滑纹磨平。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%20%E6%B5%8B%E8%AF%84",
+      "votes": 538,
+      "comments": 100,
+      "authority": 2,
+      "published_at": "2026-10-25T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "car accessory buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=car%20accessory%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "Is a car accessory worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20car%20accessory%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "Best car accessory 2026",
+      "snippet": "Top pick under $55 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20car%20accessory%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "汽车脚垫销量翻倍，车品赛道升温",
+      "snippet": "北美市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%E9%94%80%E9%87%8F%E7%BF%BB%E5%80%8D%EF%BC%8C%E8%BD%A6%E5%93%81%E8%B5%9B%E9%81%93%E5%8D%87%E6%B8%A9",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"车型适配差边角翘\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB\"}, {\"text\": \"冬天冻硬变脆\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"异味重晒后更明显\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%B1%BD%E8%BD%A6%E8%84%9A%E5%9E%AB%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

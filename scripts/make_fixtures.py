@@ -17,6 +17,10 @@ import json
 import sys
 from pathlib import Path
 
+# 与 fix-fixture-links.py 共用同一套链接生成规则，避免重新生成时又写回合成假链。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_links import bing_url, search_query, search_url  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "assets/catalog.json"
 FIXTURES = ROOT / "fixtures"
@@ -120,7 +124,8 @@ def main() -> int:
             zhihu.append({
                 "title": q.format(kw=kw, cat=cat),
                 "snippet": snippet,
-                "url": f"https://www.zhihu.com/question/{seed%9000+1000+i}/answer/{seed%8000+1000+i}",
+                # 链接用真实知乎搜索页：快照是示例数据，但点击要能打开。
+                "url": search_url(kw, i),
                 "votes": 120 + (seed >> (i * 3)) % 480,
                 "comments": 25 + (seed >> (i * 2)) % 130,
                 "authority": 2 + (seed >> i) % 2,
@@ -130,18 +135,20 @@ def main() -> int:
         en = EN.get(cat, "product")
         global_posts = []
         for i, (t, s) in enumerate(pick(GL_EN, seed + 2, 3)):
+            title = t.format(en=en)
             global_posts.append({
-                "title": t.format(en=en),
+                "title": title,
                 "snippet": s.format(price=p["price_usd"]),
-                "url": f"https://example.com/reviews/{seed%7000+100+i}",
+                "url": bing_url(title),
                 "votes": 0, "comments": 0, "authority": 1,
                 "published_at": f"2026-11-{(seed % 18) + 2 + i:02d}T00:00:00Z",
             })
 
+        hot_title = HOT_ZH[seed % len(HOT_ZH)].format(kw=kw, cat=cat)
         hot = [{
-            "title": HOT_ZH[seed % len(HOT_ZH)].format(kw=kw, cat=cat),
+            "title": hot_title,
             "snippet": f"{p['market']}市场带动，{CONCERN_TEXT[p['concerns'][0]]}是买家讨论重点。",
-            "url": f"https://www.zhihu.com/hot/{seed%8000+100}",
+            "url": search_query(hot_title),
             "votes": 0, "comments": 0, "authority": 1,
             "published_at": "2026-11-24T00:00:00Z",
         }]

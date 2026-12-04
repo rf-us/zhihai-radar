@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "猫爬架",
- "zhihu": [
-  {
-   "title": "猫爬架怎么选不踩坑？",
-   "snippet": "猫爬架用了半年，包装完整，到货体验好。日常完全够用。",
-   "url": "https://www.zhihu.com/question/4252/answer/7252",
-   "votes": 132,
-   "comments": 37,
-   "authority": 2,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "为什么猫爬架突然火了？",
-   "snippet": "优点是包装完整，到货体验好，但底座轻猫一跳就晃确实要注意。",
-   "url": "https://www.zhihu.com/question/4253/answer/7253",
-   "votes": 181,
-   "comments": 28,
-   "authority": 2,
-   "published_at": "2026-09-16T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的宠物用品？",
-   "snippet": "对比了三款，最后留了猫爬架——包装完整，到货体验好。绒面板掉毛这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4254/answer/7254",
-   "votes": 187,
-   "comments": 25,
-   "authority": 3,
-   "published_at": "2026-10-17T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "pet supply comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4352",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "pet supply buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/4353",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "Is a pet supply worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4354",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "猫爬架成热销新宠",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6352",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"剑麻柱两周散架\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4252/answer/7252\"}, {\"text\": \"底座轻猫一跳就晃\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4253/answer/7253\"}, {\"text\": \"绒面板掉毛\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4254/answer/7254\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "猫爬架",
+  "zhihu": [
+    {
+      "title": "猫爬架怎么选不踩坑？",
+      "snippet": "猫爬架用了半年，包装完整，到货体验好。日常完全够用。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6",
+      "votes": 132,
+      "comments": 37,
+      "authority": 2,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "为什么猫爬架突然火了？",
+      "snippet": "优点是包装完整，到货体验好，但底座轻猫一跳就晃确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6%20%E9%81%BF%E5%9D%91",
+      "votes": 181,
+      "comments": 28,
+      "authority": 2,
+      "published_at": "2026-09-16T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的宠物用品？",
+      "snippet": "对比了三款，最后留了猫爬架——包装完整，到货体验好。绒面板掉毛这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6%20%E6%8E%A8%E8%8D%90",
+      "votes": 187,
+      "comments": 25,
+      "authority": 3,
+      "published_at": "2026-10-17T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "pet supply comparison",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.bing.com/search?q=pet%20supply%20comparison",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "pet supply buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=pet%20supply%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "Is a pet supply worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20pet%20supply%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "猫爬架成热销新宠",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6%E6%88%90%E7%83%AD%E9%94%80%E6%96%B0%E5%AE%A0",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"剑麻柱两周散架\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6\"}, {\"text\": \"底座轻猫一跳就晃\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"绒面板掉毛\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%8C%AB%E7%88%AC%E6%9E%B6%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

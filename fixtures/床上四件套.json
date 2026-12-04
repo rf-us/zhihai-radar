@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "床上四件套",
- "zhihu": [
-  {
-   "title": "新手入手床上四件套有什么建议？",
-   "snippet": "优点是上手简单，老人也会用，但洗一次起球确实要注意。",
-   "url": "https://www.zhihu.com/question/4955/answer/6955",
-   "votes": 475,
-   "comments": 30,
-   "authority": 3,
-   "published_at": "2026-09-18T00:00:00Z"
-  },
-  {
-   "title": "床上四件套值得买吗？",
-   "snippet": "对比了三款，最后留了床上四件套——上手简单，老人也会用。被套内里搓板感这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4956/answer/6956",
-   "votes": 464,
-   "comments": 123,
-   "authority": 3,
-   "published_at": "2026-09-19T00:00:00Z"
-  },
-  {
-   "title": "床上四件套怎么选不踩坑？",
-   "snippet": "值不值看需求，上手简单，老人也会用是真的，枕套拉链卡布也是真的。",
-   "url": "https://www.zhihu.com/question/4957/answer/6957",
-   "votes": 223,
-   "comments": 147,
-   "authority": 2,
-   "published_at": "2026-10-20T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居纺织？",
-   "snippet": "最近床上四件套讨论度很高，上手简单，老人也会用；不过评论区都在说实物比图偏灰。",
-   "url": "https://www.zhihu.com/question/4958/answer/6958",
-   "votes": 192,
-   "comments": 88,
-   "authority": 2,
-   "published_at": "2026-10-21T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best home textile 2026",
-   "snippet": "Top pick under $60 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3055",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "home textile buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3056",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "Is a home textile worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3057",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "床上四件套销量翻倍，家居纺织赛道升温",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6055",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"洗一次起球\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4955/answer/6955\"}, {\"text\": \"被套内里搓板感\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4956/answer/6956\"}, {\"text\": \"枕套拉链卡布\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4957/answer/6957\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "床上四件套",
+  "zhihu": [
+    {
+      "title": "新手入手床上四件套有什么建议？",
+      "snippet": "优点是上手简单，老人也会用，但洗一次起球确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97",
+      "votes": 475,
+      "comments": 30,
+      "authority": 3,
+      "published_at": "2026-09-18T00:00:00Z"
+    },
+    {
+      "title": "床上四件套值得买吗？",
+      "snippet": "对比了三款，最后留了床上四件套——上手简单，老人也会用。被套内里搓板感这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%20%E9%81%BF%E5%9D%91",
+      "votes": 464,
+      "comments": 123,
+      "authority": 3,
+      "published_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "title": "床上四件套怎么选不踩坑？",
+      "snippet": "值不值看需求，上手简单，老人也会用是真的，枕套拉链卡布也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%20%E6%8E%A8%E8%8D%90",
+      "votes": 223,
+      "comments": 147,
+      "authority": 2,
+      "published_at": "2026-10-20T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的家居纺织？",
+      "snippet": "最近床上四件套讨论度很高，上手简单，老人也会用；不过评论区都在说实物比图偏灰。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%20%E6%B5%8B%E8%AF%84",
+      "votes": 192,
+      "comments": 88,
+      "authority": 2,
+      "published_at": "2026-10-21T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "Best home textile 2026",
+      "snippet": "Top pick under $60 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20home%20textile%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "home textile buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=home%20textile%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "Is a home textile worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20home%20textile%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "床上四件套销量翻倍，家居纺织赛道升温",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%E9%94%80%E9%87%8F%E7%BF%BB%E5%80%8D%EF%BC%8C%E5%AE%B6%E5%B1%85%E7%BA%BA%E7%BB%87%E8%B5%9B%E9%81%93%E5%8D%87%E6%B8%A9",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"洗一次起球\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97\"}, {\"text\": \"被套内里搓板感\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"枕套拉链卡布\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E5%BA%8A%E4%B8%8A%E5%9B%9B%E4%BB%B6%E5%A5%97%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }

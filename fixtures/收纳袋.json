@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "收纳袋",
- "zhihu": [
-  {
-   "title": "新手入手收纳袋有什么建议？",
-   "snippet": "优点是细节设计比同价位用心，但网面一装就破确实要注意。",
-   "url": "https://www.zhihu.com/question/1475/answer/8475",
-   "votes": 235,
-   "comments": 30,
-   "authority": 3,
-   "published_at": "2026-09-18T00:00:00Z"
-  },
-  {
-   "title": "收纳袋百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了收纳袋——细节设计比同价位用心。拉链一拉就裂齿这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/1476/answer/8476",
-   "votes": 134,
-   "comments": 123,
-   "authority": 3,
-   "published_at": "2026-09-19T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居收纳？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，洗一次缩水关不上也是真的。",
-   "url": "https://www.zhihu.com/question/1477/answer/8477",
-   "votes": 241,
-   "comments": 82,
-   "authority": 2,
-   "published_at": "2026-10-20T00:00:00Z"
-  },
-  {
-   "title": "收纳袋值得买吗？",
-   "snippet": "最近收纳袋讨论度很高，细节设计比同价位用心；不过评论区都在说提手织带脱线。",
-   "url": "https://www.zhihu.com/question/1478/answer/8478",
-   "votes": 495,
-   "comments": 136,
-   "authority": 2,
-   "published_at": "2026-10-21T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "storage organizer buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6575",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  },
-  {
-   "title": "Best storage organizer 2026",
-   "snippet": "Top pick under $16 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6576",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "Is a storage organizer worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6577",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "收纳袋销量翻倍，家居收纳赛道升温",
-   "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7575",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"网面一装就破\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1475/answer/8475\"}, {\"text\": \"拉链一拉就裂齿\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1476/answer/8476\"}, {\"text\": \"洗一次缩水关不上\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1477/answer/8477\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "收纳袋",
+  "zhihu": [
+    {
+      "title": "新手入手收纳袋有什么建议？",
+      "snippet": "优点是细节设计比同价位用心，但网面一装就破确实要注意。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B",
+      "votes": 235,
+      "comments": 30,
+      "authority": 3,
+      "published_at": "2026-09-18T00:00:00Z"
+    },
+    {
+      "title": "收纳袋百元档和高端档差距大吗？",
+      "snippet": "对比了三款，最后留了收纳袋——细节设计比同价位用心。拉链一拉就裂齿这点被吐槽最多。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E9%81%BF%E5%9D%91",
+      "votes": 134,
+      "comments": 123,
+      "authority": 3,
+      "published_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "title": "有哪些买了不后悔的家居收纳？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，洗一次缩水关不上也是真的。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E6%8E%A8%E8%8D%90",
+      "votes": 241,
+      "comments": 82,
+      "authority": 2,
+      "published_at": "2026-10-20T00:00:00Z"
+    },
+    {
+      "title": "收纳袋值得买吗？",
+      "snippet": "最近收纳袋讨论度很高，细节设计比同价位用心；不过评论区都在说提手织带脱线。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E6%B5%8B%E8%AF%84",
+      "votes": 495,
+      "comments": 136,
+      "authority": 2,
+      "published_at": "2026-10-21T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "storage organizer buying guide",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.bing.com/search?q=storage%20organizer%20buying%20guide",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "title": "Best storage organizer 2026",
+      "snippet": "Top pick under $16 — hands-on review and long-term notes.",
+      "url": "https://www.bing.com/search?q=Best%20storage%20organizer%202026",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "title": "Is a storage organizer worth it?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.bing.com/search?q=Is%20a%20storage%20organizer%20worth%20it%3F",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "收纳袋销量翻倍，家居收纳赛道升温",
+      "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%E9%94%80%E9%87%8F%E7%BF%BB%E5%80%8D%EF%BC%8C%E5%AE%B6%E5%B1%85%E6%94%B6%E7%BA%B3%E8%B5%9B%E9%81%93%E5%8D%87%E6%B8%A9",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"网面一装就破\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B\"}, {\"text\": \"拉链一拉就裂齿\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"洗一次缩水关不上\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E6%94%B6%E7%BA%B3%E8%A2%8B%20%E6%8E%A8%E8%8D%90\"}]}",
+  "collected_at": "2026-11-26"
 }
