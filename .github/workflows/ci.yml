@@ -68,6 +68,8 @@ jobs:
         run: node --test scripts/check-evidence-links.test.mjs
       - name: check fixture links
         run: node --test scripts/check-fixture-links.test.mjs
+      - name: check replay slot edit
+        run: node --test scripts/check-replay-slot-edit.test.mjs
       - name: check regenerated demo against Git HEAD
         shell: bash
         run: |
