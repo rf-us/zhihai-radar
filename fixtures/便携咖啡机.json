@@ -34,9 +34,9 @@
     },
     {
       "source": "zhihu_search",
-      "title": "办公室咖啡怎么解决？",
+      "title": "苏泊尔便携咖啡机的操作复杂度如何？对于咖啡新手是否友好？",
       "snippet": "胶囊机太占地方，便携的又容易漏水，纠结。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%BE%BF%E6%90%BA%E5%92%96%E5%95%A1%E6%9C%BA%20%E6%B5%8B%E8%AF%84",
+      "url": "https://www.zhihu.com/question/663861291/answer/3592401555",
       "votes": 64,
       "comments": 18,
       "authority": 2,
@@ -46,9 +46,9 @@
   "global": [
     {
       "source": "global_search",
-      "title": "Best portable espresso makers 2026",
+      "title": "想入手第一台便携咖啡机，有没有过来人给点避坑建议？",
       "snippet": "We tested 12 portable espresso makers; the top pick costs $129.",
-      "url": "https://www.bing.com/search?q=Best%20portable%20espresso%20makers%202026",
+      "url": "https://www.zhihu.com/question/2068339891134583203/answer/2068449568300201960",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -56,9 +56,9 @@
     },
     {
       "source": "global_search",
-      "title": "便携咖啡机横评：8 款主流产品对比",
+      "title": "便携式咖啡机有必要买吗？该如何选择？",
       "snippet": "价格从 199 到 899 元不等，主要差异在压力和水温稳定性。",
-      "url": "https://www.bing.com/search?q=%E4%BE%BF%E6%90%BA%E5%92%96%E5%95%A1%E6%9C%BA%E6%A8%AA%E8%AF%84%EF%BC%9A8%20%E6%AC%BE%E4%B8%BB%E6%B5%81%E4%BA%A7%E5%93%81%E5%AF%B9%E6%AF%94",
+      "url": "https://www.zhihu.com/question/555672801/answer/3632847380",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -66,9 +66,9 @@
     },
     {
       "source": "global_search",
-      "title": "Portable espresso market grows 18% YoY",
+      "title": "工业克苏鲁什么意思?",
       "snippet": "Outdoor and travel segments drive the growth.",
-      "url": "https://www.bing.com/search?q=Portable%20espresso%20market%20grows%2018%25%20YoY",
+      "url": "https://www.zhihu.com/question/648573938/answer/2101218643522728573",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -78,15 +78,15 @@
   "hot": [
     {
       "source": "hot",
-      "title": "便携咖啡机为什么突然火了",
+      "title": "有哪些千元左右塑料感不强的咖啡机推荐？",
       "snippet": "露营热 + 办公室场景，带动便携咖啡机销量翻倍。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%BE%BF%E6%90%BA%E5%92%96%E5%95%A1%E6%9C%BA%E4%B8%BA%E4%BB%80%E4%B9%88%E7%AA%81%E7%84%B6%E7%81%AB%E4%BA%86",
+      "url": "https://www.zhihu.com/question/1890720209767215832/answer/1894156451590681873",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-24T00:00:00Z"
     }
   ],
-  "answer": "{\"pain_points\": [{\"text\": \"清洗麻烦，滤网难拆\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1921985214990782832/answer/2019142349545026886\"}, {\"text\": \"密封不好容易漏水\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%BE%BF%E6%90%BA%E5%92%96%E5%95%A1%E6%9C%BA%20%E6%B5%8B%E8%AF%84\"}, {\"text\": \"高原上手压款不好用\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1994714196328325653/answer/1994903719477805838\"}]}",
+  "answer": "{\"pain_points\": [{\"text\": \"清洗麻烦，滤网难拆\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2068339891134583203/answer/2068797193234945338\"}, {\"text\": \"密封不好容易漏水\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1921985214990782832/answer/2019142349545026886\"}, {\"text\": \"高原上手压款不好用\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1994714196328325653/answer/1994903719477805838\"}]}",
   "collected_at": "2026-11-20"
 }

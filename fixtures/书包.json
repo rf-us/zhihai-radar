@@ -3,27 +3,27 @@
   "keyword": "书包",
   "zhihu": [
     {
-      "title": "新手入手书包有什么建议？",
+      "title": "如何解决学生书包过重的问题？",
       "snippet": "值不值看需求，上手简单，老人也会用是真的，背带三个月脱线也是真的。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85",
+      "url": "https://www.zhihu.com/question/30959399",
       "votes": 261,
       "comments": 126,
       "authority": 3,
       "published_at": "2026-09-04T00:00:00Z"
     },
     {
-      "title": "书包怎么选不踩坑？",
+      "title": "大学要背什么书包？",
       "snippet": "最近书包讨论度很高，上手简单，老人也会用；不过评论区都在说拉链两周卡死。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85%20%E9%81%BF%E5%9D%91",
+      "url": "https://www.zhihu.com/question/332741673",
       "votes": 137,
       "comments": 50,
       "authority": 2,
       "published_at": "2026-09-05T00:00:00Z"
     },
     {
-      "title": "书包百元档和高端档差距大吗？",
+      "title": "小学生的书包有没有好的推荐？",
       "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独底部磨白破洞希望下一代改掉。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85%20%E6%8E%A8%E8%8D%90",
+      "url": "https://www.zhihu.com/question/2075258301084968590/answer/2109100140376088583",
       "votes": 302,
       "comments": 63,
       "authority": 3,
@@ -32,27 +32,27 @@
   ],
   "global": [
     {
-      "title": "Is a bag worth it?",
+      "title": "问下有什么高中生的书包推荐吗？（只要不是1000+都可，一定要质量好！！?",
       "snippet": "What buyers praise and complain about after 6 months.",
-      "url": "https://www.bing.com/search?q=Is%20a%20bag%20worth%20it%3F",
+      "url": "https://www.zhihu.com/question/480674692/answer/2089093169543655792",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-17T00:00:00Z"
     },
     {
-      "title": "bag comparison",
+      "title": "哪些牌子的书包好看？",
       "snippet": "Five models compared on build quality, price and reliability.",
-      "url": "https://www.bing.com/search?q=bag%20comparison",
+      "url": "https://www.zhihu.com/question/321680189/answer/750364013",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-18T00:00:00Z"
     },
     {
-      "title": "bag buying guide",
+      "title": "能推荐几款书包吗，女中学生用的那种？",
       "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-      "url": "https://www.bing.com/search?q=bag%20buying%20guide",
+      "url": "https://www.zhihu.com/question/278705153/answer/749191947",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -61,15 +61,15 @@
   ],
   "hot": [
     {
-      "title": "书包成热销新宠",
+      "title": "有哪些既不贵又实用好看的书包？",
       "snippet": "北美市场带动，售后与退换是买家讨论重点。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85%E6%88%90%E7%83%AD%E9%94%80%E6%96%B0%E5%AE%A0",
+      "url": "https://www.zhihu.com/question/20926343/answer/2082821273126695327",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-24T00:00:00Z"
     }
   ],
-  "answer": "{\"pain_points\": [{\"text\": \"背带三个月脱线\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85\"}, {\"text\": \"拉链两周卡死\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"底部磨白破洞\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85%20%E6%8E%A8%E8%8D%90\"}]}",
+  "answer": "{\"pain_points\": [{\"text\": \"背带三个月脱线\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/30959399\"}, {\"text\": \"拉链两周卡死\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/332741673\"}, {\"text\": \"底部磨白破洞\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2075258301084968590/answer/2109100140376088583\"}]}",
   "collected_at": "2026-11-26"
 }

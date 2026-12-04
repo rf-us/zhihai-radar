@@ -52,7 +52,16 @@ test('example.com 假链必须被抓到', () => {
     mutate(dir, '书包', (d) => { d.global[0].url = 'https://example.com/reviews/1' })
     const r = runCheck(dir)
     assert.equal(r.ok, false)
-    assert.match(r.out, /非允许域名/)
+    assert.match(r.out, /不是知乎问答链接/)
+  })
+})
+
+test('搜索页链接必须被抓到', () => {
+  withCopy((dir) => {
+    mutate(dir, '书包', (d) => { d.zhihu[0].url = 'https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85' })
+    const r = runCheck(dir)
+    assert.equal(r.ok, false)
+    assert.match(r.out, /仍是搜索页/)
   })
 })
 

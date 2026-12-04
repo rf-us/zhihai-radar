@@ -1,16 +1,24 @@
-"""证据链接共享定义：真实知乎链接、搜索角度与 URL 生成。
+"""证据链接共享定义：真实问答链接、搜索角度与 URL 判断。
 
 被 fix-evidence-links.py（demo 回放数据）、fix-fixture-links.py（离线快照）
-和 make_fixtures.py（快照生成器）共用，避免三处各写一份导致漂移。
+和 make_fixtures.py（快照生成器）共用。
 
-真实链接：2026-12-01 从知乎搜索页采集（ego 实测），标题与 href 对应。
+链接数据库：assets/evidence_links.json（scripts/collect_zhihu_links.py 通过
+知乎官方接口采集，只保留 zhihu.com/question 问答）。REAL_LINKS 是首批人工
+实测的三品类链接，作为兜底并优先排在列表前面。
 """
 
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
 from urllib.parse import quote
 
-# 真实链接：品类 -> [(标题, URL), ...]
+ROOT = Path(__file__).resolve().parent.parent
+LINKS_DB = ROOT / "assets" / "evidence_links.json"
+
+# 首批实测链接（2026-12-01，ego 从知乎搜索页采集），作为兜底。
 REAL_LINKS: dict[str, list[tuple[str, str]]] = {
     "便携咖啡机": [
         ("想入手第一台便携咖啡机，有没有过来人给点避坑建议？",
@@ -36,27 +44,49 @@ REAL_LINKS: dict[str, list[tuple[str, str]]] = {
     ],
 }
 
-# 不同角度的搜索词：让同一品类的每条证据指向不同结果页。
-# 必须不少于单个列表的最大长度（当前 30 条），否则索引会绕回产生重复 URL。
+# 不同角度的搜索词（仅历史脚本兜底用；当前数据已全部改为真实问答链接）。
 ANGLES = [
     "", " 避坑", " 推荐", " 测评", " 价格", " 选购", " 真实体验", " 好用吗", " 对比", " 怎么选",
     " 值得买吗", " 使用感受", " 优缺点", " 开箱", " 评测", " 排行", " 口碑", " 质量问题", " 售后", " 耗材",
     " 清洗", " 维修", " 品牌", " 国产品牌", " 进口", " 平替", " 学生党", " 上班族", " 家用推荐", " 送礼",
 ]
 
+_QA_RE = re.compile(r"^https://(?:www\.)?zhihu\.com/question/\d{6,}(?:/answer/\d+)?$")
+
+
+def is_qa_url(url: str) -> bool:
+    return bool(_QA_RE.match(url or ""))
+
 
 def search_url(keyword: str, i: int = 0) -> str:
     return "https://www.zhihu.com/search?type=content&q=" + quote(keyword + ANGLES[i % len(ANGLES)])
 
 
-def search_query(query: str) -> str:
-    """按任意查询词生成知乎搜索页。"""
-    return "https://www.zhihu.com/search?type=content&q=" + quote(query)
+def _load_db() -> dict[str, list[dict]]:
+    if not LINKS_DB.exists():
+        return {}
+    data = json.loads(LINKS_DB.read_text(encoding="utf-8"))
+    return data.get("categories") or {}
 
 
-def bing_url(query: str) -> str:
-    """全网搜索用必应结果页：真实可点开，不依赖登录。"""
-    return "https://www.bing.com/search?q=" + quote(query)
+_DB = _load_db()
+
+
+def links_for(keyword: str) -> list[tuple[str, str]]:
+    """返回该品类的真实问答链接 (标题, URL)，实测链接优先且去重。"""
+    out: list[tuple[str, str]] = []
+    seen = set()
+    for title, url in REAL_LINKS.get(keyword, []):
+        if url not in seen:
+            seen.add(url)
+            out.append((title, url))
+    for item in _DB.get(keyword, []):
+        url = item.get("url") or ""
+        if not is_qa_url(url) or url in seen:
+            continue
+        seen.add(url)
+        out.append((item.get("title") or "知乎问答", url))
+    return out
 
 
 def is_synthetic(url: str) -> bool:
@@ -65,11 +95,8 @@ def is_synthetic(url: str) -> bool:
         return True
     if "example.com" in url:
         return True
-    # 合成短号 question（真实 question id 都是十几位以上）
-    import re
     if re.search(r"/question/\d{1,6}(?:/|$)", url):
         return True
-    # 合成热搜 id
     if re.search(r"/hot/\d+", url):
         return True
     return False

@@ -3,27 +3,27 @@
   "keyword": "砧板",
   "zhihu": [
     {
-      "title": "有哪些买了不后悔的厨房用具？",
+      "title": "家用下厨做饭，选用什么样的砧板合适？",
       "snippet": "值不值看需求，上手简单，老人也会用是真的，三个月开裂渗水也是真的。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF",
+      "url": "https://www.zhihu.com/question/23989118/answer/26307598",
       "votes": 297,
       "comments": 42,
       "authority": 3,
       "published_at": "2026-09-20T00:00:00Z"
     },
     {
-      "title": "砧板怎么选不踩坑？",
+      "title": "家用下厨做饭，选用什么样的砧板合适？",
       "snippet": "最近砧板讨论度很高，上手简单，老人也会用；不过评论区都在说发霉黑线洗不掉。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF%20%E9%81%BF%E5%9D%91",
+      "url": "https://www.zhihu.com/question/23989118/answer/199576719",
       "votes": 382,
       "comments": 29,
       "authority": 2,
       "published_at": "2026-09-21T00:00:00Z"
     },
     {
-      "title": "为什么砧板突然火了？",
+      "title": "木质砧板明明滋生那么多细菌，还有黄曲霉素，比砒霜还毒很多很多倍，为什么不建议换成不锈钢砧板或者PE?",
       "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独切完端起来太沉希望下一代改掉。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF%20%E6%8E%A8%E8%8D%90",
+      "url": "https://www.zhihu.com/question/520498973/answer/2848121979",
       "votes": 512,
       "comments": 26,
       "authority": 2,
@@ -32,27 +32,27 @@
   ],
   "global": [
     {
-      "title": "kitchenware comparison",
+      "title": "大家厨房都用的什么切菜板？",
       "snippet": "Five models compared on build quality, price and reliability.",
-      "url": "https://www.bing.com/search?q=kitchenware%20comparison",
+      "url": "https://www.zhihu.com/question/1999239032543154506/answer/2041496191347709619",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-17T00:00:00Z"
     },
     {
-      "title": "Is a kitchenware worth it?",
+      "title": "选择砧板什么材质最好，有没有品牌推荐？",
       "snippet": "What buyers praise and complain about after 6 months.",
-      "url": "https://www.bing.com/search?q=Is%20a%20kitchenware%20worth%20it%3F",
+      "url": "https://www.zhihu.com/question/23085887/answer/98240895",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-18T00:00:00Z"
     },
     {
-      "title": "kitchenware buying guide",
+      "title": "木头砧板怎样保养最为恰当？",
       "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-      "url": "https://www.bing.com/search?q=kitchenware%20buying%20guide",
+      "url": "https://www.zhihu.com/question/27112143/answer/47292705",
       "votes": 0,
       "comments": 0,
       "authority": 1,
@@ -61,15 +61,15 @@
   ],
   "hot": [
     {
-      "title": "砧板成热销新宠",
+      "title": "木头砧板怎样保养最为恰当？",
       "snippet": "北美市场带动，物流成本是买家讨论重点。",
-      "url": "https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF%E6%88%90%E7%83%AD%E9%94%80%E6%96%B0%E5%AE%A0",
+      "url": "https://www.zhihu.com/question/27112143/answer/53860896",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-24T00:00:00Z"
     }
   ],
-  "answer": "{\"pain_points\": [{\"text\": \"三个月开裂渗水\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF\"}, {\"text\": \"发霉黑线洗不掉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF%20%E9%81%BF%E5%9D%91\"}, {\"text\": \"切完端起来太沉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/search?type=content&q=%E7%A0%A7%E6%9D%BF%20%E6%8E%A8%E8%8D%90\"}]}",
+  "answer": "{\"pain_points\": [{\"text\": \"三个月开裂渗水\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/23989118/answer/26307598\"}, {\"text\": \"发霉黑线洗不掉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/23989118/answer/199576719\"}, {\"text\": \"切完端起来太沉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/520498973/answer/2848121979\"}]}",
   "collected_at": "2026-11-26"
 }

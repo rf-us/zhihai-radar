@@ -46,7 +46,7 @@ test('合成假链必须被抓到', () => {
     writeFileSync(p, JSON.stringify(data))
     const r = runCheck(p)
     assert.equal(r.ok, false)
-    assert.match(r.out, /合成假链/)
+    assert.match(r.out, /合成短号问题链接/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
@@ -59,7 +59,20 @@ test('非知乎域名必须被抓到', () => {
     writeFileSync(p, JSON.stringify(data))
     const r = runCheck(p)
     assert.equal(r.ok, false)
-    assert.match(r.out, /非知乎域名/)
+    assert.match(r.out, /不是知乎问答链接/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('搜索页链接必须被抓到', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'linkcheck-'))
+  try {
+    const data = JSON.parse(readFileSync(realData, 'utf8'))
+    data.categories[0].detail.evidence[0].url = 'https://www.zhihu.com/search?type=content&q=%E4%B9%A6%E5%8C%85'
+    const p = join(dir, 'bad.json')
+    writeFileSync(p, JSON.stringify(data))
+    const r = runCheck(p)
+    assert.equal(r.ok, false)
+    assert.match(r.out, /仍是搜索页/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
@@ -72,6 +85,6 @@ test('非法 URL 必须被抓到', () => {
     writeFileSync(p, JSON.stringify(data))
     const r = runCheck(p)
     assert.equal(r.ok, false)
-    assert.match(r.out, /URL 非法/)
+    assert.match(r.out, /不是知乎问答链接/)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
