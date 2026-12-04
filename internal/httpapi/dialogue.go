@@ -6,6 +6,7 @@ import (
 	"maps"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -448,4 +449,59 @@ func failedSources(sources map[string]store.SourceProgress) int {
 		}
 	}
 	return n
+}
+
+// editTurnDialogue 替换某条用户消息，并按新文本重放全部用户输入。
+//
+// 选品条件是逐轮累积的，不能只改一句话的显示——必须从头重放，
+// 否则旧文本抽出的槽位会残留。重放后状态回到 ready，可直接重新分析。
+func (s *Server) editTurnDialogue(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
+	var body struct {
+		dialogueRevision
+		Text *string `json:"text"`
+	}
+	if !decodeDialogue(w, r, &body) {
+		return
+	}
+	edited := ""
+	if body.Text != nil {
+		edited = strings.TrimSpace(*body.Text)
+	}
+	if edited == "" {
+		writeErr(w, http.StatusBadRequest, "消息不能为空")
+		return
+	}
+	index, err := strconv.Atoi(r.PathValue("index"))
+	if err != nil {
+		writeErr(w, http.StatusBadRequest, "消息位置无效")
+		return
+	}
+	conversation.mu.Lock()
+	defer conversation.mu.Unlock()
+	if !conversation.editable(w, body.Revision) {
+		return
+	}
+	msgs := conversation.view.Messages
+	if index < 0 || index >= len(msgs) || msgs[index].Kind != "user" {
+		writeErr(w, http.StatusBadRequest, "只能编辑用户消息")
+		return
+	}
+	var rebuilt dialogue.Session
+	for i := range msgs {
+		if msgs[i].Kind != "user" {
+			continue
+		}
+		text := msgs[i].Text
+		if i == index {
+			text = edited
+		}
+		rebuilt.Turn(text)
+	}
+	conversation.inputs = rebuilt
+	msgs[index].Text = edited
+	// 截断这条消息之后的旧回复：条件已按新文本重算，旧回复（如"信息齐了：便携咖啡机"）
+	// 继续留着会和当前条件矛盾。等价于 ChatGPT 编辑消息后重开该分支。
+	conversation.view.Messages = msgs[:index+1]
+	conversation.applyReply(rebuilt.Reply())
+	writeJSON(w, http.StatusOK, conversation.view)
 }

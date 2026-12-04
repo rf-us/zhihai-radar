@@ -33,6 +33,8 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled)
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
+  const [editingMessage, setEditingMessage] = useState<number | null>(null)
+  const [messageDraft, setMessageDraft] = useState('')
   const [exampleBatch, setExampleBatch] = useState(0)
   const [supplementing, setSupplementing] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -69,6 +71,8 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
     if (await action(dialogueApi.reset)) {
       setDraft('')
       setEditing(null)
+      setEditingMessage(null)
+      setMessageDraft('')
       setSupplementing(false)
       requestAnimationFrame(() => input.current?.focus())
     }
@@ -76,6 +80,16 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
 
   async function openSlot(key: SlotKey) {
     if (snapshot || await action(async (session) => session)) setEditing(key)
+  }
+
+  // 编辑已发送的用户消息：后端会按新文本重放全部输入、重算条件。
+  async function saveMessage(index: number) {
+    const text = messageDraft.trim()
+    if (!text || !editable) return
+    if (await action((session) => dialogueApi.editTurn(session, index, text))) {
+      setEditingMessage(null)
+      setMessageDraft('')
+    }
   }
 
   return (
@@ -93,10 +107,30 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                   <li className={`dialogue__message dialogue__message--${message.kind}`} key={`${index}-${message.text}`}>
                     <span className="dialogue__speaker">{message.kind === 'user' ? '你' : '选品雷达'}</span>
                     <div className="dialogue__bubble">
-                      <p>{message.text}</p>
-                      {message.changed?.length ? (
-                        <p className="dialogue__receipt">已识别 · {message.changed.join(' · ')}</p>
-                      ) : null}
+                      {message.kind === 'user' && editingMessage === index ? (
+                        <form className="dialogue__message-editor"
+                          onSubmit={(event) => { event.preventDefault(); void saveMessage(index) }}>
+                          <textarea aria-label="编辑这条消息" rows={2} maxLength={1000} value={messageDraft}
+                            onChange={(event) => setMessageDraft(event.target.value)} disabled={!editable} />
+                          <div className="dialogue__slot-actions">
+                            <button className="btn btn--ghost btn--sm" type="button"
+                              onClick={() => { setEditingMessage(null); setMessageDraft('') }}>取消</button>
+                            <button className="btn btn--primary btn--sm" type="submit"
+                              disabled={!editable || !messageDraft.trim()}>保存</button>
+                          </div>
+                        </form>
+                      ) : (
+                        <>
+                          <p>{message.text}</p>
+                          {message.changed?.length ? (
+                            <p className="dialogue__receipt">已识别 · {message.changed.join(' · ')}</p>
+                          ) : null}
+                          {message.kind === 'user' && editable ? (
+                            <button type="button" className="dialogue__message-edit"
+                              onClick={() => { setEditingMessage(index); setMessageDraft(message.text) }}>编辑</button>
+                          ) : null}
+                        </>
+                      )}
                     </div>
                   </li>
                 ))}

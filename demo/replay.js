@@ -208,6 +208,22 @@
       }
       return json(state.snap)
     }
+    var mEditTurn = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/turns\/(\d+)$/)
+    if (mEditTurn && method === 'PUT') {
+      var turnText = (body && body.text) || ''
+      var turnHit = catByKeyword(turnText)
+      if (!turnHit) return json({ error: '静态回放只覆盖内置品类' }, 400)
+      var turnIndex = Number(mEditTurn[2])
+      state.catId = turnHit.id
+      state.phase = 'ready'
+      var turnSnap = snapshotFor('ready')
+      var turnMsgs = turnSnap.messages || []
+      if (turnIndex >= 0 && turnIndex < turnMsgs.length && turnMsgs[turnIndex].kind === 'user') {
+        turnMsgs[turnIndex].text = turnText
+      }
+      state.snap = turnSnap
+      return json(state.snap)
+    }
     var mSlots = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/slots\/([^/]+)$/)
     if (mSlots && method === 'PUT') {
       // 之前的实现忽略提交值，直接回到录制快照——演示站里点了「保存」会弹回原值。

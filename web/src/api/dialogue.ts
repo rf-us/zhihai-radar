@@ -40,6 +40,8 @@ export const dialogueApi = {
     api.post<Dialogue>(`${sessions}/${session.session_id}/turns`, { revision: session.revision, text }),
   edit: (session: Dialogue, slot: SlotKey, value: string) =>
     api.put<Dialogue>(`${sessions}/${session.session_id}/slots/${slot}`, { revision: session.revision, value }),
+  editTurn: (session: Dialogue, index: number, text: string) =>
+    api.put<Dialogue>(`${sessions}/${session.session_id}/turns/${index}`, { revision: session.revision, text }),
   analyze: (session: Dialogue) =>
     api.post<Dialogue>(`${sessions}/${session.session_id}/analyze`, { revision: session.revision }),
   cancel: (session: Dialogue) =>

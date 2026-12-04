@@ -197,6 +197,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/dialogue/sessions/{id}", s.requireSession(s.withDialogue(s.readDialogue)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/turns", s.requireSession(s.withDialogue(s.turnDialogue)))
 	mux.HandleFunc("PUT /api/dialogue/sessions/{id}/slots/{slot}", s.requireSession(s.withDialogue(s.editDialogue)))
+	mux.HandleFunc("PUT /api/dialogue/sessions/{id}/turns/{index}", s.requireSession(s.withDialogue(s.editTurnDialogue)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/analyze", s.requireSession(s.withDialogue(s.startDialogueAnalysis)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/cancel", s.requireSession(s.withDialogue(s.cancelDialogueAnalysis)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/reset", s.requireSession(s.withDialogue(s.resetDialogue)))

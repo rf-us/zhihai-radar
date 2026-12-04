@@ -339,3 +339,65 @@ func TestDialogueEditAfterDone(t *testing.T) {
 	}
 	_ = s
 }
+
+// issue #58 补充：用户消息本身也可编辑——按新文本重放输入、重算条件。
+func TestDialogueEditUserMessage(t *testing.T) {
+	fixture, err := source.LoadFixtureDir("../../fixtures")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, handler := newDialogueTestServer(t, fixture)
+	view := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	path := dialogueURL + "/" + view.ID
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/turns",
+		map[string]any{"revision": view.Revision, "text": coffeeMessage}, http.StatusOK)
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/analyze",
+		dialogueRevision{view.Revision}, http.StatusAccepted)
+	view = waitDialogue(t, handler, path, func(v dialogueView) bool { return v.Status == "done" })
+	if view.Slots["direction"] != "便携咖啡机" {
+		t.Fatalf("initial direction = %q", view.Slots["direction"])
+	}
+	opportunityID := view.OpportunityID
+	index := -1
+	for i, msg := range view.Messages {
+		if msg.Kind == "user" {
+			index = i
+			break
+		}
+	}
+	if index < 0 {
+		t.Fatal("no user message")
+	}
+	const lampMessage = "想把折叠露营灯卖到欧洲，售价 $35，自有工厂。"
+	edited := callDialogue(t, handler, "first", http.MethodPut, fmt.Sprintf("%s/turns/%d", path, index),
+		map[string]any{"revision": view.Revision, "text": lampMessage}, http.StatusOK)
+	if edited.Status != "ready" || edited.Analysis != nil {
+		t.Fatalf("edit turn should return ready: %+v", edited)
+	}
+	if edited.Slots["direction"] != "折叠露营灯" || edited.Slots["market"] != "eu" {
+		t.Fatalf("slots not recomputed: %+v", edited.Slots)
+	}
+	if edited.Messages[index].Text != lampMessage {
+		t.Fatalf("message not replaced: %q", edited.Messages[index].Text)
+	}
+	// 这条消息之后的旧回复必须被截断，否则会残留"信息齐了：便携咖啡机"。
+	if len(edited.Messages) != index+2 {
+		t.Fatalf("stale replies not truncated: %d messages after edit at %d", len(edited.Messages), index)
+	}
+	if edited.Messages[index+1].Kind != "ready" {
+		t.Fatalf("expected fresh ready reply, got %+v", edited.Messages[index+1])
+	}
+	if edited.OpportunityID != opportunityID {
+		t.Fatalf("opportunity id changed: %d -> %d", opportunityID, edited.OpportunityID)
+	}
+	// 非用户消息不可编辑。
+	assistant := -1
+	for i, msg := range edited.Messages {
+		if msg.Kind != "user" {
+			assistant = i
+			break
+		}
+	}
+	callDialogue(t, handler, "first", http.MethodPut, fmt.Sprintf("%s/turns/%d", path, assistant),
+		map[string]any{"revision": edited.Revision, "text": "改不了"}, http.StatusBadRequest)
+}

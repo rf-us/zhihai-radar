@@ -60,7 +60,7 @@ function sampleData() {
         revision: 2,
         status: 'ready',
         slots: { market: 'eu', price: 'usd_30_80' },
-        messages: [{ kind: 'ready', text: '信息齐了' }],
+        messages: [{ kind: 'user', text: '旧文本' }, { kind: 'ready', text: '信息齐了' }],
         questions: [{
           key: 'market', title: '目标市场',
           options: [{ value: 'na', label: '北美' }, { value: 'eu', label: '欧洲' }, { value: 'jp', label: '日本' }],
@@ -90,4 +90,13 @@ test('值没变时不追加消息、不涨 revision', async () => {
   assert.equal(again.slots.market, 'jp')
   assert.equal(again.revision, first.revision)
   assert.equal(again.messages.length, first.messages.length)
+})
+
+test('编辑用户消息会替换文本并重算条件', async () => {
+  const api = boot()
+  api.setData(sampleData())
+  const res = await api.route('/api/dialogue/sessions/1/turns/0', 'PUT', { text: '想把折叠露营灯卖到欧洲，售价 $35，自有工厂。' })
+  const snap = await res.json()
+  assert.equal(snap.status, 'ready')
+  assert.equal(snap.messages[0].text, '想把折叠露营灯卖到欧洲，售价 $35，自有工厂。')
 })

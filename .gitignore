@@ -39,3 +39,8 @@ installer/Output/
 installer/*.exe
 installer/stage/
 cmd/desktop/icon.syso
+
+# 本地工具缓存
+.omo/
+__pycache__/
+*.pyc
