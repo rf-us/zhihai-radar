@@ -1,84 +1,74 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "电动升降桌",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的办公家具？",
-   "snippet": "优点是做工和用料对得起价格，但升降三个月电机异响确实要注意。",
-   "url": "https://www.zhihu.com/question/4661/answer/7661",
-   "votes": 541,
-   "comments": 126,
-   "authority": 3,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "电动升降桌怎么选不踩坑？",
-   "snippet": "对比了三款，最后留了电动升降桌——做工和用料对得起价格。桌腿焊点开裂这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4662/answer/7662",
-   "votes": 352,
-   "comments": 50,
-   "authority": 2,
-   "published_at": "2026-09-05T00:00:00Z"
-  },
-  {
-   "title": "新手入手电动升降桌有什么建议？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，记忆高度漂移也是真的。",
-   "url": "https://www.zhihu.com/question/4663/answer/7663",
-   "votes": 389,
-   "comments": 31,
-   "authority": 3,
-   "published_at": "2026-10-06T00:00:00Z"
-  },
-  {
-   "title": "为什么电动升降桌突然火了？",
-   "snippet": "最近电动升降桌讨论度很高，做工和用料对得起价格；不过评论区都在说桌板薄打字共振。",
-   "url": "https://www.zhihu.com/question/4664/answer/7664",
-   "votes": 573,
-   "comments": 124,
-   "authority": 2,
-   "published_at": "2026-10-07T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best office furniture 2026",
-   "snippet": "Top pick under $220 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/5761",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  },
-  {
-   "title": "office furniture comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/5762",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "Is a office furniture worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/5763",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "电动升降桌销量翻倍，办公家具赛道升温",
-   "snippet": "北美市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6761",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"升降三个月电机异响\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4661/answer/7661\"}, {\"text\": \"桌腿焊点开裂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4662/answer/7662\"}, {\"text\": \"记忆高度漂移\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4663/answer/7663\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "电动升降桌",
+  "zhihu": [
+    {
+      "title": "升降桌真的有必要入手吗？",
+      "snippet": "优点是做工和用料对得起价格，但升降三个月电机异响确实要注意。",
+      "url": "https://www.zhihu.com/question/388004287/answer/1976791748",
+      "votes": 541,
+      "comments": 126,
+      "authority": 3,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "升降桌真的有必要入手吗？",
+      "snippet": "对比了三款，最后留了电动升降桌——做工和用料对得起价格。桌腿焊点开裂这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/388004287/answer/2053815131323233182",
+      "votes": 352,
+      "comments": 50,
+      "authority": 2,
+      "published_at": "2026-09-05T00:00:00Z"
+    },
+    {
+      "title": "自动升降桌是智商税吗？好几千的一个自动升降桌，需要剁手入吗？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，记忆高度漂移也是真的。",
+      "url": "https://www.zhihu.com/question/493106230/answer/2073128279138113302",
+      "votes": 389,
+      "comments": 31,
+      "authority": 3,
+      "published_at": "2026-10-06T00:00:00Z"
+    },
+    {
+      "title": "这款是 L 型转角升降桌吗？可以左右转角选择吗？",
+      "snippet": "最近电动升降桌讨论度很高，做工和用料对得起价格；不过评论区都在说桌板薄打字共振。",
+      "url": "https://www.zhihu.com/question/2095912602756964509",
+      "votes": 573,
+      "comments": 124,
+      "authority": 2,
+      "published_at": "2026-10-07T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "电动升降桌如何挑选？",
+      "snippet": "Top pick under $220 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/506502420/answer/3376442096",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "title": "2026年有哪些值得入手的电动升降桌品牌推荐呢？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/2038136568410584762/answer/2099459121481369105",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "title": "2000 元以下 DIY 最强电动升降桌如何选购？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/521610174/answer/3082555113",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    }
+  ],
+  "hot": [],
+  "answer": "{\"pain_points\": [{\"text\": \"升降三个月电机异响\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/388004287/answer/1976791748\"}, {\"text\": \"桌腿焊点开裂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/388004287/answer/2053815131323233182\"}, {\"text\": \"记忆高度漂移\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/493106230/answer/2073128279138113302\"}]}",
+  "collected_at": "2026-11-26"
 }

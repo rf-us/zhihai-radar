@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "车载充电器",
- "zhihu": [
-  {
-   "title": "为什么车载充电器突然火了？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独点烟器一颠簸断电希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8961/answer/2961",
-   "votes": 161,
-   "comments": 76,
-   "authority": 3,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的车品？",
-   "snippet": "车载充电器用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/8962/answer/2962",
-   "votes": 245,
-   "comments": 135,
-   "authority": 2,
-   "published_at": "2026-09-05T00:00:00Z"
-  },
-  {
-   "title": "车载充电器怎么选不踩坑？",
-   "snippet": "优点是上手简单，老人也会用，但快充协议不识别确实要注意。",
-   "url": "https://www.zhihu.com/question/8963/answer/2963",
-   "votes": 315,
-   "comments": 117,
-   "authority": 2,
-   "published_at": "2026-10-06T00:00:00Z"
-  },
-  {
-   "title": "车载充电器值得买吗？",
-   "snippet": "对比了三款，最后留了车载充电器——上手简单，老人也会用。三个月后接触不良这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8964/answer/2964",
-   "votes": 444,
-   "comments": 80,
-   "authority": 3,
-   "published_at": "2026-10-07T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a car accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/7061",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "Best car accessory 2026",
-   "snippet": "Top pick under $25 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/7062",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  },
-  {
-   "title": "car accessory comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/7063",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买车载充电器",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/2061",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"点烟器一颠簸断电\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8961/answer/2961\"}, {\"text\": \"金属壳夏天烫手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8962/answer/2962\"}, {\"text\": \"快充协议不识别\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8963/answer/2963\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "车载充电器",
+  "zhihu": [
+    {
+      "title": "到底有没有万能的车载充电器？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独点烟器一颠簸断电希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2025663372968903439/answer/2071202319836902783",
+      "votes": 161,
+      "comments": 76,
+      "authority": 3,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "到底有没有万能的车载充电器？",
+      "snippet": "车载充电器用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2025663372968903439/answer/2097470898978697689",
+      "votes": 245,
+      "comments": 135,
+      "authority": 2,
+      "published_at": "2026-09-05T00:00:00Z"
+    },
+    {
+      "title": "如何挑选一款适合自己的车载充电器？",
+      "snippet": "优点是上手简单，老人也会用，但快充协议不识别确实要注意。",
+      "url": "https://www.zhihu.com/question/2020100896873297770/answer/2020555226315236478",
+      "votes": 315,
+      "comments": 117,
+      "authority": 2,
+      "published_at": "2026-10-06T00:00:00Z"
+    },
+    {
+      "title": "有没有推荐的车载充电器吗，可以充笔记本电脑type c接口的？",
+      "snippet": "对比了三款，最后留了车载充电器——上手简单，老人也会用。三个月后接触不良这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/451923964/answer/24805234389",
+      "votes": 444,
+      "comments": 80,
+      "authority": 3,
+      "published_at": "2026-10-07T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "工信部征集意见，拟禁用电动自行车车载充电器，以及完善永久性标识内容，将带来哪些影响？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/654060457/answer/3478267709",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "车载充电器对手机电池有损害吗？",
+      "snippet": "Top pick under $25 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/776437064/answer/4457477883",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    },
+    {
+      "title": "到底有没有万能的车载充电器？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/2025663372968903439/answer/2025674872806745583",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有没有三孔的车载充电器推荐啊？",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/603605307/answer/1982214029054346854",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"点烟器一颠簸断电\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2025663372968903439/answer/2071202319836902783\"}, {\"text\": \"金属壳夏天烫手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2025663372968903439/answer/2097470898978697689\"}, {\"text\": \"快充协议不识别\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2020100896873297770/answer/2020555226315236478\"}]}",
+  "collected_at": "2026-11-26"
 }

@@ -47,3 +47,22 @@ func TestVersion(t *testing.T) {
 		t.Fatalf("Version = %q", got)
 	}
 }
+
+func TestOpenExternalRejectsNonHTTP(t *testing.T) {
+	a := NewApp("test")
+	for _, raw := range []string{"file:///etc/passwd", "javascript:alert(1)", "ftp://example.com/x"} {
+		if err := a.OpenExternal(raw); err == nil {
+			t.Fatalf("%q 应被拒绝", raw)
+		}
+	}
+}
+
+func TestOpenExternalAcceptsHTTPWithoutContext(t *testing.T) {
+	// ctx 为空时不调用 Wails runtime（测试态），只校验 scheme 放行。
+	a := NewApp("test")
+	for _, raw := range []string{"https://www.zhihu.com/question/1/answer/2", "http://example.com/"} {
+		if err := a.OpenExternal(raw); err != nil {
+			t.Fatalf("%q 应被接受：%v", raw, err)
+		}
+	}
+}

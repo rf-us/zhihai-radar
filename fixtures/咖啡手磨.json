@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "咖啡手磨",
- "zhihu": [
-  {
-   "title": "咖啡手磨百元档和高端档差距大吗？",
-   "snippet": "最近咖啡手磨讨论度很高，上手简单，老人也会用；不过评论区都在说细粉多手冲发涩。",
-   "url": "https://www.zhihu.com/question/5510/answer/6510",
-   "votes": 190,
-   "comments": 135,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "咖啡手磨怎么选不踩坑？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独摇柄打滑空转希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/5511/answer/6511",
-   "votes": 368,
-   "comments": 52,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "新手入手咖啡手磨有什么建议？",
-   "snippet": "咖啡手磨用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/5512/answer/6512",
-   "votes": 571,
-   "comments": 129,
-   "authority": 3,
-   "published_at": "2026-10-15T00:00:00Z"
-  },
-  {
-   "title": "为什么咖啡手磨突然火了？",
-   "snippet": "优点是上手简单，老人也会用，但粉仓静电挂壁确实要注意。",
-   "url": "https://www.zhihu.com/question/5513/answer/6513",
-   "votes": 536,
-   "comments": 116,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "kitchen appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3610",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "Best kitchen appliance 2026",
-   "snippet": "Top pick under $55 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3611",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "Is a kitchen appliance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3612",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "咖啡手磨销量翻倍，厨房电器赛道升温",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5610",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"细粉多手冲发涩\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/5510/answer/6510\"}, {\"text\": \"摇柄打滑空转\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/5511/answer/6511\"}, {\"text\": \"轴承三个月就旷\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/5512/answer/6512\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "咖啡手磨",
+  "zhihu": [
+    {
+      "title": "为什么手磨咖啡比成品咖啡更受欢迎？",
+      "snippet": "最近咖啡手磨讨论度很高，上手简单，老人也会用；不过评论区都在说细粉多手冲发涩。",
+      "url": "https://www.zhihu.com/question/1985660660974129169/answer/2001834571080151191",
+      "votes": 190,
+      "comments": 135,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "如果机器手磨咖啡也算手磨咖啡，手磨的界限应该在哪里?",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独摇柄打滑空转希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/664254083/answer/2010171710402483290",
+      "votes": 368,
+      "comments": 52,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "手磨咖啡和速溶咖啡有什么区别？",
+      "snippet": "咖啡手磨用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/1890511430282896902/answer/2032445420845147325",
+      "votes": 571,
+      "comments": 129,
+      "authority": 3,
+      "published_at": "2026-10-15T00:00:00Z"
+    },
+    {
+      "title": "为什么手磨咖啡比成品咖啡更受欢迎？",
+      "snippet": "优点是上手简单，老人也会用，但粉仓静电挂壁确实要注意。",
+      "url": "https://www.zhihu.com/question/1985660660974129169/answer/2012143028488402637",
+      "votes": 536,
+      "comments": 116,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "刚开始喝咖啡，买个20多块的手摇磨豆机靠谱吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/459900423/answer/2864009375",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "手磨咖啡和冲剂咖啡究竟有什么不同？",
+      "snippet": "Top pick under $55 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/569936484/answer/3345577074",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "手动咖啡研磨有什么推荐？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/264561944/answer/2878168920",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "手磨咖啡。有哪些咖啡豆可供选择呢？制作出的咖啡又非常的好喝。?",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/1964482607585687314/answer/1965412331149304919",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"细粉多手冲发涩\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1985660660974129169/answer/2001834571080151191\"}, {\"text\": \"摇柄打滑空转\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/664254083/answer/2010171710402483290\"}, {\"text\": \"轴承三个月就旷\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1890511430282896902/answer/2032445420845147325\"}]}",
+  "collected_at": "2026-11-26"
 }

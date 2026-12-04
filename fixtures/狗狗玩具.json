@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "狗狗玩具",
- "zhihu": [
-  {
-   "title": "狗狗玩具怎么选不踩坑？",
-   "snippet": "最近狗狗玩具讨论度很高，做工和用料对得起价格；不过评论区都在说大型犬十分钟咬碎。",
-   "url": "https://www.zhihu.com/question/7850/answer/5850",
-   "votes": 490,
-   "comments": 55,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的宠物用品？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独碎块被吞有风险希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/7851/answer/5851",
-   "votes": 406,
-   "comments": 97,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "为什么狗狗玩具突然火了？",
-   "snippet": "狗狗玩具用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/7852/answer/5852",
-   "votes": 155,
-   "comments": 108,
-   "authority": 2,
-   "published_at": "2026-10-15T00:00:00Z"
-  },
-  {
-   "title": "狗狗玩具值得买吗？",
-   "snippet": "优点是做工和用料对得起价格，但发声器一天就哑确实要注意。",
-   "url": "https://www.zhihu.com/question/7853/answer/5853",
-   "votes": 544,
-   "comments": 110,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "pet supply buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2950",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "Best pet supply 2026",
-   "snippet": "Top pick under $15 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2951",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "Is a pet supply worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2952",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "狗狗玩具销量翻倍，宠物用品赛道升温",
-   "snippet": "北美市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/4950",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"大型犬十分钟咬碎\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7850/answer/5850\"}, {\"text\": \"碎块被吞有风险\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7851/answer/5851\"}, {\"text\": \"橡胶味大狗不碰\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7852/answer/5852\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "狗狗玩具",
+  "zhihu": [
+    {
+      "title": "各位铲屎官们，你们买过最「鸡肋」的宠物玩具是什么，为什么？",
+      "snippet": "最近狗狗玩具讨论度很高，做工和用料对得起价格；不过评论区都在说大型犬十分钟咬碎。",
+      "url": "https://www.zhihu.com/question/2066128302352478354/answer/2066885168166593761",
+      "votes": 490,
+      "comments": 55,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "狗狗一般喜欢什么样的玩具？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独碎块被吞有风险希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/662288368/answer/25074866969",
+      "votes": 406,
+      "comments": 97,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "如何为爱啃咬的狗狗选择耐用且安全的宠物玩具？",
+      "snippet": "狗狗玩具用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2026620539234526039/answer/2026984577617372487",
+      "votes": 155,
+      "comments": 108,
+      "authority": 2,
+      "published_at": "2026-10-15T00:00:00Z"
+    },
+    {
+      "title": "10 块钱以内的宠物玩具，有哪些可以让宠物「爱不释手」？",
+      "snippet": "优点是做工和用料对得起价格，但发声器一天就哑确实要注意。",
+      "url": "https://www.zhihu.com/question/654579862/answer/1942938018219537766",
+      "votes": 544,
+      "comments": 110,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有哪些狗狗的玩具值得安利？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/636870137/answer/3340493873",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "狗狗的玩具有哪些好的推荐呢？",
+      "snippet": "Top pick under $15 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/6521488427/answer/57652635842",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "狗狗的玩具有哪些值得购买呢？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/3916484345/answer/37718318877",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "你们用过最耐咬的狗狗玩具？",
+      "snippet": "北美市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/382511527/answer/3036975537",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"大型犬十分钟咬碎\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2066128302352478354/answer/2066885168166593761\"}, {\"text\": \"碎块被吞有风险\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/662288368/answer/25074866969\"}, {\"text\": \"橡胶味大狗不碰\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2026620539234526039/answer/2026984577617372487\"}]}",
+  "collected_at": "2026-11-26"
 }

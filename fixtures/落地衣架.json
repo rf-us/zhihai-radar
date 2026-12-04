@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "落地衣架",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的家居收纳？",
-   "snippet": "落地衣架用了半年，售后响应快，换新不扯皮。日常完全够用。",
-   "url": "https://www.zhihu.com/question/7570/answer/4570",
-   "votes": 330,
-   "comments": 35,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "落地衣架百元档和高端档差距大吗？",
-   "snippet": "优点是售后响应快，换新不扯皮，但轮子刮木地板确实要注意。",
-   "url": "https://www.zhihu.com/question/7571/answer/4571",
-   "votes": 446,
-   "comments": 27,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "落地衣架值得买吗？",
-   "snippet": "对比了三款，最后留了落地衣架——售后响应快，换新不扯皮。翼架折叠夹手这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/7572/answer/4572",
-   "votes": 280,
-   "comments": 58,
-   "authority": 2,
-   "published_at": "2026-10-15T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "storage organizer buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6670",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-02T00:00:00Z"
-  },
-  {
-   "title": "Best storage organizer 2026",
-   "snippet": "Top pick under $38 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6671",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-03T00:00:00Z"
-  },
-  {
-   "title": "Is a storage organizer worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6672",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "落地衣架成热销新宠",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3670",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"挂两件厚外套就歪\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7570/answer/4570\"}, {\"text\": \"轮子刮木地板\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7571/answer/4571\"}, {\"text\": \"翼架折叠夹手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7572/answer/4572\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "落地衣架",
+  "zhihu": [
+    {
+      "title": "有好用的晾衣架推荐吗？落地那种？",
+      "snippet": "落地衣架用了半年，售后响应快，换新不扯皮。日常完全够用。",
+      "url": "https://www.zhihu.com/question/7400920870/answer/2071339389796480342",
+      "votes": 330,
+      "comments": 35,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "有好用的晾衣架推荐吗？落地那种？",
+      "snippet": "优点是售后响应快，换新不扯皮，但轮子刮木地板确实要注意。",
+      "url": "https://www.zhihu.com/question/7400920870/answer/61743716686",
+      "votes": 446,
+      "comments": 27,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "卧室落地衣架什么材质好？",
+      "snippet": "对比了三款，最后留了落地衣架——售后响应快，换新不扯皮。翼架折叠夹手这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/3161523174/answer/38119660065",
+      "votes": 280,
+      "comments": 58,
+      "authority": 2,
+      "published_at": "2026-10-15T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有哪些落地衣架既好看又实用？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/592708860/answer/1887146246105461240",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-02T00:00:00Z"
+    },
+    {
+      "title": "如何选购价格比较实惠的落地衣架？",
+      "snippet": "Top pick under $38 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/653598317/answer/3473154294",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-03T00:00:00Z"
+    },
+    {
+      "title": "有哪些高性价比的晾衣架推荐？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/459904916/answer/1918946866831286813",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "家有孩子，有哪些高性价比的落地晾衣架推荐？",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/460325576/answer/1907560805",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"挂两件厚外套就歪\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7400920870/answer/2071339389796480342\"}, {\"text\": \"轮子刮木地板\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7400920870/answer/61743716686\"}, {\"text\": \"翼架折叠夹手\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3161523174/answer/38119660065\"}]}",
+  "collected_at": "2026-11-26"
 }

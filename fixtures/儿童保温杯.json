@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "儿童保温杯",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的母婴用品？",
-   "snippet": "最近儿童保温杯讨论度很高，包装完整，到货体验好；不过评论区都在说吸管一咬就瘪。",
-   "url": "https://www.zhihu.com/question/8096/answer/2096",
-   "votes": 256,
-   "comments": 141,
-   "authority": 2,
-   "published_at": "2026-09-19T00:00:00Z"
-  },
-  {
-   "title": "儿童保温杯值得买吗？",
-   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独杯口漏水泡书包希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8097/answer/2097",
-   "votes": 497,
-   "comments": 119,
-   "authority": 2,
-   "published_at": "2026-09-20T00:00:00Z"
-  },
-  {
-   "title": "儿童保温杯百元档和高端档差距大吗？",
-   "snippet": "儿童保温杯用了半年，包装完整，到货体验好。日常完全够用。",
-   "url": "https://www.zhihu.com/question/8098/answer/2098",
-   "votes": 527,
-   "comments": 113,
-   "authority": 2,
-   "published_at": "2026-10-21T00:00:00Z"
-  },
-  {
-   "title": "新手入手儿童保温杯有什么建议？",
-   "snippet": "优点是包装完整，到货体验好，但杯套味道大确实要注意。",
-   "url": "https://www.zhihu.com/question/8099/answer/2099",
-   "votes": 590,
-   "comments": 112,
-   "authority": 3,
-   "published_at": "2026-10-22T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "baby product buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/196",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  },
-  {
-   "title": "Is a baby product worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/197",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "baby product comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/198",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "儿童保温杯销量翻倍，母婴用品赛道升温",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1196",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"吸管一咬就瘪\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8096/answer/2096\"}, {\"text\": \"杯口漏水泡书包\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8097/answer/2097\"}, {\"text\": \"保温六小时就凉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8098/answer/2098\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "儿童保温杯",
+  "zhihu": [
+    {
+      "title": "有哪些安全好用的儿童保温杯推荐？",
+      "snippet": "最近儿童保温杯讨论度很高，包装完整，到货体验好；不过评论区都在说吸管一咬就瘪。",
+      "url": "https://www.zhihu.com/question/642578430/answer/2094041627924885655",
+      "votes": 256,
+      "comments": 141,
+      "authority": 2,
+      "published_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "title": "怎样挑选儿童的保温杯？有什么品牌推荐？",
+      "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独杯口漏水泡书包希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/591159340/answer/2112186771052274996",
+      "votes": 497,
+      "comments": 119,
+      "authority": 2,
+      "published_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "title": "有哪些质量很好的儿童保温杯值得推荐？",
+      "snippet": "儿童保温杯用了半年，包装完整，到货体验好。日常完全够用。",
+      "url": "https://www.zhihu.com/question/630478825/answer/2111502923389723062",
+      "votes": 527,
+      "comments": 113,
+      "authority": 2,
+      "published_at": "2026-10-21T00:00:00Z"
+    },
+    {
+      "title": "有哪些高品质的儿童保温杯值得推荐？",
+      "snippet": "优点是包装完整，到货体验好，但杯套味道大确实要注意。",
+      "url": "https://www.zhihu.com/question/583665226/answer/2111858465085862231",
+      "votes": 590,
+      "comments": 112,
+      "authority": 3,
+      "published_at": "2026-10-22T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有哪些好用不贵的儿童保温杯推荐？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/642578430/answer/2111563420457755276",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    },
+    {
+      "title": "什么品牌的儿童保温杯值得入手？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/598944541/answer/2102042867287986601",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "有哪些平价好用的儿童保温杯值得推荐？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/566755314/answer/2109244069025149091",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "什么品牌的儿童保温杯值得入手？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/598944541/answer/2100707273710514622",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"吸管一咬就瘪\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/642578430/answer/2094041627924885655\"}, {\"text\": \"杯口漏水泡书包\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/591159340/answer/2112186771052274996\"}, {\"text\": \"保温六小时就凉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/630478825/answer/2111502923389723062\"}]}",
+  "collected_at": "2026-11-26"
 }

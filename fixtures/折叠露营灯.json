@@ -3,36 +3,36 @@
   "keyword": "折叠露营灯",
   "zhihu": [
     {
-      "title": "露营必备好物有哪些？",
+      "title": "有什么好看实用的能提升「氛围感」的露营灯推荐？",
       "snippet": "折叠露营灯真的救场，收起来只有手掌大，挂帐篷里刚好。",
-      "url": "https://www.zhihu.com/question/2101/answer/2201",
+      "url": "https://www.zhihu.com/question/482859818/answer/2625826272",
       "votes": 268,
       "comments": 74,
       "authority": 3,
       "published_at": "2026-10-18T00:00:00Z"
     },
     {
-      "title": "折叠露营灯值得买吗？",
+      "title": "有什么适合野外露营用的露营灯推荐？",
       "snippet": "亮度够用，USB-C 充电很方便，就是充满要四个小时有点慢。",
-      "url": "https://www.zhihu.com/question/2102/answer/2202",
+      "url": "https://www.zhihu.com/question/488691458/answer/2631153070",
       "votes": 195,
       "comments": 61,
       "authority": 3,
       "published_at": "2026-10-25T00:00:00Z"
     },
     {
-      "title": "露营灯怎么选不踩坑",
+      "title": "有什么好的露营灯推荐吗？",
       "snippet": "防水等级一定要看，上次下雨一台直接罢工了。",
-      "url": "https://www.zhihu.com/question/2103/answer/2203",
+      "url": "https://www.zhihu.com/question/382397038/answer/3215934934",
       "votes": 142,
       "comments": 48,
       "authority": 2,
       "published_at": "2026-11-02T00:00:00Z"
     },
     {
-      "title": "为什么折叠露营灯突然火了",
+      "title": "有什么好的露营灯推荐吗？",
       "snippet": "露营热带动，办公室停电也能当应急灯，一灯两用。",
-      "url": "https://www.zhihu.com/question/2104/answer/2204",
+      "url": "https://www.zhihu.com/question/382397038/answer/2953147085",
       "votes": 98,
       "comments": 31,
       "authority": 2,
@@ -41,35 +41,25 @@
   ],
   "global": [
     {
-      "title": "Best folding camp lights 2026",
+      "title": "打算去户外露营，想问问大家帐篷里一般都推荐用什么照明灯？",
       "snippet": "Top pick under $40 with 1200 lumens and IPX4 rating.",
-      "url": "https://example.com/reviews/folding-camp-light-2026",
+      "url": "https://www.zhihu.com/question/421427586/answer/2662326152",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-08T00:00:00Z"
     },
     {
-      "title": "Rechargeable camp lantern comparison",
+      "title": "露营灯哪个牌子的哪款性价比好？",
       "snippet": "Four models compared on brightness, weight and charge time.",
-      "url": "https://example.com/gear/lantern-comparison",
+      "url": "https://www.zhihu.com/question/31150346/answer/2951521346",
       "votes": 0,
       "comments": 0,
       "authority": 1,
       "published_at": "2026-11-14T00:00:00Z"
     }
   ],
-  "hot": [
-    {
-      "title": "折叠露营灯成露营新标配",
-      "snippet": "轻量化和多场景使用带动销量。",
-      "url": "https://www.zhihu.com/hot/3201",
-      "votes": 0,
-      "comments": 0,
-      "authority": 1,
-      "published_at": "2026-11-24T00:00:00Z"
-    }
-  ],
-  "answer": "{\"pain_points\":[{\"text\":\"充电时间太长，充满要四小时\",\"severity\":4,\"evidence_url\":\"https://www.zhihu.com/question/2102/answer/2202\"},{\"text\":\"防水差，下雨就罢工\",\"severity\":5,\"evidence_url\":\"https://www.zhihu.com/question/2103/answer/2203\"},{\"text\":\"亮度衰减快，用久了明显变暗\",\"severity\":3,\"evidence_url\":\"https://www.zhihu.com/question/2101/answer/2201\"}]}",
+  "hot": [],
+  "answer": "{\"pain_points\": [{\"text\": \"充电时间太长，充满要四小时\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/482859818/answer/2625826272\"}, {\"text\": \"防水差，下雨就罢工\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/488691458/answer/2631153070\"}, {\"text\": \"亮度衰减快，用久了明显变暗\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/382397038/answer/3215934934\"}]}",
   "collected_at": "2026-11-20"
 }

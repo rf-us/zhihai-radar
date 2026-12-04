@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "园艺工具套装",
- "zhihu": [
-  {
-   "title": "园艺工具套装值得买吗？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独剪枝剪弹簧两个月疲希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8049/answer/4049",
-   "votes": 449,
-   "comments": 134,
-   "authority": 3,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "园艺工具套装怎么选不踩坑？",
-   "snippet": "园艺工具套装用了半年，细节设计比同价位用心。日常完全够用。",
-   "url": "https://www.zhihu.com/question/8050/answer/4050",
-   "votes": 341,
-   "comments": 117,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "新手入手园艺工具套装有什么建议？",
-   "snippet": "优点是细节设计比同价位用心，但握把胶套脱胶确实要注意。",
-   "url": "https://www.zhihu.com/question/8051/answer/4051",
-   "votes": 567,
-   "comments": 145,
-   "authority": 2,
-   "published_at": "2026-10-14T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的园艺？",
-   "snippet": "对比了三款，最后留了园艺工具套装——细节设计比同价位用心。剪刀卡顿剪不断枝这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8052/answer/4052",
-   "votes": 175,
-   "comments": 152,
-   "authority": 3,
-   "published_at": "2026-10-15T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a garden tool worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/5149",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "garden tool buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/5150",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "Best garden tool 2026",
-   "snippet": "Top pick under $34 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/5151",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买园艺工具套装",
-   "snippet": "北美市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3149",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"剪枝剪弹簧两个月疲\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8049/answer/4049\"}, {\"text\": \"铲头锈得快\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8050/answer/4050\"}, {\"text\": \"握把胶套脱胶\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8051/answer/4051\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "园艺工具套装",
+  "zhihu": [
+    {
+      "title": "哪些园艺工具是花卉种植爱好者必备的？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独剪枝剪弹簧两个月疲希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2046185210958583450/answer/2046370990930785082",
+      "votes": 449,
+      "comments": 134,
+      "authority": 3,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "家庭种菜新手，需要准备哪些实用园艺工具？",
+      "snippet": "园艺工具套装用了半年，细节设计比同价位用心。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2094924024920936522/answer/2098426091950162884",
+      "votes": 341,
+      "comments": 117,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "你们用过的最好用的园艺工具有哪些？",
+      "snippet": "优点是细节设计比同价位用心，但握把胶套脱胶确实要注意。",
+      "url": "https://www.zhihu.com/question/47648587/answer/1914698663843860707",
+      "votes": 567,
+      "comments": 145,
+      "authority": 2,
+      "published_at": "2026-10-14T00:00:00Z"
+    },
+    {
+      "title": "第一次尝试家庭园艺，有哪些工具是新手必备的？",
+      "snippet": "对比了三款，最后留了园艺工具套装——细节设计比同价位用心。剪刀卡顿剪不断枝这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2010675859057554099/answer/2011761105060520692",
+      "votes": 175,
+      "comments": 152,
+      "authority": 3,
+      "published_at": "2026-10-15T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "新手养花必备的园艺工具都有哪些？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/2028263194129446191/answer/2040161079209226667",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "家庭种菜新手，需要准备哪些实用园艺工具？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/2094924024920936522/answer/2094925603522794635",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "新手养花必备的园艺工具都有哪些？",
+      "snippet": "Top pick under $34 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/2028263194129446191/answer/2108146588552000720",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "你们用过的最好用的园艺工具有哪些？",
+      "snippet": "北美市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/47648587/answer/2647661529",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"剪枝剪弹簧两个月疲\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2046185210958583450/answer/2046370990930785082\"}, {\"text\": \"铲头锈得快\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2094924024920936522/answer/2098426091950162884\"}, {\"text\": \"握把胶套脱胶\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/47648587/answer/1914698663843860707\"}]}",
+  "collected_at": "2026-11-26"
 }

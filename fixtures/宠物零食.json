@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "宠物零食",
- "zhihu": [
-  {
-   "title": "宠物零食值得买吗？",
-   "snippet": "宠物零食用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/1834/answer/4834",
-   "votes": 594,
-   "comments": 119,
-   "authority": 2,
-   "published_at": "2026-09-17T00:00:00Z"
-  },
-  {
-   "title": "宠物零食百元档和高端档差距大吗？",
-   "snippet": "优点是上手简单，老人也会用，但猫咪吃两口不碰确实要注意。",
-   "url": "https://www.zhihu.com/question/1835/answer/4835",
-   "votes": 479,
-   "comments": 113,
-   "authority": 3,
-   "published_at": "2026-09-18T00:00:00Z"
-  },
-  {
-   "title": "新手入手宠物零食有什么建议？",
-   "snippet": "对比了三款，最后留了宠物零食——上手简单，老人也会用。袋子漏气变质这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/1836/answer/4836",
-   "votes": 584,
-   "comments": 144,
-   "authority": 2,
-   "published_at": "2026-10-19T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "pet supply buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6934",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  },
-  {
-   "title": "Best pet supply 2026",
-   "snippet": "Top pick under $18 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6935",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  },
-  {
-   "title": "pet supply comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6936",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "宠物零食成热销新宠",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3934",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"碎渣多底部全是粉\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1834/answer/4834\"}, {\"text\": \"猫咪吃两口不碰\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1835/answer/4835\"}, {\"text\": \"袋子漏气变质\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1836/answer/4836\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "宠物零食",
+  "zhihu": [
+    {
+      "title": "大家有什么好的狗狗宠物零食推荐？",
+      "snippet": "宠物零食用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/554951327/answer/2099253931549499904",
+      "votes": 594,
+      "comments": 119,
+      "authority": 2,
+      "published_at": "2026-09-17T00:00:00Z"
+    },
+    {
+      "title": "分享一个你家宠物百吃而不厌的「宠物零食」？",
+      "snippet": "优点是上手简单，老人也会用，但猫咪吃两口不碰确实要注意。",
+      "url": "https://www.zhihu.com/question/614475075/answer/3186605685",
+      "votes": 479,
+      "comments": 113,
+      "authority": 3,
+      "published_at": "2026-09-18T00:00:00Z"
+    },
+    {
+      "title": "各位狗狗铲屎官有哪些自己买过的宝藏宠物零食推荐？",
+      "snippet": "对比了三款，最后留了宠物零食——上手简单，老人也会用。袋子漏气变质这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/421868417/answer/3218832968",
+      "votes": 584,
+      "comments": 144,
+      "authority": 2,
+      "published_at": "2026-10-19T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "分享一个你家宠物百吃而不厌的「宠物零食」？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/614475075/answer/3169409428",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    },
+    {
+      "title": "分享一个你家宠物百吃而不厌的「宠物零食」？",
+      "snippet": "Top pick under $18 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/614475075/answer/3168602403",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "title": "哪些宠物零食品牌值得安利呢？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/2407926447/answer/17613201350",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "你尝过哪些宠物的口粮/零食，人吃起来是什么口感？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/324509133/answer/684449481",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"碎渣多底部全是粉\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/554951327/answer/2099253931549499904\"}, {\"text\": \"猫咪吃两口不碰\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/614475075/answer/3186605685\"}, {\"text\": \"袋子漏气变质\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/421868417/answer/3218832968\"}]}",
+  "collected_at": "2026-11-26"
 }

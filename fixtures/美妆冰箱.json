@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "美妆冰箱",
- "zhihu": [
-  {
-   "title": "美妆冰箱百元档和高端档差距大吗？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独制冷温差达不到标称希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/2097/answer/6097",
-   "votes": 257,
-   "comments": 102,
-   "authority": 3,
-   "published_at": "2026-09-20T00:00:00Z"
-  },
-  {
-   "title": "新手入手美妆冰箱有什么建议？",
-   "snippet": "美妆冰箱用了半年，细节设计比同价位用心。日常完全够用。",
-   "url": "https://www.zhihu.com/question/2098/answer/6098",
-   "votes": 437,
-   "comments": 109,
-   "authority": 2,
-   "published_at": "2026-09-21T00:00:00Z"
-  },
-  {
-   "title": "美妆冰箱怎么选不踩坑？",
-   "snippet": "优点是细节设计比同价位用心，但门封两个月松确实要注意。",
-   "url": "https://www.zhihu.com/question/2099/answer/6099",
-   "votes": 159,
-   "comments": 143,
-   "authority": 2,
-   "published_at": "2026-10-22T00:00:00Z"
-  },
-  {
-   "title": "美妆冰箱值得买吗？",
-   "snippet": "对比了三款，最后留了美妆冰箱——细节设计比同价位用心。内胆结霜这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/2100/answer/6100",
-   "votes": 124,
-   "comments": 54,
-   "authority": 3,
-   "published_at": "2026-10-23T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a beauty tool worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/1197",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  },
-  {
-   "title": "beauty tool buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/1198",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-20T00:00:00Z"
-  },
-  {
-   "title": "Best beauty tool 2026",
-   "snippet": "Top pick under $58 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/1199",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-21T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买美妆冰箱",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5197",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"制冷温差达不到标称\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2097/answer/6097\"}, {\"text\": \"运行噪音嗡嗡响\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2098/answer/6098\"}, {\"text\": \"门封两个月松\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2099/answer/6099\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "美妆冰箱",
+  "zhihu": [
+    {
+      "title": "化妆品（保养品）可以放冰箱存储吗？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独制冷温差达不到标称希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/24177738/answer/1951731271546942384",
+      "votes": 257,
+      "comments": 102,
+      "authority": 3,
+      "published_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "title": "用歌岚美妆冰箱有什么特别的体验呢？？",
+      "snippet": "美妆冰箱用了半年，细节设计比同价位用心。日常完全够用。",
+      "url": "https://www.zhihu.com/question/12476598088",
+      "votes": 437,
+      "comments": 109,
+      "authority": 2,
+      "published_at": "2026-09-21T00:00:00Z"
+    },
+    {
+      "title": "把化妆品放在美妆小冰箱，到底是不是在交智商税？",
+      "snippet": "优点是细节设计比同价位用心，但门封两个月松确实要注意。",
+      "url": "https://www.zhihu.com/question/555873979/answer/2712437230",
+      "votes": 159,
+      "comments": 143,
+      "authority": 2,
+      "published_at": "2026-10-22T00:00:00Z"
+    },
+    {
+      "title": "把化妆品放在美妆小冰箱，到底是不是在交智商税？",
+      "snippet": "对比了三款，最后留了美妆冰箱——细节设计比同价位用心。内胆结霜这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/555873979/answer/2708259667",
+      "votes": 124,
+      "comments": 54,
+      "authority": 3,
+      "published_at": "2026-10-23T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "想要买一款化妆品冰箱，有什么品牌可以推荐的吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/586002649/answer/2929563556",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    },
+    {
+      "title": "想要买一款化妆品冰箱，有什么品牌可以推荐的吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/586002649/answer/2915603881",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-20T00:00:00Z"
+    },
+    {
+      "title": "美妆冰箱有什么品牌推荐吗？",
+      "snippet": "Top pick under $58 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/390252283/answer/2797122933",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-21T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "求推荐性价比高的美妆冰箱？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/537526609/answer/2801550436",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"制冷温差达不到标称\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/24177738/answer/1951731271546942384\"}, {\"text\": \"运行噪音嗡嗡响\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/12476598088\"}, {\"text\": \"门封两个月松\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/555873979/answer/2712437230\"}]}",
+  "collected_at": "2026-11-26"
 }

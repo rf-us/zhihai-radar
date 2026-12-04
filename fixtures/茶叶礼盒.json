@@ -1,84 +1,56 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "茶叶礼盒",
- "zhihu": [
-  {
-   "title": "茶叶礼盒怎么选不踩坑？",
-   "snippet": "最近茶叶礼盒讨论度很高，做工和用料对得起价格；不过评论区都在说碎茶比例高。",
-   "url": "https://www.zhihu.com/question/2456/answer/1456",
-   "votes": 256,
-   "comments": 31,
-   "authority": 2,
-   "published_at": "2026-09-19T00:00:00Z"
-  },
-  {
-   "title": "新手入手茶叶礼盒有什么建议？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独香气两泡就空希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/2457/answer/1457",
-   "votes": 257,
-   "comments": 59,
-   "authority": 2,
-   "published_at": "2026-09-20T00:00:00Z"
-  },
-  {
-   "title": "茶叶礼盒百元档和高端档差距大吗？",
-   "snippet": "茶叶礼盒用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/2458/answer/1458",
-   "votes": 557,
-   "comments": 33,
-   "authority": 2,
-   "published_at": "2026-10-21T00:00:00Z"
-  },
-  {
-   "title": "为什么茶叶礼盒突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但批次之间差异明显确实要注意。",
-   "url": "https://www.zhihu.com/question/2459/answer/1459",
-   "votes": 294,
-   "comments": 92,
-   "authority": 3,
-   "published_at": "2026-10-22T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best food 2026",
-   "snippet": "Top pick under $45 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2556",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  },
-  {
-   "title": "food comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2557",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  },
-  {
-   "title": "food buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2558",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-20T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "茶叶礼盒销量翻倍，食品赛道升温",
-   "snippet": "日本市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/556",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"碎茶比例高\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2456/answer/1456\"}, {\"text\": \"香气两泡就空\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2457/answer/1457\"}, {\"text\": \"罐内衬锡纸味\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2458/answer/1458\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "茶叶礼盒",
+  "zhihu": [
+    {
+      "title": "中秋茶叶礼盒怎么选？超全选购干货分享，九款高端茶叶礼盒推荐！",
+      "snippet": "最近茶叶礼盒讨论度很高，做工和用料对得起价格；不过评论区都在说碎茶比例高。",
+      "url": "https://www.zhihu.com/question/620115527/answer/2069817632358917676",
+      "votes": 256,
+      "comments": 31,
+      "authority": 2,
+      "published_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "title": "买哪种茶叶适合送礼？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独香气两泡就空希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/37862647/answer/2110373251478311147",
+      "votes": 257,
+      "comments": 59,
+      "authority": 2,
+      "published_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "title": "为什么很多茶叶礼盒上没有产品信息？",
+      "snippet": "茶叶礼盒用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/21141811/answer/1900510175984592802",
+      "votes": 557,
+      "comments": 33,
+      "authority": 2,
+      "published_at": "2026-10-21T00:00:00Z"
+    },
+    {
+      "title": "用礼盒装的茶叶会是比较好的茶叶吗?",
+      "snippet": "优点是做工和用料对得起价格，但批次之间差异明显确实要注意。",
+      "url": "https://www.zhihu.com/question/24059859/answer/2893644841",
+      "votes": 294,
+      "comments": 92,
+      "authority": 3,
+      "published_at": "2026-10-22T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "买哪种茶叶适合送礼？",
+      "snippet": "Top pick under $45 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/37862647/answer/3479949643",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    }
+  ],
+  "hot": [],
+  "answer": "{\"pain_points\": [{\"text\": \"碎茶比例高\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/620115527/answer/2069817632358917676\"}, {\"text\": \"香气两泡就空\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/37862647/answer/2110373251478311147\"}, {\"text\": \"罐内衬锡纸味\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/21141811/answer/1900510175984592802\"}]}",
+  "collected_at": "2026-11-26"
 }

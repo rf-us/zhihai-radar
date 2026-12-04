@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "鼠标",
- "zhihu": [
-  {
-   "title": "为什么鼠标突然火了？",
-   "snippet": "鼠标用了半年，售后响应快，换新不扯皮。日常完全够用。",
-   "url": "https://www.zhihu.com/question/2650/answer/7650",
-   "votes": 210,
-   "comments": 25,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的手机配件？",
-   "snippet": "优点是售后响应快，换新不扯皮，但微动咔哒变闷确实要注意。",
-   "url": "https://www.zhihu.com/question/2651/answer/7651",
-   "votes": 431,
-   "comments": 57,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "鼠标百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了鼠标——售后响应快，换新不扯皮。脚贴磨穿后阻力大这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/2652/answer/7652",
-   "votes": 158,
-   "comments": 130,
-   "authority": 2,
-   "published_at": "2026-10-15T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a phone accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/1750",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "phone accessory buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/1751",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "Best phone accessory 2026",
-   "snippet": "Top pick under $35 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/1752",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "鼠标成热销新宠",
-   "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6750",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"滚轮一个月双击\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2650/answer/7650\"}, {\"text\": \"微动咔哒变闷\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2651/answer/7651\"}, {\"text\": \"脚贴磨穿后阻力大\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2652/answer/7652\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "鼠标",
+  "zhihu": [
+    {
+      "title": "为什么鼠标三巨头集体摆烂？",
+      "snippet": "鼠标用了半年，售后响应快，换新不扯皮。日常完全够用。",
+      "url": "https://www.zhihu.com/question/533665887",
+      "votes": 210,
+      "comments": 25,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "你更倾向使用有线鼠标还是无线鼠标，为什么？",
+      "snippet": "优点是售后响应快，换新不扯皮，但微动咔哒变闷确实要注意。",
+      "url": "https://www.zhihu.com/question/513392697",
+      "votes": 431,
+      "comments": 57,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "大家用过 十年以上 还没坏的鼠标，都是什么品牌？",
+      "snippet": "对比了三款，最后留了鼠标——售后响应快，换新不扯皮。脚贴磨穿后阻力大这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2054530755326390773",
+      "votes": 158,
+      "comments": 130,
+      "authority": 2,
+      "published_at": "2026-10-15T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有什么电脑鼠标推荐?",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/588873063/answer/2112127475580920127",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "预算100块左右，开学想换个鼠标，有什么性价比高的推荐吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/2068377587353654342/answer/2107953434162942093",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "为什么鼠标三巨头集体摆烂？",
+      "snippet": "Top pick under $35 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/533665887/answer/2106747551852540882",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "2026年有哪些值得入手的鼠标？办公和游戏分别怎么选？",
+      "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/2070836145529807237/answer/2105239450267788738",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"滚轮一个月双击\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/533665887\"}, {\"text\": \"微动咔哒变闷\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/513392697\"}, {\"text\": \"脚贴磨穿后阻力大\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2054530755326390773\"}]}",
+  "collected_at": "2026-11-26"
 }
