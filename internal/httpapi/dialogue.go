@@ -189,22 +189,23 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
-	if err := conversation.inputs.Update(r.PathValue("slot"), *body.Value); err != nil {
+	slot := r.PathValue("slot")
+	before := conversation.inputs.Answers()[slot]
+	if err := conversation.inputs.Update(slot, *body.Value); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	// 已完成的分析被改动后退回 ready，让用户可以重新分析。
-	// 保留历史消息与 opportunity_id：这是对旧结果的分叉，不是 reset（issue #58）。
-	// 重新分析成功后 analyzeDialogue 会用新机会 ID 覆写，届时报告页链接才更新。
-	if conversation.view.Status == "done" {
-		conversation.view.Status = "ready"
-		conversation.view.Analysis = nil
+	after := conversation.inputs.Answers()[slot]
+	// 已完成分析后**真的改了值**才退回 ready，让用户可以重新分析。
+	// 值没变（只点了保存）不应丢结果、也不该多插一条消息：只前进 revision。
+	if conversation.view.Status == "done" && before == after {
+		conversation.view.Revision++
+		writeJSON(w, http.StatusOK, conversation.view)
+		return
 	}
-	reply := conversation.inputs.Reply()
-	if reply.Kind == dialogue.KindReady && reply.Plan != nil {
-		conversation.view.Status = "ready"
-	}
-	conversation.applyReply(reply)
+	// applyReply 会把状态置回 collecting/ready 并清掉旧 analysis；
+	// 历史消息与 opportunity_id 保留——这是对旧结果的分叉，不是 reset（issue #58）。
+	conversation.applyReply(conversation.inputs.Reply())
 	writeJSON(w, http.StatusOK, conversation.view)
 }
 

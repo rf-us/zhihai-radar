@@ -300,6 +300,14 @@ func TestDialogueEditAfterDone(t *testing.T) {
 	}
 	opportunityID := view.OpportunityID
 
+	// 值没变（只点保存）不应丢结果：仍保持 done。
+	same := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "na"}, http.StatusOK)
+	if same.Status != "done" || same.Analysis == nil {
+		t.Fatalf("no-op save should keep done: %+v", same)
+	}
+	view = same
+
 	// done 阶段改槽位：应退回 ready，保留消息与 opportunity_id，且 revision 前进。
 	edited := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
 		map[string]any{"revision": view.Revision, "value": "jp"}, http.StatusOK)
