@@ -149,7 +149,7 @@ func Assemble(in AssembleInput) Document {
 			texts = append(texts, ev.Snippet)
 		}
 	}
-	insight := AnalyzeWords(texts, 8)
+	insight := analyzeWords(texts, 8, opp.Keyword)
 	wordsSec := Section{Key: "words", Heading: "用户在说什么"}
 	if len(texts) == 0 {
 		wordsSec.Lead = "这次没取到原文，跳过关键词分析。"
@@ -171,7 +171,7 @@ func Assemble(in AssembleInput) Document {
 			wordsSec.Bullets = append(wordsSec.Bullets,
 				"高频词："+joinPlain(insight.HotWords, 6))
 			// 词云：issue #28 明确要求，放在文字结论之后当视觉索引。
-			chart := &Chart{Type: "words", Title: "高频词"}
+			chart := &Chart{Type: "words"}
 			for _, wc := range insight.HotWords {
 				chart.Labels = append(chart.Labels, wc.Word)
 				chart.Values = append(chart.Values, float64(wc.Count))

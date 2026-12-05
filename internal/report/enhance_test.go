@@ -12,6 +12,14 @@ import (
 	"github.com/rf-us/zhihai-radar/internal/supply"
 )
 
+func TestAnalyzeWordsPreservesRepeatedProductName(t *testing.T) {
+	texts := []string{"选便携咖啡机", "便携咖啡机", "咖啡机", "咖啡机"}
+	words := analyzeWords(texts, 8, "便携咖啡机").HotWords
+	if len(words) != 2 || words[0] != (WordCount{Word: "便携咖啡机", Count: 2}) || words[1].Word != "咖啡机" {
+		t.Fatalf("完整品名与独立出现的词应同时保留：%+v", words)
+	}
+}
+
 func TestAnalyzeWordsExtractsSellingAndPain(t *testing.T) {
 	insight := AnalyzeWords([]string{
 		"清洗麻烦但确实便携，性价比高",

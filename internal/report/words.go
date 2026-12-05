@@ -8,7 +8,7 @@ import (
 )
 
 // 文本洞察：从证据标题与摘要里提高频词、卖点词、痛点词。
-// 不引入分词库：中文按 2–3 gram 切分并过滤停用词/数字，
+// 不引入分词库：从中文重复串中切分短语并过滤停用词，
 // 足够在报告里给出「用户反复在说什么」的可解释线索，且不编造语料。
 
 var stopWords = map[string]bool{
@@ -42,8 +42,12 @@ var painLexicon = []string{
 //  1. 统计 2–maxPhraseGram 的所有子串频次；
 //  2. 若一个串向左或向右扩展后频次不变，它只是更长重复串的切片，丢弃；
 //  3. 剩下的极大重复串按标点/停用词/虚词切成短语，过长的句子自然被切开；
-//  4. 最终列表保证任意两词不互为子串。
+//  4. 子串有足够独立出现次数才保留。
 func AnalyzeWords(texts []string, topN int) WordInsight {
+	return analyzeWords(texts, topN, "")
+}
+
+func analyzeWords(texts []string, topN int, keyword string) WordInsight {
 	if topN <= 0 {
 		topN = 8
 	}
@@ -51,7 +55,6 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	low := strings.ToLower(all)
 
 	freq := countGramFreq(all)
-	hanRunes := allHanRunes(freq)
 	// 词典词是人工整理的完整词：直接承认（即使只出现一次），并去掉其子串。
 	trim := map[string]int{}
 	for _, dict := range [][]string{sellingLexicon, painLexicon} {
@@ -64,14 +67,15 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	for w, c := range trim {
 		freq[w] += c
 	}
+	nonMaximal := nonMaximalRepeats(freq)
 
 	hot := map[string]int{}
 	for w, c := range freq {
 		if c < 2 && trim[w] == 0 {
 			continue // 单次出现多是跨词噪声，词典整词例外
 		}
-		if !isMaximalRepeat(w, freq, hanRunes) {
-			continue // 更快长重复串的切片，交给长串切分
+		if nonMaximal[w] {
+			continue
 		}
 		for _, phrase := range splitPhrases(w) {
 			if utf8.RuneCountInString(phrase) < 2 || stopWords[phrase] {
@@ -82,8 +86,26 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 			}
 		}
 	}
-	// 保证任意两词不互为子串：短词只有"独立出现次数更高"才保留。
+	keyword = strings.TrimSpace(keyword)
+	keywordCount := freq[keyword] - trim[keyword]
+	hasKeyword := keywordCount >= 2
+	if hasKeyword {
+		hot[keyword] = keywordCount
+		for word := range hot {
+			if word != keyword && strings.Contains(keyword, word) &&
+				freq[word]-trim[word]-keywordCount*strings.Count(keyword, word) < 2 {
+				delete(hot, word)
+			}
+		}
+	}
 	dropFragments(hot)
+	var ranked []WordCount
+	if hasKeyword {
+		delete(hot, keyword)
+		ranked = append([]WordCount{{Word: keyword, Count: keywordCount}}, topWords(hot, topN-1, trim)...)
+	} else {
+		ranked = topWords(hot, topN, trim)
+	}
 
 	// 词典词命中：卖点/痛点按整词计数，作为更强的信号。
 	selling, pain := map[string]int{}, map[string]int{}
@@ -99,7 +121,7 @@ func AnalyzeWords(texts []string, topN int) WordInsight {
 	}
 
 	return WordInsight{
-		HotWords:   topWords(hot, topN, trim),
+		HotWords:   ranked,
 		Selling:    topWords(selling, topN/2+1, trim),
 		PainPoints: topWords(pain, topN/2+1, trim),
 	}
@@ -126,44 +148,21 @@ func countGramFreq(text string) map[string]int {
 	return freq
 }
 
-// isMaximalRepeat 判断 w 是否为极大重复：左右任意扩展一字符后频次不变，
-// 说明 w 只是更长重复串的一段切片。
-func isMaximalRepeat(w string, freq map[string]int, hanRunes []rune) bool {
-	c := freq[w]
-	runes := []rune(w)
-	for _, ext := range []string{
-		string(runes[0:len(runes)]), /*占位，下面分别构造*/
-	} {
-		_ = ext
-	}
-	// 左扩展：语料里存在 x+w 且频次相同
-	for _, r := range allHanRunes(freq) {
-		if freq[string(r)+w] == c && c > 0 {
-			return false
+func nonMaximalRepeats(freq map[string]int) map[string]bool {
+	nonMaximal := make(map[string]bool)
+	for extension, count := range freq {
+		if count < 2 {
+			continue
 		}
-	}
-	// 右扩展：w+x 频次相同
-	for _, r := range allHanRunes(freq) {
-		if freq[w+string(r)] == c && c > 0 {
-			return false
-		}
-	}
-	return true
-}
-
-// allHanRunes 返回语料里出现过的汉字集合（用于试扩展），只算一次。
-func allHanRunes(freq map[string]int) []rune {
-	seen := map[rune]bool{}
-	out := make([]rune, 0, 3000)
-	for w := range freq {
-		for _, r := range w {
-			if !seen[r] {
-				seen[r] = true
-				out = append(out, r)
+		_, firstSize := utf8.DecodeRuneInString(extension)
+		_, lastSize := utf8.DecodeLastRuneInString(extension)
+		for _, shorter := range [...]string{extension[firstSize:], extension[:len(extension)-lastSize]} {
+			if freq[shorter] == count {
+				nonMaximal[shorter] = true
 			}
 		}
 	}
-	return out
+	return nonMaximal
 }
 
 // phraseBreakers 是短语切分点：停用词与常见虚词/口语连接词。
@@ -258,7 +257,7 @@ func containsRune(rs []rune, r rune) bool {
 	return false
 }
 
-// dropFragments 保证列表内任意两词不互为子串：短词只有在"独立出现次数
+// dropFragments 对互为子串的词去碎片：短词只有在"独立出现次数
 // 明显更高"（差 ≥ 2）时才保留——否则它就是长词的切片。
 func dropFragments(m map[string]int) {
 	words := make([]string, 0, len(m))
