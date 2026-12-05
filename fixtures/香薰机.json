@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "香薰机",
- "zhihu": [
-  {
-   "title": "新手入手香薰机有什么建议？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独香氛越用越淡希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9483/answer/8483",
-   "votes": 563,
-   "comments": 108,
-   "authority": 3,
-   "published_at": "2026-09-06T00:00:00Z"
-  },
-  {
-   "title": "为什么香薰机突然火了？",
-   "snippet": "香薰机用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/9484/answer/8484",
-   "votes": 535,
-   "comments": 45,
-   "authority": 3,
-   "published_at": "2026-09-07T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居香氛？",
-   "snippet": "优点是做工和用料对得起价格，但夜灯闪得没法睡确实要注意。",
-   "url": "https://www.zhihu.com/question/9485/answer/8485",
-   "votes": 351,
-   "comments": 62,
-   "authority": 2,
-   "published_at": "2026-10-08T00:00:00Z"
-  },
-  {
-   "title": "香薰机值得买吗？",
-   "snippet": "对比了三款，最后留了香薰机——做工和用料对得起价格。水垢糊住雾化片这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/9486/answer/8486",
-   "votes": 388,
-   "comments": 66,
-   "authority": 3,
-   "published_at": "2026-10-09T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a home fragrance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3583",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "Best home fragrance 2026",
-   "snippet": "Top pick under $36 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3584",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  },
-  {
-   "title": "home fragrance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3585",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买香薰机",
-   "snippet": "日本市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7583",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"香氛越用越淡\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9483/answer/8483\"}, {\"text\": \"雾口凝水滴湿桌面\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9484/answer/8484\"}, {\"text\": \"夜灯闪得没法睡\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9485/answer/8485\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "香薰机",
+  "zhihu": [
+    {
+      "title": "香薰机如何选择？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独香氛越用越淡希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/267341687/answer/2110430999058321430",
+      "votes": 563,
+      "comments": 108,
+      "authority": 3,
+      "published_at": "2026-09-06T00:00:00Z"
+    },
+    {
+      "title": "单方纯精油用在超声波香薰机上是不是香的不持久。?",
+      "snippet": "香薰机用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/514616013/answer/2110732737426609034",
+      "votes": 535,
+      "comments": 45,
+      "authority": 3,
+      "published_at": "2026-09-07T00:00:00Z"
+    },
+    {
+      "title": "芳疗领域 无水冷香仪 SFAS技术是否为智商税，真的比二流体的香薰机好很多吗？",
+      "snippet": "优点是做工和用料对得起价格，但夜灯闪得没法睡确实要注意。",
+      "url": "https://www.zhihu.com/question/9354213966/answer/1915808208783644375",
+      "votes": 351,
+      "comments": 62,
+      "authority": 2,
+      "published_at": "2026-10-08T00:00:00Z"
+    },
+    {
+      "title": "深圳的智能香薰机方案都有哪些比较好的公司做？",
+      "snippet": "对比了三款，最后留了香薰机——做工和用料对得起价格。水垢糊住雾化片这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/495001017/answer/2082837524607677567",
+      "votes": 388,
+      "comments": 66,
+      "authority": 3,
+      "published_at": "2026-10-09T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "想买个香薰，小米香薰机怎么样好用吗？或者有其他推荐吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/412542368/answer/2012098605247382967",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "家里的香薰机老是要充电，太麻烦了，想要一个电比较耐用的香薰机，求大家推荐！？",
+      "snippet": "Top pick under $36 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/490272480/answer/1961090611730953203",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    },
+    {
+      "title": "香薰机如何选择？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/267341687/answer/1960032813110756578",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "香薰机到底值不值得入手?",
+      "snippet": "日本市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/377426218/answer/1961014616537699100",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"香氛越用越淡\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/267341687/answer/2110430999058321430\"}, {\"text\": \"雾口凝水滴湿桌面\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/514616013/answer/2110732737426609034\"}, {\"text\": \"夜灯闪得没法睡\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9354213966/answer/1915808208783644375\"}]}",
+  "collected_at": "2026-11-26"
 }

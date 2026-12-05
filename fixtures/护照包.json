@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "护照包",
- "zhihu": [
-  {
-   "title": "新手入手护照包有什么建议？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，护照塞进去鼓包也是真的。",
-   "url": "https://www.zhihu.com/question/7225/answer/7225",
-   "votes": 585,
-   "comments": 140,
-   "authority": 3,
-   "published_at": "2026-09-08T00:00:00Z"
-  },
-  {
-   "title": "护照包值得买吗？",
-   "snippet": "最近护照包讨论度很高，细节设计比同价位用心；不过评论区都在说RFID 袋没效果。",
-   "url": "https://www.zhihu.com/question/7226/answer/7226",
-   "votes": 298,
-   "comments": 151,
-   "authority": 2,
-   "published_at": "2026-09-09T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的箱包？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独卡位太紧抽不出希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/7227/answer/7227",
-   "votes": 382,
-   "comments": 154,
-   "authority": 2,
-   "published_at": "2026-10-10T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best bag 2026",
-   "snippet": "Top pick under $22 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/4325",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "Is a bag worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4326",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  },
-  {
-   "title": "bag comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4327",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "护照包成热销新宠",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6325",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"护照塞进去鼓包\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7225/answer/7225\"}, {\"text\": \"RFID 袋没效果\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7226/answer/7226\"}, {\"text\": \"卡位太紧抽不出\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7227/answer/7227\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "护照包",
+  "zhihu": [
+    {
+      "title": "有什么值得推荐的护照包？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，护照塞进去鼓包也是真的。",
+      "url": "https://www.zhihu.com/question/30609370/answer/1797209839",
+      "votes": 585,
+      "comments": 140,
+      "authority": 3,
+      "published_at": "2026-09-08T00:00:00Z"
+    },
+    {
+      "title": "护照包哪个牌子好？",
+      "snippet": "最近护照包讨论度很高，细节设计比同价位用心；不过评论区都在说RFID 袋没效果。",
+      "url": "https://www.zhihu.com/question/27873674/answer/1829627265",
+      "votes": 298,
+      "comments": 151,
+      "authority": 2,
+      "published_at": "2026-09-09T00:00:00Z"
+    },
+    {
+      "title": "有什么值得推荐的护照包？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独卡位太紧抽不出希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/30609370/answer/1239266656",
+      "votes": 382,
+      "comments": 154,
+      "authority": 2,
+      "published_at": "2026-10-10T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "出国有必要买一个护照收纳包吗？",
+      "snippet": "Top pick under $22 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/371087928/answer/1023959850",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "出国有必要买一个护照收纳包吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/371087928/answer/1009873474",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "title": "还有人喜欢巴黎世家护照包吗？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/666248010",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "出国有必要买一个护照收纳包吗？",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/371087928/answer/1030148928",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"护照塞进去鼓包\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/30609370/answer/1797209839\"}, {\"text\": \"RFID 袋没效果\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/27873674/answer/1829627265\"}, {\"text\": \"卡位太紧抽不出\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/30609370/answer/1239266656\"}]}",
+  "collected_at": "2026-11-26"
 }

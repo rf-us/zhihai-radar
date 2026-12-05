@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "儿童积木",
- "zhihu": [
-  {
-   "title": "儿童积木值得买吗？",
-   "snippet": "儿童积木用了半年，包装完整，到货体验好。日常完全够用。",
-   "url": "https://www.zhihu.com/question/6532/answer/7532",
-   "votes": 252,
-   "comments": 37,
-   "authority": 2,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "为什么儿童积木突然火了？",
-   "snippet": "优点是包装完整，到货体验好，但说明书跳步看不懂确实要注意。",
-   "url": "https://www.zhihu.com/question/6533/answer/7533",
-   "votes": 376,
-   "comments": 28,
-   "authority": 2,
-   "published_at": "2026-09-16T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的玩具？",
-   "snippet": "对比了三款，最后留了儿童积木——包装完整，到货体验好。小零件缺失两块这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/6534/answer/7534",
-   "votes": 152,
-   "comments": 123,
-   "authority": 3,
-   "published_at": "2026-10-17T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a toy worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3632",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  },
-  {
-   "title": "toy buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3633",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  },
-  {
-   "title": "Best toy 2026",
-   "snippet": "Top pick under $45 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3634",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "儿童积木成热销新宠",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6632",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"颗粒公差大插不牢\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/6532/answer/7532\"}, {\"text\": \"说明书跳步看不懂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/6533/answer/7533\"}, {\"text\": \"小零件缺失两块\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6534/answer/7534\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "儿童积木",
+  "zhihu": [
+    {
+      "title": "求推荐一款儿童积木？",
+      "snippet": "儿童积木用了半年，包装完整，到货体验好。日常完全够用。",
+      "url": "https://www.zhihu.com/question/266094151/answer/26274973947",
+      "votes": 252,
+      "comments": 37,
+      "authority": 2,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "孩子最近喜欢玩积木，有没有益智类拼装积木推荐？",
+      "snippet": "优点是包装完整，到货体验好，但说明书跳步看不懂确实要注意。",
+      "url": "https://www.zhihu.com/question/2070626080822768135/answer/2105068481905423640",
+      "votes": 376,
+      "comments": 28,
+      "authority": 2,
+      "published_at": "2026-09-16T00:00:00Z"
+    },
+    {
+      "title": "孩子想玩积木，有没有性价比高的品牌？",
+      "snippet": "对比了三款，最后留了儿童积木——包装完整，到货体验好。小零件缺失两块这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/1977852772142572114/answer/2040473648516092155",
+      "votes": 152,
+      "comments": 123,
+      "authority": 3,
+      "published_at": "2026-10-17T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "孩子想玩积木，有没有性价比高的品牌？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/1977852772142572114/answer/1978378381306384962",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    },
+    {
+      "title": "孩子想玩积木，有没有性价比高的品牌？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/1977852772142572114/answer/2040471321587495260",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "title": "2026年有哪些最值得剁手的国产积木？",
+      "snippet": "Top pick under $45 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/310347049/answer/1244611377",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "2026年有哪些最值得剁手的国产积木？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/310347049/answer/2619039755",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"颗粒公差大插不牢\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/266094151/answer/26274973947\"}, {\"text\": \"说明书跳步看不懂\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2070626080822768135/answer/2105068481905423640\"}, {\"text\": \"小零件缺失两块\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1977852772142572114/answer/2040473648516092155\"}]}",
+  "collected_at": "2026-11-26"
 }

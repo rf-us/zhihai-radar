@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "充电宝",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的手机配件？",
-   "snippet": "最近充电宝讨论度很高，上手简单，老人也会用；不过评论区都在说标 2 万毫安实际充两回。",
-   "url": "https://www.zhihu.com/question/8240/answer/2240",
-   "votes": 400,
-   "comments": 125,
-   "authority": 2,
-   "published_at": "2026-09-03T00:00:00Z"
-  },
-  {
-   "title": "为什么充电宝突然火了？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独给笔记本充电到 60% 就停希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/8241/answer/2241",
-   "votes": 395,
-   "comments": 115,
-   "authority": 2,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "新手入手充电宝有什么建议？",
-   "snippet": "充电宝用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/8242/answer/2242",
-   "votes": 334,
-   "comments": 112,
-   "authority": 2,
-   "published_at": "2026-10-05T00:00:00Z"
-  },
-  {
-   "title": "充电宝值得买吗？",
-   "snippet": "优点是上手简单，老人也会用，但电量数字永远不准确实要注意。",
-   "url": "https://www.zhihu.com/question/8243/answer/2243",
-   "votes": 506,
-   "comments": 79,
-   "authority": 3,
-   "published_at": "2026-10-06T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "phone accessory comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6340",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  },
-  {
-   "title": "phone accessory buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6341",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "Best phone accessory 2026",
-   "snippet": "Top pick under $38 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6342",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "充电宝销量翻倍，手机配件赛道升温",
-   "snippet": "日本市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1340",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"标 2 万毫安实际充两回\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8240/answer/2240\"}, {\"text\": \"给笔记本充电到 60% 就停\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8241/answer/2241\"}, {\"text\": \"机身发热烫手\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/8242/answer/2242\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "充电宝",
+  "zhihu": [
+    {
+      "title": "良心充电宝推荐？",
+      "snippet": "最近充电宝讨论度很高，上手简单，老人也会用；不过评论区都在说标 2 万毫安实际充两回。",
+      "url": "https://www.zhihu.com/question/295861358/answer/2111105513685623522",
+      "votes": 400,
+      "comments": 125,
+      "authority": 2,
+      "published_at": "2026-09-03T00:00:00Z"
+    },
+    {
+      "title": "有什么牌子的充电宝又小容量又大，充电又快？价位在一百左右，如果有60左右的更好？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独给笔记本充电到 60% 就停希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2108024885960361015/answer/2108031105320408846",
+      "votes": 395,
+      "comments": 115,
+      "authority": 2,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "什么牌子的充电宝质量好、耐用又性价比高？",
+      "snippet": "充电宝用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2097724699061007519/answer/2111506434353636449",
+      "votes": 334,
+      "comments": 112,
+      "authority": 2,
+      "published_at": "2026-10-05T00:00:00Z"
+    },
+    {
+      "title": "充电宝目前什么牌子的质量好耐用？",
+      "snippet": "优点是上手简单，老人也会用，但电量数字永远不准确实要注意。",
+      "url": "https://www.zhihu.com/question/2212725140/answer/1971691106321277651",
+      "votes": 506,
+      "comments": 79,
+      "authority": 3,
+      "published_at": "2026-10-06T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有什么牌子的充电宝又小容量又大，充电又快？价位在一百左右，如果有60左右的更好？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/2108024885960361015/answer/2108871916945724842",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    },
+    {
+      "title": "麻烦知乎大佬推荐个充电宝?",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/560307178/answer/2100965042841727900",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "充电宝哪个牌子比较好啊？",
+      "snippet": "Top pick under $38 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/1991990303415109412/answer/2080327774930211729",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "充电宝选什么比较合适啊?",
+      "snippet": "日本市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/1909744241187483807/answer/2092896121135937220",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"标 2 万毫安实际充两回\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/295861358/answer/2111105513685623522\"}, {\"text\": \"给笔记本充电到 60% 就停\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2108024885960361015/answer/2108031105320408846\"}, {\"text\": \"机身发热烫手\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2097724699061007519/answer/2111506434353636449\"}]}",
+  "collected_at": "2026-11-26"
 }

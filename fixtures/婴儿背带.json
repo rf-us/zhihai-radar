@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "婴儿背带",
- "zhihu": [
-  {
-   "title": "婴儿背带百元档和高端档差距大吗？",
-   "snippet": "婴儿背带用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/2344/answer/3344",
-   "votes": 384,
-   "comments": 119,
-   "authority": 2,
-   "published_at": "2026-09-07T00:00:00Z"
-  },
-  {
-   "title": "为什么婴儿背带突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但卡扣难拆吓到宝宝确实要注意。",
-   "url": "https://www.zhihu.com/question/2345/answer/3345",
-   "votes": 573,
-   "comments": 81,
-   "authority": 2,
-   "published_at": "2026-09-08T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的母婴用品？",
-   "snippet": "对比了三款，最后留了婴儿背带——做工和用料对得起价格。腰撑塌腰疼这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/2346/answer/3346",
-   "votes": 476,
-   "comments": 71,
-   "authority": 2,
-   "published_at": "2026-10-09T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "baby product buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/444",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "baby product comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/445",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "Is a baby product worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/446",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "婴儿背带成热销新宠",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/2444",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"肩带勒肩不分压\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2344/answer/3344\"}, {\"text\": \"卡扣难拆吓到宝宝\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2345/answer/3345\"}, {\"text\": \"腰撑塌腰疼\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2346/answer/3346\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "婴儿背带",
+  "zhihu": [
+    {
+      "title": "《婴幼儿背带(袋)》国家标准将实施，设立多维度质量评价体系，消费者选购时有哪些核心参考要点？",
+      "snippet": "婴儿背带用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2110698204597704146",
+      "votes": 384,
+      "comments": 119,
+      "authority": 2,
+      "published_at": "2026-09-07T00:00:00Z"
+    },
+    {
+      "title": "婴儿背带和腰凳，哪种更适合长时间抱娃外出？",
+      "snippet": "优点是做工和用料对得起价格，但卡扣难拆吓到宝宝确实要注意。",
+      "url": "https://www.zhihu.com/question/2047637977061404677/answer/2047845203764106120",
+      "votes": 573,
+      "comments": 81,
+      "authority": 2,
+      "published_at": "2026-09-08T00:00:00Z"
+    },
+    {
+      "title": "有些婴儿背带标明是新生儿可以用的，老外也是很早就用的，有些专家说6个月才能用，是中西差别吗？",
+      "snippet": "对比了三款，最后留了婴儿背带——做工和用料对得起价格。腰撑塌腰疼这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/27426046/answer/2517430858",
+      "votes": 476,
+      "comments": 71,
+      "authority": 2,
+      "published_at": "2026-10-09T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "宝宝58天了，每天要抱很久，想着入手一款婴儿背带，但又不确定这么小能不能用，请实际用过的朋友们说一说？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/661745911/answer/3563633835",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "什么牌子的婴儿背带比较好？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/350031618/answer/76987492608",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "什么牌子的婴儿背带比较好？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/350031618/answer/3044710354",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有哪些小众但是很好用的母婴用品？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/527314580/answer/2768909244",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"肩带勒肩不分压\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2110698204597704146\"}, {\"text\": \"卡扣难拆吓到宝宝\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2047637977061404677/answer/2047845203764106120\"}, {\"text\": \"腰撑塌腰疼\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/27426046/answer/2517430858\"}]}",
+  "collected_at": "2026-11-26"
 }

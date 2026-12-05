@@ -1,84 +1,74 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "遮光窗帘",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的家居纺织？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独缝隙漏光像白条希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9849/answer/6849",
-   "votes": 209,
-   "comments": 94,
-   "authority": 3,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "遮光窗帘值得买吗？",
-   "snippet": "遮光窗帘用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/9850/answer/6850",
-   "votes": 251,
-   "comments": 107,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "为什么遮光窗帘突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但挂钩配不齐确实要注意。",
-   "url": "https://www.zhihu.com/question/9851/answer/6851",
-   "votes": 376,
-   "comments": 110,
-   "authority": 2,
-   "published_at": "2026-10-14T00:00:00Z"
-  },
-  {
-   "title": "遮光窗帘百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了遮光窗帘——做工和用料对得起价格。布面味道大这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/9852/answer/6852",
-   "votes": 452,
-   "comments": 111,
-   "authority": 3,
-   "published_at": "2026-10-15T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "home textile comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/3949",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "Is a home textile worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3950",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "home textile buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3951",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买遮光窗帘",
-   "snippet": "北美市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5949",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"缝隙漏光像白条\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9849/answer/6849\"}, {\"text\": \"窗帘一洗全皱\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/9850/answer/6850\"}, {\"text\": \"挂钩配不齐\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9851/answer/6851\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "遮光窗帘",
+  "zhihu": [
+    {
+      "title": "窗帘宣传的“高遮光”，不同面料，实际遮光效果差距有多大？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独缝隙漏光像白条希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2112211304635162686",
+      "votes": 209,
+      "comments": 94,
+      "authority": 3,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "遮光窗帘品牌太多怎么选？",
+      "snippet": "遮光窗帘用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/637021843/answer/2111489111727026765",
+      "votes": 251,
+      "comments": 107,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "谁知道窗帘怎么选才能不掉坑？",
+      "snippet": "优点是做工和用料对得起价格，但挂钩配不齐确实要注意。",
+      "url": "https://www.zhihu.com/question/584085174/answer/2098785980635529475",
+      "votes": 376,
+      "comments": 110,
+      "authority": 2,
+      "published_at": "2026-10-14T00:00:00Z"
+    },
+    {
+      "title": "窗帘多少钱一米算合理？",
+      "snippet": "对比了三款，最后留了遮光窗帘——做工和用料对得起价格。布面味道大这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2084535899216409774/answer/2096112901698368934",
+      "votes": 452,
+      "comments": 111,
+      "authority": 3,
+      "published_at": "2026-10-15T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "遮光窗帘怎么选？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/610408123/answer/2094109302566958662",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "卧室窗帘怎么选才能选到遮光性好的窗帘？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/14468586479/answer/1962177400126284110",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "卧室窗帘遮光率怎么选？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/2093217086126536643/answer/2093217114727375686",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    }
+  ],
+  "hot": [],
+  "answer": "{\"pain_points\": [{\"text\": \"缝隙漏光像白条\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2112211304635162686\"}, {\"text\": \"窗帘一洗全皱\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/637021843/answer/2111489111727026765\"}, {\"text\": \"挂钩配不齐\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/584085174/answer/2098785980635529475\"}]}",
+  "collected_at": "2026-11-26"
 }

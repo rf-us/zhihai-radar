@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "感应夜灯",
- "zhihu": [
-  {
-   "title": "感应夜灯百元档和高端档差距大吗？",
-   "snippet": "对比了三款，最后留了感应夜灯——细节设计比同价位用心。灵敏度太低走过不亮这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/9816/answer/8816",
-   "votes": 416,
-   "comments": 41,
-   "authority": 2,
-   "published_at": "2026-09-19T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居照明？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，电池仓盖一碰就开也是真的。",
-   "url": "https://www.zhihu.com/question/9817/answer/8817",
-   "votes": 217,
-   "comments": 29,
-   "authority": 2,
-   "published_at": "2026-09-20T00:00:00Z"
-  },
-  {
-   "title": "感应夜灯值得买吗？",
-   "snippet": "最近感应夜灯讨论度很高，细节设计比同价位用心；不过评论区都在说光太刺眼不像夜灯。",
-   "url": "https://www.zhihu.com/question/9818/answer/8818",
-   "votes": 312,
-   "comments": 123,
-   "authority": 2,
-   "published_at": "2026-10-21T00:00:00Z"
-  },
-  {
-   "title": "感应夜灯怎么选不踩坑？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独三个月后感应失灵希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9819/answer/8819",
-   "votes": 144,
-   "comments": 147,
-   "authority": 3,
-   "published_at": "2026-10-22T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "lighting comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4916",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "Is a lighting worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4917",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "Best lighting 2026",
-   "snippet": "Top pick under $16 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/4918",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买感应夜灯",
-   "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7916",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"灵敏度太低走过不亮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9816/answer/8816\"}, {\"text\": \"电池仓盖一碰就开\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9817/answer/8817\"}, {\"text\": \"光太刺眼不像夜灯\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9818/answer/8818\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "感应夜灯",
+  "zhihu": [
+    {
+      "title": "那些恼人的智能感应灯?",
+      "snippet": "对比了三款，最后留了感应夜灯——细节设计比同价位用心。灵敏度太低走过不亮这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/1963184225105720072",
+      "votes": 416,
+      "comments": 41,
+      "authority": 2,
+      "published_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "title": "如何评价米家感应夜灯？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，电池仓盖一碰就开也是真的。",
+      "url": "https://www.zhihu.com/question/62795266/answer/215348795",
+      "votes": 217,
+      "comments": 29,
+      "authority": 2,
+      "published_at": "2026-09-20T00:00:00Z"
+    },
+    {
+      "title": "有没有亮度比较小的小夜灯推荐？",
+      "snippet": "最近感应夜灯讨论度很高，细节设计比同价位用心；不过评论区都在说光太刺眼不像夜灯。",
+      "url": "https://www.zhihu.com/question/53180180/answer/1245017764",
+      "votes": 312,
+      "comments": 123,
+      "authority": 2,
+      "published_at": "2026-10-21T00:00:00Z"
+    },
+    {
+      "title": "有没有人用过玄关人体感应灯？好用吗？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独三个月后感应失灵希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/407944090/answer/1350672641",
+      "votes": 144,
+      "comments": 147,
+      "authority": 3,
+      "published_at": "2026-10-22T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "家用感应灯怎么选更合适？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/646255701/answer/2084040038598423301",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "有值得推荐小夜灯吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/418607347/answer/1945627872774579078",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "有哪些让你相见恨晚、大幅提升生活品质的家居好物？",
+      "snippet": "Top pick under $16 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/2036407149136443233/answer/2068398163615126209",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有值得推荐小夜灯吗？",
+      "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/418607347/answer/1939401072213991774",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"灵敏度太低走过不亮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1963184225105720072\"}, {\"text\": \"电池仓盖一碰就开\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/62795266/answer/215348795\"}, {\"text\": \"光太刺眼不像夜灯\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/53180180/answer/1245017764\"}]}",
+  "collected_at": "2026-11-26"
 }

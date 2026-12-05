@@ -23,11 +23,20 @@
 
 输入内置品类以外的词会得到明确的拒答，不会假装分析。
 
-## 模拟 ERP
+## 演示 ERP（真实构建产物）
 
-采纳成功后「打开 ERP 界面」进入 `erp.html`：模拟 RFERP（仁风仓库管理系统）
-的界面，可查看产品 / BOM / 报价；生产批次与库存未开放。与知海选品雷达出自
-同一团队，完整功能见 RFERP 桌面版（www.rferp.cn）。
+采纳成功后「打开 ERP 界面」进入 `erp/index.html`：这是 **RFERP（仁风仓库管理系统）
+React 前端的真实构建产物**（从 reef 仓库 `internal/webassets/dist` 拷贝），
+观感与桌面版一致。`erp/mock.js` 在 bundle 前拦截 `fetch`：
+
+- 开放只读接口（登录、产品、零件、BOM、工作台数据），演示数据取自当前品类的回放快照；
+- 所有写操作（库存批次调整、出入库、审批、新增/修改/删除）返回 403 与
+  「演示版未开放」提示，不做假交互。
+
+`erp.html` 保留为降级入口。更新真实 UI 时，从 reef 仓库重新拷贝
+`internal/webassets/dist/{assets,favicon.ico,favicon.png}` 到 `demo/erp/`，
+并按新 bundle 的哈希文件名改 `demo/erp/index.html` 的 script/link 引用。
+回归测试：`node --test scripts/check-erp-demo.test.mjs`（CI 的 demo-drift job 会跑）。
 
 ## 本地预览
 

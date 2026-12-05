@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "无线吸尘器",
- "zhihu": [
-  {
-   "title": "无线吸尘器值得买吗？",
-   "snippet": "对比了三款，最后留了无线吸尘器——细节设计比同价位用心。吸地毯吸力骤降这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/7362/answer/4362",
-   "votes": 122,
-   "comments": 77,
-   "authority": 2,
-   "published_at": "2026-09-05T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的家居小家电？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，尘杯打开一手灰也是真的。",
-   "url": "https://www.zhihu.com/question/7363/answer/4363",
-   "votes": 300,
-   "comments": 135,
-   "authority": 3,
-   "published_at": "2026-09-06T00:00:00Z"
-  },
-  {
-   "title": "无线吸尘器百元档和高端档差距大吗？",
-   "snippet": "最近无线吸尘器讨论度很高，细节设计比同价位用心；不过评论区都在说续航标 40 分钟实得 18。",
-   "url": "https://www.zhihu.com/question/7364/answer/4364",
-   "votes": 382,
-   "comments": 85,
-   "authority": 2,
-   "published_at": "2026-10-07T00:00:00Z"
-  },
-  {
-   "title": "无线吸尘器怎么选不踩坑？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独地刷缠头发要剪刀拆希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/7365/answer/4365",
-   "votes": 272,
-   "comments": 137,
-   "authority": 2,
-   "published_at": "2026-10-08T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "home appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2462",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "home appliance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2463",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  },
-  {
-   "title": "Best home appliance 2026",
-   "snippet": "Top pick under $95 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2464",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买无线吸尘器",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3462",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"吸地毯吸力骤降\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7362/answer/4362\"}, {\"text\": \"尘杯打开一手灰\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7363/answer/4363\"}, {\"text\": \"续航标 40 分钟实得 18\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7364/answer/4364\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "无线吸尘器",
+  "zhihu": [
+    {
+      "title": "无线吸尘器和有线吸尘器，哪种更适合现代家庭使用？",
+      "snippet": "对比了三款，最后留了无线吸尘器——细节设计比同价位用心。吸地毯吸力骤降这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2065400995925046456/answer/2065897059232788877",
+      "votes": 122,
+      "comments": 77,
+      "authority": 2,
+      "published_at": "2026-09-05T00:00:00Z"
+    },
+    {
+      "title": "国产吸尘器哪个品牌最能打？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，尘杯打开一手灰也是真的。",
+      "url": "https://www.zhihu.com/question/268878109/answer/2111788694176784491",
+      "votes": 300,
+      "comments": 135,
+      "authority": 3,
+      "published_at": "2026-09-06T00:00:00Z"
+    },
+    {
+      "title": "无线吸尘器真的比有线吸尘器好用吗？有哪些优缺点？",
+      "snippet": "最近无线吸尘器讨论度很高，细节设计比同价位用心；不过评论区都在说续航标 40 分钟实得 18。",
+      "url": "https://www.zhihu.com/question/2055971420174299465/answer/2085788057182258240",
+      "votes": 382,
+      "comments": 85,
+      "authority": 2,
+      "published_at": "2026-10-07T00:00:00Z"
+    },
+    {
+      "title": "吸尘器有线的好还是无线的好?",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独地刷缠头发要剪刀拆希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/398914670/answer/2069912269727781149",
+      "votes": 272,
+      "comments": 137,
+      "authority": 2,
+      "published_at": "2026-10-08T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "无线吸尘器哪个品牌好，好的品牌推荐下？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/275061320/answer/2112201409420584546",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "title": "国产的无线吸尘器有哪个便宜又靠谱的？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/267084985/answer/3513837233",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "title": "想买一款无线吸尘器有什么推荐吗？",
+      "snippet": "Top pick under $95 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/567661137/answer/2110761674882008339",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "无线吸尘器应该怎样选购？",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/654638353/answer/2112204705023660974",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"吸地毯吸力骤降\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2065400995925046456/answer/2065897059232788877\"}, {\"text\": \"尘杯打开一手灰\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/268878109/answer/2111788694176784491\"}, {\"text\": \"续航标 40 分钟实得 18\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2055971420174299465/answer/2085788057182258240\"}]}",
+  "collected_at": "2026-11-26"
 }

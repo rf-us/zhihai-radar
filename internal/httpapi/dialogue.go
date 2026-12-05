@@ -129,11 +129,13 @@ func (conversation *dialogueSession) editable(w http.ResponseWriter, revision ui
 	if !conversation.checkRevision(w, revision) {
 		return false
 	}
-	if conversation.view.Status != "collecting" && conversation.view.Status != "ready" {
+	switch conversation.view.Status {
+	case "collecting", "ready", "done":
+		return true
+	default:
 		writeErr(w, http.StatusConflict, "当前无法修改对话")
 		return false
 	}
-	return true
 }
 
 func decodeDialogue(w http.ResponseWriter, r *http.Request, dst any) bool {
@@ -163,6 +165,10 @@ func (s *Server) turnDialogue(w http.ResponseWriter, r *http.Request, conversati
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
+	if conversation.view.Status == "done" {
+		writeErr(w, http.StatusConflict, "请编辑选品条件或新建对话")
+		return
+	}
 	reply := conversation.inputs.Turn(body.Text)
 	conversation.view.Messages = append(conversation.view.Messages, dialogueMessage{Kind: "user", Text: body.Text})
 	conversation.applyReply(reply)
@@ -186,10 +192,18 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
-	if err := conversation.inputs.Update(r.PathValue("slot"), *body.Value); err != nil {
+	slot := r.PathValue("slot")
+	updated := conversation.inputs
+	if err := updated.Update(slot, *body.Value); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	if conversation.view.Status == "done" && maps.Equal(conversation.view.Slots, updated.Answers()) {
+		conversation.view.Revision++
+		writeJSON(w, http.StatusOK, conversation.view)
+		return
+	}
+	conversation.inputs = updated
 	conversation.applyReply(conversation.inputs.Reply())
 	writeJSON(w, http.StatusOK, conversation.view)
 }
@@ -199,7 +213,11 @@ func (conversation *dialogueSession) applyReply(reply dialogue.Reply) {
 	newSlots := conversation.inputs.Answers()
 	message := dialogueMessage{Kind: reply.Kind, Text: reply.Text}
 	for _, question := range view.Questions {
-		if newSlots[question.Key] != "" && newSlots[question.Key] != view.Slots[question.Key] {
+		if newSlots[question.Key] != view.Slots[question.Key] {
+			if newSlots[question.Key] == "" {
+				message.Changed = append(message.Changed, question.Title+"=已清空")
+				continue
+			}
 			labels := make([]string, 0, 1)
 			for _, value := range strings.Split(newSlots[question.Key], ",") {
 				label := value
@@ -421,6 +439,8 @@ func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *sess
 		return
 	}
 	sess.dialogue = created
+	conversation.view.Status = "closed"
+	conversation.view.Revision++
 	writeJSON(w, http.StatusCreated, created.view)
 }
 

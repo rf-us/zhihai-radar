@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "蜡烛礼盒",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的家居香氛？",
-   "snippet": "最近蜡烛礼盒讨论度很高，上手简单，老人也会用；不过评论区都在说烛芯歪烧出不 Memory 环。",
-   "url": "https://www.zhihu.com/question/3230/answer/5230",
-   "votes": 190,
-   "comments": 55,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "蜡烛礼盒值得买吗？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独香味刺鼻不像宣称调性希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/3231/answer/5231",
-   "votes": 128,
-   "comments": 32,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "新手入手蜡烛礼盒有什么建议？",
-   "snippet": "蜡烛礼盒用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/3232/answer/5232",
-   "votes": 481,
-   "comments": 59,
-   "authority": 3,
-   "published_at": "2026-10-15T00:00:00Z"
-  },
-  {
-   "title": "蜡烛礼盒怎么选不踩坑？",
-   "snippet": "优点是上手简单，老人也会用，但运输碎杯率一成确实要注意。",
-   "url": "https://www.zhihu.com/question/3233/answer/5233",
-   "votes": 225,
-   "comments": 66,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best home fragrance 2026",
-   "snippet": "Top pick under $28 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/330",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  },
-  {
-   "title": "home fragrance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/331",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  },
-  {
-   "title": "Is a home fragrance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/332",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-20T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "蜡烛礼盒销量翻倍，家居香氛赛道升温",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/4330",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"烛芯歪烧出不 Memory 环\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3230/answer/5230\"}, {\"text\": \"香味刺鼻不像宣称调性\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3231/answer/5231\"}, {\"text\": \"杯壁熏黑难洗\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3232/answer/5232\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "蜡烛礼盒",
+  "zhihu": [
+    {
+      "title": "什么样的礼物很有冬日氛围感，适合冬天送礼？",
+      "snippet": "最近蜡烛礼盒讨论度很高，上手简单，老人也会用；不过评论区都在说烛芯歪烧出不 Memory 环。",
+      "url": "https://www.zhihu.com/question/6025127693/answer/63163854526",
+      "votes": 190,
+      "comments": 55,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "比较受年轻人欢迎的伴手礼礼盒定制有吗？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独香味刺鼻不像宣称调性希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/566276647/answer/2101197283480036021",
+      "votes": 128,
+      "comments": 32,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "野兽派Jungle巴黎周末香薰蜡烛礼盒适合在家中什么场合使用呢？",
+      "snippet": "蜡烛礼盒用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/14633936768",
+      "votes": 481,
+      "comments": 59,
+      "authority": 3,
+      "published_at": "2026-10-15T00:00:00Z"
+    },
+    {
+      "title": "最近在收集香薰蜡烛有没有小众品牌推荐？",
+      "snippet": "优点是上手简单，老人也会用，但运输碎杯率一成确实要注意。",
+      "url": "https://www.zhihu.com/question/558643407/answer/2080644924135977762",
+      "votes": 225,
+      "comments": 66,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有没有适合送人的香氛/香薰蜡烛？",
+      "snippet": "Top pick under $28 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/453211214/answer/2336817130",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "title": "有哪些好闻不腻的香薰？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/304795511/answer/2666560985",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    },
+    {
+      "title": "求推荐一些平价香薰蜡烛？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/454761722/answer/57725244442",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-20T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有新手入门不会踩雷的香薰蜡烛推荐吗？",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/435237506/answer/1785304530",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"烛芯歪烧出不 Memory 环\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/6025127693/answer/63163854526\"}, {\"text\": \"香味刺鼻不像宣称调性\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/566276647/answer/2101197283480036021\"}, {\"text\": \"杯壁熏黑难洗\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/14633936768\"}]}",
+  "collected_at": "2026-11-26"
 }

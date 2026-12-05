@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "空气炸锅",
- "zhihu": [
-  {
-   "title": "为什么空气炸锅突然火了？",
-   "snippet": "最近空气炸锅讨论度很高，上手简单，老人也会用；不过评论区都在说涂层三个月就起皮。",
-   "url": "https://www.zhihu.com/question/4460/answer/4460",
-   "votes": 220,
-   "comments": 135,
-   "authority": 2,
-   "published_at": "2026-09-03T00:00:00Z"
-  },
-  {
-   "title": "空气炸锅怎么选不踩坑？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独上色不均要中途翻面希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/4461/answer/4461",
-   "votes": 432,
-   "comments": 150,
-   "authority": 2,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "新手入手空气炸锅有什么建议？",
-   "snippet": "空气炸锅用了半年，上手简单，老人也会用。日常完全够用。",
-   "url": "https://www.zhihu.com/question/4462/answer/4462",
-   "votes": 339,
-   "comments": 121,
-   "authority": 3,
-   "published_at": "2026-10-05T00:00:00Z"
-  },
-  {
-   "title": "空气炸锅值得买吗？",
-   "snippet": "优点是上手简单，老人也会用，但炸篮卡扣太紧难拉开确实要注意。",
-   "url": "https://www.zhihu.com/question/4463/answer/4463",
-   "votes": 447,
-   "comments": 114,
-   "authority": 2,
-   "published_at": "2026-10-06T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a kitchen appliance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/1560",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  },
-  {
-   "title": "kitchen appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/1561",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "Best kitchen appliance 2026",
-   "snippet": "Top pick under $80 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/1562",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "空气炸锅销量翻倍，厨房电器赛道升温",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3560",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"涂层三个月就起皮\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4460/answer/4460\"}, {\"text\": \"上色不均要中途翻面\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4461/answer/4461\"}, {\"text\": \"工作起来台面全热\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4462/answer/4462\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "空气炸锅",
+  "zhihu": [
+    {
+      "title": "老婆认为空气炸锅好，而我则认为烤箱比较合适，到底烤箱还是空气炸锅更适合家用呢？",
+      "snippet": "最近空气炸锅讨论度很高，上手简单，老人也会用；不过评论区都在说涂层三个月就起皮。",
+      "url": "https://www.zhihu.com/question/2094201050907649960/answer/2112134598528389303",
+      "votes": 220,
+      "comments": 135,
+      "authority": 2,
+      "published_at": "2026-09-03T00:00:00Z"
+    },
+    {
+      "title": "空气炸锅有哪些简单又实用的菜谱？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独上色不均要中途翻面希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/1964729587146655329/answer/2074627166080448004",
+      "votes": 432,
+      "comments": 150,
+      "authority": 2,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "可以推荐一下空气炸锅的食谱吗？",
+      "snippet": "空气炸锅用了半年，上手简单，老人也会用。日常完全够用。",
+      "url": "https://www.zhihu.com/question/429370517/answer/2108718626220021327",
+      "votes": 339,
+      "comments": 121,
+      "authority": 3,
+      "published_at": "2026-10-05T00:00:00Z"
+    },
+    {
+      "title": "为什么空气炸锅一定要放油纸、锡纸？",
+      "snippet": "优点是上手简单，老人也会用，但炸篮卡扣太紧难拉开确实要注意。",
+      "url": "https://www.zhihu.com/question/2021988151502141112/answer/2106425972027291237",
+      "votes": 447,
+      "comments": 114,
+      "authority": 2,
+      "published_at": "2026-10-06T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "空气炸锅应该推荐哪个品牌的呢？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/10999333170/answer/2034735733601253031",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    },
+    {
+      "title": "有人后悔买了空气炸锅吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/484831023/answer/1933184220961935408",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "想入手一台空气炸锅，市面上这么多品牌和型号，应该怎么选才能不踩坑？",
+      "snippet": "Top pick under $80 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/2064671823699170090/answer/2103522097393824106",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有没有比较好的空气炸锅推荐一下呢？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/1924107158364094477/answer/2073089255606325467",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"涂层三个月就起皮\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2094201050907649960/answer/2112134598528389303\"}, {\"text\": \"上色不均要中途翻面\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1964729587146655329/answer/2074627166080448004\"}, {\"text\": \"工作起来台面全热\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/429370517/answer/2108718626220021327\"}]}",
+  "collected_at": "2026-11-26"
 }

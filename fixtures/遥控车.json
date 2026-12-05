@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "遥控车",
- "zhihu": [
-  {
-   "title": "为什么遥控车突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但遥控距离标 80 米实得 20确实要注意。",
-   "url": "https://www.zhihu.com/question/8831/answer/2831",
-   "votes": 511,
-   "comments": 126,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "遥控车怎么选不踩坑？",
-   "snippet": "对比了三款，最后留了遥控车——做工和用料对得起价格。电池盖螺丝滑丝这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8832/answer/2832",
-   "votes": 468,
-   "comments": 82,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "遥控车百元档和高端档差距大吗？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，草地模式爬不上坡也是真的。",
-   "url": "https://www.zhihu.com/question/8833/answer/2833",
-   "votes": 583,
-   "comments": 39,
-   "authority": 3,
-   "published_at": "2026-10-16T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的玩具？",
-   "snippet": "最近遥控车讨论度很高，做工和用料对得起价格；不过评论区都在说轮胎一个月脱胶。",
-   "url": "https://www.zhihu.com/question/8834/answer/2834",
-   "votes": 417,
-   "comments": 28,
-   "authority": 2,
-   "published_at": "2026-10-17T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best toy 2026",
-   "snippet": "Top pick under $38 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/931",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-03T00:00:00Z"
-  },
-  {
-   "title": "toy buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/932",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "toy comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/933",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "遥控车销量翻倍，玩具赛道升温",
-   "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1931",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"遥控距离标 80 米实得 20\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8831/answer/2831\"}, {\"text\": \"电池盖螺丝滑丝\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8832/answer/2832\"}, {\"text\": \"草地模式爬不上坡\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/8833/answer/2833\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "遥控车",
+  "zhihu": [
+    {
+      "title": "关于RC遥控车入门？",
+      "snippet": "优点是做工和用料对得起价格，但遥控距离标 80 米实得 20确实要注意。",
+      "url": "https://www.zhihu.com/question/263824529/answer/2101624869930669431",
+      "votes": 511,
+      "comments": 126,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "12左右一段遥控车进金字塔内部勒索各国100w的视频为什么全网消失，甚至没发生过一样了？",
+      "snippet": "对比了三款，最后留了遥控车——做工和用料对得起价格。电池盖螺丝滑丝这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/533338801/answer/2103150792530211106",
+      "votes": 468,
+      "comments": 82,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "遥控车里有什么好的品牌？？",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，草地模式爬不上坡也是真的。",
+      "url": "https://www.zhihu.com/question/54823879/answer/2660891523",
+      "votes": 583,
+      "comments": 39,
+      "authority": 3,
+      "published_at": "2026-10-16T00:00:00Z"
+    },
+    {
+      "title": "关于RC遥控车入门？",
+      "snippet": "最近遥控车讨论度很高，做工和用料对得起价格；不过评论区都在说轮胎一个月脱胶。",
+      "url": "https://www.zhihu.com/question/263824529/answer/91243898962",
+      "votes": 417,
+      "comments": 28,
+      "authority": 2,
+      "published_at": "2026-10-17T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "在淘宝逛，发现大多遥控汽车的遥控器大多是枪式的，这是普遍现象么？为啥不像遥控飞机那样是手柄式的？",
+      "snippet": "Top pick under $38 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/35422518/answer/1941901538466444940",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-03T00:00:00Z"
+    },
+    {
+      "title": "RC遥控车和玩具遥控车的区别，以及为何叫rc遥控车？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/305987477/answer/3299653296",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "关于RC遥控车入门？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/263824529/answer/3039328956",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "新人想入手一辆rc遥控车，想要速度很快的（大概是F1类型）心理预期500以内，求大神推荐？",
+      "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/484740227/answer/3036233797",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"遥控距离标 80 米实得 20\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/263824529/answer/2101624869930669431\"}, {\"text\": \"电池盖螺丝滑丝\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/533338801/answer/2103150792530211106\"}, {\"text\": \"草地模式爬不上坡\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/54823879/answer/2660891523\"}]}",
+  "collected_at": "2026-11-26"
 }

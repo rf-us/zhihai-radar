@@ -12,6 +12,14 @@ import (
 	"github.com/rf-us/zhihai-radar/internal/supply"
 )
 
+func TestAnalyzeWordsPreservesRepeatedProductName(t *testing.T) {
+	texts := []string{"选便携咖啡机", "便携咖啡机", "咖啡机", "咖啡机"}
+	words := analyzeWords(texts, 8, "便携咖啡机").HotWords
+	if len(words) != 2 || words[0] != (WordCount{Word: "便携咖啡机", Count: 2}) || words[1].Word != "咖啡机" {
+		t.Fatalf("完整品名与独立出现的词应同时保留：%+v", words)
+	}
+}
+
 func TestAnalyzeWordsExtractsSellingAndPain(t *testing.T) {
 	insight := AnalyzeWords([]string{
 		"清洗麻烦但确实便携，性价比高",
@@ -371,6 +379,57 @@ func TestNoOrphanLastPageAcrossContentSizes(t *testing.T) {
 		}
 		if res.Pages > 1 && res.LastPageFill < 0.40 {
 			t.Fatalf("n=%d 出现孤页：pages=%d fill=%.2f", n, res.Pages, res.LastPageFill)
+		}
+	}
+}
+
+// 词云回归（issue #53）：一句话重复出现时，不得把它的重叠 6-gram 窗口
+// 当成多个高频词（"为什么都在买/么都在买筋膜/人为什么都在…"）。
+func TestAnalyzeWordsDropsOverlappingGramWindows(t *testing.T) {
+	texts := make([]string, 0, 8)
+	for i := 0; i < 4; i++ {
+		texts = append(texts, "年轻人为什么都在买筋膜枪", "北美市场带动，竞争太卷是买家讨论重点。")
+	}
+	insight := AnalyzeWords(texts, 8)
+	got := map[string]bool{}
+	for _, w := range insight.HotWords {
+		got[w.Word] = true
+	}
+	for _, frag := range []string{
+		"为什么都在买", "么都在买筋膜", "人为什么都在", "什么都在买筋",
+		"争太卷是买家", "卷是买家讨论", "家讨论重点",
+	} {
+		if got[frag] {
+			t.Fatalf("重叠 6-gram 碎片不应入选：%q → %+v", frag, insight.HotWords)
+		}
+	}
+	// 期望保留短语级结果（按频次并列，具体入选顺序不锁定）
+	for _, want := range []string{"北美市场带动", "买家讨论重点", "筋膜枪"} {
+		if !got[want] {
+			t.Fatalf("短语级词条 %q 应入选：%+v", want, insight.HotWords)
+		}
+	}
+}
+
+// 词云回归（issue #53）：句子内不得切出跨词窗口；否定/程度词不应被剥掉。
+func TestAnalyzeWordsKeepsPhraseBoundaries(t *testing.T) {
+	texts := make([]string, 0, 4)
+	for i := 0; i < 4; i++ {
+		texts = append(texts, "第二台了，做工和用料对得起价格没让我失望，唯独高挡位噪音像电钻希望下一代改掉。")
+	}
+	insight := AnalyzeWords(texts, 8)
+	got := map[string]bool{}
+	for _, w := range insight.HotWords {
+		got[w.Word] = true
+	}
+	for _, frag := range []string{"和用料对得起", "料对得起价格", "得起价格没", "工和用料对得", "我失望"} {
+		if got[frag] {
+			t.Fatalf("跨词窗口不应入选：%q → %+v", frag, insight.HotWords)
+		}
+	}
+	for _, want := range []string{"做工", "用料对得起价格", "噪音"} {
+		if !got[want] {
+			t.Fatalf("短语级词条 %q 应入选：%+v", want, insight.HotWords)
 		}
 	}
 }

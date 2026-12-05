@@ -60,7 +60,7 @@ def main() -> None:
                         "fixtures/　　　　离线分析所用的品类快照\n"
                         "\n"
                         "完整解压 ZIP，保留两个程序与 fixtures 文件夹的相对位置。\n"
-                        "双击 zhihai-radar.exe，使用首次启动预填的本地演示账号登录。\n"
+                        "双击 zhihai-radar.exe，首次启动时创建本地管理员并登录。\n"
                         "选一个示例品类即可离线分析，无需知乎账号或 Access Secret。\n"
                         "\n"
                         "知海选品雷达基于 RFERP 的能力构建，两者由同一团队开发。\n"

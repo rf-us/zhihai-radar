@@ -8,6 +8,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -103,10 +104,6 @@ func (a *App) Startup() startupResult {
 	if os.Getenv("RADAR_SOURCE") == "" {
 		cfg.Source = "fixture"
 	}
-	// 桌面端预置演示账号：评委会员装完直接登录，不用先建号。
-	// 需要关闭时设 RADAR_AUTO_BOOTSTRAP=0。
-	cfg.AutoBootstrap = os.Getenv("RADAR_AUTO_BOOTSTRAP") != "0"
-
 	// 快照跟着程序走：从快捷方式或资源管理器启动时，工作目录不是程序目录，
 	// "./fixtures" 会指向别处，表现为四路数据源全部取不到数据。
 	if cfg.FixtureDirPath == "" && os.Getenv("RADAR_FIXTURE_DIR") == "" {
@@ -266,6 +263,25 @@ func (a *App) SetContext(ctx context.Context) { a.ctx = ctx }
 
 // Version 供标题栏显示。
 func (a *App) Version() string { return fmt.Sprintf("v%s", a.version) }
+
+// OpenExternal 用系统默认浏览器打开外部链接。
+//
+// Wails 的 WebView 不处理 target="_blank"（官方视为设计行为，见 wails#2783），
+// 证据链等外部链接点了没反应。前端把 http/https 链接交给这里，统一走系统浏览器。
+// 只允许 http/https，避免 file:// 或自定义 scheme 被带进浏览器。
+func (a *App) OpenExternal(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return errors.New("链接格式不正确")
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return errors.New("只允许打开 http/https 链接")
+	}
+	if a.ctx != nil {
+		wailsruntime.BrowserOpenURL(a.ctx, u.String())
+	}
+	return nil
+}
 
 // Context 返回 Wails 注入的上下文，供单实例回调聚焦窗口使用。
 func (a *App) Context() context.Context {

@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "火锅底料礼盒",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的食品？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，夏季运输化油也是真的。",
-   "url": "https://www.zhihu.com/question/1099/answer/4099",
-   "votes": 339,
-   "comments": 64,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "火锅底料礼盒怎么选不踩坑？",
-   "snippet": "最近火锅底料礼盒讨论度很高，细节设计比同价位用心；不过评论区都在说辣度与宣称不符。",
-   "url": "https://www.zhihu.com/question/1100/answer/4100",
-   "votes": 507,
-   "comments": 99,
-   "authority": 3,
-   "published_at": "2026-09-23T00:00:00Z"
-  },
-  {
-   "title": "火锅底料礼盒值得买吗？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独包装胀袋希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/1101/answer/4101",
-   "votes": 528,
-   "comments": 108,
-   "authority": 2,
-   "published_at": "2026-10-24T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best food 2026",
-   "snippet": "Top pick under $25 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2199",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  },
-  {
-   "title": "Is a food worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2200",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "food buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2201",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "火锅底料礼盒成热销新宠",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/3199",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"夏季运输化油\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1099/answer/4099\"}, {\"text\": \"辣度与宣称不符\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1100/answer/4100\"}, {\"text\": \"包装胀袋\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1101/answer/4101\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "火锅底料礼盒",
+  "zhihu": [
+    {
+      "title": "重庆特产有什么必买的伴手礼？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，夏季运输化油也是真的。",
+      "url": "https://www.zhihu.com/question/2109595570650326900/answer/2110029154091544671",
+      "votes": 339,
+      "comments": 64,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "家人们，你们吃过最好吃的火锅底料是哪家的，感觉那个品牌最地道？",
+      "snippet": "最近火锅底料礼盒讨论度很高，细节设计比同价位用心；不过评论区都在说辣度与宣称不符。",
+      "url": "https://www.zhihu.com/question/596874296/answer/2996582433",
+      "votes": 507,
+      "comments": 99,
+      "authority": 3,
+      "published_at": "2026-09-23T00:00:00Z"
+    },
+    {
+      "title": "有吃过什么奇奇怪怪的火锅底料吗？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独包装胀袋希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/12849607027/answer/1899970894308316189",
+      "votes": 528,
+      "comments": 108,
+      "authority": 2,
+      "published_at": "2026-10-24T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "吃了这么多年的火锅底料，在袋装的火锅底料中，你觉得最好吃的是什么牌子的火锅底料？",
+      "snippet": "Top pick under $25 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/66393971/answer/2048228021115545545",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "title": "有什么好的伴手礼推荐嘛？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/809538078/answer/2089380439781794005",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "什么牌子的火锅底料好吃，推荐下？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/10503402647/answer/2062499820317758351",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "淘宝上有那些值得推荐的火锅底料？",
+      "snippet": "北美市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/64025143/answer/2013362088",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"夏季运输化油\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2109595570650326900/answer/2110029154091544671\"}, {\"text\": \"辣度与宣称不符\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/596874296/answer/2996582433\"}, {\"text\": \"包装胀袋\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/12849607027/answer/1899970894308316189\"}]}",
+  "collected_at": "2026-11-26"
 }

@@ -1,84 +1,65 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "空气净化器",
- "zhihu": [
-  {
-   "title": "空气净化器百元档和高端档差距大吗？",
-   "snippet": "优点是上手简单，老人也会用，但滤芯三个月一换太贵确实要注意。",
-   "url": "https://www.zhihu.com/question/8225/answer/6225",
-   "votes": 385,
-   "comments": 50,
-   "authority": 3,
-   "published_at": "2026-09-08T00:00:00Z"
-  },
-  {
-   "title": "空气净化器值得买吗？",
-   "snippet": "对比了三款，最后留了空气净化器——上手简单，老人也会用。睡眠档仍有可闻噪音这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/8226/answer/6226",
-   "votes": 333,
-   "comments": 31,
-   "authority": 2,
-   "published_at": "2026-09-09T00:00:00Z"
-  },
-  {
-   "title": "空气净化器怎么选不踩坑？",
-   "snippet": "值不值看需求，上手简单，老人也会用是真的，App 联不上网也是真的。",
-   "url": "https://www.zhihu.com/question/8227/answer/6227",
-   "votes": 206,
-   "comments": 91,
-   "authority": 2,
-   "published_at": "2026-10-10T00:00:00Z"
-  },
-  {
-   "title": "新手入手空气净化器有什么建议？",
-   "snippet": "最近空气净化器讨论度很高，上手简单，老人也会用；不过评论区都在说CADR 虚标房间没感觉。",
-   "url": "https://www.zhihu.com/question/8228/answer/6228",
-   "votes": 190,
-   "comments": 41,
-   "authority": 3,
-   "published_at": "2026-10-11T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "home appliance buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/2325",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  },
-  {
-   "title": "Is a home appliance worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2326",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "home appliance comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2327",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "空气净化器销量翻倍，家居小家电赛道升温",
-   "snippet": "北美市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5325",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"滤芯三个月一换太贵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8225/answer/6225\"}, {\"text\": \"睡眠档仍有可闻噪音\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/8226/answer/6226\"}, {\"text\": \"App 联不上网\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/8227/answer/6227\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "空气净化器",
+  "zhihu": [
+    {
+      "title": "新房入住，卧室用的空气净化器怎么选?",
+      "snippet": "优点是上手简单，老人也会用，但滤芯三个月一换太贵确实要注意。",
+      "url": "https://www.zhihu.com/question/635783524/answer/125040352663",
+      "votes": 385,
+      "comments": 50,
+      "authority": 3,
+      "published_at": "2026-09-08T00:00:00Z"
+    },
+    {
+      "title": "新房入住，卧室用的空气净化器怎么选?",
+      "snippet": "对比了三款，最后留了空气净化器——上手简单，老人也会用。睡眠档仍有可闻噪音这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/635783524/answer/2112185670018019619",
+      "votes": 333,
+      "comments": 31,
+      "authority": 2,
+      "published_at": "2026-09-09T00:00:00Z"
+    },
+    {
+      "title": "空气净化器是不是我们交的智商税？",
+      "snippet": "值不值看需求，上手简单，老人也会用是真的，App 联不上网也是真的。",
+      "url": "https://www.zhihu.com/question/356879019/answer/2029520199909394216",
+      "votes": 206,
+      "comments": 91,
+      "authority": 2,
+      "published_at": "2026-10-10T00:00:00Z"
+    },
+    {
+      "title": "有哪些推荐的高性价比空气净化器？",
+      "snippet": "最近空气净化器讨论度很高，上手简单，老人也会用；不过评论区都在说CADR 虚标房间没感觉。",
+      "url": "https://www.zhihu.com/question/551089500/answer/2104219155079622747",
+      "votes": 190,
+      "comments": 41,
+      "authority": 3,
+      "published_at": "2026-10-11T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有哪些靠谱的空气净化器值得推荐？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/2059660259170456227/answer/2107415556349489361",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "title": "恳求大神推荐一款空气净化器，可好？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/491533697/answer/2106354164741821974",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    }
+  ],
+  "hot": [],
+  "answer": "{\"pain_points\": [{\"text\": \"滤芯三个月一换太贵\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/635783524/answer/125040352663\"}, {\"text\": \"睡眠档仍有可闻噪音\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/635783524/answer/2112185670018019619\"}, {\"text\": \"App 联不上网\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/356879019/answer/2029520199909394216\"}]}",
+  "collected_at": "2026-11-26"
 }

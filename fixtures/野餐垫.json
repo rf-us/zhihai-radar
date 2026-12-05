@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "野餐垫",
- "zhihu": [
-  {
-   "title": "新手入手野餐垫有什么建议？",
-   "snippet": "优点是做工和用料对得起价格，但草地潮气返到垫面确实要注意。",
-   "url": "https://www.zhihu.com/question/7151/answer/7151",
-   "votes": 511,
-   "comments": 126,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "为什么野餐垫突然火了？",
-   "snippet": "对比了三款，最后留了野餐垫——做工和用料对得起价格。收纳绑带一扯就断这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/7152/answer/7152",
-   "votes": 168,
-   "comments": 82,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "野餐垫值得买吗？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，四角压不住被风掀也是真的。",
-   "url": "https://www.zhihu.com/question/7153/answer/7153",
-   "votes": 186,
-   "comments": 39,
-   "authority": 3,
-   "published_at": "2026-10-16T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的户外装备？",
-   "snippet": "最近野餐垫讨论度很高，做工和用料对得起价格；不过评论区都在说背面铝膜两个月脱层。",
-   "url": "https://www.zhihu.com/question/7154/answer/7154",
-   "votes": 188,
-   "comments": 61,
-   "authority": 2,
-   "published_at": "2026-10-17T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a outdoor gear worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4251",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  },
-  {
-   "title": "outdoor gear buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/4252",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-16T00:00:00Z"
-  },
-  {
-   "title": "outdoor gear comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4253",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "野餐垫销量翻倍，户外装备赛道升温",
-   "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6251",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"草地潮气返到垫面\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7151/answer/7151\"}, {\"text\": \"收纳绑带一扯就断\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/7152/answer/7152\"}, {\"text\": \"四角压不住被风掀\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/7153/answer/7153\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "野餐垫",
+  "zhihu": [
+    {
+      "title": "你知道哪些能让人随地大小睡的好物件？",
+      "snippet": "优点是做工和用料对得起价格，但草地潮气返到垫面确实要注意。",
+      "url": "https://www.zhihu.com/question/2037585886083282809/answer/2038816764889445565",
+      "votes": 511,
+      "comments": 126,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "你有哪些低成本露营的小绝招？",
+      "snippet": "对比了三款，最后留了野餐垫——做工和用料对得起价格。收纳绑带一扯就断这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2023084381242179770/answer/2023086487156081563",
+      "votes": 168,
+      "comments": 82,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "清明节不想跑远，我就拿着野餐垫在楼下?",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，四角压不住被风掀也是真的。",
+      "url": "https://www.zhihu.com/question/1892152193852872641",
+      "votes": 186,
+      "comments": 39,
+      "authority": 3,
+      "published_at": "2026-10-16T00:00:00Z"
+    },
+    {
+      "title": "如何选购野餐垫？",
+      "snippet": "最近野餐垫讨论度很高，做工和用料对得起价格；不过评论区都在说背面铝膜两个月脱层。",
+      "url": "https://www.zhihu.com/question/296068188/answer/2673478774",
+      "votes": 188,
+      "comments": 61,
+      "authority": 2,
+      "published_at": "2026-10-17T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "帐篷地席可以代替野餐垫吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/582729948/answer/2889365077",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    },
+    {
+      "title": "有什么好看的野餐垫推荐？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/393729666/answer/2472386841",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "title": "如何选购野餐垫？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/296068188/answer/2401261969",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "如何选购野餐垫？",
+      "snippet": "欧洲市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/296068188/answer/2472671667",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"草地潮气返到垫面\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2037585886083282809/answer/2038816764889445565\"}, {\"text\": \"收纳绑带一扯就断\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/2023084381242179770/answer/2023086487156081563\"}, {\"text\": \"四角压不住被风掀\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1892152193852872641\"}]}",
+  "collected_at": "2026-11-26"
 }

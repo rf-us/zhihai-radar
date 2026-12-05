@@ -2,13 +2,32 @@ diff --git a/internal/api/allow.go b/internal/api/allow.go
 index abe561e..1ee4583 100644
 --- a/internal/api/allow.go
 +++ b/internal/api/allow.go
-@@ -18,6 +18,16 @@ func (s *Server) modeAllows(module string) bool {
- 	if err != nil {
- 		return true
- 	}
+@@ -1,6 +1,8 @@
+ package api
+ 
+ import (
++	"strings"
++
+ 	"app/internal/auth"
+ 	"app/internal/usecase"
+ )
+@@ -15,9 +17,26 @@ import (
+ // 默认档就是存量安装的现状。
+ func (s *Server) modeAllows(module string) bool {
++	return s.modeAllowsOperation(module, usecase.UseCasePermission{})
++}
++
++func (s *Server) modeAllowsOperation(module string, operation usecase.UseCasePermission) bool {
+ 	bm, err := s.apps.BusinessMode()
+-	if err != nil {
+-		return true
+-	}
 +	// 选品演示版：只有目录域（产品/零件/BOM）与只读概览可用，
 +	// 销售/采购/财务/生产/系统等全部上锁（issue #45）。
 +	if bm.Mode == usecase.BusinessModeRadar {
++		if operation.Access > auth.AccessRead && strings.HasPrefix(operation.Name, "Inventory.") {
++			return false
++		}
 +		switch module {
 +		case auth.ModuleProducts, auth.ModuleParts, auth.ModuleBOM,
 +			auth.ModuleDashboard, auth.ModuleStats:
@@ -16,9 +35,30 @@ index abe561e..1ee4583 100644
 +		}
 +		return false
 +	}
++	if err != nil {
++		return true
++	}
  	switch module {
  	case auth.ModuleParts, auth.ModuleBOM, auth.ModuleBatch, auth.ModuleRouting:
  		// 工艺路线（#42）属生产域：商贸版没有工序，入口与接口一起关。
+@@ -60,7 +79,7 @@ func (s *Server) allowRoles(roles []auth.Role, opName string) bool {
+ 	if !ok {
+ 		return false
+ 	}
+-	if !s.modeAllows(modeOpModule(p)) {
++	if !s.modeAllowsOperation(modeOpModule(p), p) {
+ 		return false
+ 	}
+ 	if auth.AccessForRoles(roles, p.Module) >= p.Access {
+@@ -86,7 +105,7 @@ func (s *Server) modeDisabled(opName string) bool {
+ 	if !ok {
+ 		return false
+ 	}
+-	return !s.modeAllows(modeOpModule(p))
++	return !s.modeAllowsOperation(modeOpModule(p), p)
+ }
+ 
+ // effectiveAccess 是 /api/me/permissions 下发的档位，与 allowRoles 同一口径：
 diff --git a/internal/edition/edition.go b/internal/edition/edition.go
 index ebfde61..b68ad34 100644
 --- a/internal/edition/edition.go

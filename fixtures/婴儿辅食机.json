@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "婴儿辅食机",
- "zhihu": [
-  {
-   "title": "婴儿辅食机值得买吗？",
-   "snippet": "对比了三款，最后留了婴儿辅食机——上手简单，老人也会用。打不细腻还有颗粒这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4638/answer/6638",
-   "votes": 158,
-   "comments": 53,
-   "authority": 2,
-   "published_at": "2026-09-21T00:00:00Z"
-  },
-  {
-   "title": "婴儿辅食机怎么选不踩坑？",
-   "snippet": "值不值看需求，上手简单，老人也会用是真的，蒸煮一体但蒸汽漏水也是真的。",
-   "url": "https://www.zhihu.com/question/4639/answer/6639",
-   "votes": 304,
-   "comments": 64,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "为什么婴儿辅食机突然火了？",
-   "snippet": "最近婴儿辅食机讨论度很高，上手简单，老人也会用；不过评论区都在说刀组清洗割手。",
-   "url": "https://www.zhihu.com/question/4640/answer/6640",
-   "votes": 143,
-   "comments": 67,
-   "authority": 3,
-   "published_at": "2026-10-23T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的母婴用品？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独噪音吓到宝宝希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/4641/answer/6641",
-   "votes": 182,
-   "comments": 68,
-   "authority": 2,
-   "published_at": "2026-10-24T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "baby product buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/6738",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "Is a baby product worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6739",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "baby product comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6740",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买婴儿辅食机",
-   "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/5738",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"打不细腻还有颗粒\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4638/answer/6638\"}, {\"text\": \"蒸煮一体但蒸汽漏水\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/4639/answer/6639\"}, {\"text\": \"刀组清洗割手\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4640/answer/6640\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "婴儿辅食机",
+  "zhihu": [
+    {
+      "title": "婴儿辅食机哪个牌子比较好？",
+      "snippet": "对比了三款，最后留了婴儿辅食机——上手简单，老人也会用。打不细腻还有颗粒这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/59597726/answer/3159526435",
+      "votes": 158,
+      "comments": 53,
+      "authority": 2,
+      "published_at": "2026-09-21T00:00:00Z"
+    },
+    {
+      "title": "宝宝辅食机要不要买，能用多长时间？",
+      "snippet": "值不值看需求，上手简单，老人也会用是真的，蒸煮一体但蒸汽漏水也是真的。",
+      "url": "https://www.zhihu.com/question/633192173/answer/3314973566",
+      "votes": 304,
+      "comments": 64,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "辅食机到底有没有必要入？",
+      "snippet": "最近婴儿辅食机讨论度很高，上手简单，老人也会用；不过评论区都在说刀组清洗割手。",
+      "url": "https://www.zhihu.com/question/57131376/answer/3157313266",
+      "votes": 143,
+      "comments": 67,
+      "authority": 3,
+      "published_at": "2026-10-23T00:00:00Z"
+    },
+    {
+      "title": "宝宝辅食机要不要买，能用多长时间？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独噪音吓到宝宝希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/633192173/answer/3312687968",
+      "votes": 182,
+      "comments": 68,
+      "authority": 2,
+      "published_at": "2026-10-24T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "宝宝快6个月了，家里有个破壁机，还有必要买料理棒或者辅食机吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/427154618/answer/2995016587",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "给宝宝做辅食，你都买过哪些看似鸡肋最后发现好用的机器？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/401933649/answer/3027474160",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "给宝宝做辅食，辅食机，料理棒，研磨碗，哪种的最实用方便？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/345502860/answer/3088751131",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "用辅食机给宝宝做辅食是怎样一种体验？",
+      "snippet": "欧洲市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/33961598/answer/3088808840",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"打不细腻还有颗粒\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/59597726/answer/3159526435\"}, {\"text\": \"蒸煮一体但蒸汽漏水\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/633192173/answer/3314973566\"}, {\"text\": \"刀组清洗割手\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/57131376/answer/3157313266\"}]}",
+  "collected_at": "2026-11-26"
 }

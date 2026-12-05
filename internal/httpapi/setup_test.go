@@ -168,10 +168,11 @@ func TestReadTokenFileSkipsProse(t *testing.T) {
 	}
 }
 
-func TestAutoProvisionCreatesDemoAdminAndExposesIt(t *testing.T) {
+func TestAutoProvisionCreatesDemoAdminWithoutExposingIt(t *testing.T) {
 	ts, s, _ := newSetupTestServer(t, true)
 	defer ts.Close()
 	s.cfg.AutoBootstrap = true
+	t.Setenv("RADAR_BOOTSTRAP_PASSWORD", "isolated-test-password")
 
 	if err := s.AutoProvision(context.Background()); err != nil {
 		t.Fatalf("自动建号失败：%v", err)
@@ -195,8 +196,8 @@ func TestAutoProvisionCreatesDemoAdminAndExposesIt(t *testing.T) {
 	if out.NeedsSetup {
 		t.Fatal("建号后不应再要求初始化")
 	}
-	if out.DemoAccount == nil || out.DemoAccount.Username != DemoUsername || out.DemoAccount.Password != DemoPassword {
-		t.Fatalf("应返回预置演示账号，得到 %+v", out.DemoAccount)
+	if out.DemoAccount != nil {
+		t.Fatal("初始化状态不应返回建号凭据")
 	}
 }
 
