@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>report lab - section pages</title>
+<style>
+  :root{
+    --bg:#f5f5f3;--surface:#fff;--muted:#f0f0ee;--border:#e6e6e2;--border-2:#d2d2cc;
+    --text:#20201e;--text-2:#6b6b66;--text-3:#9c9c96;--accent:#20201e;--focus:#2563eb;
+    --demand:#2563eb;--pain:#dc2626;--trend:#7c3aed;--compete:#0891b2;--cost:#059669;
+    --r:6px;--rl:16px;--rail:176px;--max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:24px 24px 80px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+  .logo i{width:26px;height:26px;border-radius:var(--r);background:var(--accent);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+  .steps{display:flex;gap:2px;background:var(--muted);border-radius:999px;padding:4px}
+  .steps span{padding:4px 12px;font-size:12px;color:var(--text-3);border-radius:999px}
+  .steps span.on{background:var(--surface);color:var(--text);font-weight:600;box-shadow:0 1px 3px #00000010}
+  .sub{color:var(--text-2);font-size:13px;margin:0 0 8px}
+  h1{font-size:28px;font-weight:650;letter-spacing:-.01em;margin:0 0 4px;line-height:1.3}
+  .pill{display:inline-block;border:1px solid var(--border-2);border-radius:999px;padding:0 8px;font-size:11px;color:var(--text-2);vertical-align:middle;margin-left:8px}
+  .meta{display:flex;gap:20px;align-items:baseline;margin-bottom:24px;flex-wrap:wrap}
+  .score{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums}
+  .meta small{font-size:12px;color:var(--text-3)}
+  .reader{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:32px;align-items:start}
+  .rail{position:sticky;top:16px;width:var(--rail)}
+  .rail-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:14px;box-shadow:0 1px 2px #00000008}
+  .rail-card .t{font-size:11px;color:var(--text-3);margin-bottom:4px}
+  .rail-card .v{font-size:13px;font-weight:650;line-height:1.4}
+  .rail-card .s{font-size:11px;color:var(--text-2);margin-top:4px}
+  .rail h2{font-size:11px;letter-spacing:.08em;color:var(--text-3);margin:0 0 12px;font-weight:600}
+  .rail a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;margin:1px 0;border-radius:var(--r);font-size:13px;color:var(--text-2);text-decoration:none;border-left:2px solid transparent}
+  .rail a:hover{background:var(--muted)}
+  .rail a.active{background:var(--muted);color:var(--text);font-weight:650;border-left-color:var(--accent)}
+  .rail a em{font-style:normal;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .rail .sep{height:1px;background:var(--border);margin:16px 0 12px}
+  .rail .download{display:flex;justify-content:center;border:1px solid var(--border-2);border-radius:var(--r);padding:8px;font-size:12px;font-weight:500}
+
+  .doc{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);box-shadow:0 1px 2px #00000008,0 8px 28px #0000000f;overflow:hidden}
+  .doc-head{padding:20px 28px;border-bottom:1px solid var(--border);background:#fbfbfa}
+  .doc-head small{font-size:11px;color:var(--text-3)}
+  .sec{background:var(--surface);padding:52px 56px 56px;border-bottom:1px solid var(--border);scroll-margin-top:0}
+  .sec:last-child{border-bottom:0}
+  .sec .num{font-size:11px;color:var(--text-3);letter-spacing:.1em;font-weight:600}
+  .sec h2{font-size:24px;font-weight:650;margin:4px 0 6px;letter-spacing:-.01em;scroll-margin-top:16px}
+  .sec .intro{color:var(--text-2);margin:0 0 24px;font-size:14px}
+  .sec h3{font-size:14px;font-weight:650;margin:24px 0 10px}
+  .sec ul{margin:0;padding-left:20px}
+  .sec li{margin-bottom:8px}
+  .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:20px 0}
+  .kpi div{border:1px solid var(--border);border-radius:var(--r);padding:12px}
+  .kpi small{display:block;font-size:11px;color:var(--text-2)}
+  .kpi b{font-size:20px;font-variant-numeric:tabular-nums}
+  .kpi .demand small{color:var(--demand)}.kpi .pain small{color:var(--pain)}.kpi .trend small{color:var(--trend)}.kpi .compete small{color:var(--compete)}.kpi .cost small{color:var(--cost)}
+  .radar{width:260px;height:260px;margin:16px auto;display:block}
+  .radar text{font-size:10px;fill:var(--text-2)}
+  .callout{background:var(--muted);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 var(--r) var(--r) 0;margin:16px 0;font-size:13px}
+  .ev{border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;margin:10px 0}
+  .ev .t{font-weight:600;font-size:13px}
+  .ev .m{font-size:11px;color:var(--text-3);margin:2px 0 6px}
+  .ev .s{font-size:13px;color:var(--text-2)}
+  .ev a{display:inline-block;margin-top:6px;font-size:11px;color:var(--demand);text-decoration:none;word-break:break-all}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--muted);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:10px;background:var(--muted);border-radius:999px;overflow:hidden;margin:4px 0 12px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+  .actions{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:20px 24px}
+  .actions h2{font-size:16px;margin:0 0 4px}
+  .actions p{margin:0 0 16px;color:var(--text-2);font-size:13px}
+  .btn{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:8px 16px;border-radius:var(--r);font-weight:500}
+  .btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border-2)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  @media (max-width:900px){
+    .wrap{padding:16px 12px 60px}
+    .reader{grid-template-columns:1fr;gap:16px}
+    .rail{position:static;width:auto;display:flex;flex-wrap:wrap;gap:4px}
+    .rail-card,.rail h2,.rail .sep,.rail .download{width:100%}
+    .rail a{border:1px solid var(--border);flex:1 1 31%}
+    .sec{padding:24px 18px 32px}
+    .kpi{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><i>◈</i>知海选品雷达</div>
+    <div class="steps"><span>对话</span><span>验证</span><span>测算</span><span>比价</span><span class="on">决策</span></div>
+  </div>
+  <p class="sub">选品机会 › 决策 · 报告与采纳</p>
+  <h1>便携咖啡机<span class="pill">需进一步验证</span></h1>
+  <p class="sub">北美 · 目标价 US$55 · 长期代工 · 数据快照 2026-11-27</p>
+  <div class="meta"><span class="score">69.11</span><small>综合分</small><small>覆盖权重 100%</small><small>五维评分完整 · 建议小批量试单</small></div>
+
+  <div class="reader">
+    <nav class="rail" aria-label="报告目录">
+      <div class="rail-card">
+        <div class="t">当前查看</div>
+        <div class="v" id="rail-current">结论摘要</div>
+        <div class="s">01 / 07 · 综合分 69.11</div>
+      </div>
+      <h2>报告目录</h2>
+      <a href="#sec1" data-sec="sec1" class="active">结论摘要 <em>01</em></a>
+      <a href="#sec2" data-sec="sec2">市场信号 <em>02</em></a>
+      <a href="#sec3" data-sec="sec3">用户在说什么 <em>03</em></a>
+      <a href="#sec4" data-sec="sec4">竞争与供给 <em>04</em></a>
+      <a href="#sec5" data-sec="sec5">成本结构 <em>05</em></a>
+      <a href="#sec6" data-sec="sec6">供应链方案 <em>06</em></a>
+      <a href="#sec7" data-sec="sec7">风险与下一步 <em>07</em></a>
+      <div class="sep"></div>
+      <a href="real-report/report-p-101d4fbd-0.pdf" download class="download">下载 PDF ↓</a>
+    </nav>
+
+    <main>
+      <div class="doc">
+        <div class="doc-head"><small>便携咖啡机 出海选品调研报告 · 2026-12-01 · 关键词：便携咖啡机 / 目标市场：北美 / 来源：离线快照</small></div>
+
+        <section class="sec">
+          <div class="num" id="sec1">01 / 07</div>
+          <h2>结论摘要</h2>
+          <p class="intro">可以继续看，但有几个点要先确认，别急着下单。</p>
+          <div class="kpi">
+            <div class="demand"><small>需求热度</small><b>100</b></div>
+            <div class="pain"><small>痛点强度</small><b>48</b></div>
+            <div class="trend"><small>趋势信号</small><b>60</b></div>
+            <div class="compete"><small>竞争供给</small><b>6</b></div>
+            <div class="cost"><small>成本可行性</small><b>100</b></div>
+          </div>
+          <svg class="radar" viewBox="0 0 260 260" aria-label="五维雷达">
+            <g fill="none" stroke="#e6e6e2">
+              <polygon points="130,30 225,95 188,210 72,210 35,95"/>
+              <polygon points="130,65 190,110 165,185 95,185 70,110"/>
+              <polygon points="130,100 155,125 142,160 118,160 105,125"/>
+            </g>
+            <g stroke="#cfcfc9"><line x1="130" y1="130" x2="130" y2="30"/><line x1="130" y1="130" x2="225" y2="95"/><line x1="130" y1="130" x2="188" y2="210"/><line x1="130" y1="130" x2="72" y2="210"/><line x1="130" y1="130" x2="35" y2="95"/></g>
+            <polygon points="130,30 175,107 165,178 90,199 65,95" fill="#2563eb22" stroke="#2563eb"/>
+            <g font-size="10" fill="#6b6b66"><text x="130" y="22" text-anchor="middle">需求 100</text><text x="232" y="95">痛点 48</text><text x="196" y="224">趋势 60</text><text x="30" y="224">竞争 6</text><text x="0" y="95">成本 100</text></g>
+          </svg>
+          <h3>关键判断</h3>
+          <ul>
+            <li>命中 4 条，加权点赞 556，加权评论 154</li>
+            <li>有效痛点 3 个，严重度合计 12（无原文链接的不计分）</li>
+            <li>热榜命中；近 30 天讨论占比 33%</li>
+            <li>竞品 1 个，价格带离散度 0.00（越高越不推荐）</li>
+            <li>单台成本 ¥32.26，建议售价 ¥360.00（手工指定），毛利 76.04%</li>
+          </ul>
+          <div class="callout">需求热度 100、成本可行性 100，供给端还有空位；但痛点集中在售后与漏水，建议先小批量试单验证。</div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec2">02 / 07</div>
+          <h2>市场信号</h2>
+          <p class="intro">本次共采集 30 条讨论（知乎搜索 4、热榜 23、全网 3），采集于 2026-12-01。下面挑几条典型的：</p>
+          <div class="ev"><div class="t">有哪些买了不后悔的小家电？</div><div class="m">采集于 2026-09-12 · 知乎搜索</div><div class="s">用了半年，最满意的是便携咖啡机，出差也能喝到现磨的。</div><a href="https://www.zhihu.com/question/2068339891134583203/answer/2068797193234945338" target="_blank" rel="noopener">查看原文 →</a></div>
+          <div class="ev"><div class="t">便携咖啡机到底是不是智商税？</div><div class="m">采集于 2026-10-02 · 知乎搜索</div><div class="s">买了三个月，清洗是真的麻烦，滤网拆下来要刷很久。</div><a href="https://www.zhihu.com/question/1921985214990782832/answer/2019142349545026886" target="_blank" rel="noopener">查看原文 →</a></div>
+          <div class="ev"><div class="t">露营装备清单（2026版）</div><div class="m">采集于 2026-11-05 · 知乎搜索</div><div class="s">咖啡机建议选带压力泵的，手压的那种在高原不太好用。</div><a href="https://www.zhihu.com/question/1994714196328325653/answer/1994903719477805838" target="_blank" rel="noopener">查看原文 →</a></div>
+          <div class="ev"><div class="t">办公室咖啡怎么解决？</div><div class="m">采集于 2026-08-21 · 知乎搜索</div><div class="s">胶囊机太占地方，便携的又容易漏水，纠结。</div><a href="https://www.zhihu.com/search?type=content&q=%E5%8A%9E%E5%85%AC%E5%AE%A4%E5%92%96%E5%95%A1" target="_blank" rel="noopener">查看相关讨论 →</a></div>
+          <div class="ev"><div class="t">护膝成热销新宠</div><div class="m">采集于 2026-11-24 · 知乎热榜</div><div class="s">欧洲市场带动，竞争太卷是买家讨论重点。</div><a href="https://www.zhihu.com/search?type=content&q=%E7%83%AD%E6%A6%9C" target="_blank" rel="noopener">查看热榜 →</a></div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec3">03 / 07</div>
+          <h2>用户在说什么</h2>
+          <p class="intro">把证据的标题和摘要放在一起看，用户反复提到这些：</p>
+          <ul>
+            <li>抱怨最多：售后（4 次）、漏水（1 次）</li>
+            <li>被夸得最多：便携（6 次）、保温（1 次）、稳定（1 次）</li>
+            <li>一句话：卖点是便携，麻烦在售后。</li>
+          </ul>
+          <h3>高频词</h3>
+          <div class="bar"><i style="width:100%"></i></div><small>买家讨论重点</small>
+          <div class="bar"><i style="width:82%"></i></div><small>市场带动</small>
+          <div class="bar"><i style="width:70%"></i></div><small>北美市场带动</small>
+          <div class="bar"><i style="width:58%"></i></div><small>为什么都在买</small>
+          <div class="bar"><i style="width:45%"></i></div><small>年轻人为什么</small>
+          <div class="callout">卖点「便携」在 6 条讨论中被夸，售后与漏水是主要抱怨点——出货说明和售后条款要写清楚。</div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec4">04 / 07</div>
+          <h2>竞争与供给</h2>
+          <p class="intro">同类产品不多，供给端还有空位。</p>
+          <ul>
+            <li>需求热度 100、竞争供给 6：需求明显强于供给，窗口期还在。</li>
+            <li>竞品 1 个，价格带离散度 0.00（越高越不推荐）</li>
+            <li>海外测评 3 条，可作为竞品价格和卖点的参考。</li>
+          </ul>
+          <h3>海外测评摘录</h3>
+          <div class="ev"><div class="t">Best portable espresso makers 2026</div><div class="m">采集于 2026-11-10 · 全网搜索</div><div class="s">We tested 12 portable espresso makers; the top pick costs $129.</div></div>
+          <div class="ev"><div class="t">便携咖啡机横评：8 款主流产品对比</div><div class="m">采集于 2026-10-28 · 全网搜索</div><div class="s">价格从 199 到 899 元不等，主要差异在压力和水温稳定性。</div></div>
+          <div class="ev"><div class="t">Portable espresso market grows 18% YoY</div><div class="m">采集于 2026-07-15 · 全网搜索</div><div class="s">Outdoor and travel segments drive the growth.</div></div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec5">05 / 07</div>
+          <h2>成本结构</h2>
+          <p class="intro">单台成本 ¥32.26，按 ¥360.00 定价（定价来源：手工指定），毛利率 76%。</p>
+          <h3>单台成本构成</h3>
+          <div class="bar"><i style="width:36%"></i></div><small>不锈钢滤网 ¥11.54</small>
+          <div class="bar"><i style="width:21%"></i></div><small>食品级 PP 外壳 ¥6.72</small>
+          <div class="bar"><i style="width:19%"></i></div><small>包装 ¥6.00</small>
+          <div class="bar"><i style="width:25%"></i></div><small>头程 ¥8.00</small>
+          <table><thead><tr><th>零件</th><th class="num">数量</th><th class="num">单价</th><th class="num">损耗率</th><th>计费方式</th></tr></thead><tbody>
+            <tr><td>不锈钢滤网</td><td class="num">1.00</td><td class="num">11.20</td><td class="num">3%</td><td>每台</td></tr>
+            <tr><td>食品级 PP 外壳</td><td class="num">1.00</td><td class="num">6.40</td><td class="num">5%</td><td>每台</td></tr>
+          </tbody></table>
+          <div class="callout">¥32.26 成本对应 ¥360.00 定价，毛利 76%，定价空间充足；建议先用小批量验证真实良率。</div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec6">06 / 07</div>
+          <h2>供应链方案</h2>
+          <p class="intro">目前选的是东莞精密五金，下面是各家总价对比。</p>
+          <table><thead><tr><th>供应商</th><th class="num">单价</th><th class="num">总价</th><th class="num">交期</th><th>说明</th></tr></thead><tbody>
+            <tr><td>东莞精密五金</td><td class="num">11.20</td><td class="num">11200.00 CNY</td><td class="num">15 天</td><td>总价最低且交期 15 天</td></tr>
+            <tr><td>宁波金属制品</td><td class="num">11.20</td><td class="num">11200.00 CNY</td><td class="num">22 天</td><td>与推荐项同价，交期略逊</td></tr>
+          </tbody></table>
+          <h3>各家总价</h3>
+          <div class="bar"><i style="width:100%"></i></div><small>东莞精密五金 · 11200 CNY</small>
+          <div class="bar"><i style="width:100%"></i></div><small>宁波金属制品 · 11200 CNY</small>
+          <div class="callout">两家同价，东莞精密五金交期短 7 天，作为推荐项。</div>
+        </section>
+
+        <section class="sec">
+          <div class="num" id="sec7">07 / 07</div>
+          <h2>风险与下一步</h2>
+          <p class="intro">还有几处没底，先补这些再决策：</p>
+          <ul>
+            <li>证据里反复提到：售后 4 次、漏水 1 次，其中售后/漏水类共 5 次，出货前确认这些问题是否已解决。</li>
+            <li>最旧一条证据是 139 天前，最近的市场变化没有覆盖。</li>
+            <li>竞品仅 1 个，价格带离散度 0.00，样本偏少，结论需保留余地。</li>
+            <li>成本按手工指定售价测算，未包含平台佣金、退货与促销损耗。</li>
+          </ul>
+          <div class="callout">建议：先小批量试单 200 台，重点验证滤网清洗体验与漏水率，同时补充近 30 天的一手评论。</div>
+        </section>
+      </div>
+
+      <section class="actions">
+        <h2>决策</h2>
+        <p>报告是依据，采纳是动作：确认后依次创建产品、零件与 BOM 并写回 ERP。</p>
+        <button class="btn" type="button">采纳到 ERP</button>
+        <button class="btn ghost" type="button">重新生成预览</button>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+  const links=[...document.querySelectorAll('.rail a[data-sec]')];
+  const currentEl=document.getElementById('rail-current');
+  let pinned=null;
+  function sync(a){
+    links.forEach(x=>x.classList.toggle('active',x===a));
+    currentEl.textContent=(a.textContent||'').trim().replace(/\s*\d+$/,'').trim();
+  }
+  links.forEach(a=>a.addEventListener('click',(e)=>{
+    e.preventDefault();
+    pinned=a.dataset.sec;
+    sync(a);
+    const target = document.getElementById(a.dataset.sec);
+    if (target) scrollTo(0, target.getBoundingClientRect().top + scrollY - 16);
+    setTimeout(()=>{pinned=null},900);
+  }));
+  const obs=new IntersectionObserver(entries=>{
+    if(pinned)return;
+    const vis=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!vis)return;
+    const a=links.find(x=>x.dataset.sec===vis.target.id);
+    if(a) sync(a);
+  },{rootMargin:'-100px 0px -60% 0px',threshold:[0,.2,.5]});
+  document.querySelectorAll('.num[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>
