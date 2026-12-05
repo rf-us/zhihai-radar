@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api/client'
-import { Link, useQuery } from '../router'
+import { HASH_MODE, Link, useQuery } from '../router'
 import Stepper from '../components/Stepper'
 import AdoptPanel from './AdoptPanel'
 import type { OpportunityDetail } from '../types'
@@ -151,8 +151,12 @@ export default function ReportPage({ id }: Props) {
           <AdoptPanel id={id} />
           <p className="muted decide-actions__back">
             <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
-            <span aria-hidden="true"> · </span>
-            <Link to="/">修改选品条件 →</Link>
+            {!HASH_MODE && detail && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <Link to={`/?editOpportunity=${encodeURIComponent(id)}`}>修改选品条件 →</Link>
+              </>
+            )}
           </p>
         </section>
       </div>

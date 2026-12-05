@@ -329,7 +329,6 @@
 
 .dialogue__slot-edit {
   flex: none;
-  /* 明确的按钮外观：纯灰文字太容易漏看（用户找不到编辑入口）。 */
   padding: 2px var(--sp-2);
   border: 1px solid var(--c-border-strong);
   border-radius: var(--radius-sm);
@@ -385,32 +384,4 @@
   .dialogue .dialogue__progress {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
-
-/* 用户消息上的「编辑」入口：小按钮，避免像纯文本一样被漏看。 */
-.dialogue__message-edit {
-  margin-top: var(--sp-1);
-  padding: 2px var(--sp-2);
-  border: 1px solid var(--c-border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--c-surface);
-  color: var(--c-text-muted);
-  font-size: var(--fs-xs);
-}
-
-.dialogue__message-edit:hover {
-  color: var(--c-text);
-  border-color: var(--c-accent);
-}
-
-.dialogue__message-editor textarea {
-  width: 100%;
-  min-height: 84px;
-  resize: vertical;
-}
-
-/* 编辑态：气泡默认按文字收缩，textarea 的 100% 没有可撑开的父宽度，
- * 会缩成一条带横向滚动条的小框。这里给编辑态一个确定宽度。 */
-.dialogue__bubble--editing {
-  width: min(90%, 560px);
 }

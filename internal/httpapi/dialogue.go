@@ -6,7 +6,6 @@ import (
 	"maps"
 	"net/http"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -130,14 +129,13 @@ func (conversation *dialogueSession) editable(w http.ResponseWriter, revision ui
 	if !conversation.checkRevision(w, revision) {
 		return false
 	}
-	// analyzing 仍在跑任务，不能改；collecting/ready/done 都允许编辑。
-	// done 阶段编辑后由 editDialogue 把状态退回 ready，保留历史消息与机会，
-	// 不强制 reset——用户从报告返回改条件后可以直接重新分析（issue #58）。
-	if conversation.view.Status == "analyzing" {
-		writeErr(w, http.StatusConflict, "分析进行中，无法修改对话")
+	switch conversation.view.Status {
+	case "collecting", "ready", "done":
+		return true
+	default:
+		writeErr(w, http.StatusConflict, "当前无法修改对话")
 		return false
 	}
-	return true
 }
 
 func decodeDialogue(w http.ResponseWriter, r *http.Request, dst any) bool {
@@ -167,6 +165,10 @@ func (s *Server) turnDialogue(w http.ResponseWriter, r *http.Request, conversati
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
+	if conversation.view.Status == "done" {
+		writeErr(w, http.StatusConflict, "请编辑选品条件或新建对话")
+		return
+	}
 	reply := conversation.inputs.Turn(body.Text)
 	conversation.view.Messages = append(conversation.view.Messages, dialogueMessage{Kind: "user", Text: body.Text})
 	conversation.applyReply(reply)
@@ -191,21 +193,17 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 		return
 	}
 	slot := r.PathValue("slot")
-	before := conversation.inputs.Answers()[slot]
-	if err := conversation.inputs.Update(slot, *body.Value); err != nil {
+	updated := conversation.inputs
+	if err := updated.Update(slot, *body.Value); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	after := conversation.inputs.Answers()[slot]
-	// 已完成分析后**真的改了值**才退回 ready，让用户可以重新分析。
-	// 值没变（只点了保存）不应丢结果、也不该多插一条消息：只前进 revision。
-	if conversation.view.Status == "done" && before == after {
+	if conversation.view.Status == "done" && maps.Equal(conversation.view.Slots, updated.Answers()) {
 		conversation.view.Revision++
 		writeJSON(w, http.StatusOK, conversation.view)
 		return
 	}
-	// applyReply 会把状态置回 collecting/ready 并清掉旧 analysis；
-	// 历史消息与 opportunity_id 保留——这是对旧结果的分叉，不是 reset（issue #58）。
+	conversation.inputs = updated
 	conversation.applyReply(conversation.inputs.Reply())
 	writeJSON(w, http.StatusOK, conversation.view)
 }
@@ -215,7 +213,11 @@ func (conversation *dialogueSession) applyReply(reply dialogue.Reply) {
 	newSlots := conversation.inputs.Answers()
 	message := dialogueMessage{Kind: reply.Kind, Text: reply.Text}
 	for _, question := range view.Questions {
-		if newSlots[question.Key] != "" && newSlots[question.Key] != view.Slots[question.Key] {
+		if newSlots[question.Key] != view.Slots[question.Key] {
+			if newSlots[question.Key] == "" {
+				message.Changed = append(message.Changed, question.Title+"=已清空")
+				continue
+			}
 			labels := make([]string, 0, 1)
 			for _, value := range strings.Split(newSlots[question.Key], ",") {
 				label := value
@@ -437,6 +439,8 @@ func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *sess
 		return
 	}
 	sess.dialogue = created
+	conversation.view.Status = "closed"
+	conversation.view.Revision++
 	writeJSON(w, http.StatusCreated, created.view)
 }
 
@@ -449,59 +453,4 @@ func failedSources(sources map[string]store.SourceProgress) int {
 		}
 	}
 	return n
-}
-
-// editTurnDialogue 替换某条用户消息，并按新文本重放全部用户输入。
-//
-// 选品条件是逐轮累积的，不能只改一句话的显示——必须从头重放，
-// 否则旧文本抽出的槽位会残留。重放后状态回到 ready，可直接重新分析。
-func (s *Server) editTurnDialogue(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
-	var body struct {
-		dialogueRevision
-		Text *string `json:"text"`
-	}
-	if !decodeDialogue(w, r, &body) {
-		return
-	}
-	edited := ""
-	if body.Text != nil {
-		edited = strings.TrimSpace(*body.Text)
-	}
-	if edited == "" {
-		writeErr(w, http.StatusBadRequest, "消息不能为空")
-		return
-	}
-	index, err := strconv.Atoi(r.PathValue("index"))
-	if err != nil {
-		writeErr(w, http.StatusBadRequest, "消息位置无效")
-		return
-	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
-	if !conversation.editable(w, body.Revision) {
-		return
-	}
-	msgs := conversation.view.Messages
-	if index < 0 || index >= len(msgs) || msgs[index].Kind != "user" {
-		writeErr(w, http.StatusBadRequest, "只能编辑用户消息")
-		return
-	}
-	var rebuilt dialogue.Session
-	for i := range msgs {
-		if msgs[i].Kind != "user" {
-			continue
-		}
-		text := msgs[i].Text
-		if i == index {
-			text = edited
-		}
-		rebuilt.Turn(text)
-	}
-	conversation.inputs = rebuilt
-	msgs[index].Text = edited
-	// 截断这条消息之后的旧回复：条件已按新文本重算，旧回复（如"信息齐了：便携咖啡机"）
-	// 继续留着会和当前条件矛盾。等价于 ChatGPT 编辑消息后重开该分支。
-	conversation.view.Messages = msgs[:index+1]
-	conversation.applyReply(rebuilt.Reply())
-	writeJSON(w, http.StatusOK, conversation.view)
 }

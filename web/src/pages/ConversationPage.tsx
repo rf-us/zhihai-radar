@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { dialogueApi, type Dialogue, type Question, type SlotKey, type SourceKey, type SourceProgress } from '../api/dialogue'
-import { Link } from '../router'
+import { HASH_MODE, Link, useQuery } from '../router'
 import { useDialogue } from './useDialogue'
 import { CATALOG } from '../data/catalog.generated'
 import '../styles/dialogue.css'
@@ -30,11 +30,10 @@ const progressLabels: Record<SourceProgress['status'], string> = {
 }
 
 export default function ConversationPage({ enabled }: { enabled: boolean }) {
-  const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled)
+  const reportID = useQuery('editOpportunity')
+  const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled, reportID)
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
-  const [editingMessage, setEditingMessage] = useState<number | null>(null)
-  const [messageDraft, setMessageDraft] = useState('')
   const [exampleBatch, setExampleBatch] = useState(0)
   const [supplementing, setSupplementing] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
@@ -43,8 +42,11 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const thread = useRef<HTMLDivElement>(null)
   const messages = snapshot?.messages
   const phase = snapshot?.status ?? 'collecting'
-  // done 阶段也允许修改选品条件（issue #58）：改完后端退回 ready 可直接重新分析。
-  const editable = enabled && !recovering && !busy && !syncError && (phase === 'collecting' || phase === 'ready' || phase === 'done')
+  const opportunityID = snapshot?.opportunity_id
+  const reportMismatch = reportID !== null && reportID !== String(opportunityID)
+  const available = enabled && !recovering && !busy && !syncError && !reportMismatch
+  const editable = available && (phase === 'collecting' || phase === 'ready')
+  const slotsEditable = !HASH_MODE && (editable || (available && phase === 'done'))
   const analysis = snapshot?.analysis
   const filled = slots.slice(0, 4).filter(({ key }) => snapshot?.slots[key]).length
 
@@ -71,8 +73,6 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
     if (await action(dialogueApi.reset)) {
       setDraft('')
       setEditing(null)
-      setEditingMessage(null)
-      setMessageDraft('')
       setSupplementing(false)
       requestAnimationFrame(() => input.current?.focus())
     }
@@ -82,22 +82,17 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
     if (snapshot || await action(async (session) => session)) setEditing(key)
   }
 
-  // 编辑已发送的用户消息：后端会按新文本重放全部输入、重算条件。
-  async function saveMessage(index: number) {
-    const text = messageDraft.trim()
-    if (!text || !editable) return
-    if (await action((session) => dialogueApi.editTurn(session, index, text))) {
-      setEditingMessage(null)
-      setMessageDraft('')
-    }
-  }
-
   return (
     <div className="dialogue">
       <header className="page-head">
         <h1 className="page-head__title">选品对话</h1>
         <p className="page-head__lede">描述你的选品想法，补齐条件后开始分析。</p>
       </header>
+      {enabled && reportMismatch && !recovering && !syncError && (
+        <p className="notice" role="status">
+          此报告对应的对话已不在当前会话中。<Link to="/">打开当前选品对话</Link>
+        </p>
+      )}
       <div className="dialogue__layout">
         <section className="dialogue__main" aria-label="选品对话">
           <div className="dialogue__thread" ref={thread}>
@@ -106,31 +101,11 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                 {messages.map((message, index) => (
                   <li className={`dialogue__message dialogue__message--${message.kind}`} key={`${index}-${message.text}`}>
                     <span className="dialogue__speaker">{message.kind === 'user' ? '你' : '选品雷达'}</span>
-                    <div className={`dialogue__bubble${editingMessage === index ? ' dialogue__bubble--editing' : ''}`}>
-                      {message.kind === 'user' && editingMessage === index ? (
-                        <form className="dialogue__message-editor"
-                          onSubmit={(event) => { event.preventDefault(); void saveMessage(index) }}>
-                          <textarea aria-label="编辑这条消息" rows={3} maxLength={1000} value={messageDraft}
-                            onChange={(event) => setMessageDraft(event.target.value)} disabled={!editable} />
-                          <div className="dialogue__slot-actions">
-                            <button className="btn btn--ghost btn--sm" type="button"
-                              onClick={() => { setEditingMessage(null); setMessageDraft('') }}>取消</button>
-                            <button className="btn btn--primary btn--sm" type="submit"
-                              disabled={!editable || !messageDraft.trim()}>保存</button>
-                          </div>
-                        </form>
-                      ) : (
-                        <>
-                          <p>{message.text}</p>
-                          {message.changed?.length ? (
-                            <p className="dialogue__receipt">已识别 · {message.changed.join(' · ')}</p>
-                          ) : null}
-                          {message.kind === 'user' && editable ? (
-                            <button type="button" className="dialogue__message-edit"
-                              onClick={() => { setEditingMessage(index); setMessageDraft(message.text) }}>编辑</button>
-                          ) : null}
-                        </>
-                      )}
+                    <div className="dialogue__bubble">
+                      <p>{message.text}</p>
+                      {message.changed?.length ? (
+                        <p className="dialogue__receipt">已识别 · {message.changed.join(' · ')}</p>
+                      ) : null}
                     </div>
                   </li>
                 ))}
@@ -181,7 +156,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                   </button>
                 )}
                 {phase === 'analyzing' && (
-                  <button className="btn btn--ghost" type="button" disabled={busy}
+                  <button className="btn btn--ghost" type="button" disabled={!available}
                     onClick={() => void action(dialogueApi.cancel, true)}>取消分析</button>
                 )}
                 {phase === 'done' && snapshot?.opportunity_id && (
@@ -192,6 +167,9 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               {analysis && <AnalysisProgress analysis={analysis} />}
             </section>
           )}
+          {!HASH_MODE && opportunityID && (phase === 'ready' || phase === 'collecting') ? (
+            <Link className="btn btn--ghost" to={`/opportunity/${opportunityID}/decide`}>查看上次报告</Link>
+          ) : null}
 
           {(recovering || syncError || actionError) && (
             <div className="dialogue__notice">
@@ -206,7 +184,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
 
           {phase === 'done' ? (
             <div className="dialogue__composer dialogue__new">
-              <button className="btn btn--ghost" type="button" disabled={busy || recovering}
+              <button className="btn btn--ghost" type="button" disabled={!available}
                 onClick={() => void action(dialogueApi.next)}>新建对话</button>
             </div>
           ) : null}
@@ -254,16 +232,16 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               const value = snapshot?.slots[key] ?? ''
               return (
                 <li key={key}>
-                  <button className="dialogue__slot" type="button" disabled={!editable}
+                  <button className="dialogue__slot" type="button" disabled={!slotsEditable}
                     aria-label={`修改${title}`} aria-expanded={editing === key}
                     onClick={() => { if (editing === key) setEditing(null); else void openSlot(key) }}>
                     <span>
                       <strong>{title}{index >= 4 && <small>可选</small>}</strong>
                       <span className={value ? 'dialogue__slot-value' : 'muted'}>{slotLabel(question, value)}</span>
                     </span>
-                    <span className="dialogue__slot-edit" aria-hidden="true">编辑</span>
+                    {!HASH_MODE && <span className="dialogue__slot-edit" aria-hidden="true">编辑</span>}
                   </button>
-                  {editing === key && question && <SlotEditor question={question} value={value} disabled={!editable}
+                  {editing === key && question && <SlotEditor question={question} value={value} disabled={!slotsEditable}
                     close={() => setEditing(null)} save={async (next) => {
                       if (await action((session) => dialogueApi.edit(session, key, next))) setEditing(null)
                     }} />}

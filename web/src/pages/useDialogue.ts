@@ -22,11 +22,12 @@ function storeID(id: string | null) {
   }
 }
 
-export function useDialogue(enabled: boolean) {
+export function useDialogue(enabled: boolean, reportOpportunityID: string | null = null) {
+  const fromReport = reportOpportunityID !== null
   const { navigate } = useRouter()
   const [snapshot, setSnapshot] = useState<Dialogue | null>(null)
   const [busy, setBusy] = useState(false)
-  const [recovering, setRecovering] = useState(false)
+  const [recovering, setRecovering] = useState(enabled && fromReport)
   const [syncError, setSyncError] = useState('')
   const [actionError, setActionError] = useState('')
   const writing = useRef(false)
@@ -52,11 +53,16 @@ export function useDialogue(enabled: boolean) {
     setActionError('')
   }, [accept])
 
-  const restore = useCallback(async (id: string) => {
+  const restore = useCallback(async (id: string | null) => {
     setRecovering(true)
     setSyncError('')
     try {
-      await refresh(id)
+      if (id) {
+        await refresh(id)
+      } else {
+        accept(await dialogueApi.open())
+        setActionError('')
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
         storeID(null)
@@ -68,7 +74,7 @@ export function useDialogue(enabled: boolean) {
     } finally {
       setRecovering(false)
     }
-  }, [refresh])
+  }, [accept, refresh])
 
   useEffect(() => {
     active.current = enabled
@@ -78,10 +84,11 @@ export function useDialogue(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
     const id = storedID()
-    if (id) void restore(id)
-  }, [enabled, restore])
+    if (fromReport || id) void restore(fromReport ? null : id)
+  }, [enabled, fromReport, restore])
 
-  const pollingID = snapshot?.status === 'analyzing' ? snapshot.session_id : ''
+  const matchingOpportunity = !fromReport || reportOpportunityID === String(snapshot?.opportunity_id)
+  const pollingID = snapshot?.status === 'analyzing' && matchingOpportunity ? snapshot.session_id : ''
   useEffect(() => {
     if (!pollingID || busy || syncError) return
     let alive = true
@@ -137,7 +144,7 @@ export function useDialogue(enabled: boolean) {
 
   function resync() {
     const id = current.current?.session_id ?? storedID()
-    if (id) void restore(id)
+    if (fromReport || id) void restore(fromReport ? null : id)
   }
 
   return { snapshot, busy, recovering, syncError, actionError, action, resync }

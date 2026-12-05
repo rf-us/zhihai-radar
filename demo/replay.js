@@ -71,23 +71,6 @@
     return new Response(null, { status: status || 204 })
   }
 
-  // 把槽位值翻成「标题=标签」，用于编辑后追加的 ready 消息。
-  function slotLabel(questions, key, value) {
-    var list = questions || []
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].key !== key) continue
-      var options = list[i].options || []
-      var labels = String(value || '').split(',').map(function (v) {
-        for (var j = 0; j < options.length; j++) {
-          if (options[j].value === v) return options[j].label
-        }
-        return v
-      })
-      return list[i].title + '=' + labels.join('、')
-    }
-    return key + '=' + value
-  }
-
   function snapshotFor(name) {
     var c = cat()
     var snap
@@ -208,41 +191,10 @@
       }
       return json(state.snap)
     }
-    var mEditTurn = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/turns\/(\d+)$/)
-    if (mEditTurn && method === 'PUT') {
-      var turnText = (body && body.text) || ''
-      var turnHit = catByKeyword(turnText)
-      if (!turnHit) return json({ error: '静态回放只覆盖内置品类' }, 400)
-      var turnIndex = Number(mEditTurn[2])
-      state.catId = turnHit.id
-      state.phase = 'ready'
-      var turnSnap = snapshotFor('ready')
-      var turnMsgs = turnSnap.messages || []
-      if (turnIndex >= 0 && turnIndex < turnMsgs.length && turnMsgs[turnIndex].kind === 'user') {
-        turnMsgs[turnIndex].text = turnText
-      }
-      state.snap = turnSnap
-      return json(state.snap)
-    }
     var mSlots = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/slots\/([^/]+)$/)
     if (mSlots && method === 'PUT') {
-      // 之前的实现忽略提交值，直接回到录制快照——演示站里点了「保存」会弹回原值。
-      // 这里把值真正写进快照，并像真实后端一样追加一条 ready 消息。
-      var slotKey = decodeURIComponent(mSlots[2])
-      var nextValue = body && typeof body.value === 'string' ? body.value : ''
-      var snap = snapshotFor('ready')
-      var prevValue = snap.slots[slotKey] || ''
-      if (prevValue !== nextValue) {
-        snap.slots[slotKey] = nextValue
-        snap.messages.push({
-          kind: 'ready',
-          text: '已更新选品条件，可以重新分析。',
-          changed: [slotLabel(snap.questions, slotKey, nextValue)]
-        })
-        snap.revision += 1
-      }
       state.phase = 'ready'
-      state.snap = snap
+      state.snap = snapshotFor('ready')
       return json(state.snap)
     }
     var mAnalyze = path.match(/^\/api\/dialogue\/sessions\/([^/]+)\/analyze$/)
@@ -362,15 +314,6 @@
     // 采纳成功后的「打开 ERP 界面」跳到 RFERP 真实 UI 的演示页（携带当前品类）。
     // 旧 erp.html 保留为降级入口，但默认走真实构建产物版本。
     window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(state.catId)
-  }
-
-  // 离线回归测试钩子：暴露纯路由，不参与页面渲染。
-  window.__RADAR_REPLAY_TEST__ = {
-    setData: function (data) {
-      DATA = data
-      if (data && data.categories && data.categories.length) state.catId = data.categories[0].id
-    },
-    route: route
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
