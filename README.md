@@ -67,9 +67,8 @@ Pop-Location
 
 同一个目录放 `rferp-server.exe`，客户端启动时会自动托管运行环境（含主机指纹发现）。
 
-首次启动会自动创建演示管理员 **`admin` / `zhihai2026`**，登录页已预填，点「登录」即可；
-密码可在 ERP 的用户管理里修改。需要关掉这个行为时设 `RADAR_AUTO_BOOTSTRAP=0`，
-届时首次启动会改为「创建管理员」表单（令牌由服务端自己读，不需要你翻目录）。
+首次启动时，在「创建管理员」表单设置账号和密码。服务端会读取运行环境的一次性初始化令牌。
+无人值守环境可显式设置 `RADAR_AUTO_BOOTSTRAP=1` 并通过进程环境提供 `RADAR_BOOTSTRAP_PASSWORD`，为新库创建 `admin`。
 
 打安装包（需要 Inno Setup 6 的 `ISCC.exe`）：
 
