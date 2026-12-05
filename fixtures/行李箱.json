@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "行李箱",
- "zhihu": [
-  {
-   "title": "新手入手行李箱有什么建议？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独轮子三个月一个原地打转希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9759/answer/8759",
-   "votes": 359,
-   "comments": 64,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "行李箱百元档和高端档差距大吗？",
-   "snippet": "行李箱用了半年，细节设计比同价位用心。日常完全够用。",
-   "url": "https://www.zhihu.com/question/9760/answer/8760",
-   "votes": 329,
-   "comments": 34,
-   "authority": 3,
-   "published_at": "2026-09-23T00:00:00Z"
-  },
-  {
-   "title": "为什么行李箱突然火了？",
-   "snippet": "优点是细节设计比同价位用心，但拉链爆箱确实要注意。",
-   "url": "https://www.zhihu.com/question/9761/answer/8761",
-   "votes": 566,
-   "comments": 59,
-   "authority": 3,
-   "published_at": "2026-10-24T00:00:00Z"
-  },
-  {
-   "title": "行李箱值得买吗？",
-   "snippet": "对比了三款，最后留了行李箱——细节设计比同价位用心。提手缝线开线这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/9762/answer/8762",
-   "votes": 235,
-   "comments": 131,
-   "authority": 3,
-   "published_at": "2026-10-25T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "travel gear comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/3859",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "Best travel gear 2026",
-   "snippet": "Top pick under $110 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3860",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  },
-  {
-   "title": "travel gear buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/3861",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-15T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买行李箱",
-   "snippet": "北美市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7859",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"轮子三个月一个原地打转\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9759/answer/8759\"}, {\"text\": \"拉杆摇晃收不回\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9760/answer/8760\"}, {\"text\": \"拉链爆箱\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9761/answer/8761\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "行李箱",
+  "zhihu": [
+    {
+      "title": "有没有好用的行李箱推荐？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独轮子三个月一个原地打转希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2002087021024417031/answer/2085777935550649705",
+      "votes": 359,
+      "comments": 64,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "现在三七分行李箱很火，值得买嘛？",
+      "snippet": "行李箱用了半年，细节设计比同价位用心。日常完全够用。",
+      "url": "https://www.zhihu.com/question/2081826564099130654/answer/2085679903882622820",
+      "votes": 329,
+      "comments": 34,
+      "authority": 3,
+      "published_at": "2026-09-23T00:00:00Z"
+    },
+    {
+      "title": "哪个牌子的行李箱质量好？",
+      "snippet": "优点是细节设计比同价位用心，但拉链爆箱确实要注意。",
+      "url": "https://www.zhihu.com/question/29024866/answer/2005165727741657308",
+      "votes": 566,
+      "comments": 59,
+      "authority": 3,
+      "published_at": "2026-10-24T00:00:00Z"
+    },
+    {
+      "title": "第一次购买行李箱，如何选择最耐用且实用的？",
+      "snippet": "对比了三款，最后留了行李箱——细节设计比同价位用心。提手缝线开线这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/2066479783987484229/answer/2101603304778233123",
+      "votes": 235,
+      "comments": 131,
+      "authority": 3,
+      "published_at": "2026-10-25T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "能推荐一些行李箱吗？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/291070883/answer/2098317912234779486",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "经常出差或旅行，哪个品牌的行李箱最耐用值得推荐？",
+      "snippet": "Top pick under $110 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/2008137459523932952/answer/2111853496177784830",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    },
+    {
+      "title": "经常出差或旅行，哪个品牌的行李箱最耐用值得推荐？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/2008137459523932952/answer/2074812217963430672",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-15T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "经常出差（10天左右）建议选择哪种行李箱?",
+      "snippet": "北美市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/826724083/answer/2047297485778032282",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"轮子三个月一个原地打转\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2002087021024417031/answer/2085777935550649705\"}, {\"text\": \"拉杆摇晃收不回\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2081826564099130654/answer/2085679903882622820\"}, {\"text\": \"拉链爆箱\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/29024866/answer/2005165727741657308\"}]}",
+  "collected_at": "2026-11-26"
 }

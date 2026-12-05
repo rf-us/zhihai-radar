@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "壁挂镜",
- "zhihu": [
-  {
-   "title": "新手入手壁挂镜有什么建议？",
-   "snippet": "最近壁挂镜讨论度很高，售后响应快，换新不扯皮；不过评论区都在说镜面成像发晃。",
-   "url": "https://www.zhihu.com/question/3494/answer/8494",
-   "votes": 574,
-   "comments": 79,
-   "authority": 2,
-   "published_at": "2026-09-17T00:00:00Z"
-  },
-  {
-   "title": "壁挂镜值得买吗？",
-   "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独背板挂扣脱落希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/3495/answer/8495",
-   "votes": 536,
-   "comments": 38,
-   "authority": 3,
-   "published_at": "2026-09-18T00:00:00Z"
-  },
-  {
-   "title": "壁挂镜怎么选不踩坑？",
-   "snippet": "壁挂镜用了半年，售后响应快，换新不扯皮。日常完全够用。",
-   "url": "https://www.zhihu.com/question/3496/answer/8496",
-   "votes": 292,
-   "comments": 93,
-   "authority": 3,
-   "published_at": "2026-10-19T00:00:00Z"
-  },
-  {
-   "title": "壁挂镜百元档和高端档差距大吗？",
-   "snippet": "优点是售后响应快，换新不扯皮，但运输碎裂率高确实要注意。",
-   "url": "https://www.zhihu.com/question/3497/answer/8497",
-   "votes": 381,
-   "comments": 107,
-   "authority": 2,
-   "published_at": "2026-10-20T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best home decor 2026",
-   "snippet": "Top pick under $48 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/5594",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  },
-  {
-   "title": "Is a home decor worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/5595",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-13T00:00:00Z"
-  },
-  {
-   "title": "home decor buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/5596",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-14T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "壁挂镜销量翻倍，家居装饰赛道升温",
-   "snippet": "北美市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7594",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"镜面成像发晃\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3494/answer/8494\"}, {\"text\": \"背板挂扣脱落\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3495/answer/8495\"}, {\"text\": \"边框接缝黑线\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/3496/answer/8496\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "壁挂镜",
+  "zhihu": [
+    {
+      "title": "伸缩壁挂镜耐用性怎么样？",
+      "snippet": "最近壁挂镜讨论度很高，售后响应快，换新不扯皮；不过评论区都在说镜面成像发晃。",
+      "url": "https://www.zhihu.com/question/589739360",
+      "votes": 574,
+      "comments": 79,
+      "authority": 2,
+      "published_at": "2026-09-17T00:00:00Z"
+    },
+    {
+      "title": "性价比高的穿衣镜都有哪些？",
+      "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独背板挂扣脱落希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/665943221/answer/3617971324",
+      "votes": 536,
+      "comments": 38,
+      "authority": 3,
+      "published_at": "2026-09-18T00:00:00Z"
+    },
+    {
+      "title": "安装挂壁式穿衣镜时需要注意哪些安全事项？",
+      "snippet": "壁挂镜用了半年，售后响应快，换新不扯皮。日常完全够用。",
+      "url": "https://www.zhihu.com/question/644573517/answer/3400454424",
+      "votes": 292,
+      "comments": 93,
+      "authority": 3,
+      "published_at": "2026-10-19T00:00:00Z"
+    },
+    {
+      "title": "穿衣镜有没有推荐？",
+      "snippet": "优点是售后响应快，换新不扯皮，但运输碎裂率高确实要注意。",
+      "url": "https://www.zhihu.com/question/467826356/answer/1979073545",
+      "votes": 381,
+      "comments": 107,
+      "authority": 2,
+      "published_at": "2026-10-20T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "为什么很多人不愿买“主卧带卫”的房子了？",
+      "snippet": "Top pick under $48 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/565359085/answer/2089060925680701900",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "title": "都说无用的好物是成年人买给自己的美梦，你有哪些非实用的家居小物想要展示？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/658747713/answer/3530042242",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-13T00:00:00Z"
+    },
+    {
+      "title": "有没有花钱少，还出效果的家居颜值改造方案？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/631528350/answer/3299866423",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-14T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "FITURE 被曝大规模裁员，健身镜行业如何发展？",
+      "snippet": "北美市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/544994382/answer/2592467169",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"镜面成像发晃\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/589739360\"}, {\"text\": \"背板挂扣脱落\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/665943221/answer/3617971324\"}, {\"text\": \"边框接缝黑线\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/644573517/answer/3400454424\"}]}",
+  "collected_at": "2026-11-26"
 }

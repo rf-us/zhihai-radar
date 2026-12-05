@@ -58,10 +58,16 @@ jobs:
       - name: build demo frontend with relative paths
         working-directory: web
         run: npm run build -- --base=./ --outDir ../demo/app --emptyOutDir
+      - name: verify RFERP demo page and API lock
+        run: node --test scripts/check-erp-demo.test.mjs
       - name: generate demo entry and fallback
         run: |
           rm -f -- demo/favicon.ico demo/favicon.svg demo/apple-touch-icon.png
           node scripts/make-demo-index.mjs
+      - name: check evidence links
+        run: node --test scripts/check-evidence-links.test.mjs
+      - name: check fixture links
+        run: node --test scripts/check-fixture-links.test.mjs
       - name: check regenerated demo against Git HEAD
         shell: bash
         run: |

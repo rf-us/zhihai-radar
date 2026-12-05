@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "行车记录仪",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的车品？",
-   "snippet": "值不值看需求，做工和用料对得起价格是真的，夜拍全是噪点也是真的。",
-   "url": "https://www.zhihu.com/question/1771/answer/7771",
-   "votes": 171,
-   "comments": 76,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "行车记录仪怎么选不踩坑？",
-   "snippet": "最近行车记录仪讨论度很高，做工和用料对得起价格；不过评论区都在说停车监控两天耗空电瓶。",
-   "url": "https://www.zhihu.com/question/1772/answer/7772",
-   "votes": 246,
-   "comments": 37,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "新手入手行车记录仪有什么建议？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独App 传视频转圈希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/1773/answer/7773",
-   "votes": 135,
-   "comments": 28,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a car accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/6871",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-17T00:00:00Z"
-  },
-  {
-   "title": "car accessory comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/6872",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-18T00:00:00Z"
-  },
-  {
-   "title": "Best car accessory 2026",
-   "snippet": "Top pick under $68 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/6873",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-19T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "行车记录仪成热销新宠",
-   "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6871",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"夜拍全是噪点\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1771/answer/7771\"}, {\"text\": \"停车监控两天耗空电瓶\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1772/answer/7772\"}, {\"text\": \"App 传视频转圈\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1773/answer/7773\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "行车记录仪",
+  "zhihu": [
+    {
+      "title": "怎么评价360行车记录仪（不黑，不吹，只求事实）?",
+      "snippet": "值不值看需求，做工和用料对得起价格是真的，夜拍全是噪点也是真的。",
+      "url": "https://www.zhihu.com/question/270889369/answer/2107521988797391818",
+      "votes": 171,
+      "comments": 76,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "“车载行车记录仪高清”神乎其神，夜间路灯昏暗的时候录制清晰度如何？",
+      "snippet": "最近行车记录仪讨论度很高，做工和用料对得起价格；不过评论区都在说停车监控两天耗空电瓶。",
+      "url": "https://www.zhihu.com/question/2112202436635115849",
+      "votes": 246,
+      "comments": 37,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "行车记录仪是必需品吗？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独App 传视频转圈希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/511909265/answer/2083920383779124217",
+      "votes": 135,
+      "comments": 28,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "什么行车记录仪比较好？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/2100626482963943744/answer/2100692389463585238",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-17T00:00:00Z"
+    },
+    {
+      "title": "求推荐不会漏录的行车记录仪？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/2082875349856151348/answer/2083254086351304132",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "title": "为什么很多行车记录仪平时正常，真正出了事故却找不到录像？",
+      "snippet": "Top pick under $68 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/2065026506959721397/answer/2065029536828471174",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-19T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "现在的行车记录仪哪个品牌好？性价比高一些的？",
+      "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/384003567/answer/2070796243857625599",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"夜拍全是噪点\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/270889369/answer/2107521988797391818\"}, {\"text\": \"停车监控两天耗空电瓶\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2112202436635115849\"}, {\"text\": \"App 传视频转圈\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/511909265/answer/2083920383779124217\"}]}",
+  "collected_at": "2026-11-26"
 }

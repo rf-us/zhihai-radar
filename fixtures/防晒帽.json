@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "防晒帽",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的服饰配件？",
-   "snippet": "值不值看需求，售后响应快，换新不扯皮是真的，UPF 标 50 实测 15也是真的。",
-   "url": "https://www.zhihu.com/question/3091/answer/8091",
-   "votes": 171,
-   "comments": 106,
-   "authority": 3,
-   "published_at": "2026-09-14T00:00:00Z"
-  },
-  {
-   "title": "新手入手防晒帽有什么建议？",
-   "snippet": "最近防晒帽讨论度很高，售后响应快，换新不扯皮；不过评论区都在说帽檐软塌一风吹。",
-   "url": "https://www.zhihu.com/question/3092/answer/8092",
-   "votes": 246,
-   "comments": 77,
-   "authority": 3,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "防晒帽怎么选不踩坑？",
-   "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独汗带味重希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/3093/answer/8093",
-   "votes": 195,
-   "comments": 38,
-   "authority": 2,
-   "published_at": "2026-10-16T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "apparel accessory comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2191",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "Best apparel accessory 2026",
-   "snippet": "Top pick under $20 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2192",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  },
-  {
-   "title": "Is a apparel accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2193",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "防晒帽成热销新宠",
-   "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7191",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"UPF 标 50 实测 15\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/3091/answer/8091\"}, {\"text\": \"帽檐软塌一风吹\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/3092/answer/8092\"}, {\"text\": \"汗带味重\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/3093/answer/8093\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "防晒帽",
+  "zhihu": [
+    {
+      "title": "户外运动时，选择哪种帽子既防晒又舒适透气好？",
+      "snippet": "值不值看需求，售后响应快，换新不扯皮是真的，UPF 标 50 实测 15也是真的。",
+      "url": "https://www.zhihu.com/question/2035683737028014740/answer/2039273347582795913",
+      "votes": 171,
+      "comments": 106,
+      "authority": 3,
+      "published_at": "2026-09-14T00:00:00Z"
+    },
+    {
+      "title": "如何正确选购防晒帽？",
+      "snippet": "最近防晒帽讨论度很高，售后响应快，换新不扯皮；不过评论区都在说帽檐软塌一风吹。",
+      "url": "https://www.zhihu.com/question/544688228/answer/1928400264789983458",
+      "votes": 246,
+      "comments": 77,
+      "authority": 3,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "有哪些值得推荐的防晒帽或者防晒衣？",
+      "snippet": "第二台了，售后响应快，换新不扯皮没让我失望，唯独汗带味重希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/270260440/answer/2017238199303418733",
+      "votes": 195,
+      "comments": 38,
+      "authority": 2,
+      "published_at": "2026-10-16T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有哪些好看平价的防晒帽值得购买？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/655588641/answer/1933494851791488348",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "防晒帽有必要买贵的吗？",
+      "snippet": "Top pick under $20 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/399919546/answer/3587112120",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    },
+    {
+      "title": "防晒帽有必要买贵的吗？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/399919546/answer/1898658842386098154",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "怎样选购防晒帽？",
+      "snippet": "日本市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/46161148/answer/3478177604",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"UPF 标 50 实测 15\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2035683737028014740/answer/2039273347582795913\"}, {\"text\": \"帽檐软塌一风吹\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/544688228/answer/1928400264789983458\"}, {\"text\": \"汗带味重\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/270260440/answer/2017238199303418733\"}]}",
+  "collected_at": "2026-11-26"
 }

@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "睫毛仪",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的美妆个护？",
-   "snippet": "对比了三款，最后留了睫毛仪——上手简单，老人也会用。温控不稳烫眼皮这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/7392/answer/2392",
-   "votes": 392,
-   "comments": 27,
-   "authority": 2,
-   "published_at": "2026-09-15T00:00:00Z"
-  },
-  {
-   "title": "新手入手睫毛仪有什么建议？",
-   "snippet": "值不值看需求，上手简单，老人也会用是真的，加热慢要等两分钟也是真的。",
-   "url": "https://www.zhihu.com/question/7393/answer/2393",
-   "votes": 454,
-   "comments": 123,
-   "authority": 2,
-   "published_at": "2026-09-16T00:00:00Z"
-  },
-  {
-   "title": "睫毛仪百元档和高端档差距大吗？",
-   "snippet": "最近睫毛仪讨论度很高，上手简单，老人也会用；不过评论区都在说梳齿拉扯睫毛。",
-   "url": "https://www.zhihu.com/question/7394/answer/2394",
-   "votes": 161,
-   "comments": 82,
-   "authority": 2,
-   "published_at": "2026-10-17T00:00:00Z"
-  },
-  {
-   "title": "睫毛仪值得买吗？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独充电口氧化失灵希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/7395/answer/2395",
-   "votes": 425,
-   "comments": 136,
-   "authority": 2,
-   "published_at": "2026-10-18T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best beauty tool 2026",
-   "snippet": "Top pick under $35 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/3492",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "Is a beauty tool worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/3493",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "beauty tool comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/3494",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买睫毛仪",
-   "snippet": "日本市场带动，认证门槛是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1492",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"温控不稳烫眼皮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7392/answer/2392\"}, {\"text\": \"加热慢要等两分钟\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7393/answer/2393\"}, {\"text\": \"梳齿拉扯睫毛\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/7394/answer/2394\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "睫毛仪",
+  "zhihu": [
+    {
+      "title": "电烫睫毛器对睫毛有伤害吗？",
+      "snippet": "对比了三款，最后留了睫毛仪——上手简单，老人也会用。温控不稳烫眼皮这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/484345903/answer/2842122276",
+      "votes": 392,
+      "comments": 27,
+      "authority": 2,
+      "published_at": "2026-09-15T00:00:00Z"
+    },
+    {
+      "title": "哪个牌子的电动睫毛器好用？",
+      "snippet": "值不值看需求，上手简单，老人也会用是真的，加热慢要等两分钟也是真的。",
+      "url": "https://www.zhihu.com/question/378935929/answer/2341735282",
+      "votes": 454,
+      "comments": 123,
+      "authority": 2,
+      "published_at": "2026-09-16T00:00:00Z"
+    },
+    {
+      "title": "有什么电睫毛的卷翘器安利推荐一下？",
+      "snippet": "最近睫毛仪讨论度很高，上手简单，老人也会用；不过评论区都在说梳齿拉扯睫毛。",
+      "url": "https://www.zhihu.com/question/40787627/answer/841571980",
+      "votes": 161,
+      "comments": 82,
+      "authority": 2,
+      "published_at": "2026-10-17T00:00:00Z"
+    },
+    {
+      "title": "哪个牌子的睫毛卷翘器好用一些？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独充电口氧化失灵希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/379252757/answer/2343264476",
+      "votes": 425,
+      "comments": 136,
+      "authority": 2,
+      "published_at": "2026-10-18T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "哪个牌子的电动睫毛器好用？",
+      "snippet": "Top pick under $35 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/378935929/answer/2157979776",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "有什么电睫毛的卷翘器安利推荐一下？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/40787627/answer/2358538540",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "求姐妹们推荐睫毛夹，我是那种用玛莉安都夹不翘的睫毛？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/324531821/answer/2145504978",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有哪些电烫睫毛器的品牌比较好用？",
+      "snippet": "日本市场带动，认证门槛是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/340356309/answer/2362369932",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"温控不稳烫眼皮\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/484345903/answer/2842122276\"}, {\"text\": \"加热慢要等两分钟\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/378935929/answer/2341735282\"}, {\"text\": \"梳齿拉扯睫毛\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/40787627/answer/841571980\"}]}",
+  "collected_at": "2026-11-26"
 }

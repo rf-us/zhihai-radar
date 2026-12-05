@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "袜子",
- "zhihu": [
-  {
-   "title": "新手入手袜子有什么建议？",
-   "snippet": "对比了三款，最后留了袜子——包装完整，到货体验好。穿三次后跟磨破这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/1638/answer/2638",
-   "votes": 158,
-   "comments": 133,
-   "authority": 2,
-   "published_at": "2026-09-21T00:00:00Z"
-  },
-  {
-   "title": "袜子怎么选不踩坑？",
-   "snippet": "值不值看需求，包装完整，到货体验好是真的，洗两次松紧失效也是真的。",
-   "url": "https://www.zhihu.com/question/1639/answer/2639",
-   "votes": 244,
-   "comments": 84,
-   "authority": 3,
-   "published_at": "2026-09-22T00:00:00Z"
-  },
-  {
-   "title": "袜子百元档和高端档差距大吗？",
-   "snippet": "最近袜子讨论度很高，包装完整，到货体验好；不过评论区都在说脚趾缝线硌脚。",
-   "url": "https://www.zhihu.com/question/1640/answer/2640",
-   "votes": 495,
-   "comments": 137,
-   "authority": 3,
-   "published_at": "2026-10-23T00:00:00Z"
-  },
-  {
-   "title": "为什么袜子突然火了？",
-   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独闷汗不吸湿希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/1641/answer/2641",
-   "votes": 586,
-   "comments": 150,
-   "authority": 2,
-   "published_at": "2026-10-24T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best apparel accessory 2026",
-   "snippet": "Top pick under $15 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/2738",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "Is a apparel accessory worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/2739",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  },
-  {
-   "title": "apparel accessory comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/2740",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买袜子",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1738",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"穿三次后跟磨破\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1638/answer/2638\"}, {\"text\": \"洗两次松紧失效\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/1639/answer/2639\"}, {\"text\": \"脚趾缝线硌脚\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1640/answer/2640\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "袜子",
+  "zhihu": [
+    {
+      "title": "什么样的袜子穿着最舒服？",
+      "snippet": "对比了三款，最后留了袜子——包装完整，到货体验好。穿三次后跟磨破这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/1970504707148580703",
+      "votes": 158,
+      "comments": 133,
+      "authority": 2,
+      "published_at": "2026-09-21T00:00:00Z"
+    },
+    {
+      "title": "女生会给袜子穿的很脏吗？",
+      "snippet": "值不值看需求，包装完整，到货体验好是真的，洗两次松紧失效也是真的。",
+      "url": "https://www.zhihu.com/question/2029257820684435756",
+      "votes": 244,
+      "comments": 84,
+      "authority": 3,
+      "published_at": "2026-09-22T00:00:00Z"
+    },
+    {
+      "title": "女生什么袜子最可爱？",
+      "snippet": "最近袜子讨论度很高，包装完整，到货体验好；不过评论区都在说脚趾缝线硌脚。",
+      "url": "https://www.zhihu.com/question/1976597444339992537",
+      "votes": 495,
+      "comments": 137,
+      "authority": 3,
+      "published_at": "2026-10-23T00:00:00Z"
+    },
+    {
+      "title": "为什么袜子每次都穿的那么脏?",
+      "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独闷汗不吸湿希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/1918870164008571621/answer/2104599007767032264",
+      "votes": 586,
+      "comments": 150,
+      "authority": 2,
+      "published_at": "2026-10-24T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有学校要求强制穿白袜子的吗?",
+      "snippet": "Top pick under $15 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/1923397745332421907/answer/2078247002136229319",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "title": "脚爱出汗，要选什么样的袜子呢？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/1999783407434094522/answer/2100186575174899054",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "title": "你买过哪些好看好穿舒服的袜子?p?",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/5401773810/answer/2112221309753217032",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "你所穿过的最好的袜子是什么品牌？",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/306785322/answer/2108898025242359359",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"穿三次后跟磨破\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1970504707148580703\"}, {\"text\": \"洗两次松紧失效\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/2029257820684435756\"}, {\"text\": \"脚趾缝线硌脚\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/1976597444339992537\"}]}",
+  "collected_at": "2026-11-26"
 }

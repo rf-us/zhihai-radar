@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "保温饭盒",
- "zhihu": [
-  {
-   "title": "保温饭盒怎么选不踩坑？",
-   "snippet": "对比了三款，最后留了保温饭盒——上手简单，老人也会用。汤格到中午就凉这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/3180/answer/8180",
-   "votes": 260,
-   "comments": 115,
-   "authority": 2,
-   "published_at": "2026-09-03T00:00:00Z"
-  },
-  {
-   "title": "保温饭盒百元档和高端档差距大吗？",
-   "snippet": "值不值看需求，上手简单，老人也会用是真的，密封圈洗完装回漏水也是真的。",
-   "url": "https://www.zhihu.com/question/3181/answer/8181",
-   "votes": 137,
-   "comments": 80,
-   "authority": 2,
-   "published_at": "2026-09-04T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的厨房用具？",
-   "snippet": "最近保温饭盒讨论度很高，上手简单，老人也会用；不过评论区都在说盖扣两年就断。",
-   "url": "https://www.zhihu.com/question/3182/answer/8182",
-   "votes": 302,
-   "comments": 103,
-   "authority": 3,
-   "published_at": "2026-10-05T00:00:00Z"
-  },
-  {
-   "title": "保温饭盒值得买吗？",
-   "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独内胆涂层刮花希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/3183/answer/8183",
-   "votes": 142,
-   "comments": 77,
-   "authority": 3,
-   "published_at": "2026-10-06T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "kitchenware comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/1280",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-04T00:00:00Z"
-  },
-  {
-   "title": "Best kitchenware 2026",
-   "snippet": "Top pick under $32 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/1281",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "kitchenware buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/1282",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买保温饭盒",
-   "snippet": "日本市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/7280",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"汤格到中午就凉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3180/answer/8180\"}, {\"text\": \"密封圈洗完装回漏水\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3181/answer/8181\"}, {\"text\": \"盖扣两年就断\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/3182/answer/8182\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "保温饭盒",
+  "zhihu": [
+    {
+      "title": "夏天上班带饭用保温饭盒会馊吗？",
+      "snippet": "对比了三款，最后留了保温饭盒——上手简单，老人也会用。汤格到中午就凉这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/46424346/answer/1190937261",
+      "votes": 260,
+      "comments": 115,
+      "authority": 2,
+      "published_at": "2026-09-03T00:00:00Z"
+    },
+    {
+      "title": "想带饭去公司，应该选什么样的饭盒比较好，求推荐？",
+      "snippet": "值不值看需求，上手简单，老人也会用是真的，密封圈洗完装回漏水也是真的。",
+      "url": "https://www.zhihu.com/question/614889341/answer/2108191572646945220",
+      "votes": 137,
+      "comments": 80,
+      "authority": 2,
+      "published_at": "2026-09-04T00:00:00Z"
+    },
+    {
+      "title": "大家上班带饭用的都是什么饭盒？",
+      "snippet": "最近保温饭盒讨论度很高，上手简单，老人也会用；不过评论区都在说盖扣两年就断。",
+      "url": "https://www.zhihu.com/question/594357909/answer/3151798757",
+      "votes": 302,
+      "comments": 103,
+      "authority": 3,
+      "published_at": "2026-10-05T00:00:00Z"
+    },
+    {
+      "title": "保温饭盒要怎么选？",
+      "snippet": "第二台了，上手简单，老人也会用没让我失望，唯独内胆涂层刮花希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/1916439424503358310/answer/1932735736286787003",
+      "votes": 142,
+      "comments": 77,
+      "authority": 3,
+      "published_at": "2026-10-06T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "有没有推荐材料安全且保温性能好的餐盒呢？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/1994649994393826672/answer/1994711530424509391",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-04T00:00:00Z"
+    },
+    {
+      "title": "保温饭盒哪个品牌比较好？有使用过的吗？",
+      "snippet": "Top pick under $32 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/477039635/answer/2469311528",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "如何选购好用不贵的保温饭盒？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/639189658/answer/3374462556",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "你收藏过哪些不值钱、却承载满满幸福感的生活小物件，背后藏着什么温柔故事？",
+      "snippet": "日本市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/2053789563001239158/answer/2056080762152149512",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"汤格到中午就凉\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/46424346/answer/1190937261\"}, {\"text\": \"密封圈洗完装回漏水\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/614889341/answer/2108191572646945220\"}, {\"text\": \"盖扣两年就断\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/594357909/answer/3151798757\"}]}",
+  "collected_at": "2026-11-26"
 }

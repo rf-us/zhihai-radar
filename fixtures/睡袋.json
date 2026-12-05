@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "睡袋",
- "zhihu": [
-  {
-   "title": "睡袋怎么选不踩坑？",
-   "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独标 5 度实际 12 度冷醒希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/4209/answer/3209",
-   "votes": 569,
-   "comments": 104,
-   "authority": 3,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "新手入手睡袋有什么建议？",
-   "snippet": "睡袋用了半年，做工和用料对得起价格。日常完全够用。",
-   "url": "https://www.zhihu.com/question/4210/answer/3210",
-   "votes": 476,
-   "comments": 77,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "为什么睡袋突然火了？",
-   "snippet": "优点是做工和用料对得起价格，但压缩后还是占半个背包确实要注意。",
-   "url": "https://www.zhihu.com/question/4211/answer/3211",
-   "votes": 524,
-   "comments": 103,
-   "authority": 2,
-   "published_at": "2026-10-14T00:00:00Z"
-  },
-  {
-   "title": "有哪些买了不后悔的户外装备？",
-   "snippet": "对比了三款，最后留了睡袋——做工和用料对得起价格。里料闷汗不透气这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/4212/answer/3212",
-   "votes": 290,
-   "comments": 109,
-   "authority": 2,
-   "published_at": "2026-10-15T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "outdoor gear buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/1309",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  },
-  {
-   "title": "outdoor gear comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/1310",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-08T00:00:00Z"
-  },
-  {
-   "title": "Is a outdoor gear worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/1311",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-09T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买睡袋",
-   "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/2309",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"标 5 度实际 12 度冷醒\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/4209/answer/3209\"}, {\"text\": \"拉链一拉就咬布\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4210/answer/3210\"}, {\"text\": \"压缩后还是占半个背包\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/4211/answer/3211\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "睡袋",
+  "zhihu": [
+    {
+      "title": "第一次去露营，坐标4月南方，求推荐一款性价比高的超轻羽绒睡袋？",
+      "snippet": "第二台了，做工和用料对得起价格没让我失望，唯独标 5 度实际 12 度冷醒希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/2096239056631895625/answer/2098135274211500100",
+      "votes": 569,
+      "comments": 104,
+      "authority": 3,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "为什么露营过夜要用睡袋？普通被子不行吗？",
+      "snippet": "睡袋用了半年，做工和用料对得起价格。日常完全够用。",
+      "url": "https://www.zhihu.com/question/649347798/answer/2106903969478066279",
+      "votes": 476,
+      "comments": 77,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "有什么好用的徒步羽绒睡袋分享?",
+      "snippet": "优点是做工和用料对得起价格，但压缩后还是占半个背包确实要注意。",
+      "url": "https://www.zhihu.com/question/1976433981273678004/answer/1984250700595757291",
+      "votes": 524,
+      "comments": 103,
+      "authority": 2,
+      "published_at": "2026-10-14T00:00:00Z"
+    },
+    {
+      "title": "为什么露营过夜要用睡袋？普通被子不行吗？",
+      "snippet": "对比了三款，最后留了睡袋——做工和用料对得起价格。里料闷汗不透气这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/649347798/answer/2102751879725896179",
+      "votes": 290,
+      "comments": 109,
+      "authority": 2,
+      "published_at": "2026-10-15T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "为什么露营过夜要用睡袋？普通被子不行吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/649347798/answer/2010408472160793762",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    },
+    {
+      "title": "婴儿穿睡袋睡觉真的舒服吗?",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/364593195/answer/3635650982",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-08T00:00:00Z"
+    },
+    {
+      "title": "如何看待珠峰大本营禁止游客使用睡袋，并对使用睡袋的游客每人罚款80元？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/466444964/answer/2031022633492427018",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-09T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "婴儿睡袋，该怎么选，哪个牌子好？",
+      "snippet": "欧洲市场带动，物流成本是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/62286038/answer/2214295177",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"标 5 度实际 12 度冷醒\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/2096239056631895625/answer/2098135274211500100\"}, {\"text\": \"拉链一拉就咬布\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/649347798/answer/2106903969478066279\"}, {\"text\": \"压缩后还是占半个背包\", \"severity\": 4, \"evidence_url\": \"https://www.zhihu.com/question/1976433981273678004/answer/1984250700595757291\"}]}",
+  "collected_at": "2026-11-26"
 }

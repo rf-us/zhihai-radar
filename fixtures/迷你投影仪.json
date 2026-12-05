@@ -1,75 +1,75 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "迷你投影仪",
- "zhihu": [
-  {
-   "title": "有哪些买了不后悔的消费电子？",
-   "snippet": "值不值看需求，细节设计比同价位用心是真的，白天画面发灰看不清也是真的。",
-   "url": "https://www.zhihu.com/question/9769/answer/7769",
-   "votes": 489,
-   "comments": 54,
-   "authority": 3,
-   "published_at": "2026-09-12T00:00:00Z"
-  },
-  {
-   "title": "迷你投影仪百元档和高端档差距大吗？",
-   "snippet": "最近迷你投影仪讨论度很高，细节设计比同价位用心；不过评论区都在说风扇声盖过台词。",
-   "url": "https://www.zhihu.com/question/9770/answer/7770",
-   "votes": 406,
-   "comments": 97,
-   "authority": 2,
-   "published_at": "2026-09-13T00:00:00Z"
-  },
-  {
-   "title": "为什么迷你投影仪突然火了？",
-   "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独投墙十分钟就虚焦希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/9771/answer/7771",
-   "votes": 275,
-   "comments": 108,
-   "authority": 2,
-   "published_at": "2026-10-14T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Is a gadget worth it?",
-   "snippet": "What buyers praise and complain about after 6 months.",
-   "url": "https://example.com/reviews/4869",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-05T00:00:00Z"
-  },
-  {
-   "title": "gadget buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/4870",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-06T00:00:00Z"
-  },
-  {
-   "title": "gadget comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4871",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-07T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "迷你投影仪成热销新宠",
-   "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/6869",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"白天画面发灰看不清\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/9769/answer/7769\"}, {\"text\": \"风扇声盖过台词\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9770/answer/7770\"}, {\"text\": \"投墙十分钟就虚焦\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/9771/answer/7771\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "迷你投影仪",
+  "zhihu": [
+    {
+      "title": "Vmai迷你投影仪29.9好用吗？",
+      "snippet": "值不值看需求，细节设计比同价位用心是真的，白天画面发灰看不清也是真的。",
+      "url": "https://www.zhihu.com/question/5194684886",
+      "votes": 489,
+      "comments": 54,
+      "authority": 3,
+      "published_at": "2026-09-12T00:00:00Z"
+    },
+    {
+      "title": "求推荐一款迷你小巧的投影仪！哪款比较好呢？",
+      "snippet": "最近迷你投影仪讨论度很高，细节设计比同价位用心；不过评论区都在说风扇声盖过台词。",
+      "url": "https://www.zhihu.com/question/401964844/answer/3116914678",
+      "votes": 406,
+      "comments": 97,
+      "authority": 2,
+      "published_at": "2026-09-13T00:00:00Z"
+    },
+    {
+      "title": "有什么比较平价的迷你投影仪推荐？",
+      "snippet": "第二台了，细节设计比同价位用心没让我失望，唯独投墙十分钟就虚焦希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/382550184/answer/2435904589",
+      "votes": 275,
+      "comments": 108,
+      "authority": 2,
+      "published_at": "2026-10-14T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "享受户外电影之夜，有哪些便携式投影仪推荐？",
+      "snippet": "What buyers praise and complain about after 6 months.",
+      "url": "https://www.zhihu.com/question/660204508/answer/3551810364",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "title": "有哪些好用的迷你投影仪？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/462568954/answer/2398469995",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-06T00:00:00Z"
+    },
+    {
+      "title": "哪些投影机品牌值得入手呢？能推荐一些吗？",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/665762396/answer/3615453972",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-07T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "求推荐一款迷你小巧的投影仪！哪款比较好呢？",
+      "snippet": "北美市场带动，竞争太卷是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/401964844/answer/2338110509",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"白天画面发灰看不清\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/5194684886\"}, {\"text\": \"风扇声盖过台词\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/401964844/answer/3116914678\"}, {\"text\": \"投墙十分钟就虚焦\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/382550184/answer/2435904589\"}]}",
+  "collected_at": "2026-11-26"
 }

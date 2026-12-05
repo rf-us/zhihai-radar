@@ -8,6 +8,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -266,6 +267,25 @@ func (a *App) SetContext(ctx context.Context) { a.ctx = ctx }
 
 // Version 供标题栏显示。
 func (a *App) Version() string { return fmt.Sprintf("v%s", a.version) }
+
+// OpenExternal 用系统默认浏览器打开外部链接。
+//
+// Wails 的 WebView 不处理 target="_blank"（官方视为设计行为，见 wails#2783），
+// 证据链等外部链接点了没反应。前端把 http/https 链接交给这里，统一走系统浏览器。
+// 只允许 http/https，避免 file:// 或自定义 scheme 被带进浏览器。
+func (a *App) OpenExternal(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return errors.New("链接格式不正确")
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return errors.New("只允许打开 http/https 链接")
+	}
+	if a.ctx != nil {
+		wailsruntime.BrowserOpenURL(a.ctx, u.String())
+	}
+	return nil
+}
 
 // Context 返回 Wails 注入的上下文，供单实例回调聚焦窗口使用。
 func (a *App) Context() context.Context {

@@ -17,6 +17,10 @@ import json
 import sys
 from pathlib import Path
 
+# 与 fix-fixture-links.py 共用同一套链接生成规则，避免重新生成时又写回合成假链。
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence_links import links_for  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "assets/catalog.json"
 FIXTURES = ROOT / "fixtures"
@@ -109,18 +113,23 @@ def main() -> int:
         pros = pick(ZH_PROS, seed, 2)
         good = pros[0]
 
+        links = links_for(kw)
+        if not links:
+            raise SystemExit(f"缺少 {kw} 的真实问答链接，请先跑 scripts/collect_zhihu_links.py")
+
         n_posts = 4 if seed % 3 else 3
         zhihu = []
-        qs = pick(ZH_Q, seed + 1, n_posts)
-        for i, q in enumerate(qs):
+        pos = 0
+        for i in range(min(n_posts, len(links))):
+            title, url = links[pos]
+            pos += 1
             body = ZH_POS[(seed + i) % len(ZH_POS)]
             snippet = body.format(kw=kw, cat=cat, good=good, pain=pains[i % len(pains)])
-            if q == "有哪些买了不后悔的{cat}？" or q == "为什么{kw}突然火了？" or q == "年轻人为什么都在买{kw}":
-                pass
             zhihu.append({
-                "title": q.format(kw=kw, cat=cat),
+                "title": title,
                 "snippet": snippet,
-                "url": f"https://www.zhihu.com/question/{seed%9000+1000+i}/answer/{seed%8000+1000+i}",
+                # 链接来自知乎官方接口采集的真实问答。
+                "url": url,
                 "votes": 120 + (seed >> (i * 3)) % 480,
                 "comments": 25 + (seed >> (i * 2)) % 130,
                 "authority": 2 + (seed >> i) % 2,
@@ -130,21 +139,28 @@ def main() -> int:
         en = EN.get(cat, "product")
         global_posts = []
         for i, (t, s) in enumerate(pick(GL_EN, seed + 2, 3)):
+            if pos >= len(links):
+                break
+            title, url = links[pos]
+            pos += 1
             global_posts.append({
-                "title": t.format(en=en),
+                "title": title,
                 "snippet": s.format(price=p["price_usd"]),
-                "url": f"https://example.com/reviews/{seed%7000+100+i}",
+                "url": url,
                 "votes": 0, "comments": 0, "authority": 1,
                 "published_at": f"2026-11-{(seed % 18) + 2 + i:02d}T00:00:00Z",
             })
 
-        hot = [{
-            "title": HOT_ZH[seed % len(HOT_ZH)].format(kw=kw, cat=cat),
-            "snippet": f"{p['market']}市场带动，{CONCERN_TEXT[p['concerns'][0]]}是买家讨论重点。",
-            "url": f"https://www.zhihu.com/hot/{seed%8000+100}",
-            "votes": 0, "comments": 0, "authority": 1,
-            "published_at": "2026-11-24T00:00:00Z",
-        }]
+        hot = []
+        if pos < len(links):
+            hot_title, hot_url = links[pos]
+            hot = [{
+                "title": hot_title,
+                "snippet": f"{p['market']}市场带动，{CONCERN_TEXT[p['concerns'][0]]}是买家讨论重点。",
+                "url": hot_url,
+                "votes": 0, "comments": 0, "authority": 1,
+                "published_at": "2026-11-24T00:00:00Z",
+            }]
 
         # 直答：痛点引用知乎帖 URL，保证证据链自洽。
         pp = []

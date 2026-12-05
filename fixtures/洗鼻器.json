@@ -1,84 +1,84 @@
 {
- "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
- "keyword": "洗鼻器",
- "zhihu": [
-  {
-   "title": "洗鼻器值得买吗？",
-   "snippet": "对比了三款，最后留了洗鼻器——包装完整，到货体验好。水压忽大忽小这点被吐槽最多。",
-   "url": "https://www.zhihu.com/question/6282/answer/2282",
-   "votes": 122,
-   "comments": 107,
-   "authority": 2,
-   "published_at": "2026-09-05T00:00:00Z"
-  },
-  {
-   "title": "为什么洗鼻器突然火了？",
-   "snippet": "值不值看需求，包装完整，到货体验好是真的，鼻腔呛水难忍也是真的。",
-   "url": "https://www.zhihu.com/question/6283/answer/2283",
-   "votes": 240,
-   "comments": 45,
-   "authority": 3,
-   "published_at": "2026-09-06T00:00:00Z"
-  },
-  {
-   "title": "洗鼻器怎么选不踩坑？",
-   "snippet": "最近洗鼻器讨论度很高，包装完整，到货体验好；不过评论区都在说水箱刻度模糊。",
-   "url": "https://www.zhihu.com/question/6284/answer/2284",
-   "votes": 555,
-   "comments": 95,
-   "authority": 2,
-   "published_at": "2026-10-07T00:00:00Z"
-  },
-  {
-   "title": "新手入手洗鼻器有什么建议？",
-   "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独喷头三个月堵塞希望下一代改掉。",
-   "url": "https://www.zhihu.com/question/6285/answer/2285",
-   "votes": 414,
-   "comments": 140,
-   "authority": 2,
-   "published_at": "2026-10-08T00:00:00Z"
-  }
- ],
- "global": [
-  {
-   "title": "Best personal care device 2026",
-   "snippet": "Top pick under $30 — hands-on review and long-term notes.",
-   "url": "https://example.com/reviews/4382",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-10T00:00:00Z"
-  },
-  {
-   "title": "personal care device buying guide",
-   "snippet": "Specs that matter, red flags to avoid, price bands explained.",
-   "url": "https://example.com/reviews/4383",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-11T00:00:00Z"
-  },
-  {
-   "title": "personal care device comparison",
-   "snippet": "Five models compared on build quality, price and reliability.",
-   "url": "https://example.com/reviews/4384",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-12T00:00:00Z"
-  }
- ],
- "hot": [
-  {
-   "title": "年轻人为什么都在买洗鼻器",
-   "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
-   "url": "https://www.zhihu.com/hot/1382",
-   "votes": 0,
-   "comments": 0,
-   "authority": 1,
-   "published_at": "2026-11-24T00:00:00Z"
-  }
- ],
- "answer": "{\"pain_points\": [{\"text\": \"水压忽大忽小\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/6282/answer/2282\"}, {\"text\": \"鼻腔呛水难忍\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/6283/answer/2283\"}, {\"text\": \"水箱刻度模糊\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/6284/answer/2284\"}]}",
- "collected_at": "2026-11-26"
+  "_note": "示例数据，用于离线演示与测试；按 assets/catalog.json 生成，不是真实抓取的知乎内容。",
+  "keyword": "洗鼻器",
+  "zhihu": [
+    {
+      "title": "已经习惯鼻炎之后还有必要用洗鼻器吗？",
+      "snippet": "对比了三款，最后留了洗鼻器——包装完整，到货体验好。水压忽大忽小这点被吐槽最多。",
+      "url": "https://www.zhihu.com/question/526490824/answer/2109316516458009467",
+      "votes": 122,
+      "comments": 107,
+      "authority": 2,
+      "published_at": "2026-09-05T00:00:00Z"
+    },
+    {
+      "title": "洗鼻器是不是智商税？",
+      "snippet": "值不值看需求，包装完整，到货体验好是真的，鼻腔呛水难忍也是真的。",
+      "url": "https://www.zhihu.com/question/606171716/answer/2084431209455686070",
+      "votes": 240,
+      "comments": 45,
+      "authority": 3,
+      "published_at": "2026-09-06T00:00:00Z"
+    },
+    {
+      "title": "洗鼻器管用吗？用起来会疼吗?",
+      "snippet": "最近洗鼻器讨论度很高，包装完整，到货体验好；不过评论区都在说水箱刻度模糊。",
+      "url": "https://www.zhihu.com/question/389354637/answer/2109332017930319426",
+      "votes": 555,
+      "comments": 95,
+      "authority": 2,
+      "published_at": "2026-10-07T00:00:00Z"
+    },
+    {
+      "title": "用洗鼻器洗鼻子会很难受吗？",
+      "snippet": "第二台了，包装完整，到货体验好没让我失望，唯独喷头三个月堵塞希望下一代改掉。",
+      "url": "https://www.zhihu.com/question/312170536/answer/2094753613306393532",
+      "votes": 414,
+      "comments": 140,
+      "authority": 2,
+      "published_at": "2026-10-08T00:00:00Z"
+    }
+  ],
+  "global": [
+    {
+      "title": "听说洗鼻器能治疗鼻炎、鼻窦炎？",
+      "snippet": "Top pick under $30 — hands-on review and long-term notes.",
+      "url": "https://www.zhihu.com/question/471265424/answer/2109330955953611382",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "title": "都说洗鼻对鼻炎的效果很好？必须要用洗鼻器吗？",
+      "snippet": "Specs that matter, red flags to avoid, price bands explained.",
+      "url": "https://www.zhihu.com/question/49369865/answer/3183220240",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "title": "请问过敏性鼻炎用洗鼻器效果好吗?",
+      "snippet": "Five models compared on build quality, price and reliability.",
+      "url": "https://www.zhihu.com/question/447404451/answer/2051601158268105867",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "hot": [
+    {
+      "title": "有必要买洗鼻器吗？",
+      "snippet": "欧洲市场带动，售后与退换是买家讨论重点。",
+      "url": "https://www.zhihu.com/question/3786921718/answer/2052678629478360144",
+      "votes": 0,
+      "comments": 0,
+      "authority": 1,
+      "published_at": "2026-11-24T00:00:00Z"
+    }
+  ],
+  "answer": "{\"pain_points\": [{\"text\": \"水压忽大忽小\", \"severity\": 5, \"evidence_url\": \"https://www.zhihu.com/question/526490824/answer/2109316516458009467\"}, {\"text\": \"鼻腔呛水难忍\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/606171716/answer/2084431209455686070\"}, {\"text\": \"水箱刻度模糊\", \"severity\": 3, \"evidence_url\": \"https://www.zhihu.com/question/389354637/answer/2109332017930319426\"}]}",
+  "collected_at": "2026-11-26"
 }
