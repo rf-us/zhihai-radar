@@ -329,6 +329,17 @@
 
 .dialogue__slot-edit {
   flex: none;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: 500;
+}
+
+.dialogue__slot:hover .dialogue__slot-edit,
+.dialogue__slot[aria-expanded='true'] .dialogue__slot-edit {
+  border-color: var(--c-accent);
 }
 
 .dialogue__slot:disabled .dialogue__slot-edit {

@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -8,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -272,5 +274,134 @@ func TestDialogueCancelFailureAndRetry(t *testing.T) {
 	next := callDialogue(t, handler, "first", http.MethodPost, path, dialogueRevision{view.Revision}, http.StatusCreated)
 	if next.ID == view.ID || next.Status != "collecting" {
 		t.Fatal(next)
+	}
+}
+
+// issue #58：分析完成后允许改选品条件——退回 ready、保留历史与机会，可直接重新分析。
+func TestDialogueEditAfterDone(t *testing.T) {
+	fixture, err := source.LoadFixtureDir("../../fixtures")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, handler := newDialogueTestServer(t, fixture)
+	s.limiter.sessionWindow = 0
+	view := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	path := dialogueURL + "/" + view.ID
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/turns",
+		map[string]any{"revision": view.Revision, "text": coffeeMessage}, http.StatusOK)
+	if view.Status != "ready" {
+		t.Fatalf("expected ready, got %s", view.Status)
+	}
+	msgCount := len(view.Messages)
+
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/analyze",
+		dialogueRevision{view.Revision}, http.StatusAccepted)
+	view = waitDialogue(t, handler, path, func(v dialogueView) bool { return v.Status == "done" })
+	if view.Status != "done" {
+		t.Fatalf("analysis not done: %s", view.Status)
+	}
+	opportunityID := view.OpportunityID
+	opportunityPath := fmt.Sprintf("/api/opportunities/%d", opportunityID)
+	request := func(method, path, body string) *httptest.ResponseRecorder {
+		t.Helper()
+		req := httptest.NewRequest(method, path, strings.NewReader(body))
+		req.AddCookie(&http.Cookie{Name: cookieName, Value: "first"})
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("%s %s: %d %s", method, path, rec.Code, rec.Body)
+		}
+		return rec
+	}
+	request(http.MethodPost, opportunityPath+"/cost", `{"bom":[{"part_name":"泵","qty":1,"unit_price":70}],"target_price":300}`)
+	supplier := request(http.MethodPost, "/api/suppliers", `{"name":"咖啡机代工厂"}`)
+	var supplierRow struct{ ID int64 }
+	if err := json.Unmarshal(supplier.Body.Bytes(), &supplierRow); err != nil {
+		t.Fatal(err)
+	}
+	quote := request(http.MethodPost, opportunityPath+"/quotes", fmt.Sprintf(`{"supplier_id":%d,"part_name":"泵","unit_price":70,"moq":100}`, supplierRow.ID))
+	var quoteRow struct{ ID int64 }
+	if err := json.Unmarshal(quote.Body.Bytes(), &quoteRow); err != nil {
+		t.Fatal(err)
+	}
+	request(http.MethodPost, fmt.Sprintf("%s/quotes/%d/select", opportunityPath, quoteRow.ID), "")
+	oldCost := request(http.MethodGet, opportunityPath+"/cost", "").Body.String()
+	oldQuotes := request(http.MethodGet, opportunityPath+"/quotes", "").Body.String()
+	oldReport := request(http.MethodGet, opportunityPath+"/report", "")
+	if !bytes.HasPrefix(oldReport.Body.Bytes(), []byte("%PDF-")) || !strings.Contains(oldQuotes, `"selected":true`) {
+		t.Fatal("expected a PDF and selected quote for the original opportunity")
+	}
+
+	// 值没变（只点保存）不应丢结果：仍保持 done。
+	same := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "na"}, http.StatusOK)
+	expected := view
+	expected.Revision++
+	if !reflect.DeepEqual(same, expected) {
+		t.Fatalf("no-op save should keep done: %+v", same)
+	}
+	view = same
+
+	// done 阶段改槽位：应退回 ready，保留消息与 opportunity_id，且 revision 前进。
+	edited := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "jp"}, http.StatusOK)
+	if edited.Status != "ready" || edited.Analysis != nil {
+		t.Fatalf("expected ready with cleared analysis after edit: %+v", edited)
+	}
+	if edited.Slots["market"] != "jp" {
+		t.Fatalf("slot not updated: %+v", edited.Slots)
+	}
+	if len(edited.Messages) <= msgCount {
+		t.Fatalf("history lost: before=%d after=%d", msgCount, len(edited.Messages))
+	}
+	if edited.OpportunityID != opportunityID {
+		t.Fatalf("opportunity id changed: %d -> %d", opportunityID, edited.OpportunityID)
+	}
+	if edited.Revision <= view.Revision {
+		t.Fatalf("revision not advanced: %d -> %d", view.Revision, edited.Revision)
+	}
+
+	// 旧 revision 必须被拒（并发保护仍生效）。
+	callDialogue(t, handler, "first", http.MethodPut, path+"/slots/market",
+		map[string]any{"revision": view.Revision, "value": "eu"}, http.StatusConflict)
+
+	cleared := callDialogue(t, handler, "first", http.MethodPut, path+"/slots/price",
+		map[string]any{"revision": edited.Revision, "value": ""}, http.StatusOK)
+	if cleared.Status != "collecting" || cleared.OpportunityID != opportunityID ||
+		cleared.Messages[len(cleared.Messages)-1].Changed[0] != "目标零售价=已清空" {
+		t.Fatalf("required slot was not visibly cleared: %+v", cleared)
+	}
+	callDialogue(t, handler, "first", http.MethodPost, path+"/analyze", dialogueRevision{cleared.Revision}, http.StatusConflict)
+	edited = callDialogue(t, handler, "first", http.MethodPut, path+"/slots/price",
+		map[string]any{"revision": cleared.Revision, "value": view.Slots["price"]}, http.StatusOK)
+	restored := callDialogue(t, handler, "first", http.MethodGet, path, nil, http.StatusOK)
+	if !reflect.DeepEqual(edited, restored) {
+		t.Fatalf("read after edit changed the snapshot: %+v", restored)
+	}
+
+	// 改完可直接重新分析，不必 reset。
+	view = callDialogue(t, handler, "first", http.MethodPost, path+"/analyze",
+		dialogueRevision{edited.Revision}, http.StatusAccepted)
+	if view.Status != "analyzing" {
+		t.Fatalf("re-analyze not started: %+v", view)
+	}
+	view = waitDialogue(t, handler, path, func(v dialogueView) bool { return v.Status == "done" })
+	if view.OpportunityID <= 0 || view.OpportunityID == opportunityID {
+		t.Fatalf("expected a new active opportunity: %+v", view)
+	}
+	newOpportunity, err := s.st.GetOpportunity(context.Background(), view.OpportunityID)
+	if err != nil || newOpportunity.Analysis == nil || newOpportunity.Analysis.Plan == nil ||
+		newOpportunity.Analysis.Plan.Market != "jp" {
+		t.Fatalf("expected persisted Japanese market plan: %+v %v", newOpportunity, err)
+	}
+	newPath := fmt.Sprintf("/api/opportunities/%d", view.OpportunityID)
+	if request(http.MethodGet, newPath+"/cost", "").Body.String() != "{\"cost\":null}\n" ||
+		strings.Contains(request(http.MethodGet, newPath+"/quotes", "").Body.String(), `"supplier_id"`) {
+		t.Fatal("new opportunity inherited cost or quotes")
+	}
+	if request(http.MethodGet, opportunityPath+"/cost", "").Body.String() != oldCost ||
+		request(http.MethodGet, opportunityPath+"/quotes", "").Body.String() != oldQuotes ||
+		!bytes.Equal(request(http.MethodGet, opportunityPath+"/report", "").Body.Bytes(), oldReport.Body.Bytes()) {
+		t.Fatal("original opportunity cost, selected quote or report changed")
 	}
 }

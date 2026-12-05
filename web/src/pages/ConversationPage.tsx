@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { dialogueApi, type Dialogue, type Question, type SlotKey, type SourceKey, type SourceProgress } from '../api/dialogue'
-import { Link } from '../router'
+import { HASH_MODE, Link, useQuery } from '../router'
 import { useDialogue } from './useDialogue'
 import { CATALOG } from '../data/catalog.generated'
 import '../styles/dialogue.css'
@@ -30,7 +30,8 @@ const progressLabels: Record<SourceProgress['status'], string> = {
 }
 
 export default function ConversationPage({ enabled }: { enabled: boolean }) {
-  const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled)
+  const reportID = useQuery('editOpportunity')
+  const { snapshot, busy, recovering, syncError, actionError, action, resync } = useDialogue(enabled, reportID)
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
   const [exampleBatch, setExampleBatch] = useState(0)
@@ -41,7 +42,11 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const thread = useRef<HTMLDivElement>(null)
   const messages = snapshot?.messages
   const phase = snapshot?.status ?? 'collecting'
-  const editable = enabled && !recovering && !busy && !syncError && (phase === 'collecting' || phase === 'ready')
+  const opportunityID = snapshot?.opportunity_id
+  const reportMismatch = reportID !== null && reportID !== String(opportunityID)
+  const available = enabled && !recovering && !busy && !syncError && !reportMismatch
+  const editable = available && (phase === 'collecting' || phase === 'ready')
+  const slotsEditable = !HASH_MODE && (editable || (available && phase === 'done'))
   const analysis = snapshot?.analysis
   const filled = slots.slice(0, 4).filter(({ key }) => snapshot?.slots[key]).length
 
@@ -83,6 +88,11 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
         <h1 className="page-head__title">选品对话</h1>
         <p className="page-head__lede">描述你的选品想法，补齐条件后开始分析。</p>
       </header>
+      {enabled && reportMismatch && !recovering && !syncError && (
+        <p className="notice" role="status">
+          此报告对应的对话已不在当前会话中。<Link to="/">打开当前选品对话</Link>
+        </p>
+      )}
       <div className="dialogue__layout">
         <section className="dialogue__main" aria-label="选品对话">
           <div className="dialogue__thread" ref={thread}>
@@ -146,7 +156,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
                   </button>
                 )}
                 {phase === 'analyzing' && (
-                  <button className="btn btn--ghost" type="button" disabled={busy}
+                  <button className="btn btn--ghost" type="button" disabled={!available}
                     onClick={() => void action(dialogueApi.cancel, true)}>取消分析</button>
                 )}
                 {phase === 'done' && snapshot?.opportunity_id && (
@@ -157,6 +167,9 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               {analysis && <AnalysisProgress analysis={analysis} />}
             </section>
           )}
+          {!HASH_MODE && opportunityID && (phase === 'ready' || phase === 'collecting') ? (
+            <Link className="btn btn--ghost" to={`/opportunity/${opportunityID}/decide`}>查看上次报告</Link>
+          ) : null}
 
           {(recovering || syncError || actionError) && (
             <div className="dialogue__notice">
@@ -171,7 +184,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
 
           {phase === 'done' ? (
             <div className="dialogue__composer dialogue__new">
-              <button className="btn btn--ghost" type="button" disabled={busy || recovering}
+              <button className="btn btn--ghost" type="button" disabled={!available}
                 onClick={() => void action(dialogueApi.next)}>新建对话</button>
             </div>
           ) : null}
@@ -219,16 +232,16 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
               const value = snapshot?.slots[key] ?? ''
               return (
                 <li key={key}>
-                  <button className="dialogue__slot" type="button" disabled={!editable}
+                  <button className="dialogue__slot" type="button" disabled={!slotsEditable}
                     aria-label={`修改${title}`} aria-expanded={editing === key}
                     onClick={() => { if (editing === key) setEditing(null); else void openSlot(key) }}>
                     <span>
                       <strong>{title}{index >= 4 && <small>可选</small>}</strong>
                       <span className={value ? 'dialogue__slot-value' : 'muted'}>{slotLabel(question, value)}</span>
                     </span>
-                    <span className="dialogue__slot-edit" aria-hidden="true">编辑</span>
+                    {!HASH_MODE && <span className="dialogue__slot-edit" aria-hidden="true">编辑</span>}
                   </button>
-                  {editing === key && question && <SlotEditor question={question} value={value} disabled={!editable}
+                  {editing === key && question && <SlotEditor question={question} value={value} disabled={!slotsEditable}
                     close={() => setEditing(null)} save={async (next) => {
                       if (await action((session) => dialogueApi.edit(session, key, next))) setEditing(null)
                     }} />}
