@@ -29,6 +29,7 @@ func (s *Server) erpUIURL() string {
 }
 
 // handleOpenERPUI POST /api/reef/open-ui
+//
 func (s *Server) handleOpenERPUI(w http.ResponseWriter, _ *http.Request, _ *session) {
 	url := strings.TrimSpace(s.erpUIURL())
 	if url == "" {
@@ -48,7 +49,6 @@ func (s *Server) handleOpenERPUI(w http.ResponseWriter, _ *http.Request, _ *sess
 // 转义问题（URL 来自自身配置与托管状态，不接受用户输入）。
 func openInBrowser(url string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
 
 	var cmd *exec.Cmd
 	switch runtime.GOOS {
@@ -61,8 +61,12 @@ func openInBrowser(url string) error {
 	}
 	// 打开动作不需要等待结果，Start 成功即视为已交给系统。
 	if err := cmd.Start(); err != nil {
+		cancel()
 		return err
 	}
-	go func() { _ = cmd.Wait() }() // 回收子进程，避免僵尸
+	go func() {
+		defer cancel()
+		_ = cmd.Wait()
+	}()
 	return nil
 }

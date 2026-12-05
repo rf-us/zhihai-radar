@@ -17,13 +17,6 @@ import (
 // radar 在这里补两件事——告诉前端"需要初始化"，以及在用户填完账号后
 // 用运行环境自己写进数据目录的一次性令牌完成建号，并直接登录。
 
-// 桌面端预置的演示账号。评委装完不用建号，直接点登录。
-// 密码可在 ERP 的用户管理里改；这是本机演示实例，不对外暴露端口。
-const (
-	DemoUsername = "admin"
-	DemoPassword = "zhihai2026"
-)
-
 // setupTimeout 比普通请求短：首启判断卡住时，登录入口必须仍然可用。
 const setupTimeout = 6 * time.Second
 
@@ -47,11 +40,6 @@ func (s *Server) handleSetupStatus(w http.ResponseWriter, r *http.Request) {
 		"reachable":     true,
 		"needsSetup":    status.NeedsSetup,
 		"tokenRequired": status.TokenRequired,
-	}
-	// 已经自动建好演示账号时，把账号密码一并给登录页预填：
-	// 评委只需要点「登录」，不用抄、也不用记。
-	if s.cfg.AutoBootstrap && !status.NeedsSetup {
-		out["demoAccount"] = map[string]string{"username": DemoUsername, "password": DemoPassword}
 	}
 	writeJSON(w, http.StatusOK, out)
 }
@@ -194,8 +182,13 @@ func validateAdminAccount(username, password string) string {
 // 只在 AutoBootstrap 打开（桌面端）且运行环境确实没有账号时执行；
 // 失败不阻塞启动——登录页仍可手动创建，只是多一步。
 func (s *Server) AutoProvision(ctx context.Context) error {
-	if !s.cfg.AutoBootstrap {
+	password := os.Getenv("RADAR_BOOTSTRAP_PASSWORD")
+	if !s.cfg.AutoBootstrap || password == "" {
 		return nil
+	}
+	const username = "admin"
+	if msg := validateAdminAccount(username, password); msg != "" {
+		return fmt.Errorf("RADAR_BOOTSTRAP_PASSWORD: %s", msg)
 	}
 	status, err := s.reef.SetupStatus(ctx)
 	if err != nil {
@@ -208,9 +201,9 @@ func (s *Server) AutoProvision(ctx context.Context) error {
 	if status.TokenRequired && token == "" {
 		return fmt.Errorf("找不到初始化令牌，无法创建演示账号")
 	}
-	if err := s.reef.BootstrapAdmin(ctx, token, DemoUsername, DemoPassword, "演示管理员"); err != nil {
+	if err := s.reef.BootstrapAdmin(ctx, token, username, password, "演示管理员"); err != nil {
 		return err
 	}
-	log.Printf("首启：已创建演示管理员 %s（登录页会自动填好）", DemoUsername)
+	log.Printf("首启：已创建演示管理员 %s", username)
 	return nil
 }

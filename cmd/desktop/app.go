@@ -104,10 +104,6 @@ func (a *App) Startup() startupResult {
 	if os.Getenv("RADAR_SOURCE") == "" {
 		cfg.Source = "fixture"
 	}
-	// 桌面端预置演示账号：评委会员装完直接登录，不用先建号。
-	// 需要关闭时设 RADAR_AUTO_BOOTSTRAP=0。
-	cfg.AutoBootstrap = os.Getenv("RADAR_AUTO_BOOTSTRAP") != "0"
-
 	// 快照跟着程序走：从快捷方式或资源管理器启动时，工作目录不是程序目录，
 	// "./fixtures" 会指向别处，表现为四路数据源全部取不到数据。
 	if cfg.FixtureDirPath == "" && os.Getenv("RADAR_FIXTURE_DIR") == "" {
