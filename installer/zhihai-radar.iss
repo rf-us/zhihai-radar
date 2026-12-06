@@ -9,7 +9,7 @@
 ; 然后：ISCC installer/zhihai-radar.iss
 
 #define MyAppName "知海选品雷达"
-#define MyAppVersion "0.1.0"
+#define MyAppVersion "0.1.1"
 #define MyAppPublisher "rf-us"
 #define MyAppExeName "zhihai-radar.exe"
 #define MyAppDataDir "{localappdata}\zhihai-radar"
