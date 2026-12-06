@@ -99,6 +99,19 @@ cp -r fixtures          installer\stage\
 | `REEF_PORT` | `8080` | 托管模式期望端口；被占用时依次顺延到 8084 |
 | `ZHIHU_ACCESS_SECRET` | 空 | 知乎 Access Secret，**只从环境变量读** |
 | `RADAR_SOURCE` | `zhihu` | `zhihu` / `fixture`（离线演示） |
+| `REEF_DEMO_USER` / `REEF_DEMO_PASS` | 空 | OAuth 体验用的共享 ERP 账号（需管理员）；两项都配齐才显示知乎登录入口 |
+| `REEF_UI_USER` / `REEF_UI_PASS` | 空 | 打开 ERP 网页时自动登录的账号（建议 viewer）；留空复用演示账号 |
+| `RADAR_ERP_PUBLIC_BASE` | 空 | 公网 ERP UI 域名，例如 `https://erp.example.com/`；仅托管模式生效 |
+| `RADAR_ERP_TICKET_SECRET` | 空 | 公网 ERP 一次性票据密钥；多实例必须显式配置 |
+
+## 知乎 OAuth 体验
+
+配置 `ZHIHU_OAUTH_APP_ID` / `APP_KEY` / `REDIRECT_URI` 与 `REEF_DEMO_USER` / `REEF_DEMO_PASS` 后，登录页显示「使用知乎账号登录」。OAuth 回调会用共享演示账号登录 RFERP，因此知乎用户拥有真实的 reef token：可以分析、采纳写回，打开 ERP 时由代理注入 token 自动登录。
+
+- 演示账号必须是管理员；否则 `canAdopt` 为 false，只能只读体验。
+- 浏览器自动登录建议单独配一个 viewer 账号（`REEF_UI_USER`），避免和雷达采纳用的管理员账号互相顶会话。
+- 本机演示直接使用 `127.0.0.1:8085` 代理；公网演示配置 `RADAR_ERP_PUBLIC_BASE`，并把该域名反代到 `127.0.0.1:8085`（见 `deploy/public/`）。
+- 自动登录依赖随包 RFERP 的 `patches/reef/0004-radar-demo-autologin.patch`；未打补丁时仍会停在 ERP 登录页。
 
 ## 仓库结构
 

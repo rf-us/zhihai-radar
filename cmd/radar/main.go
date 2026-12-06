@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -30,6 +31,17 @@ func main() {
 		log.Fatalf("配置有误：%v", err)
 	}
 
+	// 公网 ERP UI 的票据密钥：本机演示不需要；配置了公网域名时必须有。
+	var ticketSecret []byte
+	if cfg.ERPPublicBase != "" {
+		if s := strings.TrimSpace(cfg.ERPTicketSecret); s != "" {
+			ticketSecret = []byte(s)
+		} else {
+			ticketSecret = reefhost.NewRandomSecret()
+			log.Printf("未配置 RADAR_ERP_TICKET_SECRET，已生成进程内随机票据密钥（多实例部署请显式配置）")
+		}
+	}
+
 	// 托管模式：拉起运行环境、抓主机指纹、探活，再用实际地址与指纹覆盖配置。
 	// 必须在 httpapi.New 之前完成，否则 reef.Client 会拿着旧 base/空指纹构造。
 	var managed *reefhost.Managed
@@ -37,9 +49,12 @@ func main() {
 		// 数据目录必须显式给：否则运行环境会去读这台机器上既有的
 		// %AppData%\RFERP 配置，连到别人的库，登录与数据都对不上。
 		m, err := reefhost.Start(reefhost.Options{
-			Bin:     cfg.ReefBin,
-			Port:    cfg.ReefPort,
-			DataDir: filepath.Join(cfg.DataDir, "rferp"),
+			Bin:          cfg.ReefBin,
+			Port:         cfg.ReefPort,
+			DataDir:      filepath.Join(cfg.DataDir, "rferp"),
+			UIUser:       cfg.ERPUIUser(),
+			UIPass:       cfg.ERPUIPass(),
+			TicketSecret: ticketSecret,
 		})
 		if err != nil {
 			log.Fatalf("托管运行环境失败：%v", err)
@@ -71,9 +86,9 @@ func main() {
 	}
 	cancelMigrate()
 
-	apiServer := httpapi.New(cfg, st)
+	opts := []func(*httpapi.Server){}
 	if managed != nil {
-		apiServer = httpapi.NewWithOptions(cfg, st, httpapi.WithReefStatus(func() map[string]any {
+		opts = append(opts, httpapi.WithReefStatus(func() map[string]any {
 			st := managed.GetStatus()
 			out := map[string]any{
 				"managed":  st.Managed,
@@ -90,6 +105,13 @@ func main() {
 			return out
 		}))
 	}
+	// 公网 ERP 域名依赖托管模式的 UI 代理；外部模式下没有代理，留空退回 REEF_BASE。
+	if managed != nil && cfg.ERPPublicBase != "" {
+		opts = append(opts, httpapi.WithERPAccess(cfg.ERPPublicBase, ticketSecret))
+	} else if cfg.ERPPublicBase != "" {
+		log.Printf("RADAR_ERP_PUBLIC_BASE 需要 REEF_MANAGED=1 的浏览器代理，当前已忽略")
+	}
+	apiServer := httpapi.NewWithOptions(cfg, st, opts...)
 	// 首启建号在对外服务之前完成（仅 RADAR_AUTO_BOOTSTRAP=1 时生效）。
 	if cfg.AutoBootstrap {
 		provisionCtx, cancelProvision := context.WithTimeout(context.Background(), 20*time.Second)

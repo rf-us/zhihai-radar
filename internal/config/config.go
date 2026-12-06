@@ -40,6 +40,26 @@ type Config struct {
 	ZhihuOAuthAppID       string
 	ZhihuOAuthAppKey      string
 	ZhihuOAuthRedirectURI string
+
+	// OAuth 体验用的共享 ERP 账号。OAuth 会话用这对凭证登录 RFERP，
+	// 从而拥有真实的 reef token，可以采纳写回。
+	// 必须是管理员账号（演示版权限由随包 RFERP 的 editionCode 限制）。
+	ReefDemoUser string
+	ReefDemoPass string
+
+	// 打开 ERP 网页时自动登录用的账号。留空时复用 ReefDemoUser/Pass。
+	// 建议单独建一个 viewer 账号：雷达用管理员账号采纳，浏览器只读查看，
+	// 两边不抢同一个 RFERP 会话。
+	ReefUIUser string
+	ReefUIPass string
+
+	// ERPPublicBase 是公网 ERP UI 的 origin（例如 https://erp.example.com/）。
+	// 留空时 open-ui 只返回本机代理地址，适合桌面/同机演示。
+	ERPPublicBase string
+
+	// ERPTicketSecret 用于签发公网 ERP UI 的一次性访问票据。
+	// 留空时进程启动随机生成（单实例足够）；多实例部署必须显式配置。
+	ERPTicketSecret string
 }
 
 // OAuthEnabled 表示钩子齐全，可以展示知乎登录入口。
@@ -47,6 +67,29 @@ func (c Config) OAuthEnabled() bool {
 	return strings.TrimSpace(c.ZhihuOAuthAppID) != "" &&
 		strings.TrimSpace(c.ZhihuOAuthAppKey) != "" &&
 		strings.TrimSpace(c.ZhihuOAuthRedirectURI) != ""
+}
+
+// OAuthDemoReady 表示知乎登录后能拿到 ERP 会话。
+// 没有共享演示账号时入口保持隐藏：否则用户能登录却走不到采纳，体验更差。
+func (c Config) OAuthDemoReady() bool {
+	return c.OAuthEnabled() &&
+		strings.TrimSpace(c.ReefDemoUser) != "" &&
+		strings.TrimSpace(c.ReefDemoPass) != ""
+}
+
+// ERPUIUser / ERPUIPass 返回浏览器自动登录账号；未单独配置时复用演示账号。
+func (c Config) ERPUIUser() string {
+	if strings.TrimSpace(c.ReefUIUser) != "" {
+		return strings.TrimSpace(c.ReefUIUser)
+	}
+	return strings.TrimSpace(c.ReefDemoUser)
+}
+
+func (c Config) ERPUIPass() string {
+	if strings.TrimSpace(c.ReefUIUser) != "" {
+		return c.ReefUIPass
+	}
+	return c.ReefDemoPass
 }
 
 func Load() Config {
@@ -71,6 +114,14 @@ func Load() Config {
 		ZhihuOAuthAppID:       os.Getenv("ZHIHU_OAUTH_APP_ID"),
 		ZhihuOAuthAppKey:      os.Getenv("ZHIHU_OAUTH_APP_KEY"),
 		ZhihuOAuthRedirectURI: os.Getenv("ZHIHU_OAUTH_REDIRECT_URI"),
+
+		ReefDemoUser: os.Getenv("REEF_DEMO_USER"),
+		ReefDemoPass: os.Getenv("REEF_DEMO_PASS"),
+		ReefUIUser:   os.Getenv("REEF_UI_USER"),
+		ReefUIPass:   os.Getenv("REEF_UI_PASS"),
+
+		ERPPublicBase:   strings.TrimSpace(os.Getenv("RADAR_ERP_PUBLIC_BASE")),
+		ERPTicketSecret: os.Getenv("RADAR_ERP_TICKET_SECRET"),
 	}
 }
 
@@ -88,6 +139,17 @@ func (c Config) Validate() error {
 	}
 	if c.ReefManaged && c.ReefBin == "" {
 		return errors.New("托管模式需要 REEF_BIN 指定运行环境可执行文件")
+	}
+	if (strings.TrimSpace(c.ReefDemoUser) == "") != (strings.TrimSpace(c.ReefDemoPass) == "") {
+		return errors.New("REEF_DEMO_USER 与 REEF_DEMO_PASS 必须同时配置")
+	}
+	if (strings.TrimSpace(c.ReefUIUser) == "") != (strings.TrimSpace(c.ReefUIPass) == "") {
+		return errors.New("REEF_UI_USER 与 REEF_UI_PASS 必须同时配置")
+	}
+	if base := strings.TrimSpace(c.ERPPublicBase); base != "" {
+		if !strings.HasPrefix(base, "https://") {
+			return errors.New("RADAR_ERP_PUBLIC_BASE 必须是 https:// 地址")
+		}
 	}
 	return nil
 }

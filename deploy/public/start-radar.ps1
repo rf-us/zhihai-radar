@@ -37,7 +37,8 @@ $env:RADAR_SOURCE = "fixture"
 $env:RADAR_FIXTURE_DIR = (Resolve-Path ".\fixtures").Path
 # 公网只读：任何人都能看，但不能把脏数据写进运行环境。
 if ($ReadOnly) { $env:RADAR_READONLY = "1" }
-# 首启自动建演示账号，评委打开即可登录；账号已存在时是空操作。
+# 首次启动在登录页创建管理员；无人值守部署可提前设置 RADAR_BOOTSTRAP_PASSWORD。
+# 没有密码时 AUTO_BOOTSTRAP 不会建号，避免再出现公开默认密码。
 $env:RADAR_AUTO_BOOTSTRAP = "1"
 
 if ($LiveData) {

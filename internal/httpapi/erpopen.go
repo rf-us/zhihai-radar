@@ -9,31 +9,74 @@ package httpapi
 import (
 	"context"
 	"net/http"
+	"net/url"
 	"os/exec"
 	"runtime"
 	"strings"
 	"time"
+
+	"github.com/rf-us/zhihai-radar/internal/erpticket"
 )
 
-// erpUIURL 解析要打开的地址：托管模式优先浏览器代理（uiBase，注入主机指纹），
-// 外部模式退回运行环境地址。
-func (s *Server) erpUIURL() string {
+const erpAccessTicketTTL = 5 * time.Minute
+
+// erpUIURL 解析要打开的地址：
+//   - 配置了公网 ERP 域名时，返回带一次性票据的公网地址（远程浏览器可达）；
+//   - 否则优先本机代理 uiBase（注入主机指纹），再退回运行环境地址。
+func (s *Server) erpUIURL(sid string, demo bool) string {
+	if base := strings.TrimSpace(s.erpPublicBase); base != "" && len(s.erpTicketSecret) > 0 {
+		ticket := erpticket.Sign(s.erpTicketSecret, sid, time.Now(), erpAccessTicketTTL)
+		return strings.TrimRight(base, "/") + "/?t=" + url.QueryEscape(ticket)
+	}
 	if s.reefStatus != nil {
 		if st := s.reefStatus(); st != nil {
 			if v, ok := st["uiBase"].(string); ok && strings.TrimSpace(v) != "" {
-				return v
+				base := strings.TrimSpace(v)
+				if demo {
+					sep := "?"
+					if strings.Contains(base, "?") {
+						sep = "&"
+					}
+					base += sep + "demo=1"
+				}
+				return base
 			}
 		}
 	}
 	return s.cfg.ReefBase
 }
 
-// handleOpenERPUI POST /api/reef/open-ui
-//
-func (s *Server) handleOpenERPUI(w http.ResponseWriter, _ *http.Request, _ *session) {
-	url := strings.TrimSpace(s.erpUIURL())
+// handleERPUIURL GET /api/reef/ui-url：只返回 ERP 地址（含 OAuth demo 标记/公网票据），
+// 不打开浏览器。新版决策页把它渲染成链接，由用户自己的浏览器打开。
+func (s *Server) handleERPUIURL(w http.ResponseWriter, r *http.Request, sess *session) {
+	sid := ""
+	if c, err := r.Cookie(cookieName); err == nil {
+		sid = c.Value
+	}
+	url := strings.TrimSpace(s.erpUIURL(sid, sess.oauth))
 	if url == "" {
 		writeErr(w, http.StatusServiceUnavailable, "未配置运行环境地址，无法打开 ERP 界面")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"url": url})
+}
+
+// handleOpenERPUI POST /api/reef/open-ui
+func (s *Server) handleOpenERPUI(w http.ResponseWriter, r *http.Request, sess *session) {
+	sid := ""
+	if c, err := r.Cookie(cookieName); err == nil {
+		sid = c.Value
+	}
+	url := strings.TrimSpace(s.erpUIURL(sid, sess.oauth))
+	if url == "" {
+		writeErr(w, http.StatusServiceUnavailable, "未配置运行环境地址，无法打开 ERP 界面")
+		return
+	}
+	// 公网 ERP 域名必须交给用户自己的浏览器打开：后端 openInBrowser 只会在
+	// 服务器上起浏览器，远程访客看不到。本机代理/外部地址仍由后端打开（桌面端
+	// WebView 里 window.open 不可靠）。
+	if strings.TrimSpace(s.erpPublicBase) != "" && len(s.erpTicketSecret) > 0 {
+		writeJSON(w, http.StatusOK, map[string]any{"opened": url, "clientOpen": true})
 		return
 	}
 	if err := openInBrowser(url); err != nil {

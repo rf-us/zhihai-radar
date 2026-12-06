@@ -125,11 +125,22 @@ func (a *App) Startup() startupResult {
 		}
 	}
 
+	var ticketSecret []byte
+	if cfg.ERPPublicBase != "" {
+		if cfg.ERPTicketSecret != "" {
+			ticketSecret = []byte(cfg.ERPTicketSecret)
+		} else {
+			ticketSecret = reefhost.NewRandomSecret()
+		}
+	}
 	if cfg.ReefManaged {
 		m, err := reefhost.Start(reefhost.Options{
-			Bin:     cfg.ReefBin,
-			Port:    cfg.ReefPort,
-			DataDir: filepath.Join(dir, "rferp"),
+			Bin:          cfg.ReefBin,
+			Port:         cfg.ReefPort,
+			DataDir:      filepath.Join(dir, "rferp"),
+			UIUser:       cfg.ERPUIUser(),
+			UIPass:       cfg.ERPUIPass(),
+			TicketSecret: ticketSecret,
 		})
 		if err != nil {
 			a.errMsg = "运行环境启动失败：" + err.Error()
@@ -164,7 +175,27 @@ func (a *App) Startup() startupResult {
 	}
 	port := ln.Addr().(*net.TCPAddr).Port
 	a.baseURL = "http://127.0.0.1:" + strconv.Itoa(port)
-	apiServer := httpapi.New(cfg, st)
+	opts := []func(*httpapi.Server){}
+	if a.managed != nil {
+		opts = append(opts, httpapi.WithReefStatus(func() map[string]any {
+			st := a.managed.GetStatus()
+			out := map[string]any{
+				"managed":  st.Managed,
+				"state":    st.State,
+				"port":     st.Port,
+				"deviceId": st.DeviceID,
+				"exitCode": st.ExitCode,
+			}
+			if st.UIPort > 0 {
+				out["uiBase"] = fmt.Sprintf("http://127.0.0.1:%d/", st.UIPort)
+			}
+			return out
+		}))
+		if cfg.ERPPublicBase != "" {
+			opts = append(opts, httpapi.WithERPAccess(cfg.ERPPublicBase, ticketSecret))
+		}
+	}
+	apiServer := httpapi.NewWithOptions(cfg, st, opts...)
 	// 首启建号必须在开始对外服务之前完成：否则第一帧页面拿到的是 needsSetup，
 	// 用户会看到"创建管理员"表单一闪而过。
 	if cfg.AutoBootstrap {

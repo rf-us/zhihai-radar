@@ -1,0 +1,23 @@
+Subject: [PATCH] radar demo: bootstrap ERP session from injected token
+
+ERP 网页默认每次打开都停在登录页，token 只存内存、不落 localStorage。
+radar 的 ERP UI 代理会在首页注入 window.__RADAR_ERP_TOKEN__（演示账号
+服务端换取），这里在模块加载时把它写进内存会话。必须早于首帧渲染，
+否则 usePermissions 的挂载请求会先以空 token 发出并 401。
+没有注入时行为完全不变。
+
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -20,6 +20,11 @@ import { rolesOf } from './lib/users'
+ import { UpdatePromptModal } from './screens/updatePromptModal'
+ import { initLanguage, subscribe, t } from './i18n'
+ 
++// radar 演示自动登录：ERP UI 代理在首页注入 token，必须在首帧渲染前生效，
++// 否则 usePermissions 的挂载请求会先以空 token 发出并 401。
++const radarInjectedToken = (window as { __RADAR_ERP_TOKEN__?: string }).__RADAR_ERP_TOKEN__
++if (radarInjectedToken) setToken(radarInjectedToken)
++
+ /**
+  * 启动态有三态而不是两态。
+  *
