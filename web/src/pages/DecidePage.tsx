@@ -1,5 +1,5 @@
 import { useContext, useEffect, useRef, useState } from 'react'
-import { api } from '../api/client'
+import { api, ApiError } from '../api/client'
 import Stepper, { WorkflowAdoption } from '../components/Stepper'
 import { HASH_MODE, Link, useQuery } from '../router'
 import type { OpportunityDetail } from '../types'
@@ -41,9 +41,13 @@ export default function DecidePage({ id }: { id: string }) {
     let live = true
     setReport(undefined)
     setReportError('')
-    api.get<ReportDocument | null>(`${downloadUrl}&format=document`)
+    api.get<ReportDocument>(`${downloadUrl}&format=document`)
       .then(data => { if (live) setReport(data) })
-      .catch(err => { if (live) setReportError(err.message) })
+      .catch(err => {
+        if (!live) return
+        if (HASH_MODE && err instanceof ApiError && err.status === 404) setReport(null)
+        else setReportError(err.message)
+      })
     return () => { live = false }
   }, [detail, downloadUrl])
 
@@ -134,7 +138,7 @@ export default function DecidePage({ id }: { id: string }) {
           {(error || reportError) && <div className="notice notice--danger" role="alert">
             {error || reportError} <button className="btn btn--ghost" type="button" onClick={() => setAttempt(value => value + 1)}>重试</button>
           </div>}
-          {report ? <ReportArticle report={report} downloadUrl={downloadUrl} /> : HASH_MODE && detail && (report === null || reportError) ? (
+          {report ? <ReportArticle report={report} downloadUrl={downloadUrl} isReplay={HASH_MODE} /> : HASH_MODE && detail && (report === null || reportError) ? (
             <header className="decision-report__header">
               <div>
                 <h2>调研报告归档</h2>

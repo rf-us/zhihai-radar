@@ -254,20 +254,8 @@
       var target = catByOpportunity(mReport[1])
       if (!target) return json({ error: '报告不存在' }, 404)
       if (query.get('format') === 'document') {
-        return loadReports().then(function (reports) {
-          var report = reports[mReport[1]]
-          if (!report) return json(null)
-          var requested = (query.get('sections') || '').split(',')
-          var optional = new Map(report.Sections.filter(function (section) {
-            return section.Conditional
-          }).map(function (section) { return [section.Key, section] }))
-          var sections = report.Sections.filter(function (section) { return !section.Conditional })
-          requested.forEach(function (key) {
-            var section = optional.get(key.trim())
-            if (section) sections.push(section)
-          })
-          return json(Object.assign({}, report, { Sections: sections }))
-        }).catch(function () { return json({ error: '在线报告暂时无法读取' }, 503) })
+        if (target.report_document) return json(target.report_document)
+        return json({ error: '该品类的网页报告未归档' }, 404)
       }
       return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
     }
@@ -282,20 +270,6 @@
   }
 
   var REAL_FETCH = window.fetch.bind(window)
-  var reportsRequest
-  function loadReports() {
-    if (!reportsRequest) {
-      reportsRequest = REAL_FETCH(new URL('data/report-documents.json', SELF_DIR).href)
-        .then(function (response) {
-          if (!response.ok) throw new Error('报告快照读取失败')
-          return response.json()
-        }).catch(function (error) {
-          reportsRequest = null
-          throw error
-        })
-    }
-    return reportsRequest
-  }
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || ''
     var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()

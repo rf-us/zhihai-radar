@@ -57,7 +57,10 @@ python -m http.server 8099        # 只验证内部跳转
 3. 起服务（fixture 模式，REEF_MANAGED=1 指向 rferp-server.exe）；
 4. 跑 `PYTHONUTF8=1 python scripts/capture_replay.py`（逐品类走完
    对话 → 分析 → 比价 → 成本 → 报告 PDF → 采纳写回）；
-5. 产物落到 `data/`，再按下节重新构建静态前端。
+5. 补网页报告：`go run ./cmd/replaydoc -file demo/data/replay.json`。
+   它从已录制的机会/证据/成本/报价现场组装 `report_document`；
+   静态站决策页会直接渲染这份网页报告，缺失的品类退回 PDF 归档；
+6. 产物落到 `data/`，再按下节重新构建静态前端。
 
 ## 重新构建静态前端
 
