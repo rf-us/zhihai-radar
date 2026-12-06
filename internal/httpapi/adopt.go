@@ -2,6 +2,8 @@ package httpapi
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/http"
@@ -21,15 +23,32 @@ func (s *Server) handleAdoptPreview(w http.ResponseWriter, r *http.Request, sess
 		writeErr(w, http.StatusForbidden, "采纳预检需要管理员账号")
 		return
 	}
-	in, err := s.buildAdoptInput(r.Context(), sess, r.PathValue("id"))
+	id, err := adoptionID(r)
 	if err != nil {
 		writeAdoptErr(w, err)
 		return
 	}
+	in, err := s.buildAdoptInput(r.Context(), id)
+	if err != nil {
+		writeAdoptErr(w, err)
+		return
+	}
+	if err := s.checkReefDatabase(r.Context(), sess.reefDatabaseID); err != nil {
+		writeReefErr(w, err)
+		return
+	}
+	pending, err := s.st.PendingAdoption(r.Context(), id, sess.reefDatabaseID)
+	if err != nil {
+		writeServerErr(w, err)
+		return
+	}
+	if pending != nil {
+		in.ReceiptKey = adoptionKey(pending.Message, in)
+	}
 	var out reef.AdoptPreview
 	err = s.retryReef(sess, func() error {
 		var callErr error
-		out, callErr = s.reef.AdoptPreview(r.Context(), sess.token, in)
+		out, callErr = s.reef.AdoptPreview(r.Context(), s.reefToken(sess), in)
 		return callErr
 	})
 	if err != nil {
@@ -50,44 +69,190 @@ func (s *Server) handleAdopt(w http.ResponseWriter, r *http.Request, sess *sessi
 		writeErr(w, http.StatusForbidden, "采纳需要管理员账号")
 		return
 	}
-	in, err := s.buildAdoptInput(r.Context(), sess, r.PathValue("id"))
+	id, err := adoptionID(r)
 	if err != nil {
 		writeAdoptErr(w, err)
 		return
 	}
-	var res reef.AdoptResult
-	err = s.retryReef(sess, func() error {
-		var callErr error
-		res, callErr = s.reef.Adopt(r.Context(), sess.token, in)
-		return callErr
-	})
-
-	// 无论成败都记一条 adoption，便于回查（ok 有部分唯一索引挡重复）。
-	status := "failed"
-	if err == nil {
-		status = res.Status
-	}
-	_ = s.st.SaveAdoption(r.Context(), &store.Adoption{
-		OpportunityID: in.OpportunityID, ReefBase: s.cfg.ReefBase,
-		ProductID: res.ProductID, BOMCreated: res.BOMCreated, BOMSkipped: res.BOMSkipped,
-		Status: status, Message: res.Message, Operator: operatorOf(sess),
-		CreatedAt: time.Now().UTC(),
-	})
-	if err != nil {
-		// Saga 已经尝试回滚；把状态与原因透给前端，不压成 500。
-		writeJSON(w, http.StatusOK, res)
+	lock := &s.adoptLocks[id%int64(len(s.adoptLocks))]
+	lock.Lock()
+	defer lock.Unlock()
+	if r.Context().Err() != nil {
 		return
 	}
-	writeJSON(w, http.StatusOK, res)
+	previous, err := s.st.SuccessfulAdoption(r.Context(), id, sess.reefDatabaseID)
+	if err != nil {
+		writeServerErr(w, err)
+		return
+	}
+	if previous != nil {
+		if err := s.checkReefDatabase(r.Context(), sess.reefDatabaseID); err != nil {
+			writeReefErr(w, err)
+			return
+		}
+		writeAdoptResult(w, reef.AdoptResult{
+			Status: reef.StatusExists, ProductID: previous.ProductID, ProductCode: fmt.Sprintf("OPP-%d", id),
+			BOMCreated: previous.BOMCreated, BOMSkipped: previous.BOMSkipped,
+			Message: "此前已写入，未重复创建",
+		}, previous)
+		return
+	}
+	in, err := s.buildAdoptInput(r.Context(), id)
+	if err != nil {
+		writeAdoptErr(w, err)
+		return
+	}
+	if err := s.checkReefDatabase(r.Context(), sess.reefDatabaseID); err != nil {
+		writeReefErr(w, err)
+		return
+	}
+	recoverOnly := r.URL.Query().Get("recover") == "1"
+	pending, err := s.st.PendingAdoption(r.Context(), id, sess.reefDatabaseID)
+	if err != nil {
+		writeServerErr(w, err)
+		return
+	}
+	if pending == nil {
+		if recoverOnly {
+			writeErr(w, http.StatusConflict, "未找到能够核对的导入尝试")
+			return
+		}
+		nonce, err := newSessionID()
+		if err != nil {
+			writeServerErr(w, err)
+			return
+		}
+		pending = &store.Adoption{
+			OpportunityID: id, ReefBase: s.cfg.ReefBase, ReefDatabaseID: sess.reefDatabaseID,
+			Status: "pending", Message: nonce, Operator: operatorOf(sess),
+		}
+		if err := s.st.SaveAdoption(r.Context(), pending); err != nil {
+			writeServerErr(w, err)
+			return
+		}
+	}
+	in.ReceiptKey = adoptionKey(pending.Message, in)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), 2*time.Minute)
+	defer cancel()
+	var res reef.AdoptResult
+	callErr := s.retryReef(sess, func() error {
+		var callErr error
+		token := s.reefToken(sess)
+		if recoverOnly {
+			res = reef.AdoptResult{Status: reef.StatusExists, ProductCode: in.Code}
+		} else {
+			res, callErr = s.reef.Adopt(ctx, token, in)
+		}
+		if res.Status == reef.StatusExists {
+			return s.reef.RecoverAdoption(ctx, token, in, &res)
+		}
+		return callErr
+	})
+	if res.Status == reef.StatusExists && callErr != nil {
+		res.Status = "needs_review"
+		res.Message = "导入完整度待核对：" + callErr.Error()
+	}
+	receipt := &store.Adoption{
+		OpportunityID: in.OpportunityID, ReefBase: s.cfg.ReefBase,
+		ReefDatabaseID: sess.reefDatabaseID,
+		ProductID:      res.ProductID, BOMCreated: res.BOMCreated, BOMSkipped: res.BOMSkipped,
+		Status: res.Status, Message: res.Message, Operator: operatorOf(sess),
+		CreatedAt: time.Now().UTC(),
+	}
+	success := res.Status == reef.StatusOK || res.Status == reef.StatusExists
+	saveCtx, stopSaving := context.WithTimeout(context.WithoutCancel(r.Context()), 8*time.Second)
+	defer stopSaving()
+	if success {
+		receipt.Status = reef.StatusOK
+		if err := s.checkReefDatabase(saveCtx, sess.reefDatabaseID); err != nil {
+			writeReefErr(w, err)
+			return
+		}
+	}
+	if err := s.st.SaveAdoption(saveCtx, receipt); err != nil {
+		writeErr(w, http.StatusServiceUnavailable, "暂未保存导入回执，请重新预检并核对 ERP")
+		return
+	}
+	if !success {
+		receipt = nil
+	}
+	writeAdoptResult(w, res, receipt)
+}
+
+func adoptionKey(nonce string, in reef.AdoptInput) string {
+	payload, _ := json.Marshal(in)
+	hash := sha256.Sum256(payload)
+	return fmt.Sprintf("%.32s-%x", nonce, hash[:16])
+}
+
+type adoptionReceipt struct {
+	ProductID   int64  `json:"product_id"`
+	ProductCode string `json:"code"`
+	BOMCreated  int    `json:"bom_created"`
+	BOMSkipped  int    `json:"bom_skipped"`
+	Message     string `json:"message,omitempty"`
+	Operator    string `json:"operator,omitempty"`
+	CreatedAt   string `json:"created_at"`
+}
+
+// handleAdoptionReceipt 返回该候选已有的一条成功采纳，页面刷新后据此重建回执。
+func (s *Server) handleAdoptionReceipt(w http.ResponseWriter, r *http.Request, sess *session) {
+	if !s.canAdopt(sess) {
+		writeErr(w, http.StatusForbidden, "查看采纳回执需要管理员账号")
+		return
+	}
+	id, err := adoptionID(r)
+	if err != nil {
+		writeAdoptErr(w, err)
+		return
+	}
+	if err := s.checkReefDatabase(r.Context(), sess.reefDatabaseID); err != nil {
+		writeReefErr(w, err)
+		return
+	}
+	a, err := s.st.SuccessfulAdoption(r.Context(), id, sess.reefDatabaseID)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if a == nil {
+		writeJSON(w, http.StatusOK, map[string]any{"adoption": nil})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"adoption": receiptView(a)})
+}
+
+func receiptView(a *store.Adoption) adoptionReceipt {
+	return adoptionReceipt{
+		ProductID: a.ProductID, ProductCode: fmt.Sprintf("OPP-%d", a.OpportunityID),
+		BOMCreated: a.BOMCreated, BOMSkipped: a.BOMSkipped, Message: a.Message,
+		Operator: a.Operator, CreatedAt: a.CreatedAt.UTC().Format(time.RFC3339),
+	}
+}
+
+func writeAdoptResult(w http.ResponseWriter, res reef.AdoptResult, receipt *store.Adoption) {
+	out := struct {
+		reef.AdoptResult
+		Adoption *adoptionReceipt `json:"adoption,omitempty"`
+	}{AdoptResult: res}
+	if receipt != nil {
+		view := receiptView(receipt)
+		out.Adoption = &view
+	}
+	writeJSON(w, http.StatusOK, out)
+}
+
+func adoptionID(r *http.Request) (int64, error) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil || id <= 0 {
+		return 0, errors.New("invalid id")
+	}
+	return id, nil
 }
 
 // buildAdoptInput 从机会、成本 BOM、选定报价组装采纳输入。
-func (s *Server) buildAdoptInput(ctx context.Context, sess *session, rawID string) (reef.AdoptInput, error) {
+func (s *Server) buildAdoptInput(ctx context.Context, id int64) (reef.AdoptInput, error) {
 	var out reef.AdoptInput
-	id, err := strconv.ParseInt(rawID, 10, 64)
-	if err != nil || id <= 0 {
-		return out, errors.New("invalid id")
-	}
 	opp, err := s.st.GetOpportunity(ctx, id)
 	if err != nil {
 		return out, err

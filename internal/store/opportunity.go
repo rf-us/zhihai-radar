@@ -76,6 +76,16 @@ func (s *Store) CreateOpportunity(ctx context.Context, o *Opportunity) error {
 }
 
 func (s *Store) SaveAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence) error {
+	return s.saveAnalysis(ctx, o, evidence, nil)
+}
+
+func (s *Store) SaveDialogueAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence,
+	snapshot func(int64) (DialogueRecord, error)) error {
+	return s.saveAnalysis(ctx, o, evidence, snapshot)
+}
+
+func (s *Store) saveAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence,
+	snapshot func(int64) (DialogueRecord, error)) error {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -87,6 +97,18 @@ func (s *Store) SaveAnalysis(ctx context.Context, o *Opportunity, evidence []Evi
 	}
 	if err := saveEvidence(ctx, tx, saved.ID, evidence); err != nil {
 		return err
+	}
+	if snapshot != nil {
+		record, err := snapshot(saved.ID)
+		if err != nil {
+			return err
+		}
+		if err := saveDialogue(ctx, tx, record); err != nil {
+			return err
+		}
+		if err := linkDialogue(ctx, tx, saved.ID, record.ID, true); err != nil {
+			return err
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		return err
@@ -223,11 +245,19 @@ func (s *Store) SaveAdoption(ctx context.Context, a *Adoption) error {
 	return nil
 }
 
-// SuccessfulAdoption 返回某候选的成功采纳记录；没有则返回 (nil, nil)。
-func (s *Store) SuccessfulAdoption(ctx context.Context, opportunityID int64) (*Adoption, error) {
+func (s *Store) SuccessfulAdoption(ctx context.Context, opportunityID int64, databaseID string) (*Adoption, error) {
+	return s.latestAdoption(ctx, opportunityID, databaseID, "ok")
+}
+
+func (s *Store) PendingAdoption(ctx context.Context, opportunityID int64, databaseID string) (*Adoption, error) {
+	return s.latestAdoption(ctx, opportunityID, databaseID, "pending")
+}
+
+func (s *Store) latestAdoption(ctx context.Context, opportunityID int64, databaseID, status string) (*Adoption, error) {
 	row := s.db.QueryRowContext(ctx, `SELECT id,opportunity_id,reef_base,reef_database_id,product_id,
 		bom_created,bom_skipped,status,message,operator,created_at
-		FROM adoption WHERE opportunity_id=? AND status='ok' LIMIT 1`, opportunityID)
+		FROM adoption WHERE opportunity_id=? AND reef_database_id=? AND status=?
+		ORDER BY id DESC LIMIT 1`, opportunityID, databaseID, status)
 	var a Adoption
 	var created string
 	err := row.Scan(&a.ID, &a.OpportunityID, &a.ReefBase, &a.ReefDatabaseID, &a.ProductID,

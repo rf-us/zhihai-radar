@@ -9,6 +9,7 @@ import OpportunityPage from './pages/OpportunityPage'
 import SupplyPage from './pages/SupplyPage'
 import CostPage from './pages/CostPage'
 import DecidePage from './pages/DecidePage'
+import { WorkflowAdoptionProvider } from './components/Stepper'
 
 export default function App() {
   return (
@@ -43,7 +44,7 @@ function Root() {
   }
   if (state.status === 'anon') return pathname === '/login' ? <LoginPage /> : <Splash />
   if (pathname === '/login') return <Splash />
-  return <Shell>{renderRoute(pathname)}</Shell>
+  return <WorkflowAdoptionProvider key={state.user.id}><Shell>{renderRoute(pathname)}</Shell></WorkflowAdoptionProvider>
 }
 
 function renderRoute(pathname: string) {

@@ -35,7 +35,17 @@ func (r *runner) drawChart(c Chart) {
 	if len(c.Values) == 0 || len(c.Labels) != len(c.Values) {
 		return
 	}
-	r.ensureSpace(r.chartH + r.lineH*2)
+	need := r.chartH + r.lineH*2
+	// 词云需要一块方一点的区域；按图表档位预留，避免标题在页底、云被推到下一页。
+	if c.Type == "words" && len(c.Values) <= maxCloudWords {
+		need = 160 + r.lineH*2
+	}
+	r.ensureSpace(need)
+	// 词很多时按行排布并分页：先换页再画标题，标题才不会留在上一页。
+	if c.Type == "words" && len(c.Values) > maxCloudWords && r.y > marginT+1 {
+		r.drawFooter()
+		r.addPage()
+	}
 	if c.Title != "" {
 		r.setFont(11)
 		r.pdf.SetXY(chartLeft, r.y)
@@ -161,7 +171,7 @@ func (r *runner) drawRadar(c Chart) {
 		}
 	}
 	// 轴标签与数值：未测算的轴写「未测」而不是 0。
-	r.setFont(8)
+	r.setFont(9.5)
 	for i, label := range c.Labels {
 		angle := -math.Pi/2 + float64(i)*2*math.Pi/float64(n)
 		lx := cx + (radius+16)*math.Cos(angle)
@@ -273,8 +283,8 @@ func (r *runner) drawBarChart(c Chart) {
 	r.pdf.SetLineWidth(0.2)
 }
 
-// drawWordChart 画高频词：按词频给不同字号排成"词云"（非重叠简单网格）。
-// 排布交给 LayoutWordCloud（可单测边界），这里只负责测量与绘制。
+// drawWordChart 画高频词：二维词云，字号随词频变化，词与词不重叠。
+// 排布交给 LayoutWordCloud（可单测边界/碰撞），这里只负责测量与绘制。
 func (r *runner) drawWordChart(c Chart) {
 	peak := 0.0
 	for _, v := range c.Values {
@@ -287,7 +297,13 @@ func (r *runner) drawWordChart(c Chart) {
 	}
 	items := make([]WordItem, len(c.Labels))
 	for i, word := range c.Labels {
-		items[i] = WordItem{Text: word, Size: 10 + 10*(c.Values[i]/peak)}
+		// 词频决定字号，排名给一点额外梯度：频次接近时（8/4/4/4…）
+		// 词云仍能看出主次，而不是所有词一样大、排成三行正文。
+		size := 11 + 9*math.Sqrt(c.Values[i]/peak)
+		if n := len(c.Labels); n > 1 {
+			size += 5 * float64(n-i) / float64(n)
+		}
+		items[i] = WordItem{Text: word, Size: size}
 	}
 	// 用真实字体度量宽度，不按字数估算——估算会让长词溢出页边。
 	widthOf := func(text string, size float64) float64 {
@@ -299,36 +315,43 @@ func (r *runner) drawWordChart(c Chart) {
 		return w
 	}
 	avail := pageW - marginL - marginR
-	// 布局用"页内坐标"（从 marginT 起算），首页绘制时再加偏移，
-	// 这样换页后的坐标天然正确。
-	pages := LayoutWordCloud(items, chartLeft, marginT, chartLeft+avail, pageH-marginB-8, 6, widthOf)
+	top := r.y + 12
+	maxY := pageH - marginB - 8
+	if len(items) <= maxCloudWords {
+		// 词云的可用高度按图表档位收紧：8 个词不需要占满整页，
+		// 否则云会被居中到页面下半部，和上面的结论隔出一大块空白。
+		cloudH := r.chartH
+		if cloudH < 160 {
+			cloudH = 160
+		}
+		if top+cloudH < maxY {
+			maxY = top + cloudH
+		}
+	}
+	pages := LayoutWordCloud(items, chartLeft, top, chartLeft+avail, maxY, 8, widthOf)
 	if len(pages) == 0 {
 		return
 	}
-	firstOffset := (r.y + 12) - marginT
-	lastY, lastSize := marginT, bodySize
 	for pi, boxes := range pages {
 		if pi > 0 {
+			// 先把上一页的内容底部交给页脚，再换页；否则多页词云的
+			// 末页填充率会把整页误判成"只写了一行"。
 			r.drawFooter()
 			r.addPage()
 		}
-		offset := 0.0
-		if pi == 0 {
-			offset = firstOffset
-		}
-		for i, box := range boxes {
-			y := box.Y + offset
+		pageBottom := top
+		r.pdf.SetTextColor(58, 58, 54)
+		for _, box := range boxes {
 			r.setFont(box.Size)
-			// 统一深灰，靠字号体现词频：比彩色词云克制，也不至于浅到看不见。
-			r.pdf.SetTextColor(58, 58, 54)
-			r.pdf.SetXY(box.X, y)
-			_ = r.cell(box.Text)
-			if i == len(boxes)-1 {
-				lastY, lastSize = y, box.Size
+			r.pdf.SetXY(box.X, box.Y)
+			_ = r.pdf.Cell(&gopdf.Rect{W: box.Width, H: box.Size * 1.2}, box.Text)
+			if b := box.Y + box.Size*1.2; b > pageBottom {
+				pageBottom = b
 			}
 		}
+		r.y = pageBottom
 	}
-	r.y = lastY + lastSize + 16
+	r.y += 16
 	r.setFont(bodySize)
 	r.pdf.SetTextColor(31, 31, 29)
 }

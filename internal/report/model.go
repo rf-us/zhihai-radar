@@ -25,7 +25,9 @@ type Section struct {
 	Key         string // summary / demand / competition / cost / supply / risk / compliance ...
 	Heading     string
 	Lead        string
+	Metrics     []string // 结论章的关键数字，按同一行或并列展示
 	Bullets     []string
+	NextStep    string
 	Table       *Table
 	Chart       *Chart // 可选矢量图（雷达 / 成本 / 价格 / 词频）
 	Evidence    []EvidenceRef
@@ -50,7 +52,7 @@ type Chart struct {
 // WordInsight 是一次文本洞察的结果：高频词、卖点词、痛点词。
 // 全部来自证据的标题与摘要，不编造语料。
 type WordInsight struct {
-	HotWords   []WordCount // 评论高频词（按出现次数）
+	HotWords   []WordCount // 评论高频词（先按覆盖文本数、再按出现次数）
 	Selling    []WordCount // 卖点词（正面描述）
 	PainPoints []WordCount // 痛点词（抱怨描述）
 }
@@ -68,6 +70,10 @@ type Table struct {
 	// Weights 是可选的列宽权重（长度须等于列数）：长文本列分到更多宽度，
 	// 避免等宽时备注被截断。为空时等宽。
 	Weights []float64
+	// Align 是可选的列对齐（left / right）；空项按 left 处理。
+	Align []string
+	// Note 是表下的口径说明，只在需要解释统计范围时填写。
+	Note string
 }
 
 // EvidenceRef 可回溯到 opportunity_evidence.id 与原文链接。

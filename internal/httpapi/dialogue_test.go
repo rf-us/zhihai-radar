@@ -34,10 +34,15 @@ func newDialogueTestServer(t *testing.T, src source.Source) (*Server, http.Handl
 	if err := st.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+	now := time.Now()
 	s := New(config.Config{Source: "fixture"}, st)
 	s.analyzer = service.NewAnalyzer(src, st)
-	for _, id := range []string{"first", "second"} {
-		s.sessions[id] = &session{expires: time.Now().Add(time.Hour)}
+	// 固定服务端时钟：报告 PDF 的创建时间来自 s.now()，同一测试里两次导出
+	// 若跨秒会得到不同字节，TestDialogueEditAfterDone 会偶发失败。
+	s.now = func() time.Time { return now }
+	for index, id := range []string{"first", "second"} {
+		s.sessions[id] = &session{expires: now.Add(time.Hour),
+			dialogueOwner: reefDialogueOwner("test", int64(index+1))}
 	}
 	return s, s.Handler()
 }
@@ -275,6 +280,64 @@ func TestDialogueCancelFailureAndRetry(t *testing.T) {
 	if next.ID == view.ID || next.Status != "collecting" {
 		t.Fatal(next)
 	}
+	previous := callDialogue(t, handler, "first", http.MethodGet, dialogueURL+"/"+view.ID, nil, http.StatusOK)
+	if !reflect.DeepEqual(view, previous) {
+		t.Fatal("creating a fresh conversation changed the previous result")
+	}
+}
+
+func TestDialogueHistoryAfterRestart(t *testing.T) {
+	s, handler := newDialogueTestServer(t, nil)
+	first := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	firstPath := dialogueURL + "/" + first.ID
+	first = callDialogue(t, handler, "first", http.MethodPost, firstPath+"/turns",
+		map[string]any{"revision": first.Revision, "text": coffeeMessage}, http.StatusOK)
+	now := s.now().Add(time.Second)
+	s.now = func() time.Time { return now }
+	second := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	secondPath := dialogueURL + "/" + second.ID
+	second = callDialogue(t, handler, "first", http.MethodPut, secondPath+"/draft",
+		map[string]any{"revision": second.Revision, "text": "折叠露营灯草稿"}, http.StatusOK)
+	empty := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
+	if duplicate := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK); duplicate.ID != empty.ID {
+		t.Fatal("empty dialogues accumulated")
+	}
+
+	restarted := New(config.Config{}, s.st)
+	restarted.sessions["new-cookie"] = s.sessions["first"]
+	restarted.sessions["second"] = s.sessions["second"]
+	handler = restarted.Handler()
+	got := callDialogue(t, handler, "new-cookie", http.MethodGet, firstPath, nil, http.StatusOK)
+	if !reflect.DeepEqual(got, first) {
+		t.Fatal("first dialogue lost after restart")
+	}
+	got = callDialogue(t, handler, "new-cookie", http.MethodGet, secondPath, nil, http.StatusOK)
+	if !reflect.DeepEqual(got, second) {
+		t.Fatal("second dialogue draft lost after restart")
+	}
+	for _, test := range []struct {
+		cookie string
+		want   []string
+	}{{"new-cookie", []string{second.ID, first.ID}}, {"second", []string{}}} {
+		req := httptest.NewRequest(http.MethodGet, dialogueURL, nil)
+		req.AddCookie(&http.Cookie{Name: cookieName, Value: test.cookie})
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		var summaries []store.DialogueSummary
+		if err := json.Unmarshal(rec.Body.Bytes(), &summaries); err != nil || rec.Code != http.StatusOK {
+			t.Fatalf("list: %s %v", rec.Body, err)
+		}
+		ids := make([]string, 0, len(summaries))
+		for _, summary := range summaries {
+			ids = append(ids, summary.ID)
+		}
+		if !reflect.DeepEqual(ids, test.want) {
+			t.Fatalf("list: got %v, want %v", ids, test.want)
+		}
+	}
+	callDialogue(t, handler, "second", http.MethodGet, secondPath, nil, http.StatusNotFound)
+	callDialogue(t, handler, "second", http.MethodPut, secondPath+"/draft",
+		map[string]any{"revision": second.Revision, "text": "覆盖"}, http.StatusNotFound)
 }
 
 // issue #58：分析完成后允许改选品条件——退回 ready、保留历史与机会，可直接重新分析。
@@ -284,6 +347,8 @@ func TestDialogueEditAfterDone(t *testing.T) {
 		t.Fatal(err)
 	}
 	s, handler := newDialogueTestServer(t, fixture)
+	now := time.Now().Truncate(time.Second)
+	s.now = func() time.Time { return now }
 	s.limiter.sessionWindow = 0
 	view := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
 	path := dialogueURL + "/" + view.ID
@@ -393,6 +458,14 @@ func TestDialogueEditAfterDone(t *testing.T) {
 	if err != nil || newOpportunity.Analysis == nil || newOpportunity.Analysis.Plan == nil ||
 		newOpportunity.Analysis.Plan.Market != "jp" {
 		t.Fatalf("expected persisted Japanese market plan: %+v %v", newOpportunity, err)
+	}
+	for _, id := range []int64{opportunityID, view.OpportunityID} {
+		linked := request(http.MethodGet, fmt.Sprintf("/api/dialogue/opportunities/%d", id), "")
+		var result reportDialogueView
+		if err := json.Unmarshal(linked.Body.Bytes(), &result); err != nil || result.Dialogue == nil || result.Dialogue.ID != view.ID {
+			t.Fatalf("report %d failed to resolve to its original dialogue: %s", id, linked.Body)
+		}
+		callDialogue(t, handler, "second", http.MethodPost, fmt.Sprintf("/api/dialogue/opportunities/%d", id), nil, http.StatusNotFound)
 	}
 	newPath := fmt.Sprintf("/api/opportunities/%d", view.OpportunityID)
 	if request(http.MethodGet, newPath+"/cost", "").Body.String() != "{\"cost\":null}\n" ||

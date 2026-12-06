@@ -15,16 +15,15 @@ type layoutProfile struct {
 
 var layoutProfiles = []layoutProfile{
 	// 标准：正常阅读节奏
-	{Name: "balanced", LineH: 16.0, ParaGap: 8.0, ChartH: 122.0, HeadingGap: 6.0},
+	{Name: "balanced", LineH: 21.5, ParaGap: 10.0, ChartH: 122.0, HeadingGap: 8.0},
 	// 紧凑：末页太空时用，压行距与图表高度，尽量把内容收回上一页
-	{Name: "compact", LineH: 15.2, ParaGap: 6.0, ChartH: 108.0, HeadingGap: 4.0},
-	// 紧凑+：还收不回来时再压一档；10.5pt 正文配 14.8pt 行高仍可读。
-	{Name: "tight", LineH: 14.8, ParaGap: 5.0, ChartH: 98.0, HeadingGap: 3.0},
+	{Name: "compact", LineH: 20.0, ParaGap: 8.0, ChartH: 108.0, HeadingGap: 6.0},
+	{Name: "tight", LineH: 19.0, ParaGap: 6.0, ChartH: 98.0, HeadingGap: 5.0},
 }
 
-// scaled 按比例压缩档位，并设可读性下限（10.5pt 正文最小 13.5pt 行高）。
+// scaled 按比例压缩档位，并设可读性下限。
 func (l layoutProfile) scaled(f float64) layoutProfile {
-	minLineH := 13.5
+	minLineH := 19.0
 	out := layoutProfile{
 		Name:       "adaptive",
 		LineH:      l.LineH * f,
@@ -45,8 +44,8 @@ func (l layoutProfile) scaled(f float64) layoutProfile {
 		out.HeadingGap = 2
 	}
 	// 放大方向也要有上限，避免为了填末页把版面拉散。
-	if out.LineH > 20 {
-		out.LineH = 20
+	if out.LineH > 25 {
+		out.LineH = 25
 	}
 	if out.ParaGap > 14 {
 		out.ParaGap = 14

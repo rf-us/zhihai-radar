@@ -24,7 +24,7 @@
   --c-accent-hover: #3f3f46;
   --c-accent-contrast: #fafafa;
   --c-ring: rgb(24 24 27 / 0.18);          /* 输入框/控件聚焦环 */
-  --c-focus: #cfe0f5;                       /* 键盘导航焦点(a11y) */
+  --c-focus: #2563eb;                       /* 键盘导航焦点(a11y)，与白底保持可见对比 */
   --c-ok: #1d7a52;
   --c-ok-soft: #e7f4ee;
   --c-ok-border: #bfe3d3;
