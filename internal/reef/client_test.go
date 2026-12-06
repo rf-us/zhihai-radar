@@ -364,6 +364,38 @@ func TestAdoptIsIdempotent(t *testing.T) {
 	}
 }
 
+func TestAdoptPreviewCountsPartRefLines(t *testing.T) {
+	f := newFakeReef()
+	c := startFake(t, f)
+	in := AdoptInput{
+		OpportunityID: 7, Code: "OPP-7", Name: "便携咖啡机", Unit: "台",
+		Parts: []PartSpec{{Name: "外壳", Code: "P-7-1", Unit: "个"}},
+		Lines: []BOMLine{
+			{PartRef: "外壳", Qty: 2},
+			{Qty: 1}, // 手填临时零件：只参与测算，不写 BOM
+		},
+	}
+
+	first, err := c.AdoptPreview(context.Background(), "t0", in)
+	if err != nil {
+		t.Fatalf("第一次预检: %v", err)
+	}
+	if first.BOMCount != 1 || first.BOMSkipped != 1 || first.PartsToCreate != 1 {
+		t.Fatalf("预检应把 PartRef 行算入 BOM：%+v", first)
+	}
+
+	if _, err := c.Adopt(context.Background(), "t0", in); err != nil {
+		t.Fatalf("采纳: %v", err)
+	}
+	second, err := c.AdoptPreview(context.Background(), "t0", in)
+	if err != nil {
+		t.Fatalf("第二次预检: %v", err)
+	}
+	if !second.ProductExists || second.ProductID == 0 || second.PartsToCreate != 0 {
+		t.Fatalf("已采纳后应复用产品且不再新建零件：%+v", second)
+	}
+}
+
 func TestDeviceHeaderIsSentOnEveryRequest(t *testing.T) {
 	var got []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

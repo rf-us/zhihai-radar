@@ -25,7 +25,9 @@ type Section struct {
 	Key         string // summary / demand / competition / cost / supply / risk / compliance ...
 	Heading     string
 	Lead        string
+	Metrics     []string // 结论章的关键数字，按同一行或并列展示
 	Bullets     []string
+	NextStep    string
 	Table       *Table
 	Chart       *Chart // 可选矢量图（雷达 / 成本 / 价格 / 词频）
 	Evidence    []EvidenceRef
@@ -68,6 +70,10 @@ type Table struct {
 	// Weights 是可选的列宽权重（长度须等于列数）：长文本列分到更多宽度，
 	// 避免等宽时备注被截断。为空时等宽。
 	Weights []float64
+	// Align 是可选的列对齐（left / right）；空项按 left 处理。
+	Align []string
+	// Note 是表下的口径说明，只在需要解释统计范围时填写。
+	Note string
 }
 
 // EvidenceRef 可回溯到 opportunity_evidence.id 与原文链接。

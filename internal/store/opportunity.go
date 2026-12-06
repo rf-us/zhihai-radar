@@ -76,6 +76,16 @@ func (s *Store) CreateOpportunity(ctx context.Context, o *Opportunity) error {
 }
 
 func (s *Store) SaveAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence) error {
+	return s.saveAnalysis(ctx, o, evidence, nil)
+}
+
+func (s *Store) SaveDialogueAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence,
+	snapshot func(int64) (DialogueRecord, error)) error {
+	return s.saveAnalysis(ctx, o, evidence, snapshot)
+}
+
+func (s *Store) saveAnalysis(ctx context.Context, o *Opportunity, evidence []Evidence,
+	snapshot func(int64) (DialogueRecord, error)) error {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -87,6 +97,18 @@ func (s *Store) SaveAnalysis(ctx context.Context, o *Opportunity, evidence []Evi
 	}
 	if err := saveEvidence(ctx, tx, saved.ID, evidence); err != nil {
 		return err
+	}
+	if snapshot != nil {
+		record, err := snapshot(saved.ID)
+		if err != nil {
+			return err
+		}
+		if err := saveDialogue(ctx, tx, record); err != nil {
+			return err
+		}
+		if err := linkDialogue(ctx, tx, saved.ID, record.ID, true); err != nil {
+			return err
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		return err

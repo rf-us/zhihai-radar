@@ -29,6 +29,21 @@ type Slots struct {
 	Depth      string
 }
 
+func Restore(answers Answers, category string) Session {
+	slots := Slots{
+		Keyword: answers["direction"], Category: category, Market: answers["market"],
+		PriceBand: answers["price"], SupplyBase: answers["supply"], Depth: answers["depth"],
+	}
+	if answers["concerns"] != "" {
+		slots.Concerns = strings.Split(answers["concerns"], ",")
+	}
+	return Session{slots: slots}
+}
+
+func (s *Session) Category() string {
+	return s.slots.Category
+}
+
 type Reply struct {
 	Kind    string   `json:"kind"` // question | ready | refused
 	Text    string   `json:"text"`

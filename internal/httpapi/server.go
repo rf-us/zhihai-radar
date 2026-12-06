@@ -45,9 +45,7 @@ type session struct {
 	reefName string
 	reefPass string
 
-	dialogueMu sync.Mutex
-	dialogue   *dialogueSession
-	closed     bool
+	dialogueOwner string
 }
 
 // retryReef 在 reef 返回 401 时用会话里保存的凭据重登一次再重试。
@@ -88,9 +86,12 @@ type Server struct {
 	// 外部模式为 nil，此时状态只探测 reef 连通性。
 	reefStatus func() map[string]any
 
-	mu       sync.Mutex
-	sessions map[string]*session
-	limiter  *rateLimiter
+	mu               sync.Mutex
+	sessions         map[string]*session
+	limiter          *rateLimiter
+	dialogueMu       sync.Mutex
+	runningDialogues map[string]*dialogueSession
+	adoptLocks       sync.Map
 
 	now func() time.Time
 
@@ -131,6 +132,7 @@ func New(cfg config.Config, st *store.Store) *Server {
 		sessions:          make(map[string]*session),
 		now:               time.Now,
 		limiter:           newRateLimiter(time.Now),
+		runningDialogues:  make(map[string]*dialogueSession),
 		oauthAuthorizeURL: defaultAuthorizeURL,
 		oauthTokenURL:     defaultTokenURL,
 		oauthUserURL:      defaultUserURL,
@@ -194,13 +196,17 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/reef/parts", s.requireSession(s.handleParts))
 	mux.HandleFunc("POST /api/analyze", s.withAnalyzeRateLimit(s.requireSession(s.handleAnalyze)))
 	mux.HandleFunc("POST /api/dialogue/sessions", s.requireSession(s.openDialogue))
+	mux.HandleFunc("GET /api/dialogue/sessions", s.requireSession(s.listDialogues))
+	mux.HandleFunc("GET /api/dialogue/opportunities/{id}", s.requireSession(s.reportDialogue))
+	mux.HandleFunc("POST /api/dialogue/opportunities/{id}", s.requireSession(s.reportDialogue))
 	mux.HandleFunc("GET /api/dialogue/sessions/{id}", s.requireSession(s.withDialogue(s.readDialogue)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/turns", s.requireSession(s.withDialogue(s.turnDialogue)))
 	mux.HandleFunc("PUT /api/dialogue/sessions/{id}/slots/{slot}", s.requireSession(s.withDialogue(s.editDialogue)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/analyze", s.requireSession(s.withDialogue(s.startDialogueAnalysis)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/cancel", s.requireSession(s.withDialogue(s.cancelDialogueAnalysis)))
 	mux.HandleFunc("POST /api/dialogue/sessions/{id}/reset", s.requireSession(s.withDialogue(s.resetDialogue)))
-	mux.HandleFunc("POST /api/dialogue/sessions/{id}/next", s.requireSession(s.nextDialogue))
+	mux.HandleFunc("PUT /api/dialogue/sessions/{id}/draft", s.requireSession(s.withDialogue(s.draftDialogue)))
+	mux.HandleFunc("POST /api/dialogue/sessions/{id}/next", s.requireSession(s.withDialogue(s.nextDialogue)))
 	mux.HandleFunc("GET /api/opportunities", s.requireSession(s.handleListOpportunities))
 	mux.HandleFunc("GET /api/opportunity", s.requireSession(s.handleGetOpportunity))
 	// 供应链比价（issue #4）
@@ -220,6 +226,7 @@ func (s *Server) Handler() http.Handler {
 	// 采纳写回 RFERP（issue #6：建零件 + 写供应商）
 	mux.HandleFunc("POST /api/opportunities/{id}/adopt/preview", s.requireSession(s.handleAdoptPreview))
 	mux.HandleFunc("POST /api/opportunities/{id}/adopt", s.requireSession(s.handleAdopt))
+	mux.HandleFunc("GET /api/opportunities/{id}/adoption", s.requireSession(s.handleAdoptionReceipt))
 	// 静态资源与前端 history 路由（来自前端骨架）：保留上面所有 API 路由，
 	// 静态服务用前端的 newStaticHandler 以支持 / 直达、未构建回退与 JSON 404。
 	indexHTML, _ := webassets.IndexHTML()
@@ -287,12 +294,8 @@ func (s *Server) handleSession(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
 	if c, err := r.Cookie(cookieName); err == nil {
 		s.mu.Lock()
-		sess := s.sessions[c.Value]
 		delete(s.sessions, c.Value)
 		s.mu.Unlock()
-		if sess != nil {
-			sess.closeDialogue()
-		}
 	}
 	http.SetCookie(w, &http.Cookie{Name: cookieName, Value: "", Path: "/", HttpOnly: true, MaxAge: -1})
 	w.WriteHeader(http.StatusNoContent)
@@ -372,7 +375,6 @@ func (s *Server) session(r *http.Request) (*session, bool) {
 	}
 	if s.now().After(sess.expires) {
 		delete(s.sessions, c.Value)
-		sess.closeDialogue()
 		return nil, false
 	}
 	return sess, true

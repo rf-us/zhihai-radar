@@ -2,6 +2,7 @@ package report
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -75,7 +76,17 @@ func Assemble(in AssembleInput) Document {
 	if verdict == "" {
 		verdict = "暂未得出结论"
 	}
-	summary := Section{Key: "summary", Heading: "结论", Lead: verdictLead(verdict)}
+	summary := Section{
+		Key: "summary", Heading: "结论", Lead: verdict,
+		Metrics: []string{
+			fmt.Sprintf("综合分 %.2f / 100", opp.Scores.Overall),
+			fmt.Sprintf("评分覆盖权重 %.0f%%", opp.Scores.Confidence*100),
+		},
+		NextStep: verdictLead(verdict),
+	}
+	if verdict == "需进一步验证" && in.Cost == nil {
+		summary.NextStep = "先测算成本和毛利，再决定是否小批量试单。"
+	}
 	// 依据只保留可读的正文，去掉 D1/D5 这类内部代号。
 	for _, r := range opp.Reasons {
 		summary.Bullets = append(summary.Bullets, plainReason(r))
@@ -115,8 +126,7 @@ func Assemble(in AssembleInput) Document {
 		if len(parts) > 0 {
 			sourceNote = "（" + strings.Join(parts, "、") + "）"
 		}
-		demand.Lead = fmt.Sprintf("本次共采集 %d 条讨论%s，采集于 %s。下面挑几条典型的：",
-			total, sourceNote, meta.SnapshotAt)
+		demand.Lead = fmt.Sprintf("%s 共采集 %d 条%s。", meta.SnapshotAt, total, sourceNote)
 	} else {
 		demand.Lead = "这次没取到讨论，下面的判断只能参考公开资料。"
 	}
@@ -164,19 +174,20 @@ func Assemble(in AssembleInput) Document {
 				"被夸得最多："+joinWords(insight.Selling, 5))
 		}
 		if len(insight.Selling) > 0 && len(insight.PainPoints) > 0 {
-			wordsSec.Bullets = append(wordsSec.Bullets,
-				fmt.Sprintf("一句话：卖点是%s，麻烦在%s。", insight.Selling[0].Word, insight.PainPoints[0].Word))
+			wordsSec.Lead = fmt.Sprintf("卖点是%s，麻烦在%s。", insight.Selling[0].Word, insight.PainPoints[0].Word)
 		}
 		if len(insight.HotWords) > 0 {
-			wordsSec.Bullets = append(wordsSec.Bullets,
-				"高频词："+joinPlain(insight.HotWords, 6))
-			// 词云：issue #28 明确要求，放在文字结论之后当视觉索引。
-			chart := &Chart{Type: "words"}
-			for _, wc := range insight.HotWords {
-				chart.Labels = append(chart.Labels, wc.Word)
-				chart.Values = append(chart.Values, float64(wc.Count))
+			wordsSec.Table = &Table{
+				Headers: []string{"高频词", "次数"},
+				Weights: []float64{3, 2},
+				Align:   []string{"left", "right"},
+				Note:    fmt.Sprintf("统计范围：本次采集的证据标题与摘要，共 %d 条。", len(in.Evidence)),
 			}
-			wordsSec.Chart = chart
+			words := slices.Clone(insight.HotWords)
+			slices.SortStableFunc(words, func(first, second WordCount) int { return second.Count - first.Count })
+			for _, item := range words {
+				wordsSec.Table.Rows = append(wordsSec.Table.Rows, []string{item.Word, fmt.Sprint(item.Count)})
+			}
 		}
 	}
 	doc.Sections = append(doc.Sections, wordsSec)
@@ -459,18 +470,6 @@ func competitionLead(score float64) string {
 	default:
 		return "同类产品不多，供给端还有空位。"
 	}
-}
-
-// joinPlain 只列词，不带次数（用于高频词一行）。
-func joinPlain(items []WordCount, limit int) string {
-	if limit > len(items) {
-		limit = len(items)
-	}
-	parts := make([]string, 0, limit)
-	for _, it := range items[:limit] {
-		parts = append(parts, it.Word)
-	}
-	return strings.Join(parts, "、")
 }
 
 // conditionalSection 按顾虑生成条件章节；缺数据时直说缺，不列通用清单。

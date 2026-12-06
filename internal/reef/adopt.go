@@ -46,6 +46,7 @@ type AdoptInput struct {
 
 type AdoptResult struct {
 	Status       string `json:"status"`
+	ProductCode  string `json:"product_code,omitempty"`
 	ProductID    int64  `json:"product_id,omitempty"`
 	BOMCreated   int    `json:"bom_created"`
 	BOMSkipped   int    `json:"bom_skipped"`
@@ -71,7 +72,7 @@ func Marker(opportunityID int64) string {
 //  2. 建 BOM 失败时删除产品是安全的——BOM 随外键级联删除，且此时还没有批次引用它。
 func (c *Client) Adopt(ctx context.Context, token string, in AdoptInput) (AdoptResult, error) {
 	in = in.normalized()
-	res := AdoptResult{Status: StatusFailed}
+	res := AdoptResult{Status: StatusFailed, ProductCode: in.Code}
 
 	if in.Name == "" {
 		return res, errors.New("reef: 产品名不能为空")
@@ -243,7 +244,7 @@ func (c *Client) AdoptPreview(ctx context.Context, token string, in AdoptInput) 
 		PartsToCreate: len(in.Parts),
 	}
 	for _, line := range in.Lines {
-		if line.PartID <= 0 {
+		if line.PartID <= 0 && strings.TrimSpace(line.PartRef) == "" {
 			out.BOMSkipped++
 			continue
 		}
@@ -261,6 +262,7 @@ func (c *Client) AdoptPreview(ctx context.Context, token string, in AdoptInput) 
 	if existing != nil {
 		out.ProductExists = true
 		out.ProductID = existing.ID
+		out.PartsToCreate = 0
 	}
 	return out, nil
 }

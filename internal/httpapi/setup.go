@@ -111,7 +111,7 @@ func (s *Server) loginAndRespond(w http.ResponseWriter, r *http.Request, usernam
 	}
 	s.mu.Lock()
 	s.sessions[id] = &session{token: res.Token, user: res.User, expires: s.now().Add(sessionTTL),
-		reefName: username, reefPass: password}
+		reefName: username, reefPass: password, dialogueOwner: reefDialogueOwner(s.cfg.ReefBase, res.User.ID)}
 	s.mu.Unlock()
 
 	http.SetCookie(w, &http.Cookie{

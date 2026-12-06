@@ -5,9 +5,7 @@ import (
 	"log"
 	"maps"
 	"net/http"
-	"slices"
 	"strings"
-	"sync"
 	"time"
 	"unicode/utf8"
 
@@ -17,10 +15,11 @@ import (
 )
 
 type dialogueSession struct {
-	mu     sync.Mutex
-	inputs dialogue.Session
-	view   dialogueView
-	cancel context.CancelFunc
+	inputs    dialogue.Session
+	view      dialogueView
+	cancel    context.CancelFunc
+	owner     string
+	updatedAt time.Time
 }
 
 type dialogueView struct {
@@ -32,6 +31,8 @@ type dialogueView struct {
 	Messages      []dialogueMessage   `json:"messages"`
 	Analysis      *dialogueAnalysis   `json:"analysis,omitempty"`
 	OpportunityID int64               `json:"opportunity_id,omitempty"`
+	Draft         string              `json:"draft,omitempty"`
+	Legacy        bool                `json:"legacy,omitempty"`
 }
 
 type dialogueMessage struct {
@@ -47,12 +48,13 @@ type dialogueAnalysis struct {
 	Error   string                          `json:"error,omitempty"`
 }
 
-func newDialogue() (*dialogueSession, error) {
+func newDialogue(owner string) (*dialogueSession, error) {
 	id, err := newSessionID()
 	if err != nil {
 		return nil, err
 	}
 	conversation := &dialogueSession{
+		owner: owner,
 		view: dialogueView{
 			ID: id, Revision: 1, Status: "collecting", Questions: dialogue.Questions(),
 			Messages: []dialogueMessage{},
@@ -62,55 +64,8 @@ func newDialogue() (*dialogueSession, error) {
 	return conversation, nil
 }
 
-func (conversation *dialogueSession) snapshot() dialogueView {
-	view := conversation.view
-	view.Messages = slices.Clone(view.Messages)
-	if view.Analysis != nil {
-		analysis := *view.Analysis
-		analysis.Sources = maps.Clone(analysis.Sources)
-		view.Analysis = &analysis
-	}
-	return view
-}
-
-func (s *Server) openDialogue(w http.ResponseWriter, _ *http.Request, sess *session) {
-	w.Header().Set("Cache-Control", "no-store")
-	sess.dialogueMu.Lock()
-	defer sess.dialogueMu.Unlock()
-	if sess.closed {
-		writeErr(w, http.StatusUnauthorized, "unauthorized")
-		return
-	}
-	if sess.dialogue == nil {
-		created, err := newDialogue()
-		if err != nil {
-			writeServerErr(w, err)
-			return
-		}
-		sess.dialogue = created
-	}
-	s.readDialogue(w, nil, sess.dialogue)
-}
-
-func (s *Server) withDialogue(next func(http.ResponseWriter, *http.Request, *dialogueSession)) func(http.ResponseWriter, *http.Request, *session) {
-	return func(w http.ResponseWriter, r *http.Request, sess *session) {
-		w.Header().Set("Cache-Control", "no-store")
-		sess.dialogueMu.Lock()
-		conversation := sess.dialogue
-		sess.dialogueMu.Unlock()
-		if conversation == nil || conversation.view.ID != r.PathValue("id") {
-			writeErr(w, http.StatusNotFound, "对话已失效，请重新开始")
-			return
-		}
-		next(w, r, conversation)
-	}
-}
-
 func (s *Server) readDialogue(w http.ResponseWriter, _ *http.Request, conversation *dialogueSession) {
-	conversation.mu.Lock()
-	view := conversation.snapshot()
-	conversation.mu.Unlock()
-	writeJSON(w, http.StatusOK, view)
+	writeJSON(w, http.StatusOK, conversation.view)
 }
 
 type dialogueRevision struct {
@@ -160,8 +115,6 @@ func (s *Server) turnDialogue(w http.ResponseWriter, r *http.Request, conversati
 		writeErr(w, http.StatusBadRequest, "消息需在 1–1000 个字符之间")
 		return
 	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
@@ -170,9 +123,10 @@ func (s *Server) turnDialogue(w http.ResponseWriter, r *http.Request, conversati
 		return
 	}
 	reply := conversation.inputs.Turn(body.Text)
+	conversation.view.Draft = ""
 	conversation.view.Messages = append(conversation.view.Messages, dialogueMessage{Kind: "user", Text: body.Text})
 	conversation.applyReply(reply)
-	writeJSON(w, http.StatusOK, conversation.view)
+	s.writeSavedDialogue(w, r, conversation)
 }
 
 func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
@@ -187,8 +141,6 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 		writeErr(w, http.StatusBadRequest, "缺少槽位值")
 		return
 	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if !conversation.editable(w, body.Revision) {
 		return
 	}
@@ -200,12 +152,12 @@ func (s *Server) editDialogue(w http.ResponseWriter, r *http.Request, conversati
 	}
 	if conversation.view.Status == "done" && maps.Equal(conversation.view.Slots, updated.Answers()) {
 		conversation.view.Revision++
-		writeJSON(w, http.StatusOK, conversation.view)
+		s.writeSavedDialogue(w, r, conversation)
 		return
 	}
 	conversation.inputs = updated
 	conversation.applyReply(conversation.inputs.Reply())
-	writeJSON(w, http.StatusOK, conversation.view)
+	s.writeSavedDialogue(w, r, conversation)
 }
 
 func (conversation *dialogueSession) applyReply(reply dialogue.Reply) {
@@ -234,9 +186,6 @@ func (conversation *dialogueSession) applyReply(reply dialogue.Reply) {
 	}
 	view.Slots = newSlots
 	view.Messages = append(view.Messages, message)
-	if len(view.Messages) > 60 {
-		view.Messages = slices.Clone(view.Messages[len(view.Messages)-60:])
-	}
 	view.Revision++
 	if reply.Kind == dialogue.KindRefused {
 		return
@@ -253,8 +202,6 @@ func (s *Server) startDialogueAnalysis(w http.ResponseWriter, r *http.Request, c
 	if !decodeDialogue(w, r, &body) {
 		return
 	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if !conversation.checkRevision(w, body.Revision) {
 		return
 	}
@@ -280,6 +227,12 @@ func (s *Server) startDialogueAnalysis(w http.ResponseWriter, r *http.Request, c
 			service.Hot: {Status: "pending"}, service.Answer: {Status: "pending"},
 		},
 	}
+	if err := s.saveDialogue(r.Context(), conversation); err != nil {
+		cancel()
+		writeServerErr(w, err)
+		return
+	}
+	s.runningDialogues[view.ID] = conversation
 	plan := reply.Plan
 	go s.runDialogueAnalysis(ctx, cancel, conversation, view.Revision, service.AnalyzeInput{
 		Keyword: plan.Keyword, Category: plan.Category, TargetPrice: plan.TargetCNY, Plan: plan,
@@ -290,19 +243,20 @@ func (s *Server) startDialogueAnalysis(w http.ResponseWriter, r *http.Request, c
 func (s *Server) runDialogueAnalysis(ctx context.Context, cancel context.CancelFunc, conversation *dialogueSession, revision uint64, input service.AnalyzeInput) {
 	defer cancel()
 	detail, err := s.analyzer.Prepare(ctx, input, func(name string, update store.SourceProgress) {
-		conversation.mu.Lock()
-		defer conversation.mu.Unlock()
+		s.dialogueMu.Lock()
+		defer s.dialogueMu.Unlock()
 		if conversation.view.Revision == revision {
 			conversation.view.Analysis.Sources[name] = update
 		}
 	})
 
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
+	s.dialogueMu.Lock()
+	defer s.dialogueMu.Unlock()
 	view := &conversation.view
 	if view.Revision != revision {
 		return
 	}
+	defer delete(s.runningDialogues, view.ID)
 	view.Revision++
 	conversation.cancel = nil
 
@@ -322,19 +276,27 @@ func (s *Server) runDialogueAnalysis(ctx context.Context, cancel context.CancelF
 	} else if view.Analysis.Sources[service.ZhihuSearch].Status == "failed" &&
 		view.Analysis.Sources[service.GlobalSearch].Status == "failed" {
 		message = "两路搜索均未取得数据，请检查下方原因后重试"
-	} else if err := s.analyzer.Save(ctx, detail); err != nil {
+	} else {
+		err := s.st.SaveDialogueAnalysis(ctx, &detail.Opportunity, detail.Evidence, func(id int64) (store.DialogueRecord, error) {
+			result := *view
+			analysis := *view.Analysis
+			analysis.Status = "succeeded"
+			result.Analysis = &analysis
+			result.Status, result.OpportunityID = "done", id
+			return conversation.record(result, s.now())
+		})
+		if err == nil {
+			return
+		}
 		log.Printf("dialogue: save analysis: %v", err)
 		message = "保存分析结果失败，请重试"
 	}
-	if message != "" {
-		view.Status = "ready"
-		view.Analysis.Status = "failed"
-		view.Analysis.Error = message
-		return
+	view.Status = "ready"
+	view.Analysis.Status = "failed"
+	view.Analysis.Error = message
+	if err := s.saveDialogue(context.Background(), conversation); err != nil {
+		log.Printf("dialogue: save analysis failure: %v", err)
 	}
-	view.Status = "done"
-	view.Analysis.Status = "succeeded"
-	view.OpportunityID = detail.Opportunity.ID
 }
 
 func (s *Server) cancelDialogueAnalysis(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
@@ -342,8 +304,6 @@ func (s *Server) cancelDialogueAnalysis(w http.ResponseWriter, r *http.Request, 
 	if !decodeDialogue(w, r, &body) {
 		return
 	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if conversation.view.Status == "done" {
 		writeJSON(w, http.StatusOK, conversation.view)
 		return
@@ -351,38 +311,33 @@ func (s *Server) cancelDialogueAnalysis(w http.ResponseWriter, r *http.Request, 
 	if !conversation.checkRevision(w, body.Revision) {
 		return
 	}
-	conversation.stop()
+	if conversation.cancel != nil {
+		stopped := *conversation
+		analysis := *stopped.view.Analysis
+		analysis.Sources = maps.Clone(analysis.Sources)
+		stopped.view.Analysis = &analysis
+		stopped.interrupt("canceled", "")
+		if err := s.saveDialogue(r.Context(), &stopped); err != nil {
+			writeServerErr(w, err)
+			return
+		}
+		conversation.cancel()
+		delete(s.runningDialogues, stopped.view.ID)
+		conversation.view = stopped.view
+	}
 	writeJSON(w, http.StatusOK, conversation.view)
 }
 
-func (conversation *dialogueSession) stop() {
-	if conversation.cancel == nil {
-		return
-	}
-	conversation.cancel()
-	conversation.cancel = nil
+func (conversation *dialogueSession) interrupt(status, reason string) {
 	view := &conversation.view
 	view.Status = "ready"
 	view.Revision++
-	view.Analysis.Status = "canceled"
+	view.Analysis.Status = status
+	view.Analysis.Error = reason
 	for name, update := range view.Analysis.Sources {
 		if update.Status == "pending" || update.Status == "running" {
-			view.Analysis.Sources[name] = store.SourceProgress{Status: "canceled"}
+			view.Analysis.Sources[name] = store.SourceProgress{Status: status, Reason: reason}
 		}
-	}
-}
-
-func (sess *session) closeDialogue() {
-	sess.dialogueMu.Lock()
-	defer sess.dialogueMu.Unlock()
-	sess.closed = true
-	if conversation := sess.dialogue; conversation != nil {
-		conversation.mu.Lock()
-		conversation.stop()
-		conversation.view.Revision++
-		conversation.view.Status = "closed"
-		conversation.mu.Unlock()
-		sess.dialogue = nil
 	}
 }
 
@@ -391,8 +346,6 @@ func (s *Server) resetDialogue(w http.ResponseWriter, r *http.Request, conversat
 	if !decodeDialogue(w, r, &body) {
 		return
 	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if !conversation.checkRevision(w, body.Revision) {
 		return
 	}
@@ -405,27 +358,17 @@ func (s *Server) resetDialogue(w http.ResponseWriter, r *http.Request, conversat
 	view.Slots = conversation.inputs.Answers()
 	view.Messages = []dialogueMessage{}
 	view.Analysis = nil
-	view.OpportunityID = 0
+	view.Draft = ""
 	view.Status = "collecting"
 	view.Revision++
-	writeJSON(w, http.StatusOK, *view)
+	s.writeSavedDialogue(w, r, conversation)
 }
 
-func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *session) {
-	w.Header().Set("Cache-Control", "no-store")
+func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, conversation *dialogueSession) {
 	var body dialogueRevision
 	if !decodeDialogue(w, r, &body) {
 		return
 	}
-	sess.dialogueMu.Lock()
-	defer sess.dialogueMu.Unlock()
-	conversation := sess.dialogue
-	if conversation == nil || conversation.view.ID != r.PathValue("id") {
-		writeErr(w, http.StatusNotFound, "对话已失效，请重新开始")
-		return
-	}
-	conversation.mu.Lock()
-	defer conversation.mu.Unlock()
 	if !conversation.checkRevision(w, body.Revision) {
 		return
 	}
@@ -433,14 +376,11 @@ func (s *Server) nextDialogue(w http.ResponseWriter, r *http.Request, sess *sess
 		writeErr(w, http.StatusConflict, "当前对话尚未完成")
 		return
 	}
-	created, err := newDialogue()
+	created, err := s.emptyDialogue(r.Context(), conversation.owner)
 	if err != nil {
 		writeServerErr(w, err)
 		return
 	}
-	sess.dialogue = created
-	conversation.view.Status = "closed"
-	conversation.view.Revision++
 	writeJSON(w, http.StatusCreated, created.view)
 }
 

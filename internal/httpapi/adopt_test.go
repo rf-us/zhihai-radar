@@ -139,3 +139,46 @@ func TestAdoptPreviewRejectsNonAdmin(t *testing.T) {
 		t.Fatalf("非管理员预检应 403：%d %s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestAdoptionReceiptReturnsSuccessfulProduct(t *testing.T) {
+	st, err := store.Open(filepath.Join(t.TempDir(), "radar.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeTestStore(t, st)
+	ctx := context.Background()
+	if err := st.Migrate(ctx); err != nil {
+		t.Fatal(err)
+	}
+	o := &store.Opportunity{Keyword: "咖啡机", Name: "便携咖啡机"}
+	if err := st.CreateOpportunity(ctx, o); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.SaveAdoption(ctx, &store.Adoption{
+		OpportunityID: o.ID, ProductID: 42, BOMCreated: 1, Status: "failed", Message: "旧失败",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := st.SaveAdoption(ctx, &store.Adoption{
+		OpportunityID: o.ID, ProductID: 42, BOMCreated: 1, Status: "ok",
+		Message: "已创建产品 OPP-1（#42）与 1 条 BOM", Operator: "admin",
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	s := New(config.Config{Source: "fixture"}, st)
+	const sid = "adoption-receipt-session"
+	s.sessions[sid] = &session{token: "t", user: reef.User{Role: reef.RoleAdmin}, expires: time.Now().Add(time.Hour)}
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodGet, "/api/opportunities/"+fmt.Sprint(o.ID)+"/adoption", nil)
+	req.AddCookie(&http.Cookie{Name: cookieName, Value: sid})
+	s.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("读取回执应 200：%d %s", rec.Code, rec.Body.String())
+	}
+	for _, want := range []string{`"product_id":42`, `"code":"OPP-1"`, `"bom_created":1`} {
+		if !strings.Contains(rec.Body.String(), want) {
+			t.Fatalf("回执缺少 %s：%s", want, rec.Body.String())
+		}
+	}
+}

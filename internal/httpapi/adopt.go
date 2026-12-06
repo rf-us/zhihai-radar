@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/rf-us/zhihai-radar/internal/reef"
@@ -50,6 +51,8 @@ func (s *Server) handleAdopt(w http.ResponseWriter, r *http.Request, sess *sessi
 		writeErr(w, http.StatusForbidden, "采纳需要管理员账号")
 		return
 	}
+	unlock := s.lockAdoption(r.PathValue("id"))
+	defer unlock()
 	in, err := s.buildAdoptInput(r.Context(), sess, r.PathValue("id"))
 	if err != nil {
 		writeAdoptErr(w, err)
@@ -63,9 +66,10 @@ func (s *Server) handleAdopt(w http.ResponseWriter, r *http.Request, sess *sessi
 	})
 
 	// 无论成败都记一条 adoption，便于回查（ok 有部分唯一索引挡重复）。
-	status := "failed"
-	if err == nil {
-		status = res.Status
+	// exists 也必须按原样记录：它是"此前已成功、本次未重复写入"，不是失败。
+	status := res.Status
+	if status == "" {
+		status = "failed"
 	}
 	_ = s.st.SaveAdoption(r.Context(), &store.Adoption{
 		OpportunityID: in.OpportunityID, ReefBase: s.cfg.ReefBase,
@@ -79,6 +83,51 @@ func (s *Server) handleAdopt(w http.ResponseWriter, r *http.Request, sess *sessi
 		return
 	}
 	writeJSON(w, http.StatusOK, res)
+}
+
+type adoptionReceipt struct {
+	ProductID   int64  `json:"product_id"`
+	ProductCode string `json:"code"`
+	BOMCreated  int    `json:"bom_created"`
+	BOMSkipped  int    `json:"bom_skipped"`
+	Message     string `json:"message,omitempty"`
+	Operator    string `json:"operator,omitempty"`
+	CreatedAt   string `json:"created_at"`
+}
+
+// handleAdoptionReceipt 返回该候选已有的一条成功采纳，页面刷新后据此重建回执。
+func (s *Server) handleAdoptionReceipt(w http.ResponseWriter, r *http.Request, sess *session) {
+	if !s.canAdopt(sess) {
+		writeErr(w, http.StatusForbidden, "查看采纳回执需要管理员账号")
+		return
+	}
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil || id <= 0 {
+		writeErr(w, http.StatusBadRequest, "invalid id")
+		return
+	}
+	a, err := s.st.SuccessfulAdoption(r.Context(), id)
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if a == nil {
+		writeJSON(w, http.StatusOK, map[string]any{"adoption": nil})
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"adoption": adoptionReceipt{
+		ProductID: a.ProductID, ProductCode: fmt.Sprintf("OPP-%d", a.OpportunityID),
+		BOMCreated: a.BOMCreated, BOMSkipped: a.BOMSkipped, Message: a.Message,
+		Operator: a.Operator, CreatedAt: a.CreatedAt.UTC().Format(time.RFC3339),
+	}})
+}
+
+// lockAdoption 把同一候选的写入串行化，挡住双击或两个标签页同时确认造成的重复建号。
+func (s *Server) lockAdoption(rawID string) func() {
+	value, _ := s.adoptLocks.LoadOrStore(rawID, &sync.Mutex{})
+	mu := value.(*sync.Mutex)
+	mu.Lock()
+	return mu.Unlock
 }
 
 // buildAdoptInput 从机会、成本 BOM、选定报价组装采纳输入。
