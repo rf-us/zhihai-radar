@@ -4,7 +4,7 @@ package httpapi
 //
 // 为什么放在后端：桌面端跑在 Wails/WebView2 里，前端 window.open 会被弹窗
 // 拦截或困在 WebView 内嵌窗口；由后端调系统默认浏览器才稳定。静态回放站
-// 不走这里（demo/replay.js 的 __RADAR_ERP_URL__ 钩子直接开模拟页）。
+// 在 demo/replay.js 中模拟 ui-url 请求，不调用系统浏览器。
 
 import (
 	"context"

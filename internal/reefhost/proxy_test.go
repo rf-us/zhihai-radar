@@ -87,17 +87,21 @@ func TestRequireERPTicket(t *testing.T) {
 	// 带有效票据 → 302 + 种 Cookie
 	token := erpticket.Sign(secret, "sid", time.Now(), time.Minute)
 	rec = httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/?t="+token, nil))
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/?t="+token+"&open=bom&product_id=42", nil))
 	if rec.Code != http.StatusFound {
 		t.Fatalf("有效票据应 302，got %d", rec.Code)
 	}
 	if len(rec.Result().Cookies()) == 0 {
 		t.Fatal("应种访问 Cookie")
 	}
+	location := rec.Header().Get("Location")
+	if location != "/?open=bom&product_id=42" {
+		t.Fatalf("重定向应保留 BOM 目标并移除票据，got %q", location)
+	}
 
 	// 带有效 Cookie → 放行
 	rec = httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodGet, "/", nil)
+	req := httptest.NewRequest(http.MethodGet, location, nil)
 	req.AddCookie(&http.Cookie{Name: erpTicketCookie, Value: token})
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusOK {

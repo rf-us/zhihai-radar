@@ -85,27 +85,35 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
   const [toast, setToast] = useState('')
   const submitting = useRef(false)
   const canViewErp = Boolean(receipt || preview?.product_exists)
+  const productID = receipt?.product_id
 
   useEffect(() => {
     if (!canViewErp) return
     let alive = true
+    setErpUrl('')
     setOpenError('')
-    const demoUrl = (window as unknown as { __RADAR_ERP_URL__?: string }).__RADAR_ERP_URL__
-    const destination = demoUrl
-      ? Promise.resolve(new URL(demoUrl, window.location.href).href)
-      // ui-url 会带上 OAuth 演示标记或公网票据；旧后端没有该路由时回退到状态地址。
-      : api.get<{ url?: string }>('/api/reef/ui-url')
-        .then((res) => res.url || '')
-        .catch(() => api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
-          .then((status) => status.uiBase || status.reefBase || ''))
-    destination.then((url) => {
-      if (!isExternalHttpUrl(url)) throw new Error('未取得 ERP 页面地址')
-      if (alive) setErpUrl(url)
-    }).catch((err) => {
-      if (alive) setOpenError(err instanceof Error ? err.message : '无法取得 ERP 页面地址')
-    })
+    const path = `/api/reef/ui-url?opportunity_id=${encodeURIComponent(id)}`
+    api.get<{ url?: string }>(path)
+      .then((res) => {
+        if (!res?.url || !isExternalHttpUrl(res.url)) throw new Error('未取得 ERP 页面地址')
+        return res.url
+      })
+      .catch(() => api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
+        .then((status) => status.uiBase || status.reefBase || ''))
+      .then((base) => {
+        if (!isExternalHttpUrl(base)) throw new Error('未取得 ERP 页面地址')
+        const url = new URL(base)
+        if (productID !== undefined && Number.isSafeInteger(productID) && productID > 0) {
+          url.searchParams.set('open', 'bom')
+          url.searchParams.set('product_id', String(productID))
+        }
+        if (alive) setErpUrl(url.href)
+      })
+      .catch((err) => {
+        if (alive) setOpenError(err instanceof Error ? err.message : '无法取得 ERP 页面地址')
+      })
     return () => { alive = false }
-  }, [canViewErp, erpLinkAttempt])
+  }, [canViewErp, erpLinkAttempt, id, productID])
 
   useEffect(() => {
     let alive = true
@@ -152,7 +160,7 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
       const res = await api.post<Result>(path, {})
       if (res.adoption || (HASH_MODE && res.status === 'ok')) {
         const next: Receipt = res.adoption ?? {
-          product_id: res.product_id ?? preview.product_id ?? 0,
+          product_id: res.product_id ?? 0,
           code: res.product_code || preview.code,
           bom_created: res.bom_created,
           bom_skipped: res.bom_skipped,
@@ -184,7 +192,7 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
       </a>
       <p className="muted">{HASH_MODE
         ? '在新标签页查看此示例的产品和 BOM。'
-        : '如出现登录页，请先登录。进入「产品」按编码筛选，或到「BOM」按编码搜索，选中带有知海来源标记的规格。'}</p>
+        : '如出现登录页，请先登录。也可以在「产品」或「BOM」中按回执编码搜索。'}</p>
     </>
   ) : openError ? (
     <div className="notice notice--warn" role="alert">
