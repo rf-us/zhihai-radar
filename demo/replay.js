@@ -150,7 +150,9 @@
         builtinKeywords: DATA.categories.map(function (x) { return x.keyword })
       })
     }
-    if (path === '/api/auth/config') return json({ zhihu: false })
+    // 静态演示站没有真实 OAuth 凭证：返回与后端同形的 enabled=false，入口保持隐藏。
+    // 字段名必须与后端 /api/auth/config 一致（enabled），否则前端读到 undefined 会误判。
+    if (path === '/api/auth/config') return json({ enabled: false })
     if (path === '/api/opportunities') {
       return json(DATA.categories.map(function (x) { return x.detail.opportunity }))
     }
