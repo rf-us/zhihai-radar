@@ -66,6 +66,32 @@ C:\caddy\caddy.exe run --config C:\zhihai-radar\deploy\public\Caddyfile
 
 Caddy 会自动申请证书。80 需可达（ACME 校验）。
 
+### 5.1 知乎 OAuth 体验（可选）
+
+要让访客用知乎账号登录并体验 ERP：
+
+1. 在知乎开放平台申请 OAuth，回调填 `https://demo.example.com/api/auth/zhihu/callback`。
+2. 在隔离库创建两个账号：
+   - `radar-demo`：管理员，Radar 用它换 reef token 供 OAuth 会话采纳；
+   - `radar-viewer`：viewer，打开 ERP 网页时自动登录，只读查看。
+   
+   注意：0002 演示版会锁掉用户管理，**两个账号必须在应用演示版补丁之前创建**（或用隔离库直接预置）。只有一个账号时 `REEF_UI_USER` 留空会复用演示账号，但浏览器和雷达会抢同一个 RFERP 会话，不建议用于演示。
+3. 进程环境配置：
+   ```powershell
+   $env:ZHIHU_OAUTH_APP_ID = "..."
+   $env:ZHIHU_OAUTH_APP_KEY = "..."
+   $env:ZHIHU_OAUTH_REDIRECT_URI = "https://demo.example.com/api/auth/zhihu/callback"
+   $env:REEF_DEMO_USER = "radar-demo"
+   $env:REEF_DEMO_PASS = "..."   # 只走进程环境，不写仓库
+   $env:REEF_UI_USER = "radar-viewer"
+   $env:REEF_UI_PASS = "..."
+   $env:RADAR_ERP_PUBLIC_BASE = "https://erp.example.com/"
+   $env:RADAR_ERP_TICKET_SECRET = "至少 32 字节随机串"
+   ```
+4. `erp.example.com` 的 A 记录指向同一台服务器；Caddyfile 里的 `erp.example.com` 反代到 `127.0.0.1:8085`。**不要**把 8085 直接暴露。
+5. 随包 RFERP 需应用 `patches/reef/0004-radar-demo-autologin.patch`，否则 ERP 页面仍停在登录页。
+6. `RADAR_READONLY=1` 会禁止采纳（包括 OAuth 会话）；要体验完整闭环需设为 0，并接受访客用共享演示账号写入演示库。
+
 ## 6. 安全默认值（已内置）
 
 | 项 | 值 | 作用 |
