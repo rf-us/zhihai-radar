@@ -1,0 +1,1199 @@
+{
+  "1": {
+    "Title": "便携咖啡机 出海选品调研报告",
+    "Meta": {
+      "GeneratedAt": "2026-12-06T13:22:35Z",
+      "Keyword": "便携咖啡机",
+      "Market": "北美",
+      "Source": "离线快照",
+      "SnapshotAt": "2026-12-06"
+    },
+    "Sections": [
+      {
+        "Key": "summary",
+        "Heading": "结论",
+        "Lead": "需进一步验证",
+        "Metrics": [
+          "综合分 74.20 / 100",
+          "评分覆盖权重 100%"
+        ],
+        "Bullets": [
+          "命中 4 条，加权点赞 556，加权评论 154",
+          "有效痛点 3 个，严重度合计 12（无原文链接的不计分）",
+          "热榜命中；近 30 天讨论占比 33%",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "单台成本 ¥32.26，建议售价 ¥360.00（手工指定），毛利 76.04%"
+        ],
+        "NextStep": "可以继续看，但有几个点要先确认，别急着下单。",
+        "Table": null,
+        "Chart": {
+          "Type": "radar",
+          "Title": "五维评分",
+          "Labels": [
+            "需求热度",
+            "痛点强度",
+            "趋势信号",
+            "竞争供给",
+            "成本可行性"
+          ],
+          "Values": [
+            100,
+            48,
+            60,
+            6,
+            100
+          ],
+          "Missing": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "demand",
+        "Heading": "市场信号",
+        "Lead": "2026-12-06 共采集 30 条（知乎搜索 4、热榜 23、全网 3）。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "想入手第一台便携咖啡机，有没有过来人给点避坑建议？",
+            "URL": "https://www.zhihu.com/question/2068339891134583203/answer/2068797193234945338",
+            "CollectedAt": "2026-09-12",
+            "Summary": "用了半年，最满意的是便携咖啡机，出差也能喝到现磨的。"
+          },
+          {
+            "Title": "便携式的咖啡机真的靠谱吗？",
+            "URL": "https://www.zhihu.com/question/1921985214990782832/answer/2019142349545026886",
+            "CollectedAt": "2026-10-02",
+            "Summary": "买了三个月，清洗是真的麻烦，滤网拆下来要刷很久。"
+          },
+          {
+            "Title": "关于便携式电动咖啡机的原理结构？",
+            "URL": "https://www.zhihu.com/question/1994714196328325653/answer/1994903719477805838",
+            "CollectedAt": "2026-11-05",
+            "Summary": "咖啡机建议选带压力泵的，手压的那种在高原不太好用。"
+          },
+          {
+            "Title": "苏泊尔便携咖啡机的操作复杂度如何？对于咖啡新手是否友好？",
+            "URL": "https://www.zhihu.com/question/663861291/answer/3592401555",
+            "CollectedAt": "2026-08-21",
+            "Summary": "胶囊机太占地方，便携的又容易漏水，纠结。"
+          },
+          {
+            "Title": "有性价比高的枕头吗?",
+            "URL": "https://www.zhihu.com/question/12461440625/answer/128790725062",
+            "CollectedAt": "2026-11-24",
+            "Summary": "日本市场带动，竞争太卷是买家讨论重点。"
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "words",
+        "Heading": "用户在说什么",
+        "Lead": "卖点是便携，麻烦在售后。",
+        "Metrics": null,
+        "Bullets": [
+          "抱怨最多：售后（6 次）、漏水（1 次）",
+          "被夸得最多：便携（9 次）、推荐（6 次）、实用（2 次）、便宜（1 次）、好用的（1 次）"
+        ],
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "高频词",
+            "次数"
+          ],
+          "Rows": [
+            [
+              "竞争",
+              "10"
+            ],
+            [
+              "北美",
+              "9"
+            ],
+            [
+              "日本",
+              "8"
+            ],
+            [
+              "售后",
+              "6"
+            ],
+            [
+              "退换",
+              "6"
+            ],
+            [
+              "便携咖啡机",
+              "5"
+            ],
+            [
+              "咖啡机",
+              "5"
+            ],
+            [
+              "欧洲",
+              "5"
+            ]
+          ],
+          "Weights": [
+            3,
+            2
+          ],
+          "Align": [
+            "left",
+            "right"
+          ],
+          "Note": "统计范围：本次采集的证据标题与摘要，共 30 条。"
+        },
+        "Chart": {
+          "Type": "words",
+          "Title": "高频词",
+          "Labels": [
+            "便携咖啡机",
+            "竞争",
+            "北美",
+            "日本",
+            "售后",
+            "退换",
+            "咖啡机",
+            "欧洲"
+          ],
+          "Values": [
+            5,
+            10,
+            9,
+            8,
+            6,
+            6,
+            5,
+            5
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "competition",
+        "Heading": "竞争与供给",
+        "Lead": "同类产品不多，供给端还有空位。",
+        "Metrics": null,
+        "Bullets": [
+          "需求热度 100、竞争供给 6：需求明显强于供给，窗口期还在。",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "海外测评 3 条，可作为竞品价格和卖点的参考。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "想入手第一台便携咖啡机，有没有过来人给点避坑建议？",
+            "URL": "https://www.zhihu.com/question/2068339891134583203/answer/2068449568300201960",
+            "CollectedAt": "2026-11-10",
+            "Summary": "We tested 12 portable espresso makers; the top pick costs $129."
+          },
+          {
+            "Title": "便携式咖啡机有必要买吗？该如何选择？",
+            "URL": "https://www.zhihu.com/question/555672801/answer/3632847380",
+            "CollectedAt": "2026-10-28",
+            "Summary": "价格从 199 到 899 元不等，主要差异在压力和水温稳定性。"
+          },
+          {
+            "Title": "工业克苏鲁什么意思?",
+            "URL": "https://www.zhihu.com/question/648573938/answer/2101218643522728573",
+            "CollectedAt": "2026-07-15",
+            "Summary": "Outdoor and travel segments drive the growth."
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "cost",
+        "Heading": "成本结构",
+        "Lead": "单台成本 ¥32.26，按 ¥360.00 定价（定价来源：手工指定），毛利率 76%。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "零件",
+            "数量",
+            "单价",
+            "损耗率",
+            "计费方式"
+          ],
+          "Rows": [
+            [
+              "不锈钢滤网",
+              "1.00",
+              "11.20",
+              "3%",
+              "每台"
+            ],
+            [
+              "食品级 PP 外壳",
+              "1.00",
+              "6.40",
+              "5%",
+              "每台"
+            ]
+          ],
+          "Weights": null,
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "cost",
+          "Title": "单台成本构成",
+          "Labels": [
+            "不锈钢滤网",
+            "食品级 PP 外壳",
+            "包装",
+            "头程"
+          ],
+          "Values": [
+            11.536,
+            6.720000000000001,
+            6,
+            8
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "supply",
+        "Heading": "供应链",
+        "Lead": "目前选的是 东莞精密五金，下面是各家总价对比。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "供应商",
+            "单价",
+            "总价",
+            "交期",
+            "说明"
+          ],
+          "Rows": [
+            [
+              "东莞精密五金",
+              "11.20",
+              "11200.00 CNY",
+              "15 天",
+              "总价最低（CNY 11200.00）且交期 15 天"
+            ],
+            [
+              "宁波金属制品",
+              "11.20",
+              "11200.00 CNY",
+              "22 天",
+              "与推荐项同价，交期或 MOQ 略逊"
+            ]
+          ],
+          "Weights": [
+            1.2,
+            0.8,
+            1.35,
+            0.7,
+            2.4
+          ],
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "price",
+          "Title": "各家总价",
+          "Labels": [
+            "东莞精密五金",
+            "宁波金属制品"
+          ],
+          "Values": [
+            11200,
+            11200
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "risk",
+        "Heading": "风险与下一步",
+        "Lead": "还有几处没底，先补这些再决策：",
+        "Metrics": null,
+        "Bullets": [
+          "证据里反复提到：售后 6 次、漏水 1 次，其中售后/漏水类共 7 次，出货前确认这些问题是否已解决。",
+          "最旧一条证据是 144 天前，最近的市场变化没有覆盖。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "compliance",
+        "Heading": "合规与认证",
+        "Lead": "你提到认证门槛。目标市场是北美。按品类可能要过的认证：",
+        "Metrics": null,
+        "Bullets": [
+          "FDA 食品接触材料（接触食品的部件）",
+          "UL/ETL（带电产品）",
+          "FDA 注册还需要美国代理人（US Agent）。",
+          "报告里没有实测认证进度，这块需要线下确认。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "logistics",
+        "Heading": "物流与包装",
+        "Lead": "你提到物流成本。包装 ¥6.00、头程 ¥8.00 已算进单台成本。",
+        "Metrics": null,
+        "Bullets": [
+          "两项合计 ¥14.00，占单台成本 43%。",
+          "占售价：包装 2%、头程 2%，对定价影响不大。",
+          "头程涨 50%时毛利率降到 75%，涨一倍降到 74%，有缓冲。",
+          "体积重还没按实际渠道量，换包装或换渠道后要重算。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "aftersales",
+        "Heading": "售后与退换",
+        "Lead": "你提到售后退换。证据里提到 售后 6 次、漏水 1 次，售后是会被追着问的点。",
+        "Metrics": null,
+        "Bullets": [
+          "按 1000 台算，3% 退货约 30 台、货值 ¥10800；5% 约 50 台、货值 ¥18000。",
+          "3% 的退货货值约占预期毛利 4%。",
+          "保修期、退货运费谁承担、备件怎么供，这三条要先定。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      }
+    ]
+  },
+  "2": {
+    "Title": "折叠露营灯 出海选品调研报告",
+    "Meta": {
+      "GeneratedAt": "2026-12-06T13:22:36Z",
+      "Keyword": "折叠露营灯",
+      "Market": "欧洲",
+      "Source": "离线快照",
+      "SnapshotAt": "2026-12-06"
+    },
+    "Sections": [
+      {
+        "Key": "summary",
+        "Heading": "结论",
+        "Lead": "需进一步验证",
+        "Metrics": [
+          "综合分 74.20 / 100",
+          "评分覆盖权重 100%"
+        ],
+        "Bullets": [
+          "命中 4 条，加权点赞 585，加权评论 177",
+          "有效痛点 3 个，严重度合计 12（无原文链接的不计分）",
+          "热榜未命中；近 30 天讨论占比 100%",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "单台成本 ¥26.64，建议售价 ¥252.00（手工指定），毛利 74.43%"
+        ],
+        "NextStep": "可以继续看，但有几个点要先确认，别急着下单。",
+        "Table": null,
+        "Chart": {
+          "Type": "radar",
+          "Title": "五维评分",
+          "Labels": [
+            "需求热度",
+            "痛点强度",
+            "趋势信号",
+            "竞争供给",
+            "成本可行性"
+          ],
+          "Values": [
+            100,
+            48,
+            60,
+            6,
+            100
+          ],
+          "Missing": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "demand",
+        "Heading": "市场信号",
+        "Lead": "2026-12-06 共采集 30 条（知乎搜索 4、热榜 24、全网 2）。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "有什么好看实用的能提升「氛围感」的露营灯推荐？",
+            "URL": "https://www.zhihu.com/question/482859818/answer/2625826272",
+            "CollectedAt": "2026-10-18",
+            "Summary": "折叠露营灯真的救场，收起来只有手掌大，挂帐篷里刚好。"
+          },
+          {
+            "Title": "有什么适合野外露营用的露营灯推荐？",
+            "URL": "https://www.zhihu.com/question/488691458/answer/2631153070",
+            "CollectedAt": "2026-10-25",
+            "Summary": "亮度够用，USB-C 充电很方便，就是充满要四个小时有点慢。"
+          },
+          {
+            "Title": "有什么好的露营灯推荐吗？",
+            "URL": "https://www.zhihu.com/question/382397038/answer/3215934934",
+            "CollectedAt": "2026-11-02",
+            "Summary": "防水等级一定要看，上次下雨一台直接罢工了。"
+          },
+          {
+            "Title": "有什么好的露营灯推荐吗？",
+            "URL": "https://www.zhihu.com/question/382397038/answer/2953147085",
+            "CollectedAt": "2026-11-12",
+            "Summary": "露营热带动，办公室停电也能当应急灯，一灯两用。"
+          },
+          {
+            "Title": "有性价比高的枕头吗?",
+            "URL": "https://www.zhihu.com/question/12461440625/answer/128790725062",
+            "CollectedAt": "2026-11-24",
+            "Summary": "日本市场带动，竞争太卷是买家讨论重点。"
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "words",
+        "Heading": "用户在说什么",
+        "Lead": "卖点是推荐，麻烦在售后。",
+        "Metrics": null,
+        "Bullets": [
+          "抱怨最多：售后（7 次）",
+          "被夸得最多：推荐（12 次）、实用（3 次）、性价比（2 次）、便宜（1 次）、便携（1 次）"
+        ],
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "高频词",
+            "次数"
+          ],
+          "Rows": [
+            [
+              "北美",
+              "10"
+            ],
+            [
+              "竞争",
+              "10"
+            ],
+            [
+              "露营",
+              "9"
+            ],
+            [
+              "日本",
+              "8"
+            ],
+            [
+              "售后",
+              "7"
+            ],
+            [
+              "退换",
+              "7"
+            ],
+            [
+              "欧洲",
+              "5"
+            ],
+            [
+              "值得",
+              "3"
+            ]
+          ],
+          "Weights": [
+            3,
+            2
+          ],
+          "Align": [
+            "left",
+            "right"
+          ],
+          "Note": "统计范围：本次采集的证据标题与摘要，共 30 条。"
+        },
+        "Chart": {
+          "Type": "words",
+          "Title": "高频词",
+          "Labels": [
+            "北美",
+            "竞争",
+            "露营",
+            "日本",
+            "售后",
+            "退换",
+            "欧洲",
+            "值得"
+          ],
+          "Values": [
+            10,
+            10,
+            9,
+            8,
+            7,
+            7,
+            5,
+            3
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "competition",
+        "Heading": "竞争与供给",
+        "Lead": "同类产品不多，供给端还有空位。",
+        "Metrics": null,
+        "Bullets": [
+          "需求热度 100、竞争供给 6：需求明显强于供给，窗口期还在。",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "海外测评只找到 2 条，竞品覆盖不足，这部分结论偏弱。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "打算去户外露营，想问问大家帐篷里一般都推荐用什么照明灯？",
+            "URL": "https://www.zhihu.com/question/421427586/answer/2662326152",
+            "CollectedAt": "2026-11-08",
+            "Summary": "Top pick under $40 with 1200 lumens and IPX4 rating."
+          },
+          {
+            "Title": "露营灯哪个牌子的哪款性价比好？",
+            "URL": "https://www.zhihu.com/question/31150346/answer/2951521346",
+            "CollectedAt": "2026-11-14",
+            "Summary": "Four models compared on brightness, weight and charge time."
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "cost",
+        "Heading": "成本结构",
+        "Lead": "单台成本 ¥26.64，按 ¥252.00 定价（定价来源：手工指定），毛利率 74%。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "零件",
+            "数量",
+            "单价",
+            "损耗率",
+            "计费方式"
+          ],
+          "Rows": [
+            [
+              "ABS 灯壳",
+              "1.00",
+              "4.80",
+              "4%",
+              "每台"
+            ],
+            [
+              "LED 灯板",
+              "1.00",
+              "7.50",
+              "2%",
+              "每台"
+            ]
+          ],
+          "Weights": null,
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "cost",
+          "Title": "单台成本构成",
+          "Labels": [
+            "ABS 灯壳",
+            "LED 灯板",
+            "包装",
+            "头程"
+          ],
+          "Values": [
+            4.992,
+            7.65,
+            6,
+            8
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "supply",
+        "Heading": "供应链",
+        "Lead": "目前选的是 佛山塑胶制品，下面是各家总价对比。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "供应商",
+            "单价",
+            "总价",
+            "交期",
+            "说明"
+          ],
+          "Rows": [
+            [
+              "佛山塑胶制品",
+              "4.80",
+              "4800.00 CNY",
+              "16 天",
+              "总价最低（CNY 4800.00）且交期 16 天"
+            ],
+            [
+              "苏州电子科技",
+              "4.80",
+              "4800.00 CNY",
+              "23 天",
+              "与推荐项同价，交期或 MOQ 略逊"
+            ]
+          ],
+          "Weights": [
+            1.2,
+            0.8,
+            1.35,
+            0.7,
+            2.4
+          ],
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "price",
+          "Title": "各家总价",
+          "Labels": [
+            "佛山塑胶制品",
+            "苏州电子科技"
+          ],
+          "Values": [
+            4800,
+            4800
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "risk",
+        "Heading": "风险与下一步",
+        "Lead": "还有几处没底，先补这些再决策：",
+        "Metrics": null,
+        "Bullets": [
+          "证据里反复提到：售后 7 次，其中售后/漏水类共 7 次，出货前确认这些问题是否已解决。",
+          "头程涨 20%（+¥1.60）时，毛利率从 74% 降到 74%。",
+          "最旧一条证据是 49 天前，最近的市场变化没有覆盖。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "compliance",
+        "Heading": "合规与认证",
+        "Lead": "你提到认证门槛。目标市场是欧洲。按品类可能要过的认证：",
+        "Metrics": null,
+        "Bullets": [
+          "CE",
+          "REACH",
+          "包装与电子废弃物指令（如适用）",
+          "CE 需要欧盟授权代表和符合性声明（DoC）。",
+          "报告里没有实测认证进度，这块需要线下确认。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "logistics",
+        "Heading": "物流与包装",
+        "Lead": "你提到物流成本。包装 ¥6.00、头程 ¥8.00 已算进单台成本。",
+        "Metrics": null,
+        "Bullets": [
+          "两项合计 ¥14.00，占单台成本 53%。",
+          "占售价：包装 2%、头程 3%，对定价影响不大。",
+          "头程涨 50%时毛利率降到 73%，涨一倍降到 71%，有缓冲。",
+          "体积重还没按实际渠道量，换包装或换渠道后要重算。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "aftersales",
+        "Heading": "售后与退换",
+        "Lead": "你提到售后退换。证据里提到 售后 7 次，售后是会被追着问的点。",
+        "Metrics": null,
+        "Bullets": [
+          "按 1000 台算，3% 退货约 30 台、货值 ¥7560；5% 约 50 台、货值 ¥12600。",
+          "3% 的退货货值约占预期毛利 4%。",
+          "保修期、退货运费谁承担、备件怎么供，这三条要先定。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      }
+    ]
+  },
+  "3": {
+    "Title": "宠物饮水机 出海选品调研报告",
+    "Meta": {
+      "GeneratedAt": "2026-12-06T13:22:36Z",
+      "Keyword": "宠物饮水机",
+      "Market": "日本",
+      "Source": "离线快照",
+      "SnapshotAt": "2026-12-06"
+    },
+    "Sections": [
+      {
+        "Key": "summary",
+        "Heading": "结论",
+        "Lead": "值得验证",
+        "Metrics": [
+          "综合分 70.50 / 100",
+          "评分覆盖权重 100%"
+        ],
+        "Bullets": [
+          "命中 3 条，加权点赞 293，加权评论 162",
+          "有效痛点 3 个，严重度合计 13（无原文链接的不计分）",
+          "热榜未命中；近 30 天讨论占比 50%",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "单台成本 ¥38.23，建议售价 ¥288.00（手工指定），毛利 71.72%"
+        ],
+        "NextStep": "建议推进：先小批量试单，卖得动再放量。",
+        "Table": null,
+        "Chart": {
+          "Type": "radar",
+          "Title": "五维评分",
+          "Labels": [
+            "需求热度",
+            "痛点强度",
+            "趋势信号",
+            "竞争供给",
+            "成本可行性"
+          ],
+          "Values": [
+            100,
+            52,
+            30,
+            6,
+            100
+          ],
+          "Missing": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "demand",
+        "Heading": "市场信号",
+        "Lead": "2026-12-06 共采集 30 条（知乎搜索 3、热榜 25、全网 2）。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "宠物饮水机是智商税吗？真的有必要买吗？",
+            "URL": "https://www.zhihu.com/question/2044014497740887793/answer/2052835811100570817",
+            "CollectedAt": "2026-10-08",
+            "Summary": "用了三个月，猫喝水明显多了，但清洗频率比想象中高。"
+          },
+          {
+            "Title": "智能宠物饮水机值得购买吗？和普通饮水机区别大不大？",
+            "URL": "https://www.zhihu.com/question/2019734082683183881/answer/2110092968153592176",
+            "CollectedAt": "2026-10-20",
+            "Summary": "流动水确实能吸引猫，但滤芯半个月就脏得吓人。"
+          },
+          {
+            "Title": "宠物饮水机真的能让宠物多喝水吗？",
+            "URL": "https://www.zhihu.com/question/2010313782887478821/answer/2067569461226378880",
+            "CollectedAt": "2026-11-01",
+            "Summary": "噪音是大问题，晚上水泵声在卧室很明显。"
+          },
+          {
+            "Title": "有性价比高的枕头吗?",
+            "URL": "https://www.zhihu.com/question/12461440625/answer/128790725062",
+            "CollectedAt": "2026-11-24",
+            "Summary": "日本市场带动，竞争太卷是买家讨论重点。"
+          },
+          {
+            "Title": "有没有什么平价的防晒衣推荐？",
+            "URL": "https://www.zhihu.com/question/15733525899/answer/1937525670117897829",
+            "CollectedAt": "2026-11-24",
+            "Summary": "北美市场带动，认证门槛是买家讨论重点。"
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "words",
+        "Heading": "用户在说什么",
+        "Lead": "卖点是推荐，麻烦在售后。",
+        "Metrics": null,
+        "Bullets": [
+          "抱怨最多：售后（8 次）、噪音（1 次）",
+          "被夸得最多：推荐（7 次）、实用（2 次）、便宜（1 次）、便携（1 次）、好用的（1 次）"
+        ],
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "高频词",
+            "次数"
+          ],
+          "Rows": [
+            [
+              "北美",
+              "10"
+            ],
+            [
+              "竞争",
+              "10"
+            ],
+            [
+              "日本",
+              "9"
+            ],
+            [
+              "售后",
+              "8"
+            ],
+            [
+              "退换",
+              "8"
+            ],
+            [
+              "欧洲",
+              "5"
+            ],
+            [
+              "宠物饮水机",
+              "4"
+            ],
+            [
+              "值得",
+              "4"
+            ]
+          ],
+          "Weights": [
+            3,
+            2
+          ],
+          "Align": [
+            "left",
+            "right"
+          ],
+          "Note": "统计范围：本次采集的证据标题与摘要，共 30 条。"
+        },
+        "Chart": {
+          "Type": "words",
+          "Title": "高频词",
+          "Labels": [
+            "宠物饮水机",
+            "北美",
+            "竞争",
+            "日本",
+            "售后",
+            "退换",
+            "欧洲",
+            "值得"
+          ],
+          "Values": [
+            4,
+            10,
+            10,
+            9,
+            8,
+            8,
+            5,
+            4
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "competition",
+        "Heading": "竞争与供给",
+        "Lead": "同类产品不多，供给端还有空位。",
+        "Metrics": null,
+        "Bullets": [
+          "需求热度 100、竞争供给 6：需求明显强于供给，窗口期还在。",
+          "竞品 1 个，价格带离散度 0.00（越高越不推荐）",
+          "海外测评只找到 2 条，竞品覆盖不足，这部分结论偏弱。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": [
+          {
+            "Title": "养猫狗真的有必要购买宠物饮水机吗？",
+            "URL": "https://www.zhihu.com/question/2064675468582839494/answer/2101478949335441847",
+            "CollectedAt": "2026-11-05",
+            "Summary": "Quiet pump and easy-clean design top the list."
+          },
+          {
+            "Title": "PETGRAVITY 倾倒式猫咪饮水机猫咪实际体验如何？是「真好用」还是「夸张宣传」？",
+            "URL": "https://www.zhihu.com/question/7210713327/answer/71037675165",
+            "CollectedAt": "2026-11-11",
+            "Summary": "Average filter life 2-4 weeks depending on usage."
+          }
+        ],
+        "Conditional": false
+      },
+      {
+        "Key": "cost",
+        "Heading": "成本结构",
+        "Lead": "单台成本 ¥38.23，按 ¥288.00 定价（定价来源：手工指定），毛利率 72%。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "零件",
+            "数量",
+            "单价",
+            "损耗率",
+            "计费方式"
+          ],
+          "Rows": [
+            [
+              "微型水泵",
+              "1.00",
+              "9.60",
+              "2%",
+              "每台"
+            ],
+            [
+              "陶瓷滤芯",
+              "1.00",
+              "5.20",
+              "0%",
+              "每台"
+            ],
+            [
+              "PP 储水桶",
+              "1.00",
+              "8.80",
+              "5%",
+              "每台"
+            ]
+          ],
+          "Weights": null,
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "cost",
+          "Title": "单台成本构成",
+          "Labels": [
+            "微型水泵",
+            "陶瓷滤芯",
+            "PP 储水桶",
+            "包装",
+            "头程"
+          ],
+          "Values": [
+            9.792,
+            5.2,
+            9.240000000000002,
+            6,
+            8
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "supply",
+        "Heading": "供应链",
+        "Lead": "目前选的是 青岛包装印刷，下面是各家总价对比。",
+        "Metrics": null,
+        "Bullets": null,
+        "NextStep": "",
+        "Table": {
+          "Headers": [
+            "供应商",
+            "单价",
+            "总价",
+            "交期",
+            "说明"
+          ],
+          "Rows": [
+            [
+              "青岛包装印刷",
+              "9.60",
+              "9600.00 CNY",
+              "17 天",
+              "总价最低（CNY 9600.00）且交期 17 天"
+            ],
+            [
+              "深圳智造工厂",
+              "9.60",
+              "9600.00 CNY",
+              "24 天",
+              "与推荐项同价，交期或 MOQ 略逊"
+            ]
+          ],
+          "Weights": [
+            1.2,
+            0.8,
+            1.35,
+            0.7,
+            2.4
+          ],
+          "Align": null,
+          "Note": ""
+        },
+        "Chart": {
+          "Type": "price",
+          "Title": "各家总价",
+          "Labels": [
+            "青岛包装印刷",
+            "深圳智造工厂"
+          ],
+          "Values": [
+            9600,
+            9600
+          ],
+          "Missing": null
+        },
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "risk",
+        "Heading": "风险与下一步",
+        "Lead": "还有几处没底，先补这些再决策：",
+        "Metrics": null,
+        "Bullets": [
+          "证据里反复提到：售后 8 次、噪音 1 次，其中售后/漏水类共 8 次，出货前确认这些问题是否已解决。",
+          "头程涨 20%（+¥1.60）时，毛利率从 72% 降到 71%。",
+          "最旧一条证据是 59 天前，最近的市场变化没有覆盖。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": false
+      },
+      {
+        "Key": "compliance",
+        "Heading": "合规与认证",
+        "Lead": "你提到认证门槛。目标市场是日本。按品类可能要过的认证：",
+        "Metrics": null,
+        "Bullets": [
+          "PSE（带电产品）",
+          "食品卫生法（接触食品的部件）",
+          "进口需要日本国内的责任人。",
+          "报告里没有实测认证进度，这块需要线下确认。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "logistics",
+        "Heading": "物流与包装",
+        "Lead": "你提到物流成本。包装 ¥6.00、头程 ¥8.00 已算进单台成本。",
+        "Metrics": null,
+        "Bullets": [
+          "两项合计 ¥14.00，占单台成本 37%。",
+          "占售价：包装 2%、头程 3%，对定价影响不大。",
+          "头程涨 50%时毛利率降到 70%，涨一倍降到 69%，有缓冲。",
+          "体积重还没按实际渠道量，换包装或换渠道后要重算。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      },
+      {
+        "Key": "aftersales",
+        "Heading": "售后与退换",
+        "Lead": "你提到售后退换。证据里提到 售后 8 次，售后是会被追着问的点。",
+        "Metrics": null,
+        "Bullets": [
+          "按 1000 台算，3% 退货约 30 台、货值 ¥8640；5% 约 50 台、货值 ¥14400。",
+          "3% 的退货货值约占预期毛利 4%。",
+          "保修期、退货运费谁承担、备件怎么供，这三条要先定。"
+        ],
+        "NextStep": "",
+        "Table": null,
+        "Chart": null,
+        "Evidence": null,
+        "Conditional": true
+      }
+    ]
+  }
+}

@@ -128,7 +128,7 @@
     return snap
   }
 
-  function route(path, method, body) {
+  function route(path, method, body, query) {
     var c = cat()
 
     // --- 会话 ---
@@ -227,7 +227,7 @@
 
     // --- 机会 / 成本 / 供应链 ---
     if (path === '/api/opportunity') {
-      var id = new URLSearchParams(path.split('?')[1] || '').get('id')
+      var id = query.get('id')
       var found = catByOpportunity(id) || c
       return json(state.costSaved ? found.detail_after_cost : found.detail)
     }
@@ -249,25 +249,65 @@
     if (/^\/api\/opportunities\/\d+\/quotes\/\d+\/select$/.test(path)) return json({ status: 'ok' })
     var mReport = path.match(/^\/api\/opportunities\/(\d+)\/report$/)
     if (mReport) {
-      var target = catByOpportunity(mReport[1]) || c
+      var target = catByOpportunity(mReport[1])
+      if (!target) return json({ error: '报告不存在' }, 404)
+      if (query.get('format') === 'document') {
+        return loadReports().then(function (reports) {
+          var report = reports[mReport[1]]
+          if (!report) return json(null)
+          var requested = (query.get('sections') || '').split(',')
+          var optional = new Map(report.Sections.filter(function (section) {
+            return section.Conditional
+          }).map(function (section) { return [section.Key, section] }))
+          var sections = report.Sections.filter(function (section) { return !section.Conditional })
+          requested.forEach(function (key) {
+            var section = optional.get(key.trim())
+            if (section) sections.push(section)
+          })
+          return json(Object.assign({}, report, { Sections: sections }))
+        }).catch(function () { return json({ error: '在线报告暂时无法读取' }, 503) })
+      }
       return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
     }
-    if (/^\/api\/opportunities\/\d+\/adopt\/preview$/.test(path)) return json(c.adopt_preview)
-    if (/^\/api\/opportunities\/\d+\/adopt$/.test(path)) return json(c.adopt_result)
+    var mAdopt = path.match(/^\/api\/opportunities\/(\d+)\/adopt(\/preview)?$/)
+    if (mAdopt) {
+      var adoptionCategory = catByOpportunity(mAdopt[1]) || c
+      setErpUrl(adoptionCategory)
+      return json(mAdopt[2] ? adoptionCategory.adopt_preview : adoptionCategory.adopt_result)
+    }
 
     return json({})
   }
 
   var REAL_FETCH = window.fetch.bind(window)
+  var reportsRequest
+  function loadReports() {
+    if (!reportsRequest) {
+      reportsRequest = REAL_FETCH(new URL('data/report-documents.json', SELF_DIR).href)
+        .then(function (response) {
+          if (!response.ok) throw new Error('报告快照读取失败')
+          return response.json()
+        }).catch(function (error) {
+          reportsRequest = null
+          throw error
+        })
+    }
+    return reportsRequest
+  }
   window.fetch = function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || ''
     var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()
     var path = url
-    try { path = new URL(url, location.href).pathname } catch (e) { /* 相对路径 */ }
+    var query = new URLSearchParams()
+    try {
+      var parsed = new URL(url, location.href)
+      path = parsed.pathname
+      query = parsed.searchParams
+    } catch (e) { /* 相对路径 */ }
     if (path.indexOf('/api/') !== 0) return REAL_FETCH(input, init)
     var body = null
     try { body = init && init.body ? JSON.parse(init.body) : null } catch (e) { body = null }
-    return ready.then(function () { return route(path, method, body) })
+    return ready.then(function () { return route(path, method, body, query) })
   }
 
   // 下载链接跳过 fetch，单独映射到同一个录制 PDF。
@@ -313,13 +353,20 @@
 
     // 采纳成功后的「打开 ERP 界面」跳到 RFERP 真实 UI 的演示页（携带当前品类）。
     // 旧 erp.html 保留为降级入口，但默认走真实构建产物版本。
-    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(state.catId)
+    setErpUrl(cat())
+  }
+
+  function setErpUrl(category) {
+    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(category.id)
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
     .then(function (r) { return r.json() })
     .then(function (data) {
       DATA = data
+      var opportunity = location.hash.match(/^#\/opportunity\/(\d+)(?:\/|$)/)
+      var target = opportunity && catByOpportunity(opportunity[1])
+      if (target) state.catId = target.id
       if (!state.catId) state.catId = data.categories[0].id
       state.snap = snapshotFor('start')
       mountBanner()

@@ -179,7 +179,9 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
       <a className="btn btn--primary" href={erpUrl} target="_blank" rel="noopener noreferrer">
         在新标签页打开 ERP
       </a>
-      <p className="muted">如出现登录页，请先登录。进入「产品」按编码筛选，或到「BOM」按编码搜索，选中带有知海来源标记的规格。</p>
+      <p className="muted">{HASH_MODE
+        ? '在新标签页查看此示例的产品和 BOM。'
+        : '如出现登录页，请先登录。进入「产品」按编码筛选，或到「BOM」按编码搜索，选中带有知海来源标记的规格。'}</p>
     </>
   ) : openError ? (
     <div className="notice notice--warn" role="alert">

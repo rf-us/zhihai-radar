@@ -11,7 +11,7 @@ export default function DecidePage({ id }: { id: string }) {
   const sections = useQuery('sections')
   const { confirm } = useContext(WorkflowAdoption)
   const [detail, setDetail] = useState<OpportunityDetail>()
-  const [report, setReport] = useState<ReportDocument>()
+  const [report, setReport] = useState<ReportDocument | null>()
   const [error, setError] = useState('')
   const [reportError, setReportError] = useState('')
   const [attempt, setAttempt] = useState(0)
@@ -37,11 +37,11 @@ export default function DecidePage({ id }: { id: string }) {
   }, [id, attempt])
 
   useEffect(() => {
-    if (!detail || HASH_MODE) return
+    if (!detail) return
     let live = true
     setReport(undefined)
     setReportError('')
-    api.get<ReportDocument>(`${downloadUrl}&format=document`)
+    api.get<ReportDocument | null>(`${downloadUrl}&format=document`)
       .then(data => { if (live) setReport(data) })
       .catch(err => { if (live) setReportError(err.message) })
     return () => { live = false }
@@ -60,8 +60,9 @@ export default function DecidePage({ id }: { id: string }) {
         return
       }
       let active = headings[0]?.id ?? ''
+      const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
       for (const heading of headings) {
-        if (heading.getBoundingClientRect().top > 78) break
+        if (heading.getBoundingClientRect().top > scrollPadding + 78) break
         active = heading.id
       }
       setCurrent(active)
@@ -133,9 +134,12 @@ export default function DecidePage({ id }: { id: string }) {
           {(error || reportError) && <div className="notice notice--danger" role="alert">
             {error || reportError} <button className="btn btn--ghost" type="button" onClick={() => setAttempt(value => value + 1)}>重试</button>
           </div>}
-          {report ? <ReportArticle report={report} downloadUrl={downloadUrl} /> : HASH_MODE && detail ? (
+          {report ? <ReportArticle report={report} downloadUrl={downloadUrl} /> : HASH_MODE && detail && (report === null || reportError) ? (
             <header className="decision-report__header">
-              <h2>调研报告归档</h2>
+              <div>
+                <h2>调研报告归档</h2>
+                {report === null && <p>此品类提供归档 PDF。</p>}
+              </div>
               <a className="btn btn--ghost" href={downloadUrl}>下载 PDF</a>
             </header>
           ) : !error && !reportError && <p role="status">正在读取报告…</p>}
