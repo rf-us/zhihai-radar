@@ -5,55 +5,39 @@
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>产品与 BOM · RFERP 演示</title>
-    <script type="module">
-      const params = new URLSearchParams(location.search)
-      const style = document.createElement('link')
-      style.rel = 'stylesheet'
-      if (params.get('view') === 'app') {
-        document.querySelector('header').hidden = true
-        document.querySelector('main').hidden = true
-        await import('./mock.js')
-        style.href = './assets/index-C7TT4dip.css'
-        document.head.append(style)
-        await import('./assets/index-CjWsqisC.js')
-      } else {
-        style.href = './readback.css'
-        document.head.append(style)
-        const { showReadback } = await import('./readback.js')
-        await showReadback(params.get('c'))
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'" />
+    <title>RFERP-仁风仓库管理系统 · 演示版</title>
+    <link rel="stylesheet" href="./assets/index-C7TT4dip.css" />
+    <script type="module" src="./boot.js"></script>
+    <style>
+      body { display: flex; flex-direction: column; height: 100dvh; }
+      #root { flex: 1; min-height: 0; overflow: auto; }
+      #root.demo-starting { visibility: hidden; }
+      #root > .h-screen { height: 100%; }
+      .demo-context {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 4px 16px; padding: 6px 12px; background: #18181b; color: #fff;
+        font: 13px/1.5 system-ui, sans-serif;
       }
-    </script>
+      .demo-context a { text-decoration: underline; }
+      @media (max-width: 600px) {
+        #root { --spacing-sidebar: 92px; --spacing-content-pad: 8px; }
+        #root .nav-item {
+          grid-template-columns: 16px minmax(0, 1fr);
+          column-gap: 4px;
+          padding-inline: 4px;
+          font-size: 12px;
+        }
+        #root .nav-item > [aria-label] { width: auto; justify-content: flex-start; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <header>
-      <span>RFERP 演示</span>
+    <header class="demo-context">
+      <span id="status" role="status">正在加载只读演示…</span>
       <a id="back" href="../index.html">← 返回知海雷达</a>
     </header>
-    <main>
-      <h1>产品与 BOM</h1>
-      <p class="summary">模拟导入回放 · 只读</p>
-      <p id="status" role="status">正在加载回放数据…</p>
-      <noscript>请启用 JavaScript 查看回放数据。</noscript>
-      <div id="readback" hidden>
-        <section aria-labelledby="product-name">
-          <h2 id="product-name"></h2>
-          <dl class="product">
-            <div><dt>产品编码</dt><dd id="product-code"></dd></div>
-            <div><dt>品类</dt><dd id="product-category"></dd></div>
-            <div><dt>单位</dt><dd id="product-unit"></dd></div>
-          </dl>
-        </section>
-        <section aria-labelledby="bom-title">
-          <h2 id="bom-title">BOM 明细 <span id="bom-count"></span></h2>
-          <table>
-            <thead><tr><th scope="col">零件名称</th><th scope="col">用量</th><th scope="col">损耗率</th></tr></thead>
-            <tbody id="bom-rows"></tbody>
-          </table>
-          <p id="empty-bom" hidden>该回放未导入 BOM 零件。</p>
-        </section>
-      </div>
-    </main>
+    <noscript>请启用 JavaScript 查看回放数据。</noscript>
+    <div id="root" class="demo-starting" inert></div>
   </body>
 </html>

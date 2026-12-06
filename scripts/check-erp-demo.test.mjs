@@ -1,94 +1,197 @@
-// 回归测试：静态站默认显示只读回执，完整 ERP 演示继续拦截未开放接口。
 // 用法：node --test scripts/check-erp-demo.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { dirname, join } from 'node:path'
-import vm from 'node:vm'
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)))
-const erpDir = join(root, 'demo', 'erp')
+const demo = new URL('../demo/', import.meta.url)
+const erp = new URL('erp/', demo)
+const replay = JSON.parse(readFileSync(new URL('data/replay.json', demo), 'utf8'))
+const pages = new URL('https://example.test/zhihai-radar/')
+const location = new URL('erp/index.html?c=便携咖啡机', pages)
+let moduleInstance = 0
 
-function loadMock() {
+async function loadMock(t, serveReplay = async () => Response.json(replay)) {
   const calls = []
-  const realFetch = (input) => {
-    calls.push(String(input))
-    return Promise.resolve({ ok: true, status: 200 })
+  const banner = { textContent: '', style: {} }
+  const originalFetch = async (input, init) => {
+    const url = new URL(input instanceof Request ? input.url : input, location)
+    calls.push({ url: url.href, method: init?.method ?? input.method ?? 'GET', credentials: init?.credentials, redirect: init?.redirect })
+    return url.pathname.endsWith('/data/replay.json') ? serveReplay() : new Response('asset')
   }
-  const listeners = {}
-  const banner = { textContent: '', style: {}, _t: null }
-  const sandbox = {
-    window: { fetch: realFetch },
-    location: { search: '?c=coffee', href: 'http://localhost/erp/index.html?c=coffee', origin: 'http://localhost' },
-    document: {
-      body: { appendChild() {} },
-      getElementById() { return banner },
-      createElement() { return { style: {}, set textContent(v) { banner.textContent = v } } },
-      addEventListener(k, fn) { listeners[k] = fn },
-    },
-    URL, URLSearchParams, Response, setTimeout, clearTimeout,
+  const globals = {
+    location,
+    window: { fetch: originalFetch },
+    document: { getElementById: () => banner },
+    setTimeout: () => 0,
+    clearTimeout: () => {},
   }
-  sandbox.window.window = sandbox.window
-  vm.createContext(sandbox)
-  vm.runInContext(readFileSync(join(erpDir, 'mock.js'), 'utf8'), sandbox)
-  return { fetch: sandbox.window.fetch, calls, banner }
+  for (const [key, value] of Object.entries(globals)) {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, key)
+    Object.defineProperty(globalThis, key, { configurable: true, writable: true, value })
+    t.after(() => {
+      if (descriptor) Object.defineProperty(globalThis, key, descriptor)
+      else delete globalThis[key]
+    })
+  }
+  const module = await import(new URL(`mock.js?test=${++moduleInstance}`, erp))
+  return { ...module, browser: globals.window, originalFetch, calls, banner }
 }
 
-test('演示页默认加载只读回执，完整界面先加载 mock 再加载 ERP bundle', () => {
-  const html = readFileSync(join(erpDir, 'index.html'), 'utf8')
-  const views = html.match(/if \(params\.get\('view'\) === 'app'\) \{([\s\S]+?)\} else \{([\s\S]+?)^\s*\}/m)
-  assert.ok(views, '完整 ERP 界面须由 view=app 显式开启')
-  const [, app, readback] = views
-  assert.match(app, /assets\/index-[A-Za-z0-9_-]+\.css/)
-  assert.match(app, /await import\('\.\/mock\.js'\)[\s\S]+await import\('\.\/assets\/index-[A-Za-z0-9_-]+\.js'\)/)
-  assert.match(readback, /import\('\.\/readback\.js'\)/)
-  assert.match(readback, /showReadback\(params\.get\('c'\)\)/)
-  // 路径必须是相对的，GitHub Pages 子目录部署才不会 404。
-  assert.ok(!html.includes('src="/assets/'), '不能用绝对路径 /assets/')
+function post(token) {
+  return { method: 'POST', body: JSON.stringify({ token }) }
+}
+
+async function assertBlocked(response) {
+  assert.equal(response.status, 403)
+  const body = await response.json()
+  assert.equal(body.code, 'DEMO_READONLY')
+  assert.match(body.error, /演示版未开放/)
+  assert.equal('token' in body, false)
+}
+
+test('默认 ERP 页从 Pages 子路径加载入口，等待回放并先安装 mock 再加载原 bundle', () => {
+  const html = readFileSync(new URL('index.html', erp), 'utf8')
+  const boot = readFileSync(new URL('boot.js', erp), 'utf8')
+  assert.match(html, /<script type="module" src="\.\/boot\.js"><\/script>/)
+  assert.match(html, /href="\.\/assets\/index-[\w-]+\.css"/)
+  assert.match(html, /<div id="root"[^>]*\binert\b/)
+  assert.match(html, /id="back" href="\.\.\/index\.html"/)
+  assert.match(html, /connect-src 'self'; form-action 'none'/)
+  assert.doesNotMatch(html, /(?:src|href)="\/|view=app|readback\.(?:js|css)/)
+  assert.match(boot, /import \{ loadReplay, installMock \} from '\.\/mock\.js'/)
+  assert.match(boot, /const replay = await loadReplay\(categoryId\)\s+installMock\(replay\)[\s\S]*import\('\.\/assets\/index-[\w-]+\.js'\)/)
+  assert.match(boot, /returnUrl\.searchParams\.set\('c', categoryId\)/)
+  for (const asset of [...html.matchAll(/href="(\.\/assets\/[^"]+)"/g), ...boot.matchAll(/import\('(\.\/assets\/[^']+)'\)/g)]) {
+    assert.ok(readFileSync(new URL(asset[1], erp)).length > 0)
+  }
 })
 
-test('只读接口开放：产品、零件、BOM、登录', async () => {
-  const { fetch } = loadMock()
+const cases = [
+  { id: 1, name: '便携咖啡机', spec: '家居小家电', otherId: 2, rows: [['不锈钢滤网', 1, 3], ['食品级 PP 外壳', 1, 5]] },
+  { id: 2, name: '折叠露营灯', spec: '户外装备', otherId: 1, rows: [['ABS 灯壳', 1, 4], ['LED 灯板', 1, 2]] },
+]
+
+for (const entry of cases) {
+  test(`OPP-${entry.id} 的产品、零件和 BOM 来自同一条回放`, async (t) => {
+    const mock = await loadMock(t)
+    mock.installMock(await mock.loadReplay(entry.name))
+    const get = async (path) => {
+      const response = await mock.browser.fetch(path)
+      assert.equal(response.status, 200, path)
+      return response.json()
+    }
+    const products = await get('/api/products')
+    assert.deepEqual(products.map(({ id, code, name, spec }) => ({ id, code, name, spec })), [
+      { id: entry.id, code: `OPP-${entry.id}`, name: entry.name, spec: entry.spec },
+    ])
+    const parts = await get('/api/parts')
+    const bom = await get(`/api/bom?product_id=${entry.id}`)
+    assert.deepEqual(bom.map(row => [row.part_name, row.quantity, row.loss_rate]), entry.rows)
+    assert.deepEqual(bom.map(row => row.product_id), [entry.id, entry.id])
+    assert.deepEqual(parts.map(part => [part.id, part.code, part.name]), bom.map(row => [row.part_id, row.part_code, row.part_name]))
+    assert.deepEqual(await get(`/api/bom?product_id=${entry.otherId}`), [])
+    assert.deepEqual(mock.calls, [{
+      url: new URL('data/replay.json', pages).href, method: 'GET', credentials: 'omit', redirect: 'error',
+    }])
+  })
+}
+
+test('延迟回放保持未启动，完成后才暴露对应品类', async (t) => {
+  let releaseReplay
+  const pendingResponse = new Promise(resolve => { releaseReplay = resolve })
+  const mock = await loadMock(t, () => pendingResponse)
+  const startup = mock.loadReplay('折叠露营灯').then(mock.installMock)
+  assert.equal(mock.browser.fetch, mock.originalFetch)
+  releaseReplay(Response.json(replay))
+  await startup
+  const response = await mock.browser.fetch('/api/products')
+  assert.deepEqual((await response.json()).map(product => product.code), ['OPP-2'])
+})
+
+test('未知品类、回执不符、异步失败均不启动 mock', async (t) => {
+  let response = Response.json(replay)
+  const mock = await loadMock(t, async () => {
+    if (!response) throw new Error('network failed')
+    return response
+  })
+  const start = name => mock.loadReplay(name).then(mock.installMock)
+  await assert.rejects(start('未知品类'), /does not match receipt/)
+  assert.equal(mock.browser.fetch, mock.originalFetch)
+  const invalid = structuredClone(replay.categories[1])
+  invalid.adopt_result.bom_created += 1
+  response = Response.json({ categories: [invalid] })
+  await assert.rejects(start('折叠露营灯'), /does not match receipt/)
+  assert.equal(mock.browser.fetch, mock.originalFetch)
+  response = new Response(null, { status: 503 })
+  await assert.rejects(start('折叠露营灯'), /Replay data unavailable/)
+  response = null
+  await assert.rejects(start('折叠露营灯'), /network failed/)
+  assert.equal(mock.browser.fetch, mock.originalFetch)
+})
+
+test('本页仅接受模拟记住登录，权限为只读', async (t) => {
+  const mock = await loadMock(t)
+  const replayData = await mock.loadReplay(null)
+  mock.installMock(replayData)
+  const { fetch } = mock.browser
+  const remembered = await fetch('/api/remember/load')
+  assert.equal(remembered.status, 200)
+  const { token, username } = await remembered.json()
+  assert.ok(token)
+  assert.equal(username, replayData.session.username)
+  const login = await fetch('/api/remember/exchange', post(token))
+  assert.equal(login.status, 200)
+  const session = await login.json()
+  assert.ok(session.token)
+  assert.deepEqual(session.user, replayData.session)
+  const identity = await fetch('/api/me')
+  assert.equal(identity.status, 200)
+  assert.deepEqual(await identity.json(), session.user)
+  const permissions = await fetch('/api/me/permissions')
+  assert.equal(permissions.status, 200)
+  const grants = await permissions.json()
+  assert.equal(grants.hostOperations, false)
+  for (const module of ['products', 'parts', 'bom']) assert.equal(grants.modules[module], 'read')
+  assert.equal((await fetch('/api/startup/ui-ready', { method: 'POST' })).status, 200)
+  await assertBlocked(await fetch('/api/remember/exchange', post('unexpected-token')))
+  assert.equal(mock.calls.length, 1)
+})
+
+test('业务写操作和外站登录/API 均为 403，只有同来源静态 GET 透传', async (t) => {
+  const mock = await loadMock(t)
+  mock.installMock(await mock.loadReplay('便携咖啡机'))
+  const { fetch } = mock.browser
+  const { token } = await (await fetch('/api/remember/load')).json()
   for (const [path, method] of [
-    ['/api/products', 'GET'], ['/api/parts', 'GET'], ['/api/bom', 'GET'],
-    ['/api/login', 'POST'], ['/api/me', 'GET'], ['/api/me/permissions', 'GET'],
+    ['/api/parts/stock-in', 'POST'], ['/api/parts/adjust-inbounds', 'POST'],
+    ['/api/products/lots/adjust', 'POST'], ['/api/approvals', 'POST'],
+    ['/api/bom', 'POST'], ['/api/bom', 'PUT'], ['/api/bom?id=1', 'DELETE'],
+    ['/api/login', 'POST'], ['../data/replay.json', 'POST'],
+    ['https://other.test/api/remember/load', 'GET'], ['https://other.test/api/me', 'GET'],
+    ['https://other.test/api/remember/exchange', 'POST'], ['https://other.test/api/bom', 'POST'],
   ]) {
-    const r = await fetch(path, { method })
-    assert.equal(r.status, 200, `${method} ${path} 应开放`)
-    await r.json()
+    await assertBlocked(await fetch(path, method === 'POST' ? post(token) : { method }))
   }
+  await assertBlocked(await fetch(new Request('https://other.test/api/remember/exchange', post(token))))
+  await assertBlocked(await fetch(new URL('https://other.test/api/remember/load')))
+  const asset = './assets/index-x.js'
+  assert.equal(await (await fetch(asset)).text(), 'asset')
+  assert.deepEqual(mock.calls.map(call => [call.url, call.method, call.credentials, call.redirect]), [
+    [new URL('data/replay.json', pages).href, 'GET', 'omit', 'error'],
+    [new URL(asset, location).href, 'GET', 'omit', 'error'],
+  ])
+  assert.match(mock.banner.textContent, /演示版未开放/)
 })
 
-test('演示产品来自回放数据，不是硬编码空壳', async () => {
-  const { fetch } = loadMock()
-  const r = await fetch('/api/products')
-  const products = await r.json()
-  assert.ok(Array.isArray(products) && products.length > 0)
-  assert.match(products[0].name, /\S/, '产品应有名称')
-  assert.match(products[0].code, /^OPP-/)
-})
-
-test('写操作被拦截：403 + 明确提示（库存/出入库/审批等）', async () => {
-  const { fetch, banner } = loadMock()
-  for (const path of ['/api/parts/stock-in', '/api/parts/adjust-inbounds', '/api/products/lots/adjust', '/api/bom']) {
-    const r = await fetch(path, { method: 'POST', body: '{}' })
-    assert.equal(r.status, 403, `${path} 必须拦截`)
-    const body = await r.json()
-    assert.equal(body.code, 'DEMO_READONLY')
-    assert.match(body.error, /演示版未开放/)
-  }
-  assert.match(banner.textContent, /演示版未开放/, '应显示可见提示横幅')
-})
-
-test('非 API 请求透传，不破坏静态资源', async () => {
-  const { fetch, calls } = loadMock()
-  await fetch('./assets/index-x.js')
-  assert.ok(calls.includes('./assets/index-x.js'), '静态资源必须走真实 fetch')
-  assert.ok(!calls.some((u) => u.includes('/api/')), 'API 请求不能被透传')
-})
-
-test('主站采纳后跳转指向当前品类的只读回执', () => {
-  const js = readFileSync(join(root, 'demo', 'replay.js'), 'utf8')
-  assert.match(js, /__RADAR_ERP_URL__\s*=\s*'erp\/index\.html\?c='\s*\+\s*encodeURIComponent\(category\.id\)/)
+test('主站按实际采纳机会更新 ERP 新标签地址并保留 Pages 子路径', () => {
+  const replayScript = readFileSync(new URL('replay.js', demo), 'utf8')
+  const panel = readFileSync(new URL('../web/src/pages/AdoptPanel.tsx', demo), 'utf8')
+  assert.match(replayScript, /catByOpportunity\(mAdopt\[1\]\) \|\| c\s+setErpUrl\(adoptionCategory\)/)
+  const expression = replayScript.match(/__RADAR_ERP_URL__\s*=\s*'(erp\/index\.html\?c=)'\s*\+\s*encodeURIComponent\(category\.id\)/)
+  assert.ok(expression)
+  const url = new URL(expression[1] + encodeURIComponent(cases[1].name), new URL('index.html', pages))
+  assert.equal(url.pathname, '/zhihai-radar/erp/index.html')
+  assert.equal(url.searchParams.get('c'), cases[1].name)
+  assert.match(panel, /new URL\(demoUrl, window\.location\.href\)/)
+  assert.match(panel, /href=\{erpUrl\} target="_blank" rel="noopener noreferrer"/)
 })
