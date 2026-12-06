@@ -59,7 +59,8 @@ test('默认 ERP 页从 Pages 子路径加载入口，等待回放并先安装 m
   assert.match(html, /connect-src 'self'; form-action 'none'/)
   assert.doesNotMatch(html, /(?:src|href)="\/|view=app|readback\.(?:js|css)/)
   assert.match(boot, /import \{ loadReplay, installMock \} from '\.\/mock\.js'/)
-  assert.match(boot, /const replay = await loadReplay\(categoryId\)\s+installMock\(replay\)[\s\S]*import\('\.\/assets\/index-[\w-]+\.js'\)/)
+  assert.match(boot, /const replay = await loadReplay\(categoryId\)\s+window\.__RADAR_ERP_TOKEN__ = installMock\(replay\)[\s\S]*import\('\.\/assets\/index-[\w-]+\.js'\)/)
+  assert.doesNotMatch(boot, /requestSubmit|\.click\(/)
   assert.match(boot, /returnUrl\.searchParams\.set\('c', categoryId\)/)
   for (const asset of [...html.matchAll(/href="(\.\/assets\/[^"]+)"/g), ...boot.matchAll(/import\('(\.\/assets\/[^']+)'\)/g)]) {
     assert.ok(readFileSync(new URL(asset[1], erp)).length > 0)
@@ -140,10 +141,20 @@ test('未知品类、回执不符、异步失败均不启动 mock', async (t) =>
   assert.equal(mock.browser.fetch, mock.originalFetch)
 })
 
+test('回放目录使用 ERP 回执 ID，与机会编号分开', async (t) => {
+  const category = structuredClone(replay.categories.find(entry => entry.id === '折叠露营灯'))
+  category.adopt_result.product_id = 42
+  const mock = await loadMock(t, async () => Response.json({ categories: [category] }))
+  const data = await mock.loadReplay(category.id)
+  assert.equal(data.product.code, `OPP-${category.detail.opportunity.id}`)
+  assert.equal(data.product.id, 42)
+  assert.deepEqual(data.bom.map(row => row.product_id), [42, 42])
+})
+
 test('本页仅接受模拟记住登录，权限为只读', async (t) => {
   const mock = await loadMock(t)
   const replayData = await mock.loadReplay(null)
-  mock.installMock(replayData)
+  const injected = mock.installMock(replayData)
   const { fetch } = mock.browser
   const remembered = await fetch('/api/remember/load')
   assert.equal(remembered.status, 200)
@@ -153,7 +164,7 @@ test('本页仅接受模拟记住登录，权限为只读', async (t) => {
   const login = await fetch('/api/remember/exchange', post(token))
   assert.equal(login.status, 200)
   const session = await login.json()
-  assert.ok(session.token)
+  assert.equal(session.token, injected)
   assert.deepEqual(session.user, replayData.session)
   const identity = await fetch('/api/me')
   assert.equal(identity.status, 200)
@@ -197,12 +208,14 @@ test('业务写操作和外站登录/API 均为 403，只有同来源静态 GET 
 test('主站按实际采纳机会更新 ERP 新标签地址并保留 Pages 子路径', () => {
   const replayScript = readFileSync(new URL('replay.js', demo), 'utf8')
   const panel = readFileSync(new URL('../web/src/pages/AdoptPanel.tsx', demo), 'utf8')
-  assert.match(replayScript, /catByOpportunity\(mAdopt\[1\]\) \|\| c\s+setErpUrl\(adoptionCategory\)/)
-  const expression = replayScript.match(/__RADAR_ERP_URL__\s*=\s*'(erp\/index\.html\?c=)'\s*\+\s*encodeURIComponent\(category\.id\)/)
+  assert.match(replayScript, /catByOpportunity\(query\.get\('opportunity_id'\)\)/)
+  const expression = replayScript.match(/new URL\('(erp\/index\.html)', SELF_DIR\)\s+erpUrl\.searchParams\.set\('c', erpCategory\.id\)/)
   assert.ok(expression)
-  const url = new URL(expression[1] + encodeURIComponent(cases[1].name), new URL('index.html', pages))
+  const url = new URL(expression[1], pages)
+  url.searchParams.set('c', cases[1].name)
   assert.equal(url.pathname, '/zhihai-radar/erp/index.html')
   assert.equal(url.searchParams.get('c'), cases[1].name)
-  assert.match(panel, /new URL\(demoUrl, window\.location\.href\)/)
+  assert.match(panel, /receipt\?\.product_id/)
+  assert.match(panel, /url\.searchParams\.set\('open', 'bom'\)\s+url\.searchParams\.set\('product_id', String\(productID\)\)/)
   assert.match(panel, /href=\{erpUrl\} target="_blank" rel="noopener noreferrer"/)
 })

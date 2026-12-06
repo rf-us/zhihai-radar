@@ -261,9 +261,16 @@
     }
     var mAdopt = path.match(/^\/api\/opportunities\/(\d+)\/adopt(\/preview)?$/)
     if (mAdopt) {
-      var adoptionCategory = catByOpportunity(mAdopt[1]) || c
-      setErpUrl(adoptionCategory)
+      var adoptionCategory = catByOpportunity(mAdopt[1])
+      if (!adoptionCategory) return json({ error: '采纳回放不存在' }, 404)
       return json(mAdopt[2] ? adoptionCategory.adopt_preview : adoptionCategory.adopt_result)
+    }
+    if (path === '/api/reef/ui-url') {
+      var erpCategory = catByOpportunity(query.get('opportunity_id'))
+      if (!erpCategory) return json({ error: '采纳回放不存在' }, 404)
+      var erpUrl = new URL('erp/index.html', SELF_DIR)
+      erpUrl.searchParams.set('c', erpCategory.id)
+      return json({ url: erpUrl.href })
     }
 
     return json({})
@@ -326,12 +333,6 @@
     new ResizeObserver(function () {
       document.documentElement.style.setProperty('--demo-bar-height', banner.offsetHeight + 'px')
     }).observe(banner)
-
-    setErpUrl(cat())
-  }
-
-  function setErpUrl(category) {
-    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(category.id)
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)

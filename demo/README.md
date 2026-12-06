@@ -25,25 +25,20 @@
 
 ## 演示 ERP
 
-采纳成功后「打开 ERP 界面」进入 `erp/index.html?c=<品类 ID>`，从回放快照读取
-该品类的产品编码和 BOM。页面仅展示模拟导入回执。
-
-添加 `&view=app` 可查看 **RFERP（仁风仓库管理系统）的 React 前端构建产物**
-（从 reef 仓库 `internal/webassets/dist` 拷贝）。`erp/mock.js` 在 bundle 前拦截 `fetch`：
+采纳成功后，「在新标签页打开 ERP」会进入
+`erp/index.html?c=<品类 ID>&open=bom&product_id=<写回产品 ID>`。
+品类由请求中的机会编号选择，目标产品 ID 取自该品类的采纳回执。
+页面运行 **RFERP（仁风仓库管理系统）的 React 前端构建产物**，
+并通过模拟只读会话使用原生 BOM 入口。`erp/mock.js` 在 bundle 前拦截 `fetch`：
 
 - 开放只读接口（登录、产品、零件、BOM、工作台数据），演示数据取自当前品类的回放快照；
 - 所有写操作（库存批次调整、出入库、审批、新增/修改/删除）返回 403 与
   「演示版未开放」提示，不做假交互。
 
-`erp.html` 保留为降级入口。更新真实 UI 时，从 reef 仓库重新拷贝
-`internal/webassets/dist/{assets,favicon.ico,favicon.png}` 到 `demo/erp/`，
-并按新 bundle 的哈希文件名改 `demo/erp/index.html` 的 script/link 引用。
-
-reef 前端构建会把品牌图写死成 `/assets/rferp-mark-*.png` 绝对路径，站点挂在
-`/demo/erp/` 子目录时这张图 404，左上角 logo 空白。拷贝后要改成相对路径：
-JS 里的 `te=\`/assets/rferp-mark-*.png\`` 改成
-`te=new URL(\`rferp-mark-*.png\`,import.meta.url).href`，CSS 里两处
-`url(/assets/rferp-mark-*.png)` 改成 `url(rferp-mark-*.png)`。
+`erp.html` 提供导入回执诊断入口。更新真实 UI 时，从应用 Radar 补丁的同一个
+Reef 构建复制 `internal/webassets/dist/{assets,favicon.ico,favicon.png}` 到 `demo/erp/`。
+构建前端时使用 `--base=./`，使品牌图可从 `/demo/erp/` 子目录加载。
+并按新 bundle 的哈希文件名更新 `demo/erp/boot.js` 的 import 和 `demo/erp/index.html` 的样式引用。
 回归测试：`node --test scripts/check-erp-demo.test.mjs`（CI 的 demo-drift job 会跑），
 会同时检查品牌图文件存在、bundle 里没有绝对 `/assets/rferp-mark-` 引用。
 

@@ -13,7 +13,8 @@ export async function loadReplay(categoryId) {
   const opportunity = category?.detail?.opportunity
   const rows = (category?.cost?.cost ?? category?.cost)?.bom
   if (!preview?.code || !preview.name || !opportunity?.category || receipt?.status !== 'ok' ||
-      !Number.isInteger(receipt.product_id) || !Array.isArray(rows) || rows.length !== receipt.bom_created) {
+      !Number.isSafeInteger(receipt.product_id) || receipt.product_id <= 0 ||
+      !Array.isArray(rows) || rows.length !== receipt.bom_created) {
     throw new Error('Replay data does not match receipt')
   }
   const product = {
@@ -145,4 +146,5 @@ export function installMock({ product, parts, bom, session }) {
     }
     return Promise.resolve(blocked(method + ' ' + u.pathname))
   }
+  return sessionToken
 }
