@@ -54,16 +54,16 @@ func (s *Server) reefDatabaseID(ctx context.Context) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if strings.TrimSpace(info.DatabaseID) == "" {
-		return "", errors.New("ERP 未提供数据库身份")
-	}
-	return info.DatabaseID, nil
+	return strings.TrimSpace(info.DatabaseID), nil
 }
 
 func (s *Server) checkReefDatabase(ctx context.Context, expected string) error {
 	actual, err := s.reefDatabaseID(ctx)
 	if err != nil {
 		return err
+	}
+	if actual == "" || expected == "" {
+		return errors.New("无法确认 ERP 数据库身份，请重新连接")
 	}
 	if actual != expected {
 		return errors.New("ERP 数据库已切换，请重新登录")

@@ -292,6 +292,8 @@ func TestDialogueHistoryAfterRestart(t *testing.T) {
 	firstPath := dialogueURL + "/" + first.ID
 	first = callDialogue(t, handler, "first", http.MethodPost, firstPath+"/turns",
 		map[string]any{"revision": first.Revision, "text": coffeeMessage}, http.StatusOK)
+	now := s.now().Add(time.Second)
+	s.now = func() time.Time { return now }
 	second := callDialogue(t, handler, "first", http.MethodPost, dialogueURL, nil, http.StatusOK)
 	secondPath := dialogueURL + "/" + second.ID
 	second = callDialogue(t, handler, "first", http.MethodPut, secondPath+"/draft",

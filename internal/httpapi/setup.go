@@ -109,9 +109,11 @@ func (s *Server) loginAndRespond(w http.ResponseWriter, r *http.Request, usernam
 		writeReefErr(w, err)
 		return
 	}
-	if err := s.checkReefDatabase(ctx, databaseID); err != nil {
-		writeReefErr(w, err)
-		return
+	if databaseID != "" {
+		if err := s.checkReefDatabase(ctx, databaseID); err != nil {
+			writeReefErr(w, err)
+			return
+		}
 	}
 	id, err := newSessionID()
 	if err != nil {
