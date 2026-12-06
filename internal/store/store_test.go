@@ -108,7 +108,7 @@ func TestOnlyOneSuccessfulAdoption(t *testing.T) {
 		t.Fatal("第二条成功记录必须被部分唯一索引挡住")
 	}
 
-	ok, err := st.SuccessfulAdoption(ctx, o.ID)
+	ok, err := st.SuccessfulAdoption(ctx, o.ID, "")
 	if err != nil {
 		t.Fatalf("query: %v", err)
 	}

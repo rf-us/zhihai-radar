@@ -45,7 +45,30 @@ type session struct {
 	reefName string
 	reefPass string
 
-	dialogueOwner string
+	dialogueOwner  string
+	reefDatabaseID string
+}
+
+func (s *Server) reefDatabaseID(ctx context.Context) (string, error) {
+	info, err := s.reef.Probe(ctx)
+	if err != nil {
+		return "", err
+	}
+	if strings.TrimSpace(info.DatabaseID) == "" {
+		return "", errors.New("ERP 未提供数据库身份")
+	}
+	return info.DatabaseID, nil
+}
+
+func (s *Server) checkReefDatabase(ctx context.Context, expected string) error {
+	actual, err := s.reefDatabaseID(ctx)
+	if err != nil {
+		return err
+	}
+	if actual != expected {
+		return errors.New("ERP 数据库已切换，请重新登录")
+	}
+	return nil
 }
 
 // retryReef 在 reef 返回 401 时用会话里保存的凭据重登一次再重试。
@@ -61,14 +84,29 @@ func (s *Server) retryReef(sess *session, call func() error) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), loginTimeout)
 	defer cancel()
+	if err := s.checkReefDatabase(ctx, sess.reefDatabaseID); err != nil {
+		return err
+	}
 	res, loginErr := s.reef.Login(ctx, sess.reefName, sess.reefPass)
 	if loginErr != nil {
 		return err // 登录失败时展示原始错误更贴近现场
+	}
+	if res.User.ID != sess.user.ID || res.User.Role != sess.user.Role {
+		return errors.New("ERP 账号或权限已变更，请重新登录")
+	}
+	if err := s.checkReefDatabase(ctx, sess.reefDatabaseID); err != nil {
+		return err
 	}
 	s.mu.Lock()
 	sess.token = res.Token
 	s.mu.Unlock()
 	return call()
+}
+
+func (s *Server) reefToken(sess *session) string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return sess.token
 }
 
 type Server struct {
@@ -91,7 +129,7 @@ type Server struct {
 	limiter          *rateLimiter
 	dialogueMu       sync.Mutex
 	runningDialogues map[string]*dialogueSession
-	adoptLocks       sync.Map
+	adoptLocks       [64]sync.Mutex
 
 	now func() time.Time
 
@@ -341,7 +379,7 @@ func (s *Server) handleParts(w http.ResponseWriter, r *http.Request, sess *sessi
 	var parts []reef.Part
 	err := s.retryReef(sess, func() error {
 		var callErr error
-		parts, callErr = s.reef.ListParts(ctx, sess.token)
+		parts, callErr = s.reef.ListParts(ctx, s.reefToken(sess))
 		return callErr
 	})
 	if err != nil {

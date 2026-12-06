@@ -29,6 +29,7 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
   const [recovering, setRecovering] = useState(enabled && !HASH_MODE)
   const [syncError, setSyncError] = useState('')
   const [actionError, setActionError] = useState('')
+  const [draftConflict, setDraftConflict] = useState<Dialogue | null>(null)
   const [history, setHistory] = useState<DialogueSummary[]>([])
   const [historyState, setHistoryState] = useState<'loading' | 'ready' | 'error'>('loading')
   const [legacyState, setLegacyState] = useState<'available' | 'unavailable' | null>(null)
@@ -73,6 +74,7 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
     setRecovering(true)
     setSyncError('')
     setActionError('')
+    setDraftConflict(null)
     setLegacyState(null)
     autoResult.current = HASH_MODE
     if (reportID) {
@@ -146,7 +148,7 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
   }, [accept, busy, pollingID, recovering, refreshHistory, syncError])
 
   async function action(fn: (session: Dialogue) => Promise<Dialogue>, openResult = false) {
-    if (!enabled || recovering || writing.current) return false
+    if (!enabled || recovering || writing.current || draftConflict) return false
     writing.current = true
     const sequence = request.current
     setBusy(true)
@@ -187,16 +189,19 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
   }
 
   async function switchTo(id: string | null, draft: string) {
-    if (!enabled || recovering || writing.current) return false
+    if (!enabled || recovering || writing.current || draftConflict) return false
     if (id && id === current.current?.session_id && !reportOpportunityID) return true
     writing.current = true
     const sequence = request.current
     setBusy(true)
     setActionError('')
+    let savingDraft = false
     try {
       const previous = current.current
       if (previous && (previous.status === 'collecting' || previous.status === 'ready') && draft !== (previous.draft ?? '')) {
+        savingDraft = true
         const saved = await dialogueApi.draft(previous, draft)
+        savingDraft = false
         if (sequence !== request.current) return false
         accept(saved)
       }
@@ -212,10 +217,13 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
     } catch (err) {
       if (sequence === request.current) {
         const previousID = current.current?.session_id
-        if (previousID && err instanceof ApiError && err.status === 409) {
+        if (savingDraft && previousID && err instanceof ApiError && err.status === 409) {
           try {
             const latest = await dialogueApi.read(previousID)
-            if (sequence === request.current) accept(latest)
+            if (sequence === request.current) {
+              setDraftConflict(latest)
+              return false
+            }
           } catch (readErr) {
             if (sequence === request.current) setSyncError(readErr instanceof Error ? readErr.message : '无法读取对话')
           }
@@ -229,6 +237,14 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
       writing.current = false
       setBusy(false)
     }
+  }
+
+  function resolveDraftConflict() {
+    if (!draftConflict) return
+    accept(draftConflict)
+    setDraftConflict(null)
+    setActionError('')
+    void refreshHistory()
   }
 
   async function continueReport() {
@@ -256,5 +272,5 @@ export function useDialogue(enabled: boolean, reportOpportunityID: string | null
   }
 
   return { snapshot, busy, recovering, syncError, actionError, history, historyState, legacyState,
-    action, resync, switchTo, continueReport, refreshHistory }
+    action, resync, switchTo, continueReport, refreshHistory, draftConflict, resolveDraftConflict }
 }

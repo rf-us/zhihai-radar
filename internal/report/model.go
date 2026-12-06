@@ -52,7 +52,7 @@ type Chart struct {
 // WordInsight 是一次文本洞察的结果：高频词、卖点词、痛点词。
 // 全部来自证据的标题与摘要，不编造语料。
 type WordInsight struct {
-	HotWords   []WordCount // 评论高频词（按出现次数）
+	HotWords   []WordCount // 评论高频词（先按覆盖文本数、再按出现次数）
 	Selling    []WordCount // 卖点词（正面描述）
 	PainPoints []WordCount // 痛点词（抱怨描述）
 }

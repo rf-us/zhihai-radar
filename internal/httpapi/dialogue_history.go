@@ -17,11 +17,11 @@ import (
 	"github.com/rf-us/zhihai-radar/internal/store"
 )
 
-func reefDialogueOwner(base string, id int64) string {
-	if id <= 0 {
+func reefDialogueOwner(databaseID string, id int64) string {
+	if databaseID == "" || id <= 0 {
 		return ""
 	}
-	return "reef:" + strings.TrimRight(base, "/") + ":" + strconv.FormatInt(id, 10)
+	return "reef-db:" + databaseID + ":" + strconv.FormatInt(id, 10)
 }
 
 func zhihuDialogueOwner(id int64) string {

@@ -39,6 +39,7 @@ type AdoptInput struct {
 	Code          string
 	Name          string
 	Unit          string
+	ReceiptKey    string
 	Lines         []BOMLine
 	// Parts 非空时，先建零件再建 BOM；PartRef 与 Parts[i].Name 对应。
 	Parts []PartSpec
@@ -59,6 +60,14 @@ type AdoptResult struct {
 // 这一行让 RFERP 的产品页自己就能说明来源，不依赖 radar 是否在线。
 func Marker(opportunityID int64) string {
 	return fmt.Sprintf("来源：知乎选品雷达 #%d", opportunityID)
+}
+
+func (in AdoptInput) productMarker() string {
+	marker := Marker(in.OpportunityID)
+	if in.ReceiptKey != "" {
+		marker += " / " + in.ReceiptKey
+	}
+	return marker
 }
 
 // Adopt 把一个候选采纳为 RFERP 的产品与 BOM。
@@ -96,7 +105,7 @@ func (c *Client) Adopt(ctx context.Context, token string, in AdoptInput) (AdoptR
 	product, err := c.CreateProduct(ctx, token, CreateProductInput{
 		Code:   in.Code,
 		Name:   in.Name,
-		Spec:   Marker(in.OpportunityID),
+		Spec:   in.productMarker(),
 		Unit:   in.Unit,
 		Status: 1,
 	})
@@ -104,7 +113,7 @@ func (c *Client) Adopt(ctx context.Context, token string, in AdoptInput) (AdoptR
 		if IsUnknownOutcome(err) {
 			// 可能已经建成。回查一次，找到就继续，找不到才算失败。
 			found, findErr := c.findOwnedProduct(ctx, token, in.Code, in.OpportunityID)
-			if findErr == nil && found != nil {
+			if findErr == nil && found != nil && *found.Spec == in.productMarker() {
 				product = *found
 			} else {
 				res.Message = "创建产品结果未知，回查未找到：" + err.Error()
@@ -232,6 +241,7 @@ type AdoptPreview struct {
 	BOMCount      int    `json:"bom_count"`
 	BOMSkipped    int    `json:"bom_skipped"`
 	PartsToCreate int    `json:"parts_to_create"`
+	Recoverable   bool   `json:"recoverable,omitempty"`
 }
 
 func (c *Client) AdoptPreview(ctx context.Context, token string, in AdoptInput) (AdoptPreview, error) {
@@ -263,8 +273,71 @@ func (c *Client) AdoptPreview(ctx context.Context, token string, in AdoptInput) 
 		out.ProductExists = true
 		out.ProductID = existing.ID
 		out.PartsToCreate = 0
+		out.Recoverable = in.ReceiptKey != "" && *existing.Spec == in.productMarker()
 	}
 	return out, nil
+}
+
+func (c *Client) RecoverAdoption(ctx context.Context, token string, in AdoptInput, res *AdoptResult) error {
+	existing, err := c.findOwnedProduct(ctx, token, in.Code, in.OpportunityID)
+	if err != nil {
+		return err
+	}
+	if existing == nil || in.ReceiptKey == "" || *existing.Spec != in.productMarker() {
+		return errors.New("产品缺少可核对的导入标记")
+	}
+	actual, err := c.GetBOM(ctx, token, existing.ID)
+	if err != nil {
+		return err
+	}
+	parts, err := c.ListParts(ctx, token)
+	if err != nil {
+		return err
+	}
+	partIDs := make(map[string]int64, len(parts))
+	partSpec := make(map[string]PartSpec, len(in.Parts))
+	for _, part := range in.Parts {
+		partSpec[part.Name] = part
+	}
+	for _, part := range parts {
+		if spec, ok := partSpec[part.Name]; ok && spec.Code == part.Code {
+			if partIDs[part.Name] != 0 {
+				return errors.New("零件身份存在冲突")
+			}
+			partIDs[part.Name] = part.ID
+		}
+	}
+	matched := make(map[int64]bool, len(actual))
+	skipped := 0
+	for _, line := range in.Lines {
+		partID := line.PartID
+		if partID == 0 {
+			partID = partIDs[line.PartRef]
+		}
+		if partID == 0 && line.PartRef == "" {
+			skipped++
+			continue
+		}
+		found := false
+		for _, item := range actual {
+			if !matched[item.ID] && item.ProductID == existing.ID && item.PartID == partID &&
+				item.Quantity == line.Qty && item.LossRate == line.LossRate &&
+				item.UseMode == line.UseMode && item.Replaceable == 0 {
+				matched[item.ID] = true
+				found = true
+				break
+			}
+		}
+		if !found {
+			return errors.New("ERP 中的 BOM 与导入内容不一致")
+		}
+	}
+	if len(matched) != len(actual) || len(matched) == 0 {
+		return errors.New("无法确认 ERP 中的 BOM 完整")
+	}
+	res.ProductID, res.BOMCreated, res.BOMSkipped = existing.ID, len(matched), skipped
+	res.Message = "已核对 ERP 产品与 BOM，恢复导入回执"
+	return nil
 }
 
 func (c *Client) findOwnedProduct(ctx context.Context, token, code string, opportunityID int64) (*Product, error) {
@@ -280,27 +353,25 @@ func (c *Client) findOwnedProduct(ctx context.Context, token, code string, oppor
 // RFERP 的 products.code 是系列号，允许重复，所以不能"看到同编码就认为已采纳"，
 // 必须再看 spec 里的溯源标记。
 func matchOwned(products []Product, code string, opportunityID int64) (*Product, error) {
-	codeSeen := false
+	var existing *Product
 	for i := range products {
 		if products[i].Code != code {
 			continue
 		}
-		codeSeen = true
-		if ownedBy(&products[i], opportunityID) {
-			return &products[i], nil
+		if existing != nil || !ownedBy(&products[i], opportunityID) {
+			return nil, ErrCodeTaken
 		}
+		existing = &products[i]
 	}
-	if codeSeen {
-		return nil, ErrCodeTaken
-	}
-	return nil, nil
+	return existing, nil
 }
 
 func ownedBy(p *Product, opportunityID int64) bool {
 	if p.Spec == nil {
 		return false
 	}
-	return strings.Contains(*p.Spec, fmt.Sprintf("#%d", opportunityID))
+	marker := Marker(opportunityID)
+	return *p.Spec == marker || strings.HasPrefix(*p.Spec, marker+" / ")
 }
 
 func (in AdoptInput) normalized() AdoptInput {

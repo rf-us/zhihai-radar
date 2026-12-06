@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api/client'
 import { isExternalHttpUrl } from '../external-links-core'
+import { HASH_MODE } from '../router'
 
 type Preview = {
   code: string
@@ -9,6 +10,7 @@ type Preview = {
   marker: string
   product_exists: boolean
   product_id?: number
+  recoverable?: boolean
   code_taken: boolean
   bom_count: number
   bom_skipped: number
@@ -23,6 +25,7 @@ type Result = {
   bom_skipped: number
   parts_created?: number
   message?: string
+  adoption?: Receipt
 }
 
 type Receipt = {
@@ -137,14 +140,15 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
   }
 
   async function confirm() {
-    if (!preview || busy || submitting.current || preview.product_exists || preview.code_taken) return
+    if (!preview || busy || submitting.current || (preview.product_exists && !preview.recoverable) || preview.code_taken) return
     submitting.current = true
     setBusy(true)
     setError('')
     try {
-      const res = await api.post<Result>(`/api/opportunities/${encodeURIComponent(id)}/adopt`, {})
-      if (res.status === 'ok' || res.status === 'exists') {
-        const next: Receipt = {
+      const path = `/api/opportunities/${encodeURIComponent(id)}/adopt${preview.product_exists ? '?recover=1' : ''}`
+      const res = await api.post<Result>(path, {})
+      if (res.adoption || (HASH_MODE && res.status === 'ok')) {
+        const next: Receipt = res.adoption ?? {
           product_id: res.product_id ?? preview.product_id ?? 0,
           code: res.product_code || preview.code,
           bom_created: res.bom_created,
@@ -160,7 +164,7 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
           : `此前已写入，未重复创建：${next.code} · 产品 #${next.product_id}`)
         onAdopted?.()
       } else {
-        setError(res.message || '写回失败，已回滚')
+        setError(res.message || '暂未取得成功回执，请重新预检')
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : '采纳失败')
@@ -227,12 +231,12 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
               ) : null}
               {preview.product_exists ? (
                 <div className="notice notice--ok" role="status">
-                  ERP 中已有 {preview.code}（产品 #{preview.product_id}），不会重复创建。
+                  ERP 中已有 {preview.code}（产品 #{preview.product_id}）。请核对 BOM 和导入回执。
                 </div>
               ) : null}
-              {!preview.product_exists && !preview.code_taken ? (
+              {(!preview.product_exists || preview.recoverable) && !preview.code_taken ? (
                 <button className="btn btn--primary" type="button" onClick={() => void confirm()} disabled={busy}>
-                  {busy ? '写入中…' : '确认导入'}
+                  {busy ? '处理中…' : preview.product_exists ? '核对并恢复回执' : '确认导入'}
                 </button>
               ) : null}
               {preview.product_exists ? erpLink : null}
@@ -243,6 +247,9 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
           <button className="btn btn--ghost" type="button" onClick={() => { setOpen(false); setPreview(null); setError('') }} disabled={busy}>
             取消
           </button>
+          {error && preview && <button className="btn btn--ghost" type="button" onClick={() => void loadPreview()} disabled={busy}>
+            重新预检
+          </button>}
         </>
       ) : (
         <>

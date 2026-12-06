@@ -38,6 +38,8 @@ export default function Stepper(props: Props) {
 function OpportunityStepper({ id, current, analyzed, costDone, supplyDone }: Props) {
   const [facts, setFacts] = useState<Omit<StepperFacts, 'current'>>({})
   const { confirmed } = useContext(WorkflowAdoption)
+  const confirmedHere = id ? confirmed.has(id) : false
+  const [adopted, setAdopted] = useState(false)
   const base = id ? `/opportunity/${encodeURIComponent(id)}` : ''
 
   useEffect(() => {
@@ -62,12 +64,21 @@ function OpportunityStepper({ id, current, analyzed, costDone, supplyDone }: Pro
     return () => { active = false }
   }, [id, analyzed, costDone, supplyDone])
 
+  useEffect(() => {
+    if (!id || HASH_MODE) return
+    let active = true
+    void api.get<{ adoption: unknown }>(`/api/opportunities/${encodeURIComponent(id)}/adoption`)
+      .then((response) => { if (active) setAdopted(Boolean(response.adoption)) })
+      .catch(() => { if (active) setAdopted(false) })
+    return () => { active = false }
+  }, [id, confirmedHere])
+
   return (
     <nav className="stepper" aria-label="选品流程进度">
       <ol>
         {STAGES.map(({ key, label }) => {
           const state = stageState(key, {
-            current, adopted: id ? confirmed.has(id) : false,
+            current, adopted: HASH_MODE ? confirmedHere : adopted,
             analyzed: analyzed ?? facts.analyzed,
             costDone: costDone ?? facts.costDone,
             supplyDone: supplyDone ?? facts.supplyDone,

@@ -188,6 +188,12 @@ func Assemble(in AssembleInput) Document {
 			for _, item := range words {
 				wordsSec.Table.Rows = append(wordsSec.Table.Rows, []string{item.Word, fmt.Sprint(item.Count)})
 			}
+			chart := &Chart{Type: "words", Title: "高频词"}
+			for _, wc := range insight.HotWords {
+				chart.Labels = append(chart.Labels, wc.Word)
+				chart.Values = append(chart.Values, float64(wc.Count))
+			}
+			wordsSec.Chart = chart
 		}
 	}
 	doc.Sections = append(doc.Sections, wordsSec)

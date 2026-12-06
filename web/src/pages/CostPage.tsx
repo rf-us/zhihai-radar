@@ -21,6 +21,7 @@ type Draft = {
   bom: CostLine[]
   extras: CostExtras
   targetPrice: string | null
+  competitorMean?: number
 }
 
 function emptyDraft(): Draft {
@@ -41,7 +42,8 @@ function computeLocal(draft: Draft) {
   }
   const total = bomTotal + (draft.extras.packaging || 0) + (draft.extras.freight || 0)
   const target = Number(draft.targetPrice)
-  const suggested = target > 0 ? target : (total > 0 ? total / 0.6 : 0)
+  const suggested = target > 0 ? target : draft.competitorMean
+    ? draft.competitorMean * 0.8 : (total > 0 ? total / 0.6 : 0)
   const net = suggested * (1 - (draft.extras.commission_rate || 0) / 100)
   const margin = suggested > 0 ? (net - total) / suggested : 0
   return { total, suggested, margin, gross: net - total }
@@ -193,6 +195,7 @@ export default function CostPage({ id }: Props) {
         bom: draft.bom,
         extras: draft.extras,
         target_price: targetPrice ? Number(targetPrice) : undefined,
+        competitor_prices: draft.competitorMean ? [draft.competitorMean] : undefined,
       })
       setCostStored(true)
       const after = await api.get<OpportunityDetail>(detailUrl).catch(() => undefined)
@@ -217,6 +220,7 @@ export default function CostPage({ id }: Props) {
           bom: rec.bom,
           extras: rec.extras ?? { packaging: 0, freight: 0, commission_rate: 0 },
           targetPrice: rec.breakdown.price_source === '手工指定' ? String(rec.breakdown.suggested_price ?? '') : '',
+          competitorMean: rec.breakdown.price_source === '竞品均价×0.8' ? rec.breakdown.suggested_price / 0.8 : undefined,
         })
         setSaved(null)
         setFieldErrors({})

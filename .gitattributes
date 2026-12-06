@@ -1,3 +1,4 @@
 web/index.html text eol=lf
 demo/app/index.html text eol=lf
 demo/index.html text eol=lf
+internal/report/assets/words.txt.gz binary

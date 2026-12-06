@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -54,8 +55,7 @@ func TestBuildAdoptInputMapsSupplierAndBOM(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	sess := &session{token: "t", user: reef.User{Role: reef.RoleAdmin}}
-	in, err := s.buildAdoptInput(ctx, sess, fmt.Sprint(o.ID))
+	in, err := s.buildAdoptInput(ctx, o.ID)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,6 +67,93 @@ func TestBuildAdoptInputMapsSupplierAndBOM(t *testing.T) {
 	}
 	if in.Lines[0].PartRef != "外壳" || in.Lines[0].Qty != 2 {
 		t.Fatalf("BOM 行映射错误：%+v", in.Lines[0])
+	}
+}
+
+func TestAdoptionPersistsAfterDisconnectAndSerializesEquivalentIDs(t *testing.T) {
+	ctx, disconnect := context.WithCancel(context.Background())
+	defer disconnect()
+	product := reef.Product{ID: 44, Code: "OPP-1"}
+	productWrites := 0
+	bomWrites := 0
+	var erpMu sync.Mutex
+	erp := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		erpMu.Lock()
+		defer erpMu.Unlock()
+		switch r.URL.Path {
+		case "/api/v1/serverinfo":
+			writeTestJSON(w, reef.ServerInfo{APIVersion: 1, DatabaseID: "db-a"})
+		case "/api/products":
+			if r.Method == http.MethodPost {
+				productWrites++
+				writeTestJSON(w, product)
+			} else if productWrites == 0 {
+				writeTestJSON(w, []reef.Product{})
+			} else {
+				writeTestJSON(w, []reef.Product{product})
+			}
+		case "/api/parts":
+			writeTestJSON(w, reef.Part{ID: 83})
+		case "/api/bom":
+			bomWrites++
+			disconnect()
+			writeTestJSON(w, reef.BOMItem{ID: 12})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer erp.Close()
+	st, err := store.Open(filepath.Join(t.TempDir(), "radar.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeTestStore(t, st)
+	if err := st.Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	opportunity := &store.Opportunity{Keyword: "咖啡机", Name: "便携咖啡机"}
+	if err := st.CreateOpportunity(context.Background(), opportunity); err != nil {
+		t.Fatal(err)
+	}
+	lines := []domain.CostLine{{PartName: "咖啡机整机", Qty: 1, UnitPrice: 120}}
+	cost, _ := domain.EstimateCost(lines, nil, nil)
+	if err := st.SaveCost(context.Background(), opportunity.ID, lines, cost); err != nil {
+		t.Fatal(err)
+	}
+	s := New(config.Config{Source: "fixture", ReefBase: erp.URL}, st)
+	s.sessions["erp"] = &session{token: "token", user: reef.User{Role: reef.RoleAdmin},
+		reefDatabaseID: "db-a", expires: time.Now().Add(time.Hour)}
+	handler := s.Handler()
+	adopt := func(ctx context.Context, id string) *httptest.ResponseRecorder {
+		req := httptest.NewRequestWithContext(ctx, http.MethodPost, "/api/opportunities/"+id+"/adopt", nil)
+		req.AddCookie(&http.Cookie{Name: cookieName, Value: "erp"})
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		return rec
+	}
+	first := make(chan *httptest.ResponseRecorder, 1)
+	go func() { first <- adopt(ctx, "1") }()
+	select {
+	case <-ctx.Done():
+	case <-time.After(5 * time.Second):
+		t.Fatal("first request did not reach ERP BOM write")
+	}
+	second := adopt(context.Background(), "01")
+	original := <-first
+	if original.Code != 200 || !strings.Contains(original.Body.String(), `"status":"ok"`) {
+		t.Fatalf("first adoption %d %s", original.Code, original.Body.String())
+	}
+	if second.Code != 200 || !strings.Contains(second.Body.String(), `"status":"exists"`) {
+		t.Fatalf("equivalent path %d %s", second.Code, second.Body.String())
+	}
+	erpMu.Lock()
+	defer erpMu.Unlock()
+	if productWrites != 1 || bomWrites != 1 {
+		t.Fatalf("product writes %d, BOM writes %d", productWrites, bomWrites)
+	}
+	receipt, err := st.SuccessfulAdoption(context.Background(), opportunity.ID, "db-a")
+	if err != nil || receipt == nil || receipt.ProductID != product.ID || receipt.BOMCreated != 1 {
+		t.Fatalf("receipt after disconnect: %+v, %v", receipt, err)
 	}
 }
 
@@ -160,15 +247,19 @@ func TestAdoptionReceiptReturnsSuccessfulProduct(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := st.SaveAdoption(ctx, &store.Adoption{
-		OpportunityID: o.ID, ProductID: 42, BOMCreated: 1, Status: "ok",
+		OpportunityID: o.ID, ReefDatabaseID: "db-a", ProductID: 42, BOMCreated: 1, Status: "ok",
 		Message: "已创建产品 OPP-1（#42）与 1 条 BOM", Operator: "admin",
 	}); err != nil {
 		t.Fatal(err)
 	}
 
-	s := New(config.Config{Source: "fixture"}, st)
+	erp := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		writeTestJSON(w, reef.ServerInfo{APIVersion: 1, DatabaseID: "db-a"})
+	}))
+	defer erp.Close()
+	s := New(config.Config{Source: "fixture", ReefBase: erp.URL}, st)
 	const sid = "adoption-receipt-session"
-	s.sessions[sid] = &session{token: "t", user: reef.User{Role: reef.RoleAdmin}, expires: time.Now().Add(time.Hour)}
+	s.sessions[sid] = &session{token: "t", user: reef.User{Role: reef.RoleAdmin}, expires: time.Now().Add(time.Hour), reefDatabaseID: "db-a"}
 	rec := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodGet, "/api/opportunities/"+fmt.Sprint(o.ID)+"/adoption", nil)
 	req.AddCookie(&http.Cookie{Name: cookieName, Value: sid})

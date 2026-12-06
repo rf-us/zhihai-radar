@@ -47,7 +47,7 @@ const progressLabels: Record<SourceProgress['status'], string> = {
 export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const reportID = useQuery('editOpportunity')
   const { snapshot, busy, recovering, syncError, actionError, action, resync, history, historyState,
-    legacyState, continueReport, switchTo, refreshHistory } = useDialogue(enabled, reportID)
+    legacyState, continueReport, switchTo, refreshHistory, draftConflict, resolveDraftConflict } = useDialogue(enabled, reportID)
   const [draft, setDraft] = useState('')
   const [editing, setEditing] = useState<SlotKey | null>(null)
   const [exampleBatch, setExampleBatch] = useState(0)
@@ -59,7 +59,7 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
   const messages = snapshot?.messages
   const phase = snapshot?.status ?? 'collecting'
   const opportunityID = snapshot?.opportunity_id
-  const available = enabled && !recovering && !busy && !syncError && (!reportID || !!snapshot)
+  const available = enabled && !recovering && !busy && !syncError && !draftConflict && (!reportID || !!snapshot)
   const editable = available && (phase === 'collecting' || phase === 'ready')
   const slotsEditable = !HASH_MODE && (editable || (available && phase === 'done'))
   const analysis = snapshot?.analysis
@@ -96,9 +96,23 @@ export default function ConversationPage({ enabled }: { enabled: boolean }) {
       return <div className={`dialogue ${className}`}>{head()}{content}</div>
     }
     return (
-      <DialogueHistory entries={history} state={historyState} selected={sessionID} disabled={busy || recovering} error={actionError}
+      <DialogueHistory entries={history} state={historyState} selected={sessionID} disabled={busy || recovering || !!draftConflict} error={actionError}
         select={(id) => switchTo(id, draft)} retry={() => void refreshHistory()} head={head}>
-        <div className={`dialogue ${className}`}>{content}</div>
+        <div className={`dialogue ${className}`}>
+          {draftConflict && <div className="notice notice--warn" role="alert">
+            <p>另一标签页更新了这段对话。请选择切换前要保留的草稿。</p>
+            <p>已保存的草稿</p><p style={{ whiteSpace: 'pre-wrap' }}>{draftConflict.draft || '（空）'}</p>
+            <p>当前标签页的草稿</p><p style={{ whiteSpace: 'pre-wrap' }}>{draft || '（空）'}</p>
+            <button className="btn btn--ghost" type="button" onClick={() => {
+              setDraft(draftConflict.draft ?? '')
+              setSupplementing(Boolean(draftConflict.draft))
+              resolveDraftConflict()
+            }}>使用已保存草稿</button>
+            {(draftConflict.status === 'ready' || draftConflict.status === 'collecting') &&
+              <button className="btn btn--ghost" type="button" onClick={resolveDraftConflict}>保留当前草稿</button>}
+          </div>}
+          {content}
+        </div>
       </DialogueHistory>
     )
   }

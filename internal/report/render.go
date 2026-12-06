@@ -615,32 +615,29 @@ func (r *runner) drawTable(t Table) {
 			return measured
 		})
 	}
-	rowH := func(cells []string) float64 {
+	wrapRow := func(cells []string) ([][]string, int) {
+		lines := make([][]string, min(len(cells), cols))
 		n := 1
-		for i, c := range cells {
-			w := total / float64(cols)
-			if i < len(widths) {
-				w = widths[i]
-			}
-			n = max(n, len(wrapCell(c, w-8)))
+		for index := range lines {
+			lines[index] = wrapCell(cells[index], widths[index]-8)
+			n = max(n, len(lines[index]))
 		}
-		return float64(n)*r.lineH + 8
+		return lines, n
 	}
 
-	writeRow := func(cells []string, header bool) {
-		h := rowH(cells)
+	rowHeight := func(count int) float64 { return float64(count)*r.lineH + 8 }
+	writeRow := func(cells [][]string, start, count int, header bool) {
+		h := rowHeight(count)
 		if header {
 			// 表头：浅灰底，和正文区分。
 			r.pdf.SetFillColor(241, 241, 236)
 			r.pdf.Rectangle(marginL, r.y, pageW-marginR, r.y+h, "F", 0, 0)
 		}
 		x := marginL
-		for i, c := range cells {
-			colW := total / float64(cols)
-			if i < len(widths) {
-				colW = widths[i]
-			}
-			for lineIndex, line := range wrapCell(c, colW-8) {
+		for i, cell := range cells {
+			colW := widths[i]
+			for lineIndex := start; lineIndex < min(start+count, len(cell)); lineIndex++ {
+				line := cell[lineIndex]
 				lineX := x + 4
 				if i < len(t.Align) && t.Align[i] == "right" {
 					lineWidth, _ := r.pdf.MeasureTextWidth(line)
@@ -648,7 +645,7 @@ func (r *runner) drawTable(t Table) {
 						lineX = x + colW - 4 - lineWidth
 					}
 				}
-				r.pdf.SetXY(lineX, r.y+4+float64(lineIndex)*r.lineH)
+				r.pdf.SetXY(lineX, r.y+4+float64(lineIndex-start)*r.lineH)
 				_ = r.pdf.Cell(&gopdf.Rect{W: colW - 8, H: r.lineH}, line)
 			}
 			x += colW
@@ -657,34 +654,56 @@ func (r *runner) drawTable(t Table) {
 		r.setFont(bodySize)
 	}
 
-	headerH := rowH(t.Headers)
-	firstRowH := 0.0
-	if len(t.Rows) > 0 {
-		firstRowH = rowH(t.Rows[0])
-	}
-	// 表头和第一行至少同页，避免表头孤零零留在页底。
-	r.ensureSpace(headerH + firstRowH)
-	headerPage := r.pages
-	writeRow(t.Headers, true)
-	for i, row := range t.Rows {
-		if r.y+rowH(row) > pageH-marginB {
-			r.drawFooter()
-			r.addPage()
-			headerPage = r.pages
-			writeRow(t.Headers, true)
+	header, headerCount := wrapRow(t.Headers)
+	headerH := rowHeight(headerCount)
+	pageLines := int((pageH - marginB - marginT - headerH - 8) / r.lineH)
+	if pageLines < 1 {
+		for _, cell := range t.Headers {
+			for _, line := range r.wrap(cell, marginL, bodySize) {
+				r.drawLine(line, marginL, bodySize)
+			}
 		}
-		writeRow(row, false)
-		if i == 0 && r.pages != headerPage {
-			// 表头留在上一页、第一行跑到了下一页。
-			r.splitHeaders++
+		for _, row := range t.Rows {
+			for _, cell := range row {
+				for _, line := range r.wrap(cell, marginL, bodySize) {
+					r.drawLine(line, marginL, bodySize)
+				}
+			}
+		}
+		return
+	}
+	if len(t.Rows) == 0 {
+		r.ensureSpace(headerH)
+		writeRow(header, 0, headerCount, true)
+	}
+	for i, row := range t.Rows {
+		cells, count := wrapRow(row)
+		if i == 0 {
+			r.ensureSpace(headerH + rowHeight(min(count, pageLines)))
+			writeRow(header, 0, headerCount, true)
+		} else if r.y+rowHeight(min(count, pageLines)) > pageH-marginB {
+			r.ensureSpace(rowHeight(min(count, pageLines)))
+			writeRow(header, 0, headerCount, true)
+		}
+		for start := 0; start < count; {
+			if start > 0 {
+				r.drawFooter()
+				r.addPage()
+				writeRow(header, 0, headerCount, true)
+			}
+			available := int((pageH - marginB - r.y - 8) / r.lineH)
+			fragment := min(count-start, max(1, available))
+			writeRow(cells, start, fragment, false)
+			start += fragment
 		}
 	}
 	if t.Note != "" {
 		r.y += 2
-		r.setFont(sourceSize)
-		r.pdf.SetTextColor(78, 78, 75)
 		lineH := sourceSize * 1.45
 		for _, line := range r.wrap(t.Note, marginL, sourceSize) {
+			r.ensureSpace(lineH)
+			r.setFont(sourceSize)
+			r.pdf.SetTextColor(78, 78, 75)
 			r.pdf.SetXY(marginL, r.y)
 			_ = r.cellSized(line, marginL, sourceSize, lineH)
 			r.y += lineH
