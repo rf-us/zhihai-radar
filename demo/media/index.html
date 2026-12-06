@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>知海选品雷达 · 演示视频</title>
-    <meta name="description" content="22 秒看完：从知乎讨论、四路取数、五维评分，到 RFERP 的 BOM。" />
+    <meta name="description" content="22 秒看完：从知乎讨论、四路取数、五维评分，到 RFERP 的 BOM。默认 720p，可切 1080p。" />
     <meta property="og:title" content="知海选品雷达 · 演示视频" />
-    <meta property="og:description" content="从知乎讨论，到 RFERP 的 BOM。22 秒 / 4K。" />
+    <meta property="og:description" content="从知乎讨论，到 RFERP 的 BOM。22 秒；默认 720p，可切 1080p。" />
     <meta property="og:type" content="video.other" />
     <meta property="og:image" content="https://zhihai-radar.rferp.cn/demo/media/poster.jpg" />
-    <meta property="og:video" content="https://zhihai-radar.rferp.cn/demo/media/zhihai-radar-demo-4k.mp4" />
+    <meta property="og:video" content="https://zhihai-radar.rferp.cn/demo/media/zhihai-radar-web-720.mp4" />
     <meta property="og:video:type" content="video/mp4" />
-    <meta property="og:video:width" content="3840" />
-    <meta property="og:video:height" content="2160" />
+    <meta property="og:video:width" content="1280" />
+    <meta property="og:video:height" content="720" />
     <style>
       :root {
         --ink: #fafafa;
@@ -45,16 +45,31 @@
       h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; letter-spacing: -0.01em; font-weight: 700; }
       .lede { margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
       .player {
-        margin-top: 26px; overflow: hidden;
+        margin-top: 16px; overflow: hidden;
         background: #000; border: 1px solid var(--line); border-radius: 16px;
         box-shadow: 0 34px 90px rgb(0 0 0 / 0.55);
       }
+      @media (min-width: 721px) {
+        .player { width: min(100%, calc((100vh - 320px) * 16 / 9)); margin-left: auto; margin-right: auto; }
+      }
       video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-      .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+      .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; font-size: 12px; color: var(--muted); }
+      .quality {
+        display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+        border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 0.04);
+      }
+      .qbtn {
+        height: 23px; padding: 0 10px; border: 0; border-radius: 999px;
+        background: transparent; color: var(--muted);
+        font: inherit; font-size: 11px; cursor: pointer;
+      }
+      .qbtn:hover { color: var(--ink); }
+      .qbtn.is-active { background: var(--ink); color: #111; font-weight: 600; }
       .chip { display: inline-flex; align-items: center; height: 27px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; }
       .links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; }
       .links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.25); padding-bottom: 1px; }
       .links a:hover { border-bottom-color: var(--ink); }
+      .qhint { margin: 10px 0 0; font-size: 11px; color: var(--muted); }
       .note { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.7; color: var(--muted); }
       @media (max-width: 720px) {
         .wrap { width: min(1180px, calc(100% - 28px)); padding-top: 18px; }
@@ -89,22 +104,26 @@
         <h1>从知乎讨论，到 ERP 的 BOM。</h1>
         <p class="lede">22 秒看完：一句话选品 → 四路取数 → 五维评分 → 成本门禁 → 采纳进 RFERP。</p>
 
-        <div class="player">
-          <video controls playsinline preload="metadata" poster="./poster.jpg">
-            <source src="./zhihai-radar-demo-4k.mp4" type="video/mp4" />
-            你的浏览器不支持内嵌视频，<a href="./zhihai-radar-demo-4k.mp4">点此下载</a>。
-          </video>
-        </div>
-
         <div class="meta">
-          <span class="chip">4K · 60 fps</span>
+          <span class="quality" role="group" aria-label="清晰度">
+            <button class="qbtn is-active" type="button" data-q="720" aria-pressed="true">720p</button>
+            <button class="qbtn" type="button" data-q="1080" aria-pressed="false">1080p</button>
+          </span>
           <span class="chip">22 秒</span>
-          <span class="chip">H.264 · 12 MB</span>
+          <span class="chip" id="sizeChip">720p · 1.4 MB</span>
           <span class="links">
-            <a href="./zhihai-radar-animation.html">打开动画源文件</a>
-            <a href="./zhihai-radar-demo-4k.mp4" download>下载 4K 原片</a>
+            <a href="./zhihai-radar-animation.html">动画源文件</a>
+            <a href="./zhihai-radar-demo-4k.mp4" download>下载 4K 原片（12 MB）</a>
             <a href="../">返回演示站</a>
           </span>
+        </div>
+        <p class="qhint" id="qHint">网页版已压缩到 1.4 MB，默认 720p；网络好可切 1080p（3.0 MB），卡顿时切回 720p。</p>
+
+        <div class="player">
+          <video id="player" controls playsinline preload="auto" poster="./poster.jpg" data-q="720">
+            <source src="./zhihai-radar-web-720.mp4" type="video/mp4" />
+            你的浏览器不支持内嵌视频，<a href="./zhihai-radar-web-720.mp4">点此下载</a>。
+          </video>
         </div>
 
         <p class="note">
@@ -114,5 +133,49 @@
         </p>
       </main>
     </div>
+
+    <script>
+      (function () {
+        var video = document.getElementById('player');
+        var buttons = Array.prototype.slice.call(document.querySelectorAll('.qbtn'));
+        var sizeChip = document.getElementById('sizeChip');
+        var qHint = document.getElementById('qHint');
+        var SOURCES = {
+          '720': { src: './zhihai-radar-web-720.mp4', label: '720p · 1.4 MB' },
+          '1080': { src: './zhihai-radar-web-1080.mp4', label: '1080p · 3.0 MB' }
+        };
+
+        function select(quality) {
+          var item = SOURCES[quality];
+          if (!item || video.dataset.q === quality) return;
+          var time = video.currentTime;
+          var wasPlaying = !video.paused && !video.ended;
+          video.dataset.q = quality;
+          video.src = item.src;
+          video.load();
+          if (time > 0) {
+            video.addEventListener('loadedmetadata', function () {
+              try { video.currentTime = Math.min(time, Math.max(0, video.duration - 0.05)); } catch (error) {}
+              if (wasPlaying) video.play().catch(function () {});
+            }, { once: true });
+          } else if (wasPlaying) {
+            video.play().catch(function () {});
+          }
+          buttons.forEach(function (button) {
+            var active = button.dataset.q === quality;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          sizeChip.textContent = item.label;
+          qHint.textContent = quality === '1080'
+            ? '1080p 更清晰（3.0 MB）；如果网络卡顿，切回 720p。'
+            : '720p 默认更省流量（1.4 MB）；网络好可以切 1080p。';
+        }
+
+        buttons.forEach(function (button) {
+          button.addEventListener('click', function () { select(button.dataset.q); });
+        });
+      })();
+    </script>
   </body>
 </html>
