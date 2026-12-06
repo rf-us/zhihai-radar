@@ -1,20 +1,51 @@
-/* RFERP 演示版 API 拦截（issue #45，方案 A）。
- *
- * 静态站没有后端。这里在 reef 真实 React UI 加载前替换 window.fetch：
- * - 白名单内的只读接口返回演示数据（来自 ../data/replay.json 的当前品类）；
- * - 写操作与未开放模块（库存批次、出入库、审批等）返回 403 + 明确提示，
- *   并在页面上显示「演示版未开放」横幅，绝不伪造成功。
- *
- * 关键约束： reef 前端把 token 只放内存，启动必进登录页。
- * /api/login 接受任意账号密码并返回假 token，让用户直接体验真实界面。
- */
-(function () {
-  'use strict'
+const realFetch = window.fetch.bind(window)
+const replayUrl = new URL('../data/replay.json', location.href)
 
-  var REAL_FETCH = window.fetch.bind(window)
-  var params = new URLSearchParams(location.search)
-  var catId = params.get('c') || ''
-  var DATA = null
+export async function loadReplay(categoryId) {
+  const response = await realFetch(replayUrl, { credentials: 'omit', redirect: 'error' })
+  if (!response.ok) throw new Error('Replay data unavailable')
+  const { categories } = await response.json()
+  const category = categoryId === null
+    ? categories[0]
+    : categories.find(entry => entry.id === categoryId)
+  const preview = category?.adopt_preview
+  const receipt = category?.adopt_result
+  const opportunity = category?.detail?.opportunity
+  const rows = (category?.cost?.cost ?? category?.cost)?.bom
+  if (!preview?.code || !preview.name || !opportunity?.category || receipt?.status !== 'ok' ||
+      !Number.isInteger(receipt.product_id) || !Array.isArray(rows) || rows.length !== receipt.bom_created) {
+    throw new Error('Replay data does not match receipt')
+  }
+  const product = {
+    id: receipt.product_id, code: preview.code, name: preview.name, spec: opportunity.category,
+    unit: preview.unit, status: 1, version: 1, kind: 1, lot_qty: 0, operator: '演示',
+  }
+  const partIds = new Map()
+  const parts = []
+  const bom = rows.map((row, index) => {
+    if (!partIds.has(row.part_name)) {
+      const id = parts.length + 1
+      const part = {
+        id, code: `DEMO-${id}`, name: row.part_name, unit: '个', stock_qty: 0,
+        warn_qty: 0, status: 1, version: 1, in_transit: 0,
+      }
+      partIds.set(row.part_name, part)
+      parts.push(part)
+    }
+    const part = partIds.get(row.part_name)
+    return {
+      id: index + 1, product_id: product.id, part_id: part.id, part_code: part.code,
+      part_name: part.name, quantity: row.qty, loss_rate: row.loss_rate, use_mode: row.use_mode,
+      remark: row.remark ?? '', replaceable: row.replaceable ?? 0, version: 1,
+    }
+  })
+  const session = { id: 1, username: 'radar-replay', display_name: '只读演示', role: 'admin' }
+  return { product, parts, bom, session }
+}
+
+export function installMock({ product, parts, bom, session }) {
+  const rememberToken = 'static-radar-replay-remember'
+  const sessionToken = 'static-radar-replay-session'
 
   function json(body, status) {
     return new Response(JSON.stringify(body), {
@@ -44,53 +75,6 @@
     bar._t = setTimeout(function () { bar.style.display = 'none' }, 5000)
   }
 
-  // 从回放数据里挑当前品类（默认第一个）。
-  function currentCat() {
-    if (!DATA || !DATA.categories) return null
-    return (
-      DATA.categories.find(function (c) { return c.id === catId }) ||
-      DATA.categories[0]
-    )
-  }
-  function opportunity(cat) {
-    return (cat && cat.detail && cat.detail.opportunity) || {}
-  }
-  function demoProducts(cat) {
-    var opp = opportunity(cat)
-    return [
-      {
-        id: opp.id || 4,
-        code: 'OPP-' + (opp.id || 4),
-        name: cat ? cat.keyword : '便携咖啡机',
-        spec: opp.category || '',
-        unit: '台',
-        status: 1,
-        version: 1,
-        kind: 1,
-        lot_qty: 0,
-        created_at: '2026-12-01T00:00:00Z',
-        updated_at: '2026-12-01T00:00:00Z',
-        operator: '演示',
-      },
-    ]
-  }
-  function demoParts(cat) {
-    var opp = opportunity(cat)
-    return [
-      { id: 1, code: 'P-001', name: '主控板', unit: '片', stock_qty: 0, warn_qty: 10, status: 1, version: 1, in_transit: 0 },
-      { id: 2, code: 'P-002', name: '外壳组件', unit: '套', stock_qty: 0, warn_qty: 10, status: 1, version: 1, in_transit: 0 },
-      { id: 3, code: 'P-003', name: '电源模块', unit: '个', stock_qty: 0, warn_qty: 10, status: 1, version: 1, in_transit: 0 },
-    ]
-  }
-  function demoBom(cat) {
-    var opp = opportunity(cat)
-    return [
-      { id: 1, product_id: opp.id || 4, part_id: 1, quantity: 1, loss_rate: 0, remark: '', replaceable: 0, use_mode: 1, version: 1, part_code: 'P-001', part_name: '主控板' },
-      { id: 2, product_id: opp.id || 4, part_id: 2, quantity: 1, loss_rate: 0, remark: '', replaceable: 0, use_mode: 1, version: 1, part_code: 'P-002', part_name: '外壳组件' },
-      { id: 3, product_id: opp.id || 4, part_id: 3, quantity: 1, loss_rate: 0, remark: '', replaceable: 0, use_mode: 1, version: 1, part_code: 'P-003', part_name: '电源模块' },
-    ]
-  }
-
   // 入口全部可见、数据只读：真实 RFERP 的界面完整呈现；
   // 任何写操作（新增/修改/删除/出入库/审批/批次调整）由 fetch 拦截提示未开放。
   var DEMO_PERMS = {
@@ -100,17 +84,16 @@
     batch: 'read', equipment: 'read', audit: 'read', backup: 'read', users: 'read',
   }
 
-  function handle(path, method) {
-    var q = path.split('?')[0]
+  async function handle(url, method, input, init) {
+    const q = url.pathname
+    const productId = url.searchParams.get('product_id')
     if (method === 'GET') {
       if (q === '/api/v1/serverinfo')
         return json({ appVersion: '演示版', uiLanguage: 'zh-CN', installerLanguage: 'zh-CN' })
       if (q === '/api/users/count') return json({ count: 1 })
-      // 登录页探测「记住登录」：没有保存的凭证，返回 null 是正常的空状态，
-      // 不该被当成未开放接口弹提示。
-      if (q === '/api/remember/load') return json({ token: null })
-      if (q === '/api/me')
-        return json({ id: 1, username: 'demo', display_name: '演示用户', role: 'admin' })
+      if (q === '/api/remember/load')
+        return json({ token: rememberToken, username: session.username })
+      if (q === '/api/me') return json(session)
       if (q === '/api/me/permissions')
         return json({
           modules: DEMO_PERMS,
@@ -122,9 +105,9 @@
           outsourcingEnabled: false,
           capabilities: {},
         })
-      if (q === '/api/products') return json(demoProducts(currentCat()))
-      if (q === '/api/parts') return json(demoParts(currentCat()))
-      if (q === '/api/bom') return json(demoBom(currentCat()))
+      if (q === '/api/products') return json([product])
+      if (q === '/api/parts') return json(parts)
+      if (q === '/api/bom') return json(productId === String(product.id) ? bom : [])
       if (/^\/api\/products\/\d+\/bom-tree$/.test(q)) return json([])
       if (q === '/api/settings/business-mode') return json({ mode: 'manufacturing' })
       if (q === '/api/settings/outsourcing') return json({ enabled: false })
@@ -138,41 +121,28 @@
       return json([])
     }
     if (method === 'POST') {
-      if (q === '/api/login')
-        return json({ token: 'demo-token', user: { id: 1, username: 'demo', display_name: '演示用户', role: 'admin' } })
       if (q === '/api/startup/ui-ready') return json({ ok: true })
+      if (q === '/api/remember/exchange') {
+        const body = await new Request(url, init ?? input).json().catch(() => null)
+        if (body?.token === rememberToken) return json({ token: sessionToken, user: session })
+      }
     }
     // 所有写操作（库存批次调整、出入库、审批、新增/修改/删除等）一律拦截，
     // 明确提示演示版未开放，绝不伪造成功。
-    return blocked(method + ' ' + path)
+    return blocked(method + ' ' + q)
   }
 
   window.fetch = function (input, init) {
-    var url = typeof input === 'string' ? input : (input && input.url) || ''
+    var url = input instanceof URL ? input.href : typeof input === 'string' ? input : input.url
     var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()
     var u
     try { u = new URL(url, location.href) } catch { return blocked(url) }
-    // 只拦截本机相对 /api/ 请求；外链、静态资源照常。
     if (u.origin === location.origin && u.pathname.indexOf('/api/') === 0) {
-      return Promise.resolve(handle(u.pathname + u.search, method))
+      return handle(u, method, input, init)
     }
-    return REAL_FETCH(input, init)
+    if (u.origin === location.origin && method === 'GET') {
+      return realFetch(input, { ...init, credentials: 'omit', redirect: 'error' })
+    }
+    return Promise.resolve(blocked(method + ' ' + u.pathname))
   }
-
-  // 预加载回放数据；reef bundle 是异步 module，fetch 拦截已在上面装好。
-  REAL_FETCH(new URL('../data/replay.json', location.href).href)
-    .then(function (r) { return r.json() })
-    .then(function (d) { DATA = d })
-    .catch(function () { /* 数据加载失败就用内置兜底 */ })
-
-  // 给静态站一个返回入口，不污染 reef 界面主体。
-  document.addEventListener('DOMContentLoaded', function () {
-    var a = document.createElement('a')
-    a.href = '../index.html'
-    a.textContent = '← 返回知海雷达'
-    a.style.cssText =
-      'position:fixed;right:12px;top:8px;z-index:99999;padding:5px 10px;' +
-      'background:#18181b;color:#fff;border-radius:5px;font:12px system-ui;text-decoration:none'
-    document.body.appendChild(a)
-  })
-})()
+}
