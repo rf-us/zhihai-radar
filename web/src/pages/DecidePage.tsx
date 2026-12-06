@@ -37,7 +37,7 @@ export default function DecidePage({ id }: { id: string }) {
   }, [id, attempt])
 
   useEffect(() => {
-    if (!detail || HASH_MODE) return
+    if (!detail) return
     let live = true
     setReport(undefined)
     setReportError('')

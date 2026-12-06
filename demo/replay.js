@@ -128,7 +128,7 @@
     return snap
   }
 
-  function route(path, method, body) {
+  function route(path, method, body, search) {
     var c = cat()
 
     // --- 会话 ---
@@ -252,6 +252,11 @@
     var mReport = path.match(/^\/api\/opportunities\/(\d+)\/report$/)
     if (mReport) {
       var target = catByOpportunity(mReport[1]) || c
+      // 网页报告：录制时由 cmd/replaydoc 写入；没有录制到的品类退回 PDF 归档。
+      if (search && search.indexOf('format=document') >= 0) {
+        if (target.report_document) return json(target.report_document)
+        return json({ error: '该品类的网页报告未归档' }, 404)
+      }
       return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
     }
     if (/^\/api\/opportunities\/\d+\/adopt\/preview$/.test(path)) return json(c.adopt_preview)
@@ -265,11 +270,16 @@
     var url = typeof input === 'string' ? input : (input && input.url) || ''
     var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()
     var path = url
-    try { path = new URL(url, location.href).pathname } catch (e) { /* 相对路径 */ }
+    var search = ''
+    try {
+      var parsed = new URL(url, location.href)
+      path = parsed.pathname
+      search = parsed.search
+    } catch (e) { /* 相对路径 */ }
     if (path.indexOf('/api/') !== 0) return REAL_FETCH(input, init)
     var body = null
     try { body = init && init.body ? JSON.parse(init.body) : null } catch (e) { body = null }
-    return ready.then(function () { return route(path, method, body) })
+    return ready.then(function () { return route(path, method, body, search) })
   }
 
   // 下载链接跳过 fetch，单独映射到同一个录制 PDF。
