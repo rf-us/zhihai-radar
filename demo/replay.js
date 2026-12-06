@@ -128,7 +128,7 @@
     return snap
   }
 
-  function route(path, method, body, search) {
+  function route(path, method, body, query) {
     var c = cat()
 
     // --- 会话 ---
@@ -229,7 +229,7 @@
 
     // --- 机会 / 成本 / 供应链 ---
     if (path === '/api/opportunity') {
-      var id = new URLSearchParams(path.split('?')[1] || '').get('id')
+      var id = query.get('id')
       var found = catByOpportunity(id) || c
       return json(state.costSaved ? found.detail_after_cost : found.detail)
     }
@@ -251,16 +251,20 @@
     if (/^\/api\/opportunities\/\d+\/quotes\/\d+\/select$/.test(path)) return json({ status: 'ok' })
     var mReport = path.match(/^\/api\/opportunities\/(\d+)\/report$/)
     if (mReport) {
-      var target = catByOpportunity(mReport[1]) || c
-      // 网页报告：录制时由 cmd/replaydoc 写入；没有录制到的品类退回 PDF 归档。
-      if (search && search.indexOf('format=document') >= 0) {
+      var target = catByOpportunity(mReport[1])
+      if (!target) return json({ error: '报告不存在' }, 404)
+      if (query.get('format') === 'document') {
         if (target.report_document) return json(target.report_document)
         return json({ error: '该品类的网页报告未归档' }, 404)
       }
       return REAL_FETCH(new URL('data/' + target.report, SELF_DIR).href)
     }
-    if (/^\/api\/opportunities\/\d+\/adopt\/preview$/.test(path)) return json(c.adopt_preview)
-    if (/^\/api\/opportunities\/\d+\/adopt$/.test(path)) return json(c.adopt_result)
+    var mAdopt = path.match(/^\/api\/opportunities\/(\d+)\/adopt(\/preview)?$/)
+    if (mAdopt) {
+      var adoptionCategory = catByOpportunity(mAdopt[1]) || c
+      setErpUrl(adoptionCategory)
+      return json(mAdopt[2] ? adoptionCategory.adopt_preview : adoptionCategory.adopt_result)
+    }
 
     return json({})
   }
@@ -270,16 +274,16 @@
     var url = typeof input === 'string' ? input : (input && input.url) || ''
     var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase()
     var path = url
-    var search = ''
+    var query = new URLSearchParams()
     try {
       var parsed = new URL(url, location.href)
       path = parsed.pathname
-      search = parsed.search
+      query = parsed.searchParams
     } catch (e) { /* 相对路径 */ }
     if (path.indexOf('/api/') !== 0) return REAL_FETCH(input, init)
     var body = null
     try { body = init && init.body ? JSON.parse(init.body) : null } catch (e) { body = null }
-    return ready.then(function () { return route(path, method, body, search) })
+    return ready.then(function () { return route(path, method, body, query) })
   }
 
   // 下载链接跳过 fetch，单独映射到同一个录制 PDF。
@@ -323,15 +327,20 @@
       document.documentElement.style.setProperty('--demo-bar-height', banner.offsetHeight + 'px')
     }).observe(banner)
 
-    // 采纳成功后的「打开 ERP 界面」跳到 RFERP 真实 UI 的演示页（携带当前品类）。
-    // 旧 erp.html 保留为降级入口，但默认走真实构建产物版本。
-    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(state.catId)
+    setErpUrl(cat())
+  }
+
+  function setErpUrl(category) {
+    window.__RADAR_ERP_URL__ = 'erp/index.html?c=' + encodeURIComponent(category.id)
   }
 
   REAL_FETCH(new URL('data/replay.json', SELF_DIR).href)
     .then(function (r) { return r.json() })
     .then(function (data) {
       DATA = data
+      var opportunity = location.hash.match(/^#\/opportunity\/(\d+)(?:\/|$)/)
+      var target = opportunity && catByOpportunity(opportunity[1])
+      if (target) state.catId = target.id
       if (!state.catId) state.catId = data.categories[0].id
       state.snap = snapshotFor('start')
       mountBanner()

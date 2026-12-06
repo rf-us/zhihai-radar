@@ -18,13 +18,13 @@ export type ReportDocument = {
   Sections: ReportSection[]
 }
 
-export function ReportArticle({ report, downloadUrl }: { report: ReportDocument; downloadUrl: string }) {
+export function ReportArticle({ report, downloadUrl, isReplay }: { report: ReportDocument; downloadUrl: string; isReplay: boolean }) {
   return (
     <>
       <header className="decision-report__header">
         <div>
           <h2>{report.Title}</h2>
-          <p>{[report.Meta.Market, report.Meta.Source, report.Meta.SnapshotAt.slice(0, 10)].filter(Boolean).join(' · ')}</p>
+          <p>{[isReplay && '静态回放示例', report.Meta.Market, report.Meta.Source, report.Meta.SnapshotAt.slice(0, 10)].filter(Boolean).join(' · ')}</p>
         </div>
         <a className="btn btn--ghost" href={downloadUrl}>下载 PDF</a>
       </header>

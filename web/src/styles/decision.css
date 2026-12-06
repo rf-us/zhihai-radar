@@ -18,7 +18,7 @@
 
 .decision-toc, .decision-import {
   position: sticky;
-  top: var(--sp-5);
+  top: calc(var(--demo-bar-height, 0px) + var(--sp-5));
   min-width: 0;
 }
 

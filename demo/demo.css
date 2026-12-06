@@ -13,6 +13,7 @@
   font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
 }
 html { scroll-padding-top: var(--demo-bar-height, 0px); }
+body:has(.decision-page) { height: auto; min-height: 100%; }
 .report-nav { top: calc(var(--demo-bar-height, 0px) + var(--sp-4)); }
 .demo-bar__label {
   padding: 2px 8px;
