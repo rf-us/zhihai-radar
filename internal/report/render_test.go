@@ -161,6 +161,48 @@ func TestRenderHandlesLongTableAcrossPages(t *testing.T) {
 	}
 }
 
+func TestRenderSplitsOversizedTableRowAndNote(t *testing.T) {
+	doc := sampleDoc()
+	doc.Sections = []Section{{
+		Key: "supply", Heading: "供应链",
+		Table: &Table{
+			Headers: []string{"供应商", "报价"},
+			Rows:    [][]string{{"甲" + strings.Repeat("咖啡机", 850) + "乙", "120"}},
+			Note:    strings.Repeat("表注内容", 1000) + "表注结束",
+		},
+	}}
+	res, err := Render(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Pages < 5 || res.SplitTableHeaders != 0 || res.LastPageFill > 1 {
+		t.Fatalf("长单行与表注应连续分页：页数 %d，分离表头 %d，末页填充率 %.2f",
+			res.Pages, res.SplitTableHeaders, res.LastPageFill)
+	}
+	path := filepath.Join(t.TempDir(), "long-row.pdf")
+	if err := os.WriteFile(path, res.PDF, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("长行和多页表注：%s", path)
+}
+
+func TestRenderPreservesEvidenceURIWithUnbalancedParentheses(t *testing.T) {
+	doc := sampleDoc()
+	doc.Sections[3].Evidence[0].URL = `https://example.com/a)b?q=(x\y`
+	res, err := Render(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(res.PDF, []byte(`/URI (https://example.com/a\)b?q=\(x\\y)`)) {
+		t.Fatal("PDF 注释必须无损编码 URI 中的括号和反斜杠")
+	}
+	path := filepath.Join(t.TempDir(), "uri.pdf")
+	if err := os.WriteFile(path, res.PDF, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("证据 URI：%s", path)
+}
+
 // TestRenderEightPageSample 生成 8 页样例（3 张表 + 1 个跨页长表），
 // 产物写到临时目录供 pdftotext / pdffonts 外部核验。
 func TestRenderEightPageSample(t *testing.T) {

@@ -1,165 +1,150 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { api } from '../api/client'
+import Stepper, { WorkflowAdoption } from '../components/Stepper'
 import { HASH_MODE, Link, useQuery } from '../router'
-import Stepper from '../components/Stepper'
-import AdoptPanel from './AdoptPanel'
 import type { OpportunityDetail } from '../types'
-import type { PreviewChapter } from './ReportPreview'
+import AdoptPanel from './AdoptPanel'
+import { ReportArticle, type ReportDocument } from './ReportArticle'
+import '../styles/decision.css'
 
-// #27 决策页（流程终点）：上半"报告区"回答为什么值得做（只读），
-// 下半"动作区"是全流程唯一的写回入口（采纳到 ERP，含预检 → 确认 → 结果）。
-// 报告与采纳曾分居两页且入口混杂，现在职责分离、就地决策。
-
-type Props = { id: string }
-
-const ReportPreview = lazy(() => import('./ReportPreview'))
-
-export default function ReportPage({ id }: Props) {
-  const sectionsQuery = useQuery('sections')
-  const [detail, setDetail] = useState<OpportunityDetail | null>(null)
-  const sectionsParam = sectionsQuery ?? detail?.opportunity.analysis?.plan?.sections?.join(',') ?? ''
-  const reportUrl = `/api/opportunities/${encodeURIComponent(id)}/report?sections=${encodeURIComponent(sectionsParam)}`
+export default function DecidePage({ id }: { id: string }) {
+  const sections = useQuery('sections')
+  const { confirm } = useContext(WorkflowAdoption)
+  const [detail, setDetail] = useState<OpportunityDetail>()
+  const [report, setReport] = useState<ReportDocument>()
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(true)
-  const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null)
-  const [chapters, setChapters] = useState<PreviewChapter[] | null>(null)
-  const [selectedChapter, setSelectedChapter] = useState<number | null>(null)
-  const [previewError, setPreviewError] = useState('')
-  const [renderError, setRenderError] = useState('')
-  const [generating, setGenerating] = useState(false)
-  const request = useRef<AbortController | null>(null)
-
-  const loadDetail = useCallback(async () => {
-    setLoading(true)
-    setError('')
-    try {
-      const data = await api.get<OpportunityDetail>(`/api/opportunity?id=${encodeURIComponent(id)}`)
-      setDetail(data)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : '读取候选失败')
-    } finally {
-      setLoading(false)
-    }
-  }, [id])
-
-  useEffect(() => { void loadDetail() }, [loadDetail])
-
-  const generate = useCallback(async () => {
-    request.current?.abort()
-    const controller = new AbortController()
-    request.current = controller
-    const { signal } = controller
-    setGenerating(true)
-    setPreviewError('')
-    try {
-      const res = await fetch(reportUrl, {
-        credentials: 'same-origin',
-        signal,
-      })
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({})) as { error?: string }
-        throw new Error(body.error || `生成失败（HTTP ${res.status}）`)
-      }
-      const bytes = new Uint8Array(await res.arrayBuffer())
-      if (signal.aborted) return
-      setChapters(null)
-      setSelectedChapter(null)
-      setRenderError('')
-      setPdfBytes(bytes)
-    } catch (err) {
-      if (!signal.aborted) setPreviewError(err instanceof Error ? err.message : '预览生成失败')
-    } finally {
-      if (!signal.aborted) setGenerating(false)
-    }
-  }, [reportUrl])
+  const [reportError, setReportError] = useState('')
+  const [attempt, setAttempt] = useState(0)
+  const [current, setCurrent] = useState('')
+  const [importOpen, setImportOpen] = useState(() => !window.matchMedia('(max-width: 680px)').matches)
+  const article = useRef<HTMLElement>(null)
+  const jumpPosition = useRef<number | null>(null)
+  const path = `/api/opportunities/${encodeURIComponent(id)}/report`
+  const query = new URLSearchParams({
+    sections: sections ?? detail?.opportunity.analysis?.plan?.sections?.join(',') ?? '',
+  })
+  const downloadUrl = `${path}?${query}`
 
   useEffect(() => {
-    if (detail) void generate()
-    return () => request.current?.abort()
-  }, [detail, generate])
+    let live = true
+    setError('')
+    setDetail(undefined)
+    setReport(undefined)
+    api.get<OpportunityDetail>(`/api/opportunity?id=${encodeURIComponent(id)}`)
+      .then(data => { if (live) setDetail(data) })
+      .catch(err => { if (live) setError(err.message) })
+    return () => { live = false }
+  }, [id, attempt])
 
-  const download = () => {
-    const a = document.createElement('a')
-    a.href = reportUrl
-    a.download = `report-${id}.pdf`
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
+  useEffect(() => {
+    if (!detail || HASH_MODE) return
+    let live = true
+    setReport(undefined)
+    setReportError('')
+    api.get<ReportDocument>(`${downloadUrl}&format=document`)
+      .then(data => { if (live) setReport(data) })
+      .catch(err => { if (live) setReportError(err.message) })
+    return () => { live = false }
+  }, [detail, downloadUrl])
+
+  useEffect(() => {
+    if (!report || !article.current) return
+    const headings = Array.from(article.current.querySelectorAll<HTMLElement>('h2[id]'))
+    jumpPosition.current = null
+    function update() {
+      if (jumpPosition.current === window.scrollY) return
+      jumpPosition.current = null
+      const end = document.documentElement.scrollHeight - window.innerHeight
+      if (end > 0 && window.scrollY >= end - 2) {
+        setCurrent(headings.at(-1)?.id ?? '')
+        return
+      }
+      let active = headings[0]?.id ?? ''
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > 78) break
+        active = heading.id
+      }
+      setCurrent(active)
+    }
+    function resize() {
+      jumpPosition.current = null
+      update()
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', resize)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', resize)
+    }
+  }, [report])
+
+  useEffect(() => {
+    const narrow = window.matchMedia('(max-width: 680px)')
+    const resize = (event: MediaQueryListEvent) => setImportOpen(!event.matches)
+    narrow.addEventListener('change', resize)
+    return () => narrow.removeEventListener('change', resize)
+  }, [])
+
+  function jump(anchor: string) {
+    const heading = document.getElementById(anchor)
+    if (!heading) return
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+    jumpPosition.current = window.scrollY
+    heading.focus({ preventScroll: true })
+    setCurrent(anchor)
   }
 
-  if (loading) return <p className="muted">加载报告…</p>
-
   return (
-    <section className="report-layout">
-      <nav className="report-nav" aria-label="报告目录">
-        <h2>报告目录</h2>
-        {chapters?.length ? (
-          <ul>
-            {chapters.map((chapter, index) => (
-              <li key={chapter.title}>
-                <button className="report-nav__item" type="button"
-                  aria-current={index === selectedChapter ? 'location' : undefined}
-                  onClick={() => {
-                    setSelectedChapter(index)
-                    chapter.jump()
-                  }}>
-                  {chapter.title}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">
-            {error || previewError || renderError ? '目录暂不可用' : chapters ? '本报告没有章节目录' : '正在读取目录…'}
-          </p>
-        )}
-      </nav>
-
-      <div className="report-main">
-        <Stepper id={id} current="decide" />
-
+    <section className="stack decision-page">
+      <div className="page-masthead">
         <header className="page-head">
-          <p className="page-head__eyebrow">候选 · 决策</p>
-          <h1 className="page-head__title">{detail?.opportunity?.name ?? '调研报告'}</h1>
-          <p className="page-head__lede">
-            结论：{detail?.opportunity?.verdict || '—'} · 数据快照 {detail?.opportunity?.created_at?.slice(0, 10) || '—'}
-          </p>
+          <h1 className="page-head__title">{detail?.opportunity.name ?? '调研报告'}</h1>
+          <p className="page-head__lede">调研报告与导入</p>
         </header>
-
-        {error ? <div className="notice notice--danger" role="alert">{error}</div> : null}
-
-        <div className="row">
-          <button className="btn" type="button" onClick={() => void generate()} disabled={generating || !detail}>
-            {generating ? '生成中…' : '重新生成预览'}
-          </button>
-          <button className="btn btn--ghost" type="button" onClick={download} disabled={!detail}>下载 PDF</button>
-          {pdfBytes && previewError && !renderError && <span className="badge badge--warn">正在显示上一版报告</span>}
-        </div>
-
-        {(renderError || previewError) && (
-          <p className="notice notice--danger" role="alert">无法更新预览：{renderError || previewError}。可下载 PDF 后查看。</p>
-        )}
-        <Suspense fallback={<p className="muted" role="status">正在打开 PDF…</p>}>
-          {pdfBytes && !renderError && <ReportPreview bytes={pdfBytes} onReady={setChapters} onError={setRenderError} />}
-        </Suspense>
-        {!pdfBytes && !previewError && !error && <p className="muted" role="status">正在生成预览…</p>}
-
-        <section className="card decide-actions" aria-label="决策动作区">
-          <h2 className="card__title">决策</h2>
-          <p className="muted">报告是依据，采纳是动作：确认后依次创建产品、零件与 BOM 并写回 ERP。
-            暂不推进可挂起，随时回来继续。</p>
-          <AdoptPanel id={id} />
-          <p className="muted decide-actions__back">
-            <Link to={`/opportunity/${encodeURIComponent(id)}/supply`}>← 上一步：供应链比价</Link>
-            {!HASH_MODE && detail && (
-              <>
-                <span aria-hidden="true"> · </span>
-                <Link to={`/?editOpportunity=${encodeURIComponent(id)}`}>修改选品条件 →</Link>
-              </>
-            )}
-          </p>
-        </section>
+        <Stepper id={id} current="decide" analyzed={detail ? true : undefined} />
       </div>
+      <div className="decision-workspace">
+        <nav className="decision-toc" aria-label="报告目录">
+          {report && (
+            <>
+              <h2>报告目录</h2>
+              <ul>
+                {report.Sections.map(section => {
+                  const anchor = `report-${section.Key}`
+                  return <li key={anchor}><button type="button" aria-current={current === anchor ? 'location' : undefined}
+                    onClick={() => jump(anchor)}>{section.Heading}</button></li>
+                })}
+              </ul>
+              <select aria-label="跳到报告章节" value={current} onChange={event => jump(event.target.value)}>
+                {report.Sections.map(section => <option key={section.Key} value={`report-${section.Key}`}>{section.Heading}</option>)}
+              </select>
+            </>
+          )}
+        </nav>
+        {detail && <aside className="decision-import" aria-label="导入 RFERP">
+          <details open={importOpen} className="decision-import__details"
+            onToggle={event => setImportOpen(event.currentTarget.open)}>
+            <summary>导入 RFERP</summary>
+            <AdoptPanel key={id} id={id} onAdopted={() => confirm(id)} />
+          </details>
+        </aside>}
+        <article className="decision-report" ref={article} aria-label="调研报告正文">
+          {(error || reportError) && <div className="notice notice--danger" role="alert">
+            {error || reportError} <button className="btn btn--ghost" type="button" onClick={() => setAttempt(value => value + 1)}>重试</button>
+          </div>}
+          {report ? <ReportArticle report={report} downloadUrl={downloadUrl} /> : HASH_MODE && detail ? (
+            <header className="decision-report__header">
+              <h2>调研报告归档</h2>
+              <a className="btn btn--ghost" href={downloadUrl}>下载 PDF</a>
+            </header>
+          ) : !error && !reportError && <p role="status">正在读取报告…</p>}
+        </article>
+      </div>
+      <nav className="workflow-actions" aria-label="阶段操作">
+        <Link className="btn btn--ghost" to={`/opportunity/${encodeURIComponent(id)}/supply`}>返回比价</Link>
+        {!HASH_MODE && detail && <Link className="btn btn--ghost" to={`/?editOpportunity=${encodeURIComponent(id)}`}>修改选品条件</Link>}
+      </nav>
     </section>
   )
 }

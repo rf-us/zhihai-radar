@@ -11,6 +11,7 @@ var noLineStart = map[rune]bool{
 	'。': true, '，': true, '、': true, '；': true, '：': true, '！': true, '？': true,
 	'）': true, '》': true, '」': true, '』': true, '】': true, '〕': true, '〉': true,
 	'”': true, '’': true, '…': true, '·': true, '%': true, '‰': true,
+	'.': true, ',': true, '!': true, '?': true,
 }
 
 // WrapCJK 把一段文本按 maxWidth 断成多行。
@@ -66,6 +67,19 @@ func wrapParagraph(text string, maxWidth float64, widthOf func(string) float64) 
 		// 下面再 append 一次就会把同一个字符写两遍。
 		candidate := string(line) + string(r)
 		if len(line) > 0 && widthOf(candidate) > maxWidth {
+			if r > ' ' && r <= '~' {
+				start := len(line)
+				for start > 0 && line[start-1] > ' ' && line[start-1] <= '~' {
+					start--
+				}
+				if start > 0 && start < len(line) && widthOf(string(line[start:])+string(r)) <= maxWidth {
+					token := append([]rune(nil), line[start:]...)
+					line = line[:start]
+					flush()
+					line = append(token, r)
+					continue
+				}
+			}
 			// 当前字符是禁止行首标点：把上一行最后一个字符也移到下一行。
 			if noLineStart[r] && len(line) > 1 {
 				last := line[len(line)-1]

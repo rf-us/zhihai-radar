@@ -171,7 +171,7 @@ func (r *runner) drawRadar(c Chart) {
 		}
 	}
 	// 轴标签与数值：未测算的轴写「未测」而不是 0。
-	r.setFont(8)
+	r.setFont(9.5)
 	for i, label := range c.Labels {
 		angle := -math.Pi/2 + float64(i)*2*math.Pi/float64(n)
 		lx := cx + (radius+16)*math.Cos(angle)

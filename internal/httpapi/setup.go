@@ -99,10 +99,21 @@ func (s *Server) loginAndRespond(w http.ResponseWriter, r *http.Request, usernam
 	ctx, cancel := context.WithTimeout(r.Context(), loginTimeout)
 	defer cancel()
 
+	databaseID, err := s.reefDatabaseID(ctx)
+	if err != nil {
+		writeReefErr(w, err)
+		return
+	}
 	res, err := s.reef.Login(ctx, username, password)
 	if err != nil {
 		writeReefErr(w, err)
 		return
+	}
+	if databaseID != "" {
+		if err := s.checkReefDatabase(ctx, databaseID); err != nil {
+			writeReefErr(w, err)
+			return
+		}
 	}
 	id, err := newSessionID()
 	if err != nil {
@@ -111,7 +122,8 @@ func (s *Server) loginAndRespond(w http.ResponseWriter, r *http.Request, usernam
 	}
 	s.mu.Lock()
 	s.sessions[id] = &session{token: res.Token, user: res.User, expires: s.now().Add(sessionTTL),
-		reefName: username, reefPass: password}
+		reefName: username, reefPass: password, reefDatabaseID: databaseID,
+		dialogueOwner: reefDialogueOwner(databaseID, res.User.ID)}
 	s.mu.Unlock()
 
 	http.SetCookie(w, &http.Cookie{

@@ -73,6 +73,10 @@ func (s *Server) handleExportReport(w http.ResponseWriter, r *http.Request, _ *s
 		Quotes: quotes, Comparison: comparison, Sections: sections,
 		Now: s.now(),
 	})
+	if r.URL.Query().Get("format") == "document" {
+		writeJSON(w, http.StatusOK, doc)
+		return
+	}
 	res, err := report.Render(doc)
 	if err != nil {
 		writeServerErr(w, err)

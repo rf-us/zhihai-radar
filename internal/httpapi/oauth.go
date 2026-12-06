@@ -104,7 +104,8 @@ func (s *Server) handleZhihuAuthCallback(w http.ResponseWriter, r *http.Request)
 		user: reef.User{
 			ID: user.UID, Username: user.Fullname, Role: "viewer",
 		},
-		expires: s.now().Add(sessionTTL),
+		dialogueOwner: zhihuDialogueOwner(user.UID),
+		expires:       s.now().Add(sessionTTL),
 	}
 	s.mu.Unlock()
 	http.SetCookie(w, &http.Cookie{

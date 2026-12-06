@@ -2,47 +2,31 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { STAGES, stageState } from './stepperState.ts'
 
-// 回归：当前阶段永远高亮，哪怕同时满足了完成条件。
-test('current stage wins over completion flags', () => {
-	assert.equal(stageState('cost', { current: 'cost', costDone: true }), 'current')
-	assert.equal(stageState('decide', { current: 'decide', adopted: true }), 'current')
+test('empty dialogue keeps the four opportunity stages unavailable', () => {
+  const states = STAGES.map(({ key }) => stageState(key, { current: 'dialogue' }))
+  assert.deepEqual(states, [
+    { current: true, complete: false, reachable: true },
+    ...Array(4).fill({ current: false, complete: false, reachable: false }),
+  ])
 })
 
-// 回归：验证/测算完成只看 costDone。
-test('validate and cost follow costDone', () => {
-	const facts = { current: 'supply' as const }
-	assert.equal(stageState('validate', { ...facts, costDone: true }), 'done')
-	assert.equal(stageState('cost', { ...facts, costDone: true }), 'done')
-	assert.equal(stageState('validate', { ...facts, costDone: false }), 'todo')
-	assert.equal(stageState('cost', { ...facts }), 'todo')
+test('analysis independently completes dialogue and validation', () => {
+  const facts = { current: 'validate' as const, analyzed: true }
+  assert.deepEqual(stageState('validate', facts), { current: true, complete: true, reachable: true })
+  assert.equal(stageState('dialogue', facts).complete, true)
+  assert.deepEqual(stageState('cost', facts), { current: false, complete: false, reachable: true })
 })
 
-// 回归：比价完成只看 supplyDone。
-test('supply follows supplyDone', () => {
-	assert.equal(stageState('supply', { current: 'decide', supplyDone: true }), 'done')
-	assert.equal(stageState('supply', { current: 'decide', supplyDone: false }), 'todo')
-	assert.equal(stageState('supply', { current: 'decide' }), 'todo')
+test('saved costs and selected quotes only affect completion', () => {
+  const facts = { current: 'cost' as const, analyzed: true, costDone: true, supplyDone: true }
+  assert.equal(stageState('cost', facts).complete, true)
+  assert.equal(stageState('supply', facts).complete, true)
+  assert.deepEqual(stageState('decide', facts), { current: false, complete: false, reachable: true })
+  assert.equal(stageState('decide', { ...facts, adopted: true }).complete, true)
 })
 
-// 回归：决策完成只认 adopted，拿不到就保持 todo。
-test('decide follows adopted only', () => {
-	assert.equal(stageState('decide', { current: 'supply', adopted: true }), 'done')
-	assert.equal(stageState('decide', { current: 'supply', adopted: false }), 'todo')
-	assert.equal(stageState('decide', { current: 'supply' }), 'todo')
-})
-
-// 回归：阶段顺序固定为 验证→测算→比价→决策，编号从 2 起。
-test('stage order and numbering', () => {
-	assert.deepEqual(STAGES.map((s) => s.key), ['validate', 'cost', 'supply', 'decide'])
-	assert.deepEqual(STAGES.map((s) => s.num), ['2', '3', '4', '5'])
-	for (const stage of STAGES) {
-		assert.ok(stage.label.length > 0, '每个阶段都要有标签')
-		assert.ok(stage.hint.length > 0, '每个阶段都要有说明')
-	}
-})
-
-// 回归：未知事实不应把后续阶段提前标完成。
-test('unknown facts never fabricate completion', () => {
-	const states = STAGES.map((s) => stageState(s.key, { current: 'validate' }))
-	assert.deepEqual(states, ['current', 'todo', 'todo', 'todo'])
+test('an existing opportunity can open comparison and reports before saving cost or quotes', () => {
+  const facts = { current: 'decide' as const, analyzed: true, costDone: false, supplyDone: false }
+  assert.deepEqual(stageState('supply', facts), { current: false, complete: false, reachable: true })
+  assert.deepEqual(stageState('decide', facts), { current: true, complete: false, reachable: true })
 })

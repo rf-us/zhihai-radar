@@ -6,10 +6,10 @@ import Stepper from '../components/Stepper'
 import OpportunityRadar, { dimensions } from './OpportunityRadar'
 import '../styles/opportunity.css'
 
-const verdicts: Record<string, { tone: string; reason: string }> = {
-  值得验证: { tone: 'ok', reason: '综合分与痛点强度达到验证门槛，且已有成本测算。' },
-  需进一步验证: { tone: 'warn', reason: '当前评分仍有条件未达到验证门槛，可继续核实薄弱维度。' },
-  不建议: { tone: 'danger', reason: '综合分偏低或同类供给拥挤，当前机会不宜推进。' },
+const verdictReasons: Record<string, string> = {
+  值得验证: '综合分与痛点强度达到验证门槛，且已有成本测算。',
+  需进一步验证: '当前评分仍有条件未达到验证门槛。',
+  不建议: '综合分偏低或同类供给拥挤。',
 }
 
 const sourceLabels: Record<string, string> = {
@@ -40,48 +40,55 @@ export default function OpportunityPage({ id }: { id: string }) {
   const { opportunity, evidence, reasons, degraded, degraded_reason } = detail
   const { scores, verdict } = opportunity
   const missingCost = scores.cost === null
-  const decision = verdicts[verdict]
   const base = `/opportunity/${opportunity.id}`
   const isFixture = opportunity.analysis?.mode === 'fixture'
+  const summaryReason = missingCost
+    ? '成本可行性（D5）尚未测算。'
+    : verdictReasons[verdict]
+  const covered = dimensions.filter(({ key }) => scores[key] !== null).length
 
   return (
     <article className="opportunity">
-      <header className="page-head opportunity__header">
-        <div>
-          <Link className="muted" to="/">← 返回选品对话</Link>
+      <div className="page-masthead">
+        <header className="page-head opportunity__header">
           <h1 className="page-head__title">{opportunity.name}</h1>
           <p className="page-head__lede">
             验证卡 #{opportunity.id}{opportunity.category ? ` · ${opportunity.category}` : ''}
             {isFixture ? ' · 离线快照' : ''}
           </p>
-        </div>
-        <Stepper id={id} current="validate" costDone={!missingCost} />
-        <div className="row opportunity__actions">
-          <Link className="btn btn--primary" to={`${base}/${missingCost ? 'cost' : 'decide'}`}>
-            {missingCost ? '下一步：去测算成本' : '下一步：去决策'}
-          </Link>
-        </div>
-      </header>
+        </header>
+        <Stepper id={id} current="validate" analyzed />
+      </div>
       {degraded && <p className="notice notice--warn" role="status">{degraded_reason || '部分数据源不可用。'}</p>}
-      <div className="opportunity__overview">
-        <section className="card opportunity__chart">
-          <h2 className="card__title">五维评分</h2>
-          <OpportunityRadar scores={scores} />
-          {missingCost && <p className="opportunity__chart-note">成本可行性未测算，暂未计入综合分。</p>}
-        </section>
-        <section className="card opportunity__decision">
-          <h2 className="card__title">验证结论</h2>
-          <div className="opportunity__total">
-            <strong>{scores.overall}</strong><span className="muted">综合分</span>
+      <section className="opportunity__summary" aria-labelledby="opportunity-summary-title">
+        <div className="opportunity__summary-main">
+          <h2 id="opportunity-summary-title">{verdict || '验证结论'}</h2>
+          {summaryReason && <p className="opportunity__summary-reason">{summaryReason}</p>}
+        </div>
+        <div className="opportunity__summary-score">
+          <div>
+            <strong>{scores.overall}</strong>
+            <span>综合分</span>
           </div>
-          <p className="opportunity__coverage">覆盖权重 {percent.format(scores.confidence)}</p>
-          {verdict && <p className="opportunity__verdict">
-            <span className={`badge badge--${decision?.tone ?? 'muted'}`}>{verdict}</span>
-          </p>}
-          {decision && <p className="opportunity__decision-reason">
-            {missingCost && verdict === '需进一步验证' ? '成本可行性仍待测算，补齐后可重算结论。' : decision.reason}
-          </p>}
+          <p>覆盖权重 {percent.format(scores.confidence)} · {covered}/5 维已测算</p>
+        </div>
+        <Link className="btn btn--primary opportunity__summary-primary" to={`${base}/${missingCost ? 'cost' : 'decide'}`}>
+          {missingCost ? '去测算成本' : '去决策'}
+        </Link>
+      </section>
+      <div className="opportunity__body">
+        <section className="card opportunity__reasons" id="score-reasons">
+          <div className="opportunity__section-head">
+            <h2>评分依据</h2>
+            <p className="muted">综合分为已测算维度的加权平均。展开各项可查看计算依据。</p>
+          </div>
           <ScoreReasons scores={scores} reasons={reasons ?? []} />
+        </section>
+        <section className="card opportunity__chart">
+          <div className="opportunity__section-head">
+            <h2>五维评分</h2>
+          </div>
+          <OpportunityRadar scores={scores} />
         </section>
       </div>
       <EvidenceChain evidence={evidence} collectedAt={opportunity.created_at} />
@@ -98,17 +105,25 @@ function ScoreReasons({ scores, reasons }: { scores: OpportunityScores; reasons:
   }).sort((left, right) => right.shortfall - left.shortfall)
 
   return (
-    <div className="opportunity__reasons">
-      <h3>评分依据</h3>
-      <p className="muted">按对结论的影响从大到小排列</p>
+    <div className="opportunity__reasons-list">
       {ordered.map(({ key, label, code, color, score, reason }) => (
         <details key={key} className="opportunity__disclosure">
           <summary>
-            <span><span className="opportunity__dimension" style={{ color: score === null ? undefined : color }}>{code}</span> {label}</span>
+            <span className="opportunity__dimension-label">
+              <span className="opportunity__dimension" style={{ color: score === null ? undefined : color }}>{code}</span>
+              <span>{label}</span>
+            </span>
+            <span className={`opportunity__meter${score === null ? ' opportunity__meter--missing' : ''}`} aria-hidden="true">
+              <span style={{ width: `${score ?? 0}%`, background: score === null ? undefined : color }} />
+            </span>
             <span className="opportunity__score">{score ?? '未测算'}</span>
           </summary>
-          <p>{reason ? reason.replace(/^D[1-5](?:=[^：]*| 未测算)：/, '')
-            : (score === null ? '补齐成本后，可查看单台成本、建议售价与毛利。' : '暂无计算依据。')}</p>
+          <p>
+            {key === 'cost' && score === null
+              ? '保存成本后纳入综合分。'
+              : reason ? reason.replace(/^D[1-5](?:=[^：]*| 未测算)：/, '')
+                : (score === null ? '本次未取得该维度分数。' : '暂无计算依据。')}
+          </p>
         </details>
       ))}
     </div>
@@ -125,8 +140,14 @@ function EvidenceChain({ evidence, collectedAt }: { evidence: OpportunityEvidenc
   const time = snapshotTime.format(new Date(collectedAt))
 
   return (
-    <section className="card opportunity__evidence">
-      <h2 className="card__title">证据链 <span className="muted">{evidence.length} 条</span></h2>
+    <section className="card opportunity__evidence" id="evidence">
+      <div className="opportunity__section-head opportunity__evidence-head">
+        <div>
+          <h2>证据链 <span className="muted">{evidence.length} 条</span></h2>
+          <p className="muted">默认收起，展开核对原文与来源。</p>
+        </div>
+        <span className="muted">采集于 {time}</span>
+      </div>
       {evidence.length === 0 && <p className="muted">本次分析未记录原文证据。</p>}
       {[...groups].map(([source, items]) => {
         const label = sourceLabels[source] ?? source

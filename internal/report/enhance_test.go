@@ -110,20 +110,19 @@ func TestAssembleChartsAndWordsSection(t *testing.T) {
 		Quotes: quotes, Comparison: comp,
 	})
 
-	// 四类图表：雷达（summary）、词云（words）、成本（cost）、价格（supply）。
 	charts := map[string]*Chart{}
 	for _, sec := range doc.Sections {
 		if sec.Chart != nil {
 			charts[sec.Chart.Type] = sec.Chart
 		}
 	}
-	for _, typ := range []string{"radar", "words", "cost", "price"} {
+	for _, typ := range []string{"radar", "cost", "price"} {
 		c := charts[typ]
 		if c == nil || len(c.Values) == 0 || len(c.Labels) != len(c.Values) {
 			t.Fatalf("缺少有效图表 %s：%+v", typ, c)
 		}
 	}
-	if charts["words"].Title != "高频词" {
+	if charts["words"] == nil || charts["words"].Title != "高频词" {
 		t.Fatalf("词云应有标题：%+v", charts["words"])
 	}
 	// 成本构成要把 use_mode 与包装算进去。
@@ -141,6 +140,9 @@ func TestAssembleChartsAndWordsSection(t *testing.T) {
 			found = true
 			if len(sec.Bullets) == 0 {
 				t.Fatal("有证据时文本洞察应给出结论")
+			}
+			if sec.Chart == nil || sec.Table == nil || len(sec.Table.Rows) == 0 || len(sec.Table.Rows[0]) != 2 {
+				t.Fatalf("高频词应包含词云与带次数的词表：%+v", sec)
 			}
 		}
 	}

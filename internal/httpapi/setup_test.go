@@ -8,11 +8,77 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/rf-us/zhihai-radar/internal/config"
+	"github.com/rf-us/zhihai-radar/internal/reef"
 	"github.com/rf-us/zhihai-radar/internal/store"
 )
+
+func TestDialogueOwnerFollowsDatabaseAndAccountAcrossLogins(t *testing.T) {
+	var database atomic.Value
+	database.Store("db-a")
+	upstream := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/api/v1/serverinfo":
+			writeTestJSON(w, reef.ServerInfo{DatabaseID: database.Load().(string), APIVersion: 1})
+		case "/api/login":
+			var login struct{ Username string }
+			if err := json.NewDecoder(r.Body).Decode(&login); err != nil {
+				http.Error(w, "bad login", http.StatusBadRequest)
+				return
+			}
+			id := int64(1)
+			if login.Username == "other" {
+				id = 2
+			}
+			writeTestJSON(w, reef.LoginResult{Token: "test-token", User: reef.User{ID: id, Role: reef.RoleAdmin}})
+		default:
+			http.NotFound(w, r)
+		}
+	})
+	firstPort := httptest.NewServer(upstream)
+	defer firstPort.Close()
+	secondPort := httptest.NewServer(upstream)
+	defer secondPort.Close()
+	st, err := store.Open(filepath.Join(t.TempDir(), "radar.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeTestStore(t, st)
+	if err := st.Migrate(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	login := func(s *Server, username string) string {
+		t.Helper()
+		handler := s.Handler()
+		req := httptest.NewRequest(http.MethodPost, "/api/session", strings.NewReader(`{"username":"`+username+`","password":"test"}`))
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("login: %d %s", rec.Code, rec.Body.String())
+		}
+		return rec.Result().Cookies()[0].Value
+	}
+	first := New(config.Config{ReefBase: firstPort.URL}, st)
+	initial := login(first, "owner")
+	created := callDialogue(t, first.Handler(), initial, http.MethodPost, "/api/dialogue/sessions", nil, http.StatusOK)
+	dialoguePath := "/api/dialogue/sessions/" + created.ID
+
+	second := New(config.Config{ReefBase: secondPort.URL}, st)
+	sameUser := login(second, "owner")
+	callDialogue(t, second.Handler(), sameUser, http.MethodGet, dialoguePath, nil, http.StatusOK)
+	otherUser := login(second, "other")
+	callDialogue(t, second.Handler(), otherUser, http.MethodGet, dialoguePath, nil, http.StatusNotFound)
+	second.sessions["zhihu"] = &session{dialogueOwner: zhihuDialogueOwner(1), expires: time.Now().Add(time.Hour)}
+	callDialogue(t, second.Handler(), "zhihu", http.MethodGet, dialoguePath, nil, http.StatusNotFound)
+
+	database.Store("db-b")
+	otherDB := login(second, "owner")
+	callDialogue(t, second.Handler(), otherDB, http.MethodGet, dialoguePath, nil, http.StatusNotFound)
+}
 
 // newSetupTestServer 起一个假的运行环境，模拟"未初始化 → 用令牌建号 → 可登录"。
 func newSetupTestServer(t *testing.T, needsSetup bool) (*httptest.Server, *Server, string) {
@@ -22,6 +88,8 @@ func newSetupTestServer(t *testing.T, needsSetup bool) (*httptest.Server, *Serve
 	initialized := !needsSetup
 	reefSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case "/api/v1/serverinfo":
+			writeTestJSON(w, map[string]any{"apiVersion": 1, "databaseId": "setup-test"})
 		case "/api/setup/status":
 			writeTestJSON(w, map[string]any{"needsSetup": !initialized, "tokenRequired": true})
 		case "/api/bootstrap-admin":
