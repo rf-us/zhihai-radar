@@ -240,6 +240,30 @@ input:focus {
   word-break: break-all;
 }
 
+/* 知乎 OAuth 入口：仅在后端配置齐全时显示，视觉上次于本地账号登录。 */
+.login__oauth {
+  margin-top: var(--sp-5);
+}
+
+.login__oauth-divider {
+  display: block;
+  margin-bottom: var(--sp-3);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
+.login__oauth .btn {
+  text-decoration: none;
+}
+
+.login__oauth-hint {
+  margin: var(--sp-2) 0 0;
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  text-align: center;
+}
+
 /* ---------- 外壳 ---------- */
 
 .shell {

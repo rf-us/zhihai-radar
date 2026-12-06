@@ -11,6 +11,9 @@ type SetupStatus = {
   demoAccount?: { username: string; password: string }
 }
 
+/** 知乎 OAuth 是否可用：app_id/key/回调三者齐全时后端才返回 true。 */
+type AuthConfig = { enabled: boolean }
+
 // 登录页兼首次使用向导。
 //
 // 全新安装的运行环境里没有账号，此时登录必然失败。页面先问一句
@@ -27,6 +30,7 @@ export default function LoginPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [prefilled, setPrefilled] = useState(false)
+  const [oauthEnabled, setOauthEnabled] = useState(false)
 
   useEffect(() => {
     let alive = true
@@ -49,6 +53,11 @@ export default function LoginPage() {
       })
       // 问不到就按普通登录处理：不能因为探测失败把用户挡在门外。
       .catch(() => { if (alive) setMode('login') })
+    // 后端没配 App ID/Key 时返回 enabled=false，入口保持隐藏；探测失败按隐藏处理。
+    api
+      .get<AuthConfig>('/api/auth/config', { skipAuthRedirect: true })
+      .then((res) => { if (alive) setOauthEnabled(!!res.enabled) })
+      .catch(() => { if (alive) setOauthEnabled(false) })
     return () => { alive = false }
   }, [])
 
@@ -162,6 +171,17 @@ export default function LoginPage() {
             </button>
             <p className="form__error" role="alert">{error}</p>
           </form>
+        ) : null}
+
+        {oauthEnabled && !setup ? (
+          <div className="login__oauth">
+            <span className="login__oauth-divider">或</span>
+            {/* 普通跳转而非 fetch：OAuth 授权在知乎域名完成，回调由服务端处理并写会话 Cookie。 */}
+            <a className="btn btn--ghost btn--block" href="/api/auth/zhihu/start">
+              使用知乎账号登录
+            </a>
+            <p className="login__oauth-hint">授权后只读取公开昵称与头像，不发布任何内容。</p>
+          </div>
         ) : null}
 
         {setup ? (
