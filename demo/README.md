@@ -38,7 +38,14 @@
 `erp.html` 保留为降级入口。更新真实 UI 时，从 reef 仓库重新拷贝
 `internal/webassets/dist/{assets,favicon.ico,favicon.png}` 到 `demo/erp/`，
 并按新 bundle 的哈希文件名改 `demo/erp/index.html` 的 script/link 引用。
-回归测试：`node --test scripts/check-erp-demo.test.mjs`（CI 的 demo-drift job 会跑）。
+
+reef 前端构建会把品牌图写死成 `/assets/rferp-mark-*.png` 绝对路径，站点挂在
+`/demo/erp/` 子目录时这张图 404，左上角 logo 空白。拷贝后要改成相对路径：
+JS 里的 `te=\`/assets/rferp-mark-*.png\`` 改成
+`te=new URL(\`rferp-mark-*.png\`,import.meta.url).href`，CSS 里两处
+`url(/assets/rferp-mark-*.png)` 改成 `url(rferp-mark-*.png)`。
+回归测试：`node --test scripts/check-erp-demo.test.mjs`（CI 的 demo-drift job 会跑），
+会同时检查品牌图文件存在、bundle 里没有绝对 `/assets/rferp-mark-` 引用。
 
 ## 本地预览
 
@@ -87,3 +94,15 @@ CI 将这些文件和整个 `demo/app/` 与当前提交比较。更新前端后�
 
 深链接（`/demo/opportunity/4/report`）由 `404.html` 转成 `?p=` 再回到入口，
 `replay.js` 在应用挂载前还原地址栏，因此刷新不会 404。
+
+### 挂到自己的域名
+
+- **同机 Caddy（推荐）**：把整个 `demo/` 传到服务器，用
+  `deploy/public/Caddyfile` 里的 `static.example.com` 段托管；
+  域名根就是站点根，`try_files {path} /404.html` 负责深链接回退。
+- **GitHub Pages + 自定义域名**：在仓库 Settings → Pages 里填子域名，
+  DNS 加 CNAME 指向 `rf-us.github.io`。GitHub Actions 部署不需要产物里带 `CNAME` 文件。
+
+静态站没有后端，**不能**承担知乎 OAuth 回调。把 `RADAR_EXPERIENCE_URL`
+设为实际服务地址（如 `https://radar.example.com/`），顶栏「实际体验（网页版）」
+才会把评委导回可登录的 live 版本。完整步骤见 `deploy/public/README.md` 的 5.2。

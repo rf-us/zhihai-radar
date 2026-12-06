@@ -1,7 +1,7 @@
 // 用法：node --test scripts/check-erp-demo.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 
 const demo = new URL('../demo/', import.meta.url)
 const erp = new URL('erp/', demo)
@@ -63,6 +63,17 @@ test('默认 ERP 页从 Pages 子路径加载入口，等待回放并先安装 m
   assert.match(boot, /returnUrl\.searchParams\.set\('c', categoryId\)/)
   for (const asset of [...html.matchAll(/href="(\.\/assets\/[^"]+)"/g), ...boot.matchAll(/import\('(\.\/assets\/[^']+)'\)/g)]) {
     assert.ok(readFileSync(new URL(asset[1], erp)).length > 0)
+  }
+})
+
+test('ERP 品牌图使用相对路径，子目录部署不丢左上角 logo', () => {
+  const assets = readdirSync(new URL('assets/', erp))
+  const mark = assets.find((f) => f.startsWith('rferp-mark-'))
+  assert.ok(mark, '品牌图文件应存在')
+  for (const f of assets.filter((f) => /\.(js|css)$/.test(f))) {
+    const s = readFileSync(new URL(`assets/${f}`, erp), 'utf8')
+    // 真实 UI 构建默认写死 /assets/...，子目录部署会 404，左上角 logo 空白。
+    assert.ok(!s.includes('/assets/rferp-mark-'), `${f} 不能引用绝对路径 /assets/rferp-mark-`)
   }
 })
 
