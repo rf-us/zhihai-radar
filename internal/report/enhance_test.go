@@ -123,6 +123,9 @@ func TestAssembleChartsAndWordsSection(t *testing.T) {
 			t.Fatalf("缺少有效图表 %s：%+v", typ, c)
 		}
 	}
+	if charts["words"].Title != "高频词" {
+		t.Fatalf("词云应有标题：%+v", charts["words"])
+	}
 	// 成本构成要把 use_mode 与包装算进去。
 	costChart := charts["cost"]
 	if len(costChart.Values) != 3 {
@@ -385,6 +388,8 @@ func TestNoOrphanLastPageAcrossContentSizes(t *testing.T) {
 
 // 词云回归（issue #53）：一句话重复出现时，不得把它的重叠 6-gram 窗口
 // 当成多个高频词（"为什么都在买/么都在买筋膜/人为什么都在…"）。
+// 改为词典分词后，结果应是真正的词（年轻人/筋膜枪/北美/竞争），
+// 而不是句子碎片。
 func TestAnalyzeWordsDropsOverlappingGramWindows(t *testing.T) {
 	texts := make([]string, 0, 8)
 	for i := 0; i < 4; i++ {
@@ -397,21 +402,47 @@ func TestAnalyzeWordsDropsOverlappingGramWindows(t *testing.T) {
 	}
 	for _, frag := range []string{
 		"为什么都在买", "么都在买筋膜", "人为什么都在", "什么都在买筋",
-		"争太卷是买家", "卷是买家讨论", "家讨论重点",
+		"争太卷是买家", "卷是买家讨论", "家讨论重点", "是买家讨论重",
+		"年轻人为什么", "轻人为什么都", "北美市场带动", "买家讨论重点",
 	} {
 		if got[frag] {
-			t.Fatalf("重叠 6-gram 碎片不应入选：%q → %+v", frag, insight.HotWords)
+			t.Fatalf("句子碎片不应入选：%q → %+v", frag, insight.HotWords)
 		}
 	}
-	// 期望保留短语级结果（按频次并列，具体入选顺序不锁定）
-	for _, want := range []string{"北美市场带动", "买家讨论重点", "筋膜枪"} {
+	for _, want := range []string{"筋膜枪", "年轻人", "北美", "竞争"} {
 		if !got[want] {
-			t.Fatalf("短语级词条 %q 应入选：%+v", want, insight.HotWords)
+			t.Fatalf("分词级词条 %q 应入选：%+v", want, insight.HotWords)
 		}
 	}
 }
 
+// 词云回归：分词后不得再出现「线吸尘器」「吸尘器哪个」这种子串碎片。
+func TestAnalyzeWordsRejectsSubstringFragments(t *testing.T) {
+	texts := []string{
+		"无线吸尘器和有线吸尘器，哪种更适合现代家庭使用？",
+		"无线吸尘器真的比有线吸尘器好用吗？有哪些优缺点？",
+		"国产吸尘器哪个品牌最能打？",
+		"吸尘器有线的好还是无线的好?",
+		"无线吸尘器应该怎样选购？",
+	}
+	insight := analyzeWords(texts, 8, "无线吸尘器")
+	got := map[string]bool{}
+	for _, w := range insight.HotWords {
+		got[w.Word] = true
+	}
+	for _, frag := range []string{"线吸尘器", "吸尘器哪个", "无线吸尘器哪", "吸尘器有线"} {
+		if got[frag] {
+			t.Fatalf("子串碎片不应入选：%q → %+v", frag, insight.HotWords)
+		}
+	}
+	if !got["无线吸尘器"] {
+		t.Fatalf("品类名应完整保留：%+v", insight.HotWords)
+	}
+}
+
 // 词云回归（issue #53）：句子内不得切出跨词窗口；否定/程度词不应被剥掉。
+// 改为词典分词后，「用料对得起价格」这种整句片段会拆成 用料/对得起/价格，
+// 痛点短语「高挡位噪音像电钻」仍作为整词保留。
 func TestAnalyzeWordsKeepsPhraseBoundaries(t *testing.T) {
 	texts := make([]string, 0, 4)
 	for i := 0; i < 4; i++ {
@@ -427,9 +458,9 @@ func TestAnalyzeWordsKeepsPhraseBoundaries(t *testing.T) {
 			t.Fatalf("跨词窗口不应入选：%q → %+v", frag, insight.HotWords)
 		}
 	}
-	for _, want := range []string{"做工", "用料对得起价格", "噪音"} {
+	for _, want := range []string{"做工", "用料", "价格", "高挡位噪音像电钻"} {
 		if !got[want] {
-			t.Fatalf("短语级词条 %q 应入选：%+v", want, insight.HotWords)
+			t.Fatalf("词条 %q 应入选：%+v", want, insight.HotWords)
 		}
 	}
 }

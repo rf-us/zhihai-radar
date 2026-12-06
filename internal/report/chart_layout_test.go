@@ -50,7 +50,38 @@ func TestLayoutWordCloudNeverExceedsRightEdge(t *testing.T) {
 	}
 }
 
-// 回归：单行内相邻词不重叠。
+// 回归：二维词云任意两个词不重叠，且都在可用区域内。
+func TestLayoutWordCloudNoOverlap2D(t *testing.T) {
+	items := []WordItem{
+		{Text: "无线吸尘器", Size: 22}, {Text: "吸尘器", Size: 19},
+		{Text: "续航", Size: 16}, {Text: "吸力", Size: 15},
+		{Text: "尘杯", Size: 14}, {Text: "地刷", Size: 13},
+		{Text: "推荐", Size: 12}, {Text: "国产", Size: 11},
+	}
+	pages := LayoutWordCloud(items, testStartX, testStartY, testMaxX, testMaxY, testGap, fakeWidth)
+	if len(pages) != 1 {
+		t.Fatalf("8 个词应排在一页，实际 %d 页", len(pages))
+	}
+	boxes := pages[0]
+	for i, a := range boxes {
+		if a.X < testStartX-0.001 || a.X+a.Width > testMaxX+0.001 {
+			t.Fatalf("词 %q 横向越界：X=%.2f W=%.2f", a.Text, a.X, a.Width)
+		}
+		if a.Y < testStartY-0.001 || a.Y+a.Size*1.2 > testMaxY+0.001 {
+			t.Fatalf("词 %q 纵向越界：Y=%.2f H=%.2f", a.Text, a.Y, a.Size*1.2)
+		}
+		for j := 0; j < i; j++ {
+			b := boxes[j]
+			if a.X < b.X+b.Width && a.X+a.Width > b.X &&
+				a.Y < b.Y+b.Size*1.2 && a.Y+a.Size*1.2 > b.Y {
+				t.Fatalf("词 %q 与 %q 重叠：a=(%.1f,%.1f,%.1f,%.1f) b=(%.1f,%.1f,%.1f,%.1f)",
+					a.Text, b.Text, a.X, a.Y, a.Width, a.Size*1.2, b.X, b.Y, b.Width, b.Size*1.2)
+			}
+		}
+	}
+}
+
+// 回归：单行内相邻词不重叠（词很多时退回行排）。
 func TestLayoutWordCloudNoOverlap(t *testing.T) {
 	items := []WordItem{
 		{Text: "便携", Size: 20}, {Text: "清洗麻烦", Size: 16},

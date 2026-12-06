@@ -168,10 +168,9 @@ func Assemble(in AssembleInput) Document {
 				fmt.Sprintf("一句话：卖点是%s，麻烦在%s。", insight.Selling[0].Word, insight.PainPoints[0].Word))
 		}
 		if len(insight.HotWords) > 0 {
-			wordsSec.Bullets = append(wordsSec.Bullets,
-				"高频词："+joinPlain(insight.HotWords, 6))
 			// 词云：issue #28 明确要求，放在文字结论之后当视觉索引。
-			chart := &Chart{Type: "words"}
+			// 不再另起一行「高频词：…」——图本身有标题，重复列一遍只是噪音。
+			chart := &Chart{Type: "words", Title: "高频词"}
 			for _, wc := range insight.HotWords {
 				chart.Labels = append(chart.Labels, wc.Word)
 				chart.Values = append(chart.Values, float64(wc.Count))
@@ -459,18 +458,6 @@ func competitionLead(score float64) string {
 	default:
 		return "同类产品不多，供给端还有空位。"
 	}
-}
-
-// joinPlain 只列词，不带次数（用于高频词一行）。
-func joinPlain(items []WordCount, limit int) string {
-	if limit > len(items) {
-		limit = len(items)
-	}
-	parts := make([]string, 0, limit)
-	for _, it := range items[:limit] {
-		parts = append(parts, it.Word)
-	}
-	return strings.Join(parts, "、")
 }
 
 // conditionalSection 按顾虑生成条件章节；缺数据时直说缺，不列通用清单。
