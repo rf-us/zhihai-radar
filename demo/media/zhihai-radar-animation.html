@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>知海选品雷达 · 演示动画</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-muted: #f4f4f5;
+        --line: #e4e4e7;
+        --line-strong: #d4d4d8;
+        --ink: #18181b;
+        --text: #18181b;
+        --text-muted: #52525b;
+        --text-subtle: #71717a;
+        --ok: #1d7a52;
+        --ok-soft: #e7f4ee;
+        --ok-border: #bfe3d3;
+        --warn: #8a5a00;
+        --warn-soft: #fdf3e0;
+        --warn-border: #eed9ac;
+        --danger: #a33333;
+        --danger-soft: #fbeaea;
+        --danger-border: #ecc4c4;
+        --dim-demand: #c2410c;
+        --dim-pain: #b91c1c;
+        --dim-trend: #0f766e;
+        --dim-compete: #1d4ed8;
+        --dim-cost: #6d28d9;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+        --shadow-card: 0 18px 44px -28px rgb(15 23 42 / 0.35);
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #0e1014; overflow: hidden; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      .viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+
+      /* 设计尺寸 1200×680，所有坐标按这个尺寸写 */
+      .stage {
+        width: 1200px; height: 680px; position: relative; overflow: hidden;
+        border-radius: 18px;
+        background:
+          radial-gradient(880px 420px at 14% -14%, #ffffff 0%, transparent 62%),
+          radial-gradient(720px 380px at 104% -4%, #eef2f7 0%, transparent 58%),
+          var(--bg);
+        transform-origin: center center;
+        box-shadow: 0 50px 130px rgb(0 0 0 / 0.55);
+      }
+      body.rec .stage { border-radius: 0; box-shadow: none; }
+
+      /* ---------------- 应用外壳 ---------------- */
+      .app { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+      .topbar {
+        flex: 0 0 52px; display: flex; align-items: center;
+        padding: 0 28px; background: rgb(255 255 255 / 0.92);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand-mark { width: 24px; height: 24px; display: block; border-radius: 6px; }
+      .brand-name { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+      .nav { display: flex; align-items: center; gap: 6px; margin-left: 30px; }
+      .nav-item {
+        padding: 6px 10px; border-radius: 6px; font-size: 12.5px; color: var(--text-muted);
+      }
+      .nav-item.is-active { background: var(--surface-muted); color: var(--text); font-weight: 600; }
+      .top-right {
+        margin-left: auto; display: flex; align-items: center; gap: 12px;
+        font-size: 12px; color: var(--text-subtle);
+      }
+      .top-right .who { color: var(--text-muted); }
+      .top-right .sep { width: 1px; height: 12px; background: var(--line); }
+      .top-right .logout { color: var(--text-muted); }
+
+      .statusbar {
+        flex: 0 0 30px; display: flex; align-items: center; gap: 8px;
+        padding: 0 28px; background: var(--surface-muted);
+        border-bottom: 1px solid var(--line);
+        font-size: 11.5px; color: var(--text-muted);
+      }
+      .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-subtle); }
+      .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px rgb(29 122 82 / 0.12); }
+      .statusbar .divider { width: 1px; height: 10px; background: var(--line-strong); margin: 0 2px; }
+      .statusbar .spacer { flex: 1; }
+      .statusbar .srcs { font-variant-numeric: tabular-nums; }
+      .statusbar .relink { color: var(--text-muted); }
+
+      .main { position: relative; flex: 1; }
+      .page { position: absolute; inset: 18px 40px 20px; opacity: 0; }
+
+      /* ---------------- 通用组件 ---------------- */
+      .masthead { display: flex; align-items: flex-end; justify-content: space-between; height: 44px; }
+      .masthead h1 { margin: 0; font-size: 23px; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+      .masthead .lede { margin: 5px 0 0; font-size: 12.5px; color: var(--text-subtle); }
+      .masthead-side { display: flex; align-items: center; gap: 8px; padding-bottom: 3px; }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; box-shadow: var(--shadow-sm);
+      }
+      .panel-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        padding: 16px 18px 10px;
+      }
+      .panel-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+      .panel-head .sub { font-size: 11px; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+
+      .tag {
+        display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+        border-radius: 999px; background: var(--surface-muted);
+        border: 1px solid var(--line); color: var(--text-muted);
+        font-size: 10.5px; font-weight: 600; white-space: nowrap;
+      }
+      .tag.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+      .tag.warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        height: 42px; padding: 0 20px; border-radius: 8px;
+        background: var(--ink); color: #fafafa;
+        font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .muted { color: var(--text-subtle); }
+      .num { font-variant-numeric: tabular-nums; }
+
+      /* ---------------- 第 1 拍：一句话 ---------------- */
+      .composer {
+        width: 920px; margin: 26px auto 0;
+        padding: 30px 36px 24px; border-radius: 14px;
+        background: var(--surface); border: 1px solid var(--line);
+        box-shadow: var(--shadow-card);
+      }
+      .composer-label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-subtle);
+      }
+      .composer-label i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+      .composer-text {
+        margin-top: 16px; min-height: 64px;
+        font-size: 26px; line-height: 1.72; font-weight: 500; letter-spacing: -0.01em;
+      }
+      .caret {
+        display: inline-block; width: 2px; height: 25px; margin-left: 2px;
+        background: var(--ink); vertical-align: -4px;
+        animation: blink 1.05s steps(1) infinite;
+      }
+      .caret.done { display: none; }
+      .composer-foot {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line);
+      }
+      .composer-hint { font-size: 11.5px; color: var(--text-subtle); }
+      .analyze-btn { position: relative; overflow: visible; }
+      .analyze-btn::after {
+        content: ""; position: absolute; inset: -1px; border-radius: 9px;
+        border: 1px solid rgb(24 24 27 / 0.5); opacity: 0;
+      }
+      .promise {
+        display: flex; align-items: center; justify-content: center; gap: 14px;
+        margin-top: 22px; font-size: 11.5px; color: var(--text-subtle);
+      }
+      .promise i { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+
+      .examples {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        margin-top: 26px;
+      }
+      .ex-label { font-size: 10px; letter-spacing: 0.14em; color: var(--text-subtle); }
+      .ex-chip {
+        display: inline-flex; align-items: center; height: 30px; padding: 0 13px;
+        border: 1px dashed var(--line-strong); border-radius: 999px;
+        font-size: 11px; color: var(--text-muted); background: rgb(255 255 255 / 0.55);
+      }
+      .page-foot {
+        position: absolute; left: 0; right: 0; bottom: 2px; text-align: center;
+        font-size: 10px; letter-spacing: 0.06em; color: var(--text-subtle);
+      }
+
+      /* ---------------- 第 2 拍：取数 ---------------- */
+      .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+      .slot {
+        position: relative; padding: 9px 13px 10px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      }
+      .slot .k { display: block; font-size: 10.5px; color: var(--text-subtle); }
+      .slot .v { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 600; }
+      .slot .tick {
+        position: absolute; top: 10px; right: 11px;
+        width: 15px; height: 15px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--ok-soft); color: var(--ok); font-size: 9px; font-weight: 700;
+      }
+
+      .gather { display: grid; grid-template-columns: 352px 1fr; gap: 14px; margin-top: 12px; height: 400px; }
+
+      .src-card { display: flex; flex-direction: column; }
+      .src {
+        display: flex; align-items: center; gap: 12px;
+        padding: 13px 18px; border-top: 1px solid var(--line);
+      }
+      .src:first-of-type { border-top: 0; }
+      .src-ico {
+        position: relative; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+        border: 1.5px solid var(--line-strong); display: grid; place-items: center;
+        color: var(--text-subtle); font-size: 10px; overflow: hidden;
+      }
+      .src-ico .tick { opacity: 0; }
+      .src.run .src-ico {
+        border-color: transparent;
+        background: conic-gradient(var(--ink) 0deg 70deg, var(--line) 70deg 360deg);
+        animation: spin 0.9s linear infinite;
+      }
+      .src.run .src-ico::after {
+        content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--surface);
+      }
+      .src.done .src-ico {
+        border-color: var(--ok); background: var(--ok); color: #fff;
+      }
+      .src.done .src-ico .tick { opacity: 1; }
+      .src-name { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
+      .src-api { display: block; margin-top: 1px; font-size: 10px; color: var(--text-subtle); letter-spacing: 0.02em; line-height: 1.3; }
+      .src-right { margin-left: auto; text-align: right; }
+      .src-status { display: block; font-size: 11px; color: var(--text-subtle); line-height: 1.35; }
+      .src.run .src-status { color: var(--ink); font-weight: 600; }
+      .src.done .src-status { color: var(--ok); font-weight: 600; }
+      .src-count { display: block; margin-top: 1px; font-size: 10.5px; color: var(--text-subtle); font-variant-numeric: tabular-nums; line-height: 1.3; }
+      .src:not(.done) .src-count { visibility: hidden; }
+      .src-note {
+        margin-top: auto; padding: 11px 18px 13px; border-top: 1px solid var(--line);
+        font-size: 10px; line-height: 1.55; color: var(--text-subtle);
+      }
+
+      .evidence-card { position: relative; display: flex; flex-direction: column; min-width: 0; }
+      .evidence-wait {
+        position: absolute; left: 16px; right: 16px; top: 56px; height: 132px;
+        display: flex; align-items: center; justify-content: center; gap: 9px;
+        border: 1px dashed var(--line-strong); border-radius: 10px;
+        background: rgb(244 244 245 / 0.6);
+        font-size: 11px; color: var(--text-subtle);
+      }
+      .evidence-wait[hidden] { display: none; }
+      .evidence-wait i {
+        width: 12px; height: 12px; border-radius: 50%;
+        border: 2px solid var(--line-strong); border-top-color: var(--text-subtle);
+        animation: spin 0.9s linear infinite;
+      }
+      .evidence-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 18px 8px; }
+      .evidence-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+      .evidence-head h2 b { font-weight: 600; color: var(--text-subtle); font-size: 11.5px; margin-left: 6px; }
+      .evidence-head .sub { font-size: 11px; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+
+      .pain {
+        display: flex; align-items: flex-start; gap: 12px;
+        margin: 0 16px 10px; padding: 14px;
+        background: var(--surface-muted); border: 1px solid transparent; border-radius: 10px;
+      }
+      .sev {
+        flex: 0 0 34px; width: 34px; height: 34px; border-radius: 9px;
+        display: grid; place-items: center;
+        font-size: 15px; font-weight: 700; line-height: 1;
+        color: var(--dim-pain); background: var(--danger-soft); border: 1px solid var(--danger-border);
+        font-variant-numeric: tabular-nums;
+      }
+      .pain-main { min-width: 0; }
+      .pain-q { font-size: 15px; font-weight: 600; line-height: 1.45; }
+      .pain-meta { margin-top: 3px; font-size: 10.5px; color: var(--text-subtle); }
+      .pain-link { margin-left: auto; flex: 0 0 auto; color: var(--text-subtle); font-size: 12px; }
+      .evidence-tally {
+        display: flex; align-items: baseline; gap: 18px;
+        margin: auto 18px 0; padding-top: 12px; border-top: 1px solid var(--line);
+      }
+      .evidence-tally span { font-size: 10px; color: var(--text-subtle); }
+      .evidence-tally b {
+        margin-right: 4px; font-size: 13px; font-weight: 600; color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .evidence-note {
+        margin: 10px 18px 14px; padding-top: 9px; border-top: 1px dashed var(--line);
+        font-size: 10.5px; color: var(--text-subtle); line-height: 1.5;
+      }
+
+      /* ---------------- 第 3 拍：评分 ---------------- */
+      .summary {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto 128px;
+        align-items: center; gap: 24px;
+        height: 84px; margin-top: 10px; padding: 0 20px;
+        background: var(--surface); border: 1px solid var(--line-strong);
+        border-radius: 12px; box-shadow: var(--shadow-sm);
+      }
+      .verdict-block { min-width: 0; }
+      .verdict {
+        position: relative; display: inline-flex; align-items: center; gap: 6px;
+        height: 24px; padding: 0 10px; border-radius: 999px;
+        font-size: 12px; font-weight: 600; white-space: nowrap;
+        background: var(--warn-soft); border: 1px solid var(--warn-border); color: var(--warn);
+      }
+      .verdict::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+      .verdict.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+      .verdict::after {
+        content: ""; position: absolute; inset: -1px; border-radius: 999px;
+        border: 1px solid var(--ok); opacity: 0;
+      }
+      .verdict-reason { margin-top: 5px; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+
+      .scorebox { padding-left: 24px; border-left: 1px solid var(--line); }
+      .score-main { display: flex; align-items: baseline; gap: 9px; }
+      .score-main .big {
+        display: inline-block; min-width: 108px; text-align: right;
+        font-size: 40px; line-height: 0.95; font-weight: 600;
+        letter-spacing: -0.035em; font-variant-numeric: tabular-nums;
+      }
+      .score-main .cap { font-size: 11px; color: var(--text-subtle); }
+      .score-sub { margin-top: 5px; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+      .score-sub b { font-weight: 600; color: var(--text); }
+
+      .cta {
+        position: relative; height: 42px; border-radius: 8px;
+        background: var(--ink); color: #fafafa; box-shadow: var(--shadow-sm);
+      }
+      .cta .label {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        font-size: 12.5px; font-weight: 600; transition: opacity 0.18s ease;
+      }
+      .cta .label.off { opacity: 0; }
+
+      .verify-body { display: grid; grid-template-columns: minmax(0, 1fr) 404px; gap: 14px; margin-top: 12px; height: 402px; }
+      .verify-left { position: relative; min-width: 0; }
+      .panel-card { position: absolute; inset: 0; }
+
+      .dim-row {
+        display: grid; grid-template-columns: 26px 78px minmax(0, 1fr) 56px;
+        align-items: center; gap: 12px;
+        padding: 9px 18px 0;
+      }
+      .dim-code { font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+      .dim-label { font-size: 12.5px; }
+      .meter { height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+      .meter i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--ink); }
+      .meter.empty { background: transparent; border: 1px dashed var(--line-strong); }
+      .meter.empty i { display: none; }
+      .dim-score {
+        text-align: right; font-size: 15px; font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .dim-score.missing { font-size: 11.5px; font-weight: 500; color: var(--text-subtle); }
+      .dim-reason {
+        grid-column: 2 / 5; margin-top: -1px;
+        font-size: 10.5px; color: var(--text-subtle); line-height: 1.45;
+      }
+      .score-foot {
+        position: absolute; left: 18px; right: 18px; bottom: 12px;
+        padding-top: 10px; border-top: 1px solid var(--line);
+        font-size: 10.5px; color: var(--text-subtle);
+      }
+
+      .radar-card { display: flex; flex-direction: column; }
+      .radar-svg { display: block; width: 360px; max-width: 94%; height: auto; margin: 6px auto 0; overflow: visible; }
+      .radar-note { margin: auto auto 14px; font-size: 10.5px; color: var(--text-subtle); }
+
+      .radar-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+      .radar-grid.outer { stroke: var(--line-strong); }
+      .radar-axis { opacity: 0.5; }
+      .radar-partial { fill: var(--ink); fill-opacity: 0.035; stroke: var(--ink); stroke-opacity: 0.5; stroke-width: 1.6; stroke-dasharray: 4 4; stroke-linejoin: round; }
+      .radar-closed { fill: var(--ink); fill-opacity: 0.055; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+      .radar-dot { stroke: var(--surface); stroke-width: 2; }
+      .radar-label { font-size: 10.5px; font-weight: 600; fill: var(--text); font-variant-numeric: tabular-nums; }
+      .radar-value { font-size: 11.5px; font-weight: 700; }
+
+      /* 成本面板（第 4 拍） */
+      .cost-card { opacity: 0; box-shadow: 0 -18px 38px -30px rgb(15 23 42 / 0.5); }
+      .save-btn {
+        display: inline-flex; align-items: center; height: 26px; padding: 0 12px;
+        border-radius: 6px; background: var(--ink); color: #fafafa;
+        font-size: 11px; font-weight: 600; border: 1px solid transparent;
+      }
+      .save-btn.done { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+      .cost-body { display: grid; grid-template-columns: minmax(0, 1fr) 214px; gap: 22px; padding: 2px 18px 0; }
+      .cost-table { font-size: 11.5px; }
+      .cost-tr {
+        display: grid; grid-template-columns: minmax(0, 1fr) 64px 48px 70px;
+        align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line);
+      }
+      .cost-th { padding: 4px 0 6px; font-size: 10px; color: var(--text-subtle); border-bottom: 1px solid var(--line); }
+      .cost-tr span:nth-child(n + 2) { text-align: right; font-variant-numeric: tabular-nums; }
+      .cost-tr .landed { font-weight: 600; }
+      .cost-extras {
+        display: flex; align-items: center; gap: 7px; margin-top: 8px;
+        font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums;
+      }
+      .cost-extras i { color: var(--line-strong); font-style: normal; }
+      .cost-total {
+        display: flex; align-items: baseline; justify-content: space-between;
+        margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
+      }
+      .cost-total span { font-size: 11.5px; color: var(--text-muted); }
+      .cost-total b { font-size: 27px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+      .gate { margin-top: 12px; }
+      .gate-track {
+        position: relative; height: 8px; border-radius: 999px;
+        background: var(--surface-muted); overflow: hidden;
+      }
+      .gate-track i {
+        display: block; height: 100%; width: 0; border-radius: 999px;
+        background: linear-gradient(90deg, #a78bfa, var(--dim-cost));
+      }
+      .gate-track em {
+        position: absolute; top: -2px; bottom: -2px; left: 40%;
+        width: 2px; background: var(--ink); opacity: 0.35;
+      }
+      .gate-labels {
+        display: flex; align-items: center; justify-content: space-between;
+        margin-top: 5px; font-size: 9.5px; color: var(--text-subtle);
+      }
+      .gate-pass {
+        display: flex; align-items: center; gap: 6px; margin-top: 16px;
+        font-size: 10.5px; font-weight: 600; color: var(--ok); opacity: 0;
+      }
+      .gate-pass::before {
+        content: "✓"; width: 15px; height: 15px; border-radius: 50%;
+        display: grid; place-items: center; background: var(--ok); color: #fff; font-size: 8px;
+      }
+      .cost-note { margin: 9px 0 0; font-size: 10px; color: var(--text-subtle); line-height: 1.5; }
+      .cost-right { padding-left: 20px; border-left: 1px solid var(--line); }
+      .cost-kv { margin-bottom: 14px; }
+      .cost-kv span { display: block; font-size: 10.5px; color: var(--text-subtle); }
+      .cost-kv b { display: block; margin-top: 2px; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .cost-kv small { display: block; margin-top: 1px; font-size: 10px; color: var(--text-subtle); }
+      .cost-kv.margin b { font-size: 28px; color: var(--dim-cost); letter-spacing: -0.02em; }
+      .cost-foot {
+        position: absolute; left: 18px; right: 18px; bottom: 13px;
+        padding-top: 9px; border-top: 1px solid var(--line);
+        font-size: 10px; line-height: 1.5; color: var(--text-subtle);
+      }
+      .d5-chip {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 9px 12px; border-radius: 9px;
+        background: #f4effe; border: 1px solid #ddd0f7; color: var(--dim-cost);
+      }
+      .d5-chip span { font-size: 10.5px; font-weight: 600; }
+      .d5-chip b { font-size: 19px; font-variant-numeric: tabular-nums; }
+
+      /* ---------------- 第 5 拍：落地 ---------------- */
+      .adopt-body { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 16px; margin-top: 12px; height: 500px; }
+      .adopt-card { padding: 0 20px 18px; }
+      .adopt-card .panel-head { padding: 16px 0 10px; }
+      .prod {
+        position: relative; padding: 14px 16px 13px; border-radius: 10px;
+        background: var(--surface-muted); border: 1px solid var(--line);
+      }
+      .prod-line { display: flex; align-items: baseline; gap: 9px; }
+      .prod-code {
+        display: inline-flex; align-items: center; height: 21px; padding: 0 7px;
+        border-radius: 5px; background: var(--ink); color: #fafafa;
+        font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em;
+        font-family: "Consolas", "SFMono-Regular", monospace;
+      }
+      .prod-name { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+      .prod-unit { font-size: 11px; color: var(--text-subtle); }
+      .prod-facts { margin-top: 6px; font-size: 10.5px; color: var(--text-subtle); line-height: 1.5; }
+
+      .bom-mini { margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .bom-mini-head {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 8px 12px; background: var(--surface-muted);
+        font-size: 10.5px; color: var(--text-muted); font-weight: 600;
+      }
+      .bom-mini-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 7px 12px; border-top: 1px solid var(--line);
+        font-size: 11.5px;
+      }
+      .bom-mini-row span:last-child { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+
+      .adopt-btn { width: 100%; margin-top: 12px; position: relative; }
+      .adopt-btn::after {
+        content: ""; position: absolute; inset: -1px; border-radius: 9px;
+        border: 1px solid rgb(24 24 27 / 0.5); opacity: 0;
+      }
+
+      .steps { list-style: none; margin: 14px 0 0; padding: 0; }
+      .step { display: flex; align-items: center; gap: 10px; height: 28px; font-size: 11.5px; color: var(--text-subtle); }
+      .step .ic {
+        flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%;
+        border: 1.5px solid var(--line-strong); display: grid; place-items: center;
+        font-size: 9px; color: transparent; background: var(--surface);
+      }
+      .step.done { color: var(--text-muted); }
+      .step.done .ic { border-color: var(--ok); background: var(--ok); color: #fff; }
+      .step.done span:last-child { color: var(--text); }
+
+      .erp {
+        position: relative; display: flex; flex-direction: column; overflow: hidden;
+        border-radius: 12px; border: 1px solid var(--line-strong);
+        background: #f4f6f8; box-shadow: 0 26px 60px -34px rgb(15 23 42 / 0.5);
+      }
+      .erp-top {
+        flex: 0 0 38px; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 16px; background: #1d2633; color: #fff;
+      }
+      .erp-brand { display: flex; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+      .erp-brand span { font-size: 10.5px; font-weight: 500; color: rgb(255 255 255 / 0.55); letter-spacing: 0; }
+      .erp-live { display: flex; align-items: center; gap: 6px; font-size: 10px; color: rgb(255 255 255 / 0.6); }
+      .erp-live i { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
+      .erp-main { flex: 1; padding: 12px 16px 58px; }
+      .erp-crumb { margin-bottom: 9px; font-size: 10px; color: #526174; }
+      .erp-wait {
+        display: flex; align-items: center; gap: 8px;
+        padding: 14px 15px; border: 1px dashed #c6d0da; border-radius: 8px;
+        background: rgb(255 255 255 / 0.6); font-size: 11px; color: #526174;
+      }
+      .erp-wait[hidden] { display: none; }
+      .erp-wait i {
+        width: 12px; height: 12px; border-radius: 50%;
+        border: 2px solid #d5dde5; border-top-color: #526174;
+        animation: spin 0.9s linear infinite;
+      }
+      .erp-card {
+        padding: 13px 15px; margin-bottom: 10px;
+        background: #fff; border: 1px solid #dce2e8; border-radius: 8px;
+      }
+      .erp-prod-head { display: flex; align-items: center; justify-content: space-between; }
+      .erp-prod-head h3 { margin: 0; font-size: 17px; font-weight: 600; color: #202a36; }
+      .erp-badge {
+        position: relative; display: inline-flex; align-items: center; gap: 5px;
+        height: 21px; padding: 0 8px; border-radius: 999px;
+        background: var(--ok-soft); border: 1px solid var(--ok-border); color: var(--ok);
+        font-size: 10px; font-weight: 600;
+      }
+      .erp-badge::before { content: "✓"; font-size: 9px; }
+      .erp-facts { display: flex; gap: 22px; margin-top: 8px; }
+      .erp-facts span { font-size: 10px; color: #526174; }
+      .erp-facts b { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: #202a36; }
+      .erp-bom-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; font-size: 12px; font-weight: 600; color: #202a36; }
+      .erp-bom-head span { font-size: 10px; font-weight: 400; color: #526174; }
+      .erp-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #202a36; }
+      .erp-table th {
+        padding: 6px 8px; background: #f4f6f8; color: #526174;
+        font-size: 10px; font-weight: 600; text-align: left;
+      }
+      .erp-table th:not(:first-child), .erp-table td:not(:first-child) { text-align: right; }
+      .erp-table td { padding: 8px 8px; border-bottom: 1px solid #e3e8ec; font-variant-numeric: tabular-nums; }
+      .erp-table tr:last-child td { border-bottom: 0; }
+      .erp-row { opacity: 0; }
+      .erp-row .row-tick {
+        display: inline-grid; place-items: center; width: 14px; height: 14px;
+        margin-right: 6px; border-radius: 50%;
+        background: var(--ok-soft); color: var(--ok); font-size: 8px; font-weight: 700;
+        vertical-align: -2px;
+      }
+      .erp-receipt-grid { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; font-size: 10px; color: #526174; }
+      .erp-receipt-grid b { font-size: 11.5px; font-weight: 600; color: #202a36; }
+      .erp-receipt-grid i { font-style: normal; color: #c0c9d2; }
+      .erp-source {
+        display: flex; align-items: center; gap: 6px; margin-top: 10px; padding-top: 9px;
+        border-top: 1px dashed #e3e8ec; font-size: 9.5px; color: #526174;
+      }
+      .erp-source b { font-weight: 600; color: #202a36; }
+      .erp-toast {
+        position: absolute; left: 16px; right: 16px; bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 12px; border-radius: 8px;
+        background: #fff; border: 1px solid #cfe4d8;
+        box-shadow: 0 12px 30px -18px rgb(15 23 42 / 0.4);
+        font-size: 10.5px; color: #202a36;
+      }
+      .erp-toast::before {
+        content: "✓"; flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--ok); color: #fff; font-size: 9px;
+      }
+
+      /* ---------------- 第 6 拍：收束 ---------------- */
+      .closing {
+        position: absolute; inset: 0; z-index: 5;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background:
+          radial-gradient(760px 420px at 50% -6%, #1b2430 0%, transparent 62%),
+          radial-gradient(620px 480px at 92% 112%, #12302c 0%, transparent 58%),
+          #0b0d10;
+        opacity: 0;
+      }
+      .closing-mark {
+        width: 112px; height: 112px; border-radius: 27px;
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 34px 70px rgb(0 0 0 / 0.6), 0 0 90px rgb(45 212 191 / 0.12);
+      }
+      .closing-name {
+        margin-top: 26px; font-size: 44px; font-weight: 700; letter-spacing: 0.06em; color: #fafafa;
+      }
+      .closing-tag {
+        margin-top: 12px; font-size: 16px; letter-spacing: 0.02em; color: rgb(255 255 255 / 0.62);
+      }
+      .closing-flow {
+        display: flex; align-items: center; gap: 12px;
+        margin-top: 30px; font-size: 12px; color: rgb(255 255 255 / 0.46);
+      }
+      .closing-flow b { font-weight: 500; color: rgb(255 255 255 / 0.76); }
+      .closing-flow .arrow { color: rgb(255 255 255 / 0.22); }
+      .closing-foot {
+        position: absolute; bottom: 26px; left: 0; right: 0; text-align: center;
+        font-size: 10.5px; letter-spacing: 0.18em; color: rgb(255 255 255 / 0.28);
+      }
+      .closing-halo {
+        position: absolute; width: 760px; height: 760px; border-radius: 50%;
+        background: radial-gradient(circle, rgb(45 212 191 / 0.10) 0%, transparent 64%);
+        top: -300px; left: 50%; transform: translateX(-50%);
+      }
+
+      /* ---------------- 动画 ---------------- */
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes pageIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+      @keyframes pageOut { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @keyframes cardOut { from { opacity: 1; } to { opacity: 0; } }
+      @keyframes sheetUp { from { opacity: 1; transform: translateY(112%); } to { opacity: 1; transform: none; } }
+      @keyframes press { 0%, 100% { transform: none; } 35% { transform: scale(0.968); } 70% { transform: scale(1.005); } }
+      @keyframes ripple { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.07); } }
+      @keyframes pulse { from { opacity: 0.5; transform: scale(0.82); } to { opacity: 0; transform: scale(1.5); } }
+      @keyframes pop { 0%, 100% { transform: none; } 35% { transform: scale(1.08); } }
+      @keyframes closingIn { from { opacity: 0; } to { opacity: 1; } }
+
+      /* ---------------- 拍间切换（顺序敏感） ---------------- */
+      .stage.s1 .p1 { animation: pageIn 0.45s 0.05s both; }
+      .stage.s2 .p1 { opacity: 0; animation: none; }
+      .stage.s2 .p1 * { animation: none !important; }
+      .stage.s3 .p1, .stage.s4 .p1, .stage.s5 .p1, .stage.s6 .p1 { opacity: 0; animation: none; }
+
+      .stage.s2 .p2 { opacity: 1; animation: none; }
+      .stage.s3 .p2 { opacity: 0; animation: none; }
+      .stage.s3 .p2 * { animation: none !important; }
+      .stage.s4 .p2, .stage.s5 .p2, .stage.s6 .p2 { opacity: 0; animation: none; }
+
+      .stage.s3 .p3 { opacity: 1; animation: none; }
+      .stage.s4 .p3 { opacity: 1; animation: none; }
+      .stage.s5 .p3 { opacity: 0; animation: none; }
+      .stage.s5 .p3 *, .stage.s6 .p3 * { animation: none !important; }
+      .stage.s6 .p3 { opacity: 0; animation: none; }
+
+      .stage.s5 .p4 { opacity: 1; animation: none; }
+      .stage.s6 .p4 { opacity: 1; animation: none; }
+      .stage.s6 .p4 * { animation: none !important; }
+
+      /* 第 1 拍入场（基态即终态，便于冻结） */
+      .stage.s1 .composer { animation: riseIn 0.62s 0.08s both; }
+      .stage.s1 .promise { animation: riseIn 0.5s 1.5s both; }
+      .stage.s1 .examples { animation: riseIn 0.5s 1.66s both; }
+      .stage.s1 .page-foot { animation: riseIn 0.5s 1.8s both; }
+      .stage.s1 .analyze-btn { animation: press 0.55s 2.52s both; }
+      .stage.s1 .analyze-btn::after { animation: ripple 0.6s 2.52s forwards; }
+
+      /* 第 2 拍入场 */
+      .stage.s2 .slot { animation: riseIn 0.4s both; }
+      .stage.s2 .slot:nth-child(1) { animation-delay: 0.12s; }
+      .stage.s2 .slot:nth-child(2) { animation-delay: 0.22s; }
+      .stage.s2 .slot:nth-child(3) { animation-delay: 0.32s; }
+      .stage.s2 .slot:nth-child(4) { animation-delay: 0.42s; }
+      .stage.s2 .slot:nth-child(5) { animation-delay: 0.52s; }
+      .stage.s2 .src-note { animation: riseIn 0.4s 0.9s both; }
+      .stage.s2 .pain { animation: riseIn 0.45s var(--d, 0s) both; }
+      .stage.s2 .evidence-tally { animation: riseIn 0.4s 2.15s both; }
+      .stage.s2 .evidence-note { animation: riseIn 0.4s 2.3s both; }
+      .stage.s2 .evidence-head .reveal { animation: fadeIn 0.4s 2.35s both; }
+
+      /* 第 4 拍：成本面板与结论翻转 */
+      .stage.s3 .cost-card { opacity: 0; }
+      .stage.s4 .cost-card { animation: sheetUp 0.5s 0.06s both; }
+      .stage.s4 .save-btn { animation: press 0.45s 0.5s both; }
+      .stage.s4 .score-main .big { animation: pop 0.5s 1.6s both; }
+      .stage.s4 .verdict::after { animation: pulse 0.75s 1.6s forwards; }
+      .stage.s5 .score-card { opacity: 0; animation: none; }
+      .stage.s5 .cost-card, .stage.s6 .cost-card { opacity: 1; animation: none; }
+
+      /* 第 5 拍入场 */
+      .stage.s5 .adopt-btn { animation: press 0.5s 0.5s both; }
+      .stage.s5 .adopt-btn::after { animation: ripple 0.55s 0.5s forwards; }
+      .stage.s5 .erp-prod { animation: riseIn 0.45s 1.3s both; }
+      .stage.s5 .erp-bom { animation: riseIn 0.45s 2.0s both; }
+      .stage.s5 .erp-receipt { animation: riseIn 0.45s 2.45s both; }
+      .stage.s5 .erp-badge { animation: riseIn 0.4s 2.5s both; }
+      .stage.s5 .erp-toast { animation: riseIn 0.45s 2.55s both; }
+
+      /* 第 6 拍入场 */
+      .stage.s6 .closing { animation: closingIn 0.75s 0.05s both; }
+      .stage.s6 .closing-mark { animation: riseIn 0.7s 0.3s both; }
+      .stage.s6 .closing-name { animation: riseIn 0.6s 0.5s both; }
+      .stage.s6 .closing-tag { animation: riseIn 0.6s 0.65s both; }
+      .stage.s6 .closing-flow { animation: riseIn 0.6s 0.8s both; }
+      .stage.s6 .closing-foot { animation: riseIn 0.6s 0.95s both; }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="mark" viewBox="0 0 1024 1024">
+        <rect width="1024" height="1024" rx="224" fill="#141416" />
+        <rect x="1" y="1" width="1022" height="1022" rx="223" fill="none" stroke="#ffffff" stroke-opacity=".08" />
+        <polygon points="512,395 629.9,473.7 584.9,612.3 439.1,612.3 394.1,473.7" fill="none" stroke="#fafafa" stroke-opacity=".12" stroke-width="12" stroke-linejoin="round" />
+        <polygon points="512,300 718.4,444.9 639.6,687.6 384.4,687.6 305.6,444.9" fill="none" stroke="#fafafa" stroke-opacity=".18" stroke-width="10" stroke-linejoin="round" />
+        <g stroke="#fafafa" stroke-opacity=".12" stroke-width="8">
+          <line x1="512" y1="512" x2="512" y2="202" />
+          <line x1="512" y1="512" x2="806.8" y2="416.2" />
+          <line x1="512" y1="512" x2="694.2" y2="762.8" />
+          <line x1="512" y1="512" x2="329.8" y2="762.8" />
+          <line x1="512" y1="512" x2="217.2" y2="416.2" />
+        </g>
+        <polygon points="512,227 694.6,452.7 654.2,707.8 439.1,612.3 305.6,444.9" fill="#fafafa" fill-opacity=".14" stroke="#fafafa" stroke-opacity=".92" stroke-width="26" stroke-linejoin="round" stroke-linecap="round" />
+        <g stroke="#0c0c0e" stroke-width="14">
+          <circle cx="512" cy="227" r="36" fill="#f97316" />
+          <circle cx="694.6" cy="452.7" r="36" fill="#ef4444" />
+          <circle cx="654.2" cy="707.8" r="36" fill="#14b8a6" />
+          <circle cx="439.1" cy="612.3" r="36" fill="#3b82f6" />
+          <circle cx="305.6" cy="444.9" r="36" fill="#8b5cf6" />
+        </g>
+        <circle cx="512" cy="512" r="22" fill="#fafafa" />
+      </symbol>
+    </svg>
+
+    <div class="viewport">
+      <div class="stage" id="stage">
+        <div class="app">
+          <header class="topbar">
+            <div class="brand">
+              <svg class="brand-mark" aria-hidden="true"><use href="#mark" /></svg>
+              <span class="brand-name">知海选品雷达</span>
+            </div>
+            <nav class="nav"><span class="nav-item is-active">选品对话</span></nav>
+            <div class="top-right">
+              <span class="who">admin（admin）</span>
+              <span class="sep"></span>
+              <span class="logout">退出</span>
+            </div>
+          </header>
+
+          <div class="statusbar">
+            <span class="dot ok"></span>
+            <span>RFERP 已连接</span>
+            <span class="divider"></span>
+            <span>接口 1.9 · 产品与 BOM 可写</span>
+            <span class="spacer"></span>
+            <span class="srcs">数据源 4/4</span>
+            <span class="divider"></span>
+            <span class="relink">重新检测</span>
+          </div>
+
+          <main class="main">
+            <!-- 第 1 拍：一句话 -->
+            <section class="page p1">
+              <div class="masthead">
+                <div>
+                  <h1>选品对话</h1>
+                  <p class="lede">一句话说清品类、市场、价格和供应链，缺的会追问。</p>
+                </div>
+              </div>
+
+              <div class="composer">
+                <div class="composer-label"><i></i>你的需求 · 原话</div>
+                <div class="composer-text"><span id="sentence"></span><span class="caret" id="caret"></span></div>
+                <div class="composer-foot">
+                  <span class="composer-hint">回车发送 · 服务端自动拆解为条件</span>
+                  <span class="btn analyze-btn">开始分析 <span>→</span></span>
+                </div>
+              </div>
+
+              <div class="promise">
+                <span>四路取数</span><i></i><span>五维评分</span><i></i><span>成本门禁</span><i></i><span>一键写入 ERP</span>
+              </div>
+
+              <div class="examples">
+                <span class="ex-label">示例问句</span>
+                <span class="ex-chip">便携咖啡机卖到北美，定价 $55</span>
+                <span class="ex-chip">折叠露营灯，$30–80，OEM</span>
+                <span class="ex-chip">宠物饮水机，担心漏电和噪音</span>
+              </div>
+
+              <div class="page-foot">内置 100 个品类 · 未收录品类明确拒答 · 不抓取、不存储知乎用户隐私</div>
+            </section>
+
+            <!-- 第 2 拍：取数 -->
+            <section class="page p2">
+              <div class="masthead">
+                <div>
+                  <h1>分析中 · 筋膜枪</h1>
+                  <p class="lede">四路并发取数，证据与痛点同步归档。</p>
+                </div>
+                <div class="masthead-side"><span class="tag warn" id="gatherPill">0/4 已完成</span></div>
+              </div>
+
+              <div class="slots" style="margin-top: 12px">
+                <div class="slot"><span class="k">品类方向</span><span class="v">筋膜枪</span><span class="tick">✓</span></div>
+                <div class="slot"><span class="k">目标市场</span><span class="v">北美（NA）</span><span class="tick">✓</span></div>
+                <div class="slot"><span class="k">价格带</span><span class="v">$30–80</span><span class="tick">✓</span></div>
+                <div class="slot"><span class="k">供应链</span><span class="v">长期代工</span><span class="tick">✓</span></div>
+                <div class="slot"><span class="k">主要顾虑</span><span class="v">竞争 · 认证</span><span class="tick">✓</span></div>
+              </div>
+
+              <div class="gather">
+                <div class="card src-card">
+                  <div class="panel-head"><h2>数据源</h2><span class="sub">并发</span></div>
+                  <div class="src" data-i="0">
+                    <span class="src-ico"><span class="tick">✓</span></span>
+                    <span>
+                      <span class="src-name">知乎搜索</span>
+                      <span class="src-api">zhihu_search</span>
+                    </span>
+                    <span class="src-right">
+                      <span class="src-status">待取数</span>
+                      <span class="src-count">4 条原文</span>
+                    </span>
+                  </div>
+                  <div class="src" data-i="1">
+                    <span class="src-ico"><span class="tick">✓</span></span>
+                    <span>
+                      <span class="src-name">全网搜索</span>
+                      <span class="src-api">global_search</span>
+                    </span>
+                    <span class="src-right">
+                      <span class="src-status">待取数</span>
+                      <span class="src-count">3 条原文</span>
+                    </span>
+                  </div>
+                  <div class="src" data-i="2">
+                    <span class="src-ico"><span class="tick">✓</span></span>
+                    <span>
+                      <span class="src-name">知乎热榜</span>
+                      <span class="src-api">hot</span>
+                    </span>
+                    <span class="src-right">
+                      <span class="src-status">待取数</span>
+                      <span class="src-count">23 条话题</span>
+                    </span>
+                  </div>
+                  <div class="src" data-i="3">
+                    <span class="src-ico"><span class="tick">✓</span></span>
+                    <span>
+                      <span class="src-name">知乎直答</span>
+                      <span class="src-api">answer</span>
+                    </span>
+                    <span class="src-right">
+                      <span class="src-status">待取数</span>
+                      <span class="src-count">3 个痛点</span>
+                    </span>
+                  </div>
+                  <div class="src-note">无凭证时自动回落离线快照 · 单路失败不阻塞整体，缺失维度按归一化处理</div>
+                </div>
+
+                <div class="card evidence-card">
+                  <div class="evidence-head">
+                    <h2>证据链 <b class="reveal">30 条原文</b></h2>
+                    <span class="sub reveal">有效痛点 3 个 · 严重度合计 13</span>
+                  </div>
+                  <div class="evidence-wait" id="evidenceWait"><i></i>直答 Agent 正在抽取痛点…</div>
+                  <div class="pain" style="--d: 1.42s">
+                    <span class="sev">5</span>
+                    <div class="pain-main">
+                      <div class="pain-q">高挡位噪音像电钻</div>
+                      <div class="pain-meta">知乎直答 · 原文链接已核验</div>
+                    </div>
+                    <span class="pain-link">↗</span>
+                  </div>
+                  <div class="pain" style="--d: 1.66s">
+                    <span class="sev">4</span>
+                    <div class="pain-main">
+                      <div class="pain-q">用十分钟电机发烫</div>
+                      <div class="pain-meta">知乎直答 · 原文链接已核验</div>
+                    </div>
+                    <span class="pain-link">↗</span>
+                  </div>
+                  <div class="pain" style="--d: 1.9s">
+                    <span class="sev">4</span>
+                    <div class="pain-main">
+                      <div class="pain-q">按摩头装拆费力</div>
+                      <div class="pain-meta">知乎直答 · 原文链接已核验</div>
+                    </div>
+                    <span class="pain-link">↗</span>
+                  </div>
+                  <div class="evidence-tally">
+                    <span><b>4</b>知乎搜索</span>
+                    <span><b>3</b>全网搜索</span>
+                    <span><b>23</b>热榜</span>
+                    <span><b>3</b>直答痛点</span>
+                  </div>
+                  <div class="evidence-note">无原文链接的痛点不计分 · 严重度 1–5 · 链接按本次检索白名单归属</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 第 3–4 拍：评分与成本门禁 -->
+            <section class="page p3">
+              <div class="masthead">
+                <div>
+                  <h1>筋膜枪</h1>
+                  <p class="lede">验证卡 #4 · 个护健康 · 知乎 + 全网 + 热榜</p>
+                </div>
+                <div class="masthead-side"><span class="tag" id="dimsTag">D1–D4 已测算</span></div>
+              </div>
+
+              <div class="summary">
+                <div class="verdict-block">
+                  <span class="verdict" id="verdict">需进一步验证</span>
+                  <div class="verdict-reason" id="verdictReason">成本可行性（D5）尚未测算。</div>
+                </div>
+                <div class="scorebox">
+                  <div class="score-main"><span class="big" id="overall">0.00</span><span class="cap">综合分</span></div>
+                  <div class="score-sub">覆盖权重 <b id="conf">80%</b> · <span id="covered">4/5 维已测算</span></div>
+                </div>
+                <div class="cta">
+                  <span class="label" id="ctaCost">去测算成本</span>
+                  <span class="label off" id="ctaDecide">去决策</span>
+                </div>
+              </div>
+
+              <div class="verify-body">
+                <div class="verify-left">
+                  <div class="panel-card card score-card">
+                    <div class="panel-head"><h2>评分依据</h2><span class="sub">综合分只覆盖已测算维度</span></div>
+                    <div class="dim-row">
+                      <span class="dim-code" style="color: var(--dim-demand)">D1</span>
+                      <span class="dim-label">需求热度</span>
+                      <span class="meter"><i id="m1" style="background: var(--dim-demand)"></i></span>
+                      <span class="dim-score" id="s1">0</span>
+                      <span class="dim-reason">命中 4 条问答 · 加权点赞 891 · 评论 280</span>
+                    </div>
+                    <div class="dim-row">
+                      <span class="dim-code" style="color: var(--dim-pain)">D2</span>
+                      <span class="dim-label">痛点强度</span>
+                      <span class="meter"><i id="m2" style="background: var(--dim-pain)"></i></span>
+                      <span class="dim-score" id="s2">0</span>
+                      <span class="dim-reason">有效痛点 3 个 · 严重度合计 13</span>
+                    </div>
+                    <div class="dim-row">
+                      <span class="dim-code" style="color: var(--dim-trend)">D3</span>
+                      <span class="dim-label">趋势信号</span>
+                      <span class="meter"><i id="m3" style="background: var(--dim-trend)"></i></span>
+                      <span class="dim-score" id="s3">0</span>
+                      <span class="dim-reason">热榜命中 · 近 30 天讨论占比 100%</span>
+                    </div>
+                    <div class="dim-row">
+                      <span class="dim-code" style="color: var(--dim-compete)">D4</span>
+                      <span class="dim-label">竞争供给</span>
+                      <span class="meter"><i id="m4" style="background: var(--dim-compete)"></i></span>
+                      <span class="dim-score" id="s4">0</span>
+                      <span class="dim-reason">竞品 1 个 · 价格带离散度 0.00（越高越不推荐）</span>
+                    </div>
+                    <div class="dim-row">
+                      <span class="dim-code" style="color: var(--dim-cost)">D5</span>
+                      <span class="dim-label">成本可行性</span>
+                      <span class="meter empty"><i id="m5" style="background: var(--dim-cost)"></i></span>
+                      <span class="dim-score missing" id="s5">未测算</span>
+                      <span class="dim-reason">保存成本后纳入综合分，不做 0 分补齐</span>
+                    </div>
+                    <div class="score-foot">维度缺失时不补 0，剔除后对剩余权重归一化；覆盖权重 = 实际参与计算的权重之和。</div>
+                  </div>
+
+                  <div class="panel-card card cost-card">
+                    <div class="panel-head"><h2>成本测算</h2><span class="save-btn" id="costSave">保存成本</span></div>
+                    <div class="cost-body">
+                      <div>
+                        <div class="cost-table">
+                          <div class="cost-tr cost-th"><span>零件</span><span>单价</span><span>损耗</span><span>含损耗</span></div>
+                          <div class="cost-tr"><span>无刷电机</span><span>¥18.50</span><span>2%</span><span class="landed">¥18.87</span></div>
+                          <div class="cost-tr"><span>铝合金外壳</span><span>¥12.00</span><span>4%</span><span class="landed">¥12.48</span></div>
+                          <div class="cost-tr"><span>锂电池组 2500mAh</span><span>¥15.80</span><span>1%</span><span class="landed">¥15.96</span></div>
+                        </div>
+                        <div class="cost-extras">物料 ¥47.31 <i>+</i> 包装 ¥6.00 <i>+</i> 头程 ¥8.00</div>
+                        <div class="cost-total"><span>单台总成本</span><b id="costTotal">¥0.00</b></div>
+                        <div class="gate">
+                          <div class="gate-track"><i id="gateFill"></i><em></em></div>
+                          <div class="gate-labels"><span id="gateLabel">毛利率 0%</span><span>40% 满分线</span></div>
+                        </div>
+                        <p class="cost-note">毛利率 =（建议售价 ×（1 − 佣金 15%）− 总成本）／建议售价</p>
+                      </div>
+                      <div class="cost-right">
+                        <div class="cost-kv"><span>建议售价</span><b>¥468.00</b><small>手工指定 · 约 $65</small></div>
+                        <div class="cost-kv margin"><span>毛利率</span><b id="costMargin">0.0%</b><small>≥ 40% 即 D5 满分</small></div>
+                        <div class="d5-chip"><span>D5 成本可行性</span><b id="costD5">0</b></div>
+                        <div class="gate-pass" id="gatePass">成本门禁通过 · D5 = 100</div>
+                      </div>
+                    </div>
+                    <div class="cost-foot">成本门禁：毛利率 ≥ 40% 计 D5 满分；未测算成本时，综合分只覆盖 0.80 权重，不判「值得验证」。</div>
+                  </div>
+                </div>
+
+                <div class="card radar-card">
+                  <div class="panel-head"><h2>五维评分</h2><span class="sub">满分 100</span></div>
+                  <svg class="radar-svg" viewBox="0 0 360 284" role="img" aria-label="五维评分雷达">
+                    <g id="radarGrid"></g>
+                    <g id="radarAxes"></g>
+                    <polygon class="radar-partial" id="radarPartial" points="" />
+                    <polygon class="radar-closed" id="radarClosed" points="" />
+                    <g id="radarDots"></g>
+                    <g id="radarLabels"></g>
+                  </svg>
+                  <p class="radar-note" id="radarNote">轮廓未闭合 = 仍有维度未测算</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 第 5 拍：采纳落地 -->
+            <section class="page p4">
+              <div class="masthead">
+                <div>
+                  <h1>采纳 · 筋膜枪</h1>
+                  <p class="lede">建产品、建零件、写 BOM，一步落进 RFERP。</p>
+                </div>
+                <div class="masthead-side"><span class="tag ok">Saga · 失败回滚 · 重试幂等</span></div>
+              </div>
+
+              <div class="adopt-body">
+                <div class="card adopt-card">
+                  <div class="panel-head"><h2>写入 ERP</h2><span class="sub" id="adoptState">预检通过</span></div>
+                  <div class="prod">
+                    <div class="prod-line">
+                      <span class="prod-code">OPP-4</span>
+                      <span class="prod-name">筋膜枪</span>
+                      <span class="prod-unit">台</span>
+                    </div>
+                    <div class="prod-facts">品类 个护健康 · 来源标记「知乎选品雷达 #4」</div>
+                  </div>
+
+                  <div class="bom-mini">
+                    <div class="bom-mini-head"><span>BOM</span><b>3 行</b></div>
+                    <div class="bom-mini-row"><span>无刷电机</span><span>×1</span></div>
+                    <div class="bom-mini-row"><span>铝合金外壳</span><span>×1</span></div>
+                    <div class="bom-mini-row"><span>锂电池组 2500mAh</span><span>×1</span></div>
+                  </div>
+
+                  <span class="btn adopt-btn">采纳并写入 ERP</span>
+
+                  <ul class="steps">
+                    <li class="step"><span class="ic">✓</span><span>预检 · 编码 OPP-4 可用</span></li>
+                    <li class="step"><span class="ic">✓</span><span>创建产品 OPP-4</span></li>
+                    <li class="step"><span class="ic">✓</span><span>创建零件 × 3（含供应商）</span></li>
+                    <li class="step"><span class="ic">✓</span><span>写入 BOM × 3</span></li>
+                    <li class="step"><span class="ic">✓</span><span>回执 · 已写入 ERP</span></li>
+                  </ul>
+                </div>
+
+                <div class="erp">
+                  <div class="erp-top">
+                    <div class="erp-brand">RFERP <span>产品与 BOM</span></div>
+                    <div class="erp-live"><i></i>已连接</div>
+                  </div>
+                  <div class="erp-main">
+                    <div class="erp-crumb">产品管理 / 产品与 BOM</div>
+                    <div class="erp-wait" id="erpWait"><i></i>正在写入 ERP…</div>
+                    <div class="erp-card erp-prod">
+                      <div class="erp-prod-head">
+                        <h3>筋膜枪</h3>
+                        <span class="erp-badge">已写入</span>
+                      </div>
+                      <div class="erp-facts">
+                        <span>产品编码<b>OPP-4</b></span>
+                        <span>品类<b>个护健康</b></span>
+                        <span>单位<b>台</b></span>
+                      </div>
+                    </div>
+                    <div class="erp-card erp-bom">
+                      <div class="erp-bom-head">BOM 明细 <span>3 行</span></div>
+                      <table class="erp-table">
+                        <thead><tr><th>零件名称</th><th>用量</th><th>损耗率</th></tr></thead>
+                        <tbody>
+                          <tr class="erp-row"><td><i class="row-tick">✓</i>无刷电机</td><td>1</td><td>2%</td></tr>
+                          <tr class="erp-row"><td><i class="row-tick">✓</i>铝合金外壳</td><td>1</td><td>4%</td></tr>
+                          <tr class="erp-row"><td><i class="row-tick">✓</i>锂电池组 2500mAh</td><td>1</td><td>1%</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="erp-card erp-receipt">
+                      <div class="erp-receipt-grid">
+                        <span>写入回执</span>
+                        <b>产品 #4</b><i>·</i><b>零件 3</b><i>·</i><b>BOM 3</b><i>·</i>
+                        <span>幂等键 OPP-4</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="erp-toast">已创建产品 OPP-4（#4）与 3 条 BOM</div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+
+        <!-- 第 6 拍：收束 -->
+        <div class="closing">
+          <div class="closing-halo"></div>
+          <svg class="closing-mark" aria-hidden="true"><use href="#mark" /></svg>
+          <div class="closing-name">知海选品雷达</div>
+          <div class="closing-tag">把知乎上的真实讨论，变成可验证的出海选品结论</div>
+          <div class="closing-flow">
+            <b>知乎讨论</b><span class="arrow">→</span><b>证据链</b><span class="arrow">→</span><b>五维评分</b><span class="arrow">→</span><b>RFERP BOM</b>
+          </div>
+          <div class="closing-foot">知乎黑客松 S3 · 湾区共创季 · 赛道 03「AI × 出海」</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const QS = new URLSearchParams(location.search);
+        const SCRUB = QS.has('scrub');
+        const HOLD = QS.has('hold');
+        const REC = QS.has('rec') || SCRUB;
+
+        const stage = document.getElementById('stage');
+        const sentenceEl = document.getElementById('sentence');
+        const caretEl = document.getElementById('caret');
+        const gatherPill = document.getElementById('gatherPill');
+        const evidenceWait = document.getElementById('evidenceWait');
+        const overallEl = document.getElementById('overall');
+        const confEl = document.getElementById('conf');
+        const coveredEl = document.getElementById('covered');
+        const verdictEl = document.getElementById('verdict');
+        const verdictReasonEl = document.getElementById('verdictReason');
+        const ctaCost = document.getElementById('ctaCost');
+        const ctaDecide = document.getElementById('ctaDecide');
+        const costTotal = document.getElementById('costTotal');
+        const costMargin = document.getElementById('costMargin');
+        const costD5 = document.getElementById('costD5');
+        const costSave = document.getElementById('costSave');
+        const gateFill = document.getElementById('gateFill');
+        const gateLabel = document.getElementById('gateLabel');
+        const gatePass = document.getElementById('gatePass');
+        const radarNote = document.getElementById('radarNote');
+        const dimsTag = document.getElementById('dimsTag');
+        const adoptState = document.getElementById('adoptState');
+        const erpWait = document.getElementById('erpWait');
+        const erpRows = Array.from(document.querySelectorAll('.erp-row'));
+
+        const SENTENCE = '筋膜枪卖到北美，定价 $65，长期代工，担心竞争太卷和认证门槛。';
+
+        const BEATS = [
+          { name: '一句话', hold: 3000 },
+          { name: '取数', hold: 3600 },
+          { name: '评分', hold: 4000 },
+          { name: '成本', hold: 3600 },
+          { name: '落地', hold: 4200 },
+          { name: '收束', hold: 2400 },
+        ];
+        const SCRUB_TOTAL = BEATS.reduce((sum, b) => sum + b.hold, 0) + 1200;
+        window.__scrubTotal = SCRUB_TOTAL;
+
+        /* ---------------- 真实回放数据（品类 #4 · 筋膜枪） ---------------- */
+        const DIMENSIONS = [
+          { key: 'demand', label: '需求热度', color: 'var(--dim-demand)', score: 100 },
+          { key: 'pain', label: '痛点强度', color: 'var(--dim-pain)', score: 52 },
+          { key: 'trend', label: '趋势信号', color: 'var(--dim-trend)', score: 100 },
+          { key: 'competition', label: '竞争供给', color: 'var(--dim-compete)', score: 6 },
+          { key: 'cost', label: '成本可行性', color: 'var(--dim-cost)', score: 100 },
+        ];
+        const SRC_COUNTS = ['4 条原文', '3 条原文', '23 条话题', '3 个痛点'];
+        const SRC_START = [0.5, 0.72, 0.94, 1.16];
+        const SRC_DONE = [1.2, 1.45, 1.68, 1.95];
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+        const progress = (tau, start, duration) => easeOut(clamp((tau - start) / duration, 0, 1));
+        const fmt2 = (value) => value.toFixed(2);
+
+        /* ---------------- 雷达 ---------------- */
+        const NS = 'http://www.w3.org/2000/svg';
+        const radarGrid = document.getElementById('radarGrid');
+        const radarAxes = document.getElementById('radarAxes');
+        const radarDots = document.getElementById('radarDots');
+        const radarLabels = document.getElementById('radarLabels');
+        const radarPartial = document.getElementById('radarPartial');
+        const radarClosed = document.getElementById('radarClosed');
+        const CENTER = { x: 180, y: 148 };
+        const RADIUS = 100;
+        const LABEL_RADIUS = 138;
+
+        const axes = [];
+        const dots = [];
+        const labels = [];
+        const valueTexts = [];
+
+        function pointAt(index, value) {
+          const angle = (index * 2 * Math.PI) / 5 - Math.PI / 2;
+          return {
+            x: CENTER.x + Math.cos(angle) * value,
+            y: CENTER.y + Math.sin(angle) * value,
+          };
+        }
+        function pointsAttr(list) {
+          return list.map((p) => `${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+        }
+        function svgEl(name, attrs) {
+          const node = document.createElementNS(NS, name);
+          for (const key in attrs) node.setAttribute(key, attrs[key]);
+          return node;
+        }
+
+        function buildRadar() {
+          [25, 50, 75, 100].forEach((level, index) => {
+            const pts = DIMENSIONS.map((_, dim) => pointAt(dim, level));
+            radarGrid.appendChild(
+              svgEl('polygon', {
+                points: pointsAttr(pts),
+                class: 'radar-grid' + (index === 3 ? ' outer' : ''),
+              })
+            );
+          });
+
+          DIMENSIONS.forEach((dim, index) => {
+            const end = pointAt(index, RADIUS);
+            const axis = svgEl('line', {
+              x1: CENTER.x,
+              y1: CENTER.y,
+              x2: end.x,
+              y2: end.y,
+              stroke: dim.color,
+              class: 'radar-axis',
+              'stroke-width': 1,
+            });
+            radarAxes.appendChild(axis);
+            axes.push(axis);
+
+            const dot = svgEl('circle', {
+              r: 4.5,
+              fill: dim.color,
+              class: 'radar-dot',
+              opacity: 0,
+              'data-dim': dim.key,
+            });
+            radarDots.appendChild(dot);
+            dots.push(dot);
+
+            const labelPos = pointAt(index, LABEL_RADIUS);
+            const text = svgEl('text', {
+              x: labelPos.x.toFixed(2),
+              y: labelPos.y.toFixed(2),
+              'text-anchor': 'middle',
+              class: 'radar-label',
+            });
+            text.appendChild(document.createTextNode(dim.label));
+            const value = svgEl('tspan', {
+              x: labelPos.x.toFixed(2),
+              dy: 13,
+              class: 'radar-value',
+            });
+            value.textContent = '0';
+            text.appendChild(value);
+            radarLabels.appendChild(text);
+            labels.push(text);
+            valueTexts.push(value);
+          });
+        }
+        buildRadar();
+
+        function setIsMissing(isMissing) {
+          if (isMissing) {
+            radarPartial.setAttribute('opacity', 1);
+            radarClosed.setAttribute('opacity', 0);
+          } else {
+            radarPartial.setAttribute('opacity', 0);
+            radarClosed.setAttribute('opacity', 1);
+          }
+        }
+
+        function renderRadar(beat, tau) {
+          let values;
+          if (beat === 3) {
+            values = DIMENSIONS.slice(0, 4).map((dim, index) => {
+              return dim.score * progress(tau, 0.45 + index * 0.09, 1.1);
+            });
+            values[4] = null;
+          } else {
+            const p = progress(tau, 0.55, 1.05);
+            values = [100, 52, 100, 6, p > 0 ? (beat > 4 ? 100 : 100 * p) : null];
+          }
+
+          const missing = values[4] === null;
+          const writing = !missing && beat === 4 && tau < 1.6;
+          radarNote.textContent = missing
+            ? '轮廓未闭合 = 仍有维度未测算'
+            : writing
+              ? 'D5 回写中 = 综合分重新归一化'
+              : '五维闭合 = 成本已纳入综合分';
+          if (dimsTag) {
+            dimsTag.textContent = missing
+              ? 'D1–D4 已测算'
+              : writing
+                ? 'D5 回写中…'
+                : 'D1–D5 已测算';
+            dimsTag.classList.toggle('warn', writing);
+            dimsTag.classList.toggle('ok', !missing && !writing);
+          }
+
+          const measured = values.filter((value) => value !== null);
+          const measuredPoints = [];
+          const allPoints = [];
+          values.forEach((value, index) => {
+            const v = value === null ? 0 : value;
+            const p = pointAt(index, v);
+            allPoints.push(p);
+            if (value !== null) measuredPoints.push(p);
+            const dot = dots[index];
+            dot.setAttribute('cx', p.x.toFixed(2));
+            dot.setAttribute('cy', p.y.toFixed(2));
+            dot.setAttribute('opacity', value !== null && value > 2 ? 1 : 0);
+          });
+
+          setIsMissing(missing);
+          if (missing) {
+            radarPartial.setAttribute('points', pointsAttr(measuredPoints));
+            radarClosed.setAttribute('points', pointsAttr(allPoints));
+          } else {
+            radarClosed.setAttribute('points', pointsAttr(allPoints));
+          }
+
+          values.forEach((value, index) => {
+            const dim = DIMENSIONS[index];
+            const measuredNow = value !== null;
+            const axis = axes[index];
+            if (index === 4) {
+              axis.setAttribute('stroke', measuredNow ? dim.color : 'var(--text-subtle)');
+              axis.setAttribute('stroke-dasharray', measuredNow ? 'none' : '4 4');
+              axis.setAttribute('opacity', measuredNow ? 1 : 0.45);
+            }
+            if (measuredNow) {
+              valueTexts[index].textContent = String(Math.round(value));
+              valueTexts[index].setAttribute('fill', dim.color);
+            } else {
+              valueTexts[index].textContent = '未测算';
+              valueTexts[index].setAttribute('fill', 'var(--text-subtle)');
+            }
+          });
+
+          const fill = ['#m1', '#m2', '#m3', '#m4', '#m5'];
+          const score = ['#s1', '#s2', '#s3', '#s4', '#s5'];
+          values.forEach((value, index) => {
+            const meter = document.querySelector(fill[index]);
+            const scoreEl = document.querySelector(score[index]);
+            if (value === null) {
+              meter.style.width = '0%';
+              scoreEl.textContent = '未测算';
+              scoreEl.classList.add('missing');
+            } else {
+              meter.style.width = Math.round(value) + '%';
+              scoreEl.textContent = String(Math.round(value));
+              scoreEl.classList.remove('missing');
+            }
+          });
+        }
+
+        /* ---------------- 各拍动态 ---------------- */
+        const sourceRows = Array.from(document.querySelectorAll('.src'));
+        const stepEls = Array.from(document.querySelectorAll('.step'));
+
+        function setSourceRow(index, state) {
+          const row = sourceRows[index];
+          row.classList.remove('run', 'done');
+          if (state === 'run') row.classList.add('run');
+          if (state === 'done') row.classList.add('done');
+          const status = row.querySelector('.src-status');
+          const count = row.querySelector('.src-count');
+          status.textContent = state === 'done' ? '已完成' : state === 'run' ? '取数中…' : '待取数';
+          count.textContent = state === 'done' ? SRC_COUNTS[index] : '—';
+        }
+
+        function resetSources() {
+          sourceRows.forEach((_, index) => setSourceRow(index, 'wait'));
+          gatherPill.textContent = '0/4 已完成';
+          gatherPill.classList.remove('ok');
+          evidenceWait.hidden = false;
+        }
+        function renderSources(tau) {
+          let done = 0;
+          SRC_START.forEach((start, index) => {
+            if (tau >= SRC_DONE[index]) {
+              setSourceRow(index, 'done');
+              done += 1;
+            } else if (tau >= start) {
+              setSourceRow(index, 'run');
+            } else {
+              setSourceRow(index, 'wait');
+            }
+          });
+          gatherPill.textContent = `${done}/4 已完成`;
+          gatherPill.classList.toggle('ok', done === 4);
+          gatherPill.classList.toggle('warn', done !== 4);
+          evidenceWait.hidden = tau >= 1.42;
+        }
+
+        function setVerdict(ok) {
+          verdictEl.textContent = ok ? '值得验证' : '需进一步验证';
+          verdictEl.classList.toggle('ok', ok);
+          verdictReasonEl.textContent = ok
+            ? '综合分与痛点强度达到验证门槛，且已有成本测算。'
+            : '成本可行性（D5）尚未测算。';
+        }
+
+        function renderSummary(beat, tau) {
+          let value;
+          if (beat === 3) {
+            value = 76.25 * progress(tau, 0.45, 1.3);
+            confEl.textContent = '80%';
+            coveredEl.textContent = '4/5 维已测算';
+            setVerdict(false);
+            ctaCost.classList.remove('off');
+            ctaDecide.classList.add('off');
+          } else {
+            value = tau >= 1.6 ? 81 : 76.25;
+            confEl.textContent = tau >= 1.6 ? '100%' : '80%';
+            coveredEl.textContent = tau >= 1.6 ? '5/5 维已测算' : '4/5 维已测算';
+            const ok = tau >= 1.6;
+            setVerdict(ok);
+            ctaCost.classList.toggle('off', ok);
+            ctaDecide.classList.toggle('off', !ok);
+          }
+          const rounded = Math.round(value * 100) / 100;
+          overallEl.textContent = Number.isInteger(rounded) ? String(rounded) : fmt2(rounded);
+        }
+
+        function renderCost(tau) {
+          costTotal.textContent = '¥' + fmt2(61.31 * progress(tau, 0.22, 0.28));
+          const margin = 71.9 * progress(tau, 0.28, 0.22);
+          costMargin.textContent = margin.toFixed(1) + '%';
+          gateFill.style.width = margin.toFixed(1) + '%';
+          gateLabel.textContent = '毛利率 ' + margin.toFixed(1) + '%';
+          costD5.textContent = String(Math.round(100 * progress(tau, 0.55, 1.05)));
+          gatePass.style.opacity = tau >= 1.6 ? '1' : '0';
+          const saved = tau >= 0.5;
+          costSave.textContent = saved ? '已保存' : '保存成本';
+          costSave.classList.toggle('done', saved);
+        }
+
+        const WRITE_TIMES = [2.05, 2.2, 2.35];
+
+        function renderAdopt(tau) {
+          const times = [0.85, 1.25, 1.6, 2.05, 2.45];
+          stepEls.forEach((el, index) => {
+            el.classList.toggle('done', tau >= times[index]);
+          });
+          erpRows.forEach((row, index) => {
+            const p = easeOut(clamp((tau - WRITE_TIMES[index]) / 0.4, 0, 1));
+            row.style.opacity = String(p);
+            row.style.transform = p >= 1 ? 'none' : `translateY(${(1 - p) * 8}px)`;
+          });
+          erpWait.hidden = tau >= 2.0;
+          adoptState.textContent = tau >= 2.45 ? '已写入 ERP' : '预检通过';
+        }
+
+        function resetAdopt() {
+          stepEls.forEach((el) => el.classList.remove('done'));
+          erpRows.forEach((row) => {
+            row.style.opacity = '';
+            row.style.transform = '';
+          });
+          erpWait.hidden = false;
+          adoptState.textContent = '预检通过';
+        }
+
+        function renderFrame(beat, tauRaw) {
+          const tau = Math.min(tauRaw, BEATS[beat - 1].hold / 1000);
+
+          if (beat === 1) {
+            const p = clamp((tau - 0.35) / 1.4, 0, 1);
+            sentenceEl.textContent = SENTENCE.slice(0, Math.floor(SENTENCE.length * p));
+            caretEl.classList.toggle('done', p >= 1);
+          }
+
+          if (beat === 2) renderSources(tau);
+
+          if (beat === 3 || beat === 4) {
+            renderRadar(beat, tau);
+            renderSummary(beat, tau);
+          }
+          if (beat === 4) renderCost(tau);
+          if (beat === 5) renderAdopt(tau);
+          if (beat === 6) renderAdopt(99);
+        }
+
+        /* ---------------- 切拍 ---------------- */
+        let current = 1;
+        let frozen = false;
+        let auto = false;
+        let beatT = 0;
+        let lastTs = 0;
+        let timer = null;
+        let rafId = 0;
+
+        function apply(n) {
+          current = n;
+          stage.className = 'stage';
+          for (let i = 1; i <= n; i++) stage.classList.add('s' + i);
+
+          beatT = 0;
+          lastTs = 0;
+
+          if (n === 1) {
+            sentenceEl.textContent = '';
+            caretEl.classList.remove('done');
+          }
+          if (n === 2) resetSources();
+          if (n === 3) {
+            overallEl.textContent = '0.00';
+            confEl.textContent = '80%';
+            coveredEl.textContent = '4/5 维已测算';
+            setVerdict(false);
+            ctaCost.classList.remove('off');
+            ctaDecide.classList.add('off');
+          }
+          if (n === 4) {
+            overallEl.textContent = '76.25';
+            confEl.textContent = '80%';
+            coveredEl.textContent = '4/5 维已测算';
+            setVerdict(false);
+            ctaCost.classList.remove('off');
+            ctaDecide.classList.add('off');
+            costSave.textContent = '保存成本';
+            costSave.classList.remove('done');
+          }
+          if (n === 5) resetAdopt();
+
+          renderFrame(n, 0);
+          if (!frozen) ensureClock();
+        }
+
+        /* ---------------- 内部时钟（普通播放） ---------------- */
+        function tick(ts) {
+          rafId = 0;
+          if (frozen) return;
+          if (lastTs) beatT += Math.min(0.12, (ts - lastTs) / 1000);
+          lastTs = ts;
+          renderFrame(current, beatT);
+          rafId = requestAnimationFrame(tick);
+        }
+        function ensureClock() {
+          if (!rafId && !frozen) rafId = requestAnimationFrame(tick);
+        }
+
+        function nextBeat() {
+          if (!auto) return;
+          if (current >= BEATS.length) {
+            auto = false;
+            return;
+          }
+          apply(current + 1);
+          schedule();
+        }
+        function schedule() {
+          clearTimeout(timer);
+          if (!auto) return;
+          timer = setTimeout(nextBeat, BEATS[current - 1].hold);
+        }
+
+        /* ---------------- 逐帧确定性渲染（?scrub=1） ---------------- */
+        window.__scrub = function (ms) {
+          const t = Math.max(0, Math.min(ms, SCRUB_TOTAL - 1));
+          let n = BEATS.length;
+          let tau = BEATS[BEATS.length - 1].hold;
+          let acc = 0;
+          for (let i = 0; i < BEATS.length; i++) {
+            if (t < acc + BEATS[i].hold) {
+              n = i + 1;
+              tau = t - acc;
+              break;
+            }
+            acc += BEATS[i].hold;
+          }
+          apply(n);
+          renderFrame(n, tau / 1000);
+          for (const animation of document.getAnimations()) {
+            try {
+              animation.pause();
+              animation.currentTime = tau;
+            } catch (error) {
+              /* 动画可能已被移除 */
+            }
+          }
+          return { beat: n, tau };
+        };
+
+        /* ---------------- 自适应 ---------------- */
+        function fit() {
+          const scale = REC
+            ? Math.max(innerWidth / 1200, innerHeight / 680)
+            : Math.min(innerWidth / 1260, (innerHeight - 60) / 740, 1.12);
+          stage.style.transform = 'scale(' + Math.max(0.3, scale) + ')';
+        }
+        window.addEventListener('resize', fit);
+        if (REC) document.body.classList.add('rec');
+        fit();
+
+        /* ---------------- 启动 ---------------- */
+        if (SCRUB) {
+          frozen = true;
+          auto = false;
+          apply(1);
+          window.__scrub(0);
+        } else if (HOLD) {
+          frozen = true;
+          auto = false;
+          apply(1);
+          const startOnce = () => {
+            window.removeEventListener('click', startOnce);
+            frozen = false;
+            auto = true;
+            apply(1);
+            schedule();
+          };
+          window.addEventListener('click', startOnce);
+        } else {
+          auto = true;
+          apply(1);
+          schedule();
+        }
+      })();
+    </script>
+  </body>
+</html>

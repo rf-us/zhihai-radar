@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知海选品雷达 · 演示视频</title>
+    <meta name="description" content="22 秒看完：从知乎讨论、四路取数、五维评分，到 RFERP 的 BOM。" />
+    <meta property="og:title" content="知海选品雷达 · 演示视频" />
+    <meta property="og:description" content="从知乎讨论，到 RFERP 的 BOM。22 秒 / 4K。" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:image" content="https://zhihai-radar.rferp.cn/demo/media/poster.jpg" />
+    <meta property="og:video" content="https://zhihai-radar.rferp.cn/demo/media/zhihai-radar-demo-4k.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="3840" />
+    <meta property="og:video:height" content="2160" />
+    <style>
+      :root {
+        --ink: #fafafa;
+        --muted: rgb(255 255 255 / 0.56);
+        --line: rgb(255 255 255 / 0.1);
+        --bg: #0b0d10;
+      }
+      * { box-sizing: border-box; }
+      html { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 480px at 50% -10%, #1a2430 0%, transparent 62%),
+          radial-gradient(700px 500px at 92% 108%, #12302c 0%, transparent 56%),
+          var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 26px 0 42px; }
+      header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding-bottom: 20px; border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: 0.01em; }
+      .mark { width: 30px; height: 30px; border-radius: 8px; display: block; }
+      .tag { font-size: 11px; letter-spacing: 0.12em; color: var(--muted); }
+      main { padding-top: 30px; }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.18; letter-spacing: -0.01em; font-weight: 700; }
+      .lede { margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+      .player {
+        margin-top: 26px; overflow: hidden;
+        background: #000; border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: 0 34px 90px rgb(0 0 0 / 0.55);
+      }
+      video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+      .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+      .chip { display: inline-flex; align-items: center; height: 27px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px; }
+      .links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; }
+      .links a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.25); padding-bottom: 1px; }
+      .links a:hover { border-bottom-color: var(--ink); }
+      .note { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.7; color: var(--muted); }
+      @media (max-width: 720px) {
+        .wrap { width: min(1180px, calc(100% - 28px)); padding-top: 18px; }
+        header { align-items: flex-start; flex-direction: column; gap: 8px; }
+        .links { margin-left: 0; width: 100%; }
+        .player { border-radius: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="../">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#141416" />
+            <polygon points="16,6.2 25.2,12.8 21.7,23.6 10.3,23.6 6.8,12.8" fill="none" stroke="#fafafa" stroke-opacity=".28" />
+            <polygon points="16,8.4 22.4,13 19.9,20.4 13.4,17.2 9.6,13" fill="#fafafa" fill-opacity=".14" stroke="#fafafa" stroke-opacity=".9" stroke-linejoin="round" />
+            <g>
+              <circle cx="16" cy="8.4" r="1.6" fill="#f97316" />
+              <circle cx="22.4" cy="13" r="1.6" fill="#ef4444" />
+              <circle cx="19.9" cy="20.4" r="1.6" fill="#14b8a6" />
+              <circle cx="13.4" cy="17.2" r="1.6" fill="#3b82f6" />
+              <circle cx="9.6" cy="13" r="1.6" fill="#8b5cf6" />
+            </g>
+          </svg>
+          知海选品雷达
+        </a>
+        <span class="tag">知乎黑客松 S3 · 湾区共创季 · 赛道 03「AI × 出海」</span>
+      </header>
+
+      <main>
+        <h1>从知乎讨论，到 ERP 的 BOM。</h1>
+        <p class="lede">22 秒看完：一句话选品 → 四路取数 → 五维评分 → 成本门禁 → 采纳进 RFERP。</p>
+
+        <div class="player">
+          <video controls playsinline preload="metadata" poster="./poster.jpg">
+            <source src="./zhihai-radar-demo-4k.mp4" type="video/mp4" />
+            你的浏览器不支持内嵌视频，<a href="./zhihai-radar-demo-4k.mp4">点此下载</a>。
+          </video>
+        </div>
+
+        <div class="meta">
+          <span class="chip">4K · 60 fps</span>
+          <span class="chip">22 秒</span>
+          <span class="chip">H.264 · 12 MB</span>
+          <span class="links">
+            <a href="./zhihai-radar-animation.html">打开动画源文件</a>
+            <a href="./zhihai-radar-demo-4k.mp4" download>下载 4K 原片</a>
+            <a href="../">返回演示站</a>
+          </span>
+        </div>
+
+        <p class="note">
+          画面数据来自仓库内真实录制的回放快照 <code>demo/data/replay.json</code> 品类 #4「筋膜枪」；
+          供应商与价格为脱敏后的演示值，采纳结果为回放展示。<br />
+          静态站没有后端，不能运行新的分析；实际体验请使用客户端或服务器版本。
+        </p>
+      </main>
+    </div>
+  </body>
+</html>
