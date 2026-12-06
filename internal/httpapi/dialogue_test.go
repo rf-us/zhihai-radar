@@ -34,10 +34,14 @@ func newDialogueTestServer(t *testing.T, src source.Source) (*Server, http.Handl
 	if err := st.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
+	now := time.Now()
 	s := New(config.Config{Source: "fixture"}, st)
 	s.analyzer = service.NewAnalyzer(src, st)
+	// 固定服务端时钟：报告 PDF 的创建时间来自 s.now()，同一测试里两次导出
+	// 若跨秒会得到不同字节，TestDialogueEditAfterDone 会偶发失败。
+	s.now = func() time.Time { return now }
 	for _, id := range []string{"first", "second"} {
-		s.sessions[id] = &session{expires: time.Now().Add(time.Hour)}
+		s.sessions[id] = &session{expires: now.Add(time.Hour)}
 	}
 	return s, s.Handler()
 }
