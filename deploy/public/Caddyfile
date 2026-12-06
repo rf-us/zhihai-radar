@@ -27,6 +27,21 @@ demo.example.com {
 	}
 }
 
+# OAuth 用户打开 ERP 用的公网域名（可选）。
+#
+# 只有当 radar 配置了 RADAR_ERP_PUBLIC_BASE=https://erp.example.com/ 时才需要。
+# 反代到 radar 的 ERP UI 代理（127.0.0.1:8085），代理会校验一次性票据并注入
+# 演示账号 token；不要把 8085 直接暴露到公网。
+erp.example.com {
+	reverse_proxy 127.0.0.1:8085
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+	}
+}
+
 # 本地调试（没有域名时先这么用）：caddy run 后访问 http://127.0.0.1:8088
 :8088 {
 	reverse_proxy 127.0.0.1:8090

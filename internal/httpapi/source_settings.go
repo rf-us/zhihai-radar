@@ -30,7 +30,12 @@ func (s *Server) handleGetSourceSettings(w http.ResponseWriter, r *http.Request,
 }
 
 // handleUpdateSourceSettings PUT /api/settings/source
-func (s *Server) handleUpdateSourceSettings(w http.ResponseWriter, r *http.Request, _ *session) {
+func (s *Server) handleUpdateSourceSettings(w http.ResponseWriter, r *http.Request, sess *session) {
+	// 数据源与 Access Secret 是全局的；知乎体验账号不能替所有人改。
+	if sess.oauth {
+		writeErr(w, http.StatusForbidden, "知乎体验账号不能修改全局数据源")
+		return
+	}
 	if s.sets == nil {
 		writeErr(w, http.StatusNotImplemented, "当前部署不支持运行时切换数据源")
 		return

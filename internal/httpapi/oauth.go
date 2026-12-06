@@ -9,8 +9,6 @@ import (
 	"net/url"
 	"strings"
 	"time"
-
-	"github.com/rf-us/zhihai-radar/internal/reef"
 )
 
 const (
@@ -21,8 +19,14 @@ const (
 )
 
 // handleAuthConfig GET /api/auth/config（免登录）：前端据此显示/隐藏知乎登录入口。
+//
+// 只有 OAuth 与共享演示 ERP 账号都配齐时才返回 enabled：否则用户能完成知乎
+// 授权却拿不到 ERP 会话，走到采纳一步才失败，比入口直接隐藏更糟。
 func (s *Server) handleAuthConfig(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, http.StatusOK, map[string]any{"enabled": s.cfg.OAuthEnabled()})
+	writeJSON(w, http.StatusOK, map[string]any{
+		"enabled": s.cfg.OAuthDemoReady(),
+		"erpDemo": s.cfg.OAuthDemoReady(),
+	})
 }
 
 // handleZhihuAuthStart GET /api/auth/zhihu/start：302 到知乎授权页。
@@ -92,6 +96,37 @@ func (s *Server) handleZhihuAuthCallback(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
+	// 知乎身份只负责“谁来了”；真正能不能用产品由共享 ERP 演示账号决定。
+	// 这里必须拿到真实的 reef token：否则采纳、零件列表、打开 ERP 都会失败。
+	demoUser := strings.TrimSpace(s.cfg.ReefDemoUser)
+	demoPass := s.cfg.ReefDemoPass
+	if demoUser == "" || demoPass == "" {
+		writeErr(w, http.StatusServiceUnavailable, "知乎登录已停用：未配置 REEF_DEMO_USER / REEF_DEMO_PASS")
+		return
+	}
+	databaseID, err := s.reefDatabaseID(ctx)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "读取 ERP 数据库身份失败："+err.Error())
+		return
+	}
+	demo, err := s.reef.Login(ctx, demoUser, demoPass)
+	if err != nil {
+		writeErr(w, http.StatusBadGateway, "知乎登录成功，但 ERP 演示账号不可用："+err.Error())
+		return
+	}
+	// 登录期间数据库若被切换，会话会指到另一套数据；和密码登录一样直接拒绝。
+	if databaseID != "" {
+		if err := s.checkReefDatabase(ctx, databaseID); err != nil {
+			writeErr(w, http.StatusBadGateway, "ERP 数据库已变化，请重试："+err.Error())
+			return
+		}
+	}
+	display := strings.TrimSpace(user.Fullname)
+	if display == "" {
+		display = "知乎用户"
+	}
+	demo.User.DisplayName = display + "（知乎体验）"
+
 	// 建立应用自己的会话；OAuth token 只存内存，不下发前端。
 	id, err := newSessionID()
 	if err != nil {
@@ -100,12 +135,14 @@ func (s *Server) handleZhihuAuthCallback(w http.ResponseWriter, r *http.Request)
 	}
 	s.mu.Lock()
 	s.sessions[id] = &session{
-		token: "", // OAuth 会话不需要 reef token
-		user: reef.User{
-			ID: user.UID, Username: user.Fullname, Role: "viewer",
-		},
-		dialogueOwner: zhihuDialogueOwner(user.UID),
-		expires:       s.now().Add(sessionTTL),
+		token:          demo.Token,
+		user:           demo.User,
+		reefName:       demoUser,
+		reefPass:       demoPass,
+		reefDatabaseID: databaseID,
+		dialogueOwner:  zhihuDialogueOwner(user.UID),
+		oauth:          true,
+		expires:        s.now().Add(sessionTTL),
 	}
 	s.mu.Unlock()
 	http.SetCookie(w, &http.Cookie{

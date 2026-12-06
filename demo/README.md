@@ -23,11 +23,13 @@
 
 输入内置品类以外的词会得到明确的拒答，不会假装分析。
 
-## 演示 ERP（真实构建产物）
+## 演示 ERP
 
-采纳成功后「打开 ERP 界面」进入 `erp/index.html`：这是 **RFERP（仁风仓库管理系统）
-React 前端的真实构建产物**（从 reef 仓库 `internal/webassets/dist` 拷贝），
-观感与桌面版一致。`erp/mock.js` 在 bundle 前拦截 `fetch`：
+采纳成功后「打开 ERP 界面」进入 `erp/index.html?c=<品类 ID>`，从回放快照读取
+该品类的产品编码和 BOM。页面仅展示模拟导入回执。
+
+添加 `&view=app` 可查看 **RFERP（仁风仓库管理系统）的 React 前端构建产物**
+（从 reef 仓库 `internal/webassets/dist` 拷贝）。`erp/mock.js` 在 bundle 前拦截 `fetch`：
 
 - 开放只读接口（登录、产品、零件、BOM、工作台数据），演示数据取自当前品类的回放快照；
 - 所有写操作（库存批次调整、出入库、审批、新增/修改/删除）返回 403 与

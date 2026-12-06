@@ -45,6 +45,9 @@ type session struct {
 	reefName string
 	reefPass string
 
+	// oauth 标记知乎体验会话：打开 ERP 时自动以演示账号登录。
+	oauth bool
+
 	dialogueOwner  string
 	reefDatabaseID string
 }
@@ -137,6 +140,19 @@ type Server struct {
 	oauthAuthorizeURL string
 	oauthTokenURL     string
 	oauthUserURL      string
+
+	// 公网 ERP UI：publicBase 非空时，open-ui 返回带一次性票据的公网地址；
+	// ticketSecret 由 main 生成/配置，与 reefhost 代理共享。
+	erpPublicBase   string
+	erpTicketSecret []byte
+}
+
+// WithERPAccess 注入公网 ERP 地址与票据密钥（本机演示可留空）。
+func WithERPAccess(publicBase string, secret []byte) func(*Server) {
+	return func(s *Server) {
+		s.erpPublicBase = strings.TrimSpace(publicBase)
+		s.erpTicketSecret = secret
+	}
 }
 
 // WithOAuthEndpoints 替换知乎 OAuth 端点，供单测用本地假服务。
@@ -230,6 +246,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/session", s.handleSession)
 	mux.HandleFunc("DELETE /api/session", s.handleLogout)
 	mux.HandleFunc("GET /api/reef/status", s.requireSession(s.handleReefStatus))
+	mux.HandleFunc("GET /api/reef/ui-url", s.requireSession(s.handleERPUIURL))
 	mux.HandleFunc("POST /api/reef/open-ui", s.requireSession(s.handleOpenERPUI))
 	mux.HandleFunc("GET /api/reef/parts", s.requireSession(s.handleParts))
 	mux.HandleFunc("POST /api/analyze", s.withAnalyzeRateLimit(s.requireSession(s.handleAnalyze)))
@@ -346,7 +363,7 @@ func (s *Server) handleReefStatus(w http.ResponseWriter, r *http.Request, sess *
 	out := map[string]any{
 		"connected": false,
 		"user":      sess.user,
-		"canAdopt":  sess.user.Role == reef.RoleAdmin,
+		"canAdopt":  s.canAdopt(sess),
 		"reefBase":  s.cfg.ReefBase,
 	}
 	// 托管模式：先把子进程状态放进去；下面连通性结果会覆盖 connected/message。

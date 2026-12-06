@@ -150,7 +150,9 @@
         builtinKeywords: DATA.categories.map(function (x) { return x.keyword })
       })
     }
-    if (path === '/api/auth/config') return json({ zhihu: false })
+    // 静态演示站没有真实 OAuth 凭证：返回与后端同形的 enabled=false，入口保持隐藏。
+    // 字段名必须与后端 /api/auth/config 一致（enabled），否则前端读到 undefined 会误判。
+    if (path === '/api/auth/config') return json({ enabled: false })
     if (path === '/api/opportunities') {
       return json(DATA.categories.map(function (x) { return x.detail.opportunity }))
     }
@@ -351,8 +353,6 @@
       document.documentElement.style.setProperty('--demo-bar-height', banner.offsetHeight + 'px')
     }).observe(banner)
 
-    // 采纳成功后的「打开 ERP 界面」跳到 RFERP 真实 UI 的演示页（携带当前品类）。
-    // 旧 erp.html 保留为降级入口，但默认走真实构建产物版本。
     setErpUrl(cat())
   }
 

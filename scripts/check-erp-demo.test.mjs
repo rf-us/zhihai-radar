@@ -1,4 +1,4 @@
-// 回归测试：静态站 RFERP 演示页必须加载 reef 真实构建产物，且未开放接口被拦截。
+// 回归测试：静态站默认显示只读回执，完整 ERP 演示继续拦截未开放接口。
 // 用法：node --test scripts/check-erp-demo.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -35,11 +35,15 @@ function loadMock() {
   return { fetch: sandbox.window.fetch, calls, banner }
 }
 
-test('演示页加载 reef 真实 bundle，且 mock 在 bundle 之前', () => {
+test('演示页默认加载只读回执，完整界面先加载 mock 再加载 ERP bundle', () => {
   const html = readFileSync(join(erpDir, 'index.html'), 'utf8')
-  assert.match(html, /assets\/index-[A-Za-z0-9_-]+\.js/)
-  assert.match(html, /assets\/index-[A-Za-z0-9_-]+\.css/)
-  assert.ok(html.indexOf('mock.js') < html.indexOf('assets/index-'), 'mock.js 必须先于 bundle 加载')
+  const views = html.match(/if \(params\.get\('view'\) === 'app'\) \{([\s\S]+?)\} else \{([\s\S]+?)^\s*\}/m)
+  assert.ok(views, '完整 ERP 界面须由 view=app 显式开启')
+  const [, app, readback] = views
+  assert.match(app, /assets\/index-[A-Za-z0-9_-]+\.css/)
+  assert.match(app, /await import\('\.\/mock\.js'\)[\s\S]+await import\('\.\/assets\/index-[A-Za-z0-9_-]+\.js'\)/)
+  assert.match(readback, /import\('\.\/readback\.js'\)/)
+  assert.match(readback, /showReadback\(params\.get\('c'\)\)/)
   // 路径必须是相对的，GitHub Pages 子目录部署才不会 404。
   assert.ok(!html.includes('src="/assets/'), '不能用绝对路径 /assets/')
 })
@@ -84,7 +88,7 @@ test('非 API 请求透传，不破坏静态资源', async () => {
   assert.ok(!calls.some((u) => u.includes('/api/')), 'API 请求不能被透传')
 })
 
-test('主站采纳后跳转指向真实 UI 演示页', () => {
+test('主站采纳后跳转指向当前品类的只读回执', () => {
   const js = readFileSync(join(root, 'demo', 'replay.js'), 'utf8')
-  assert.match(js, /__RADAR_ERP_URL__\s*=\s*'erp\/index\.html\?c='/)
+  assert.match(js, /__RADAR_ERP_URL__\s*=\s*'erp\/index\.html\?c='\s*\+\s*encodeURIComponent\(category\.id\)/)
 })

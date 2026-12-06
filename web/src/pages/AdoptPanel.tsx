@@ -93,8 +93,11 @@ export default function AdoptPanel({ id, onAdopted }: { id: string; onAdopted?: 
     const demoUrl = (window as unknown as { __RADAR_ERP_URL__?: string }).__RADAR_ERP_URL__
     const destination = demoUrl
       ? Promise.resolve(new URL(demoUrl, window.location.href).href)
-      : api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
-        .then((status) => status.uiBase || status.reefBase || '')
+      // ui-url 会带上 OAuth 演示标记或公网票据；旧后端没有该路由时回退到状态地址。
+      : api.get<{ url?: string }>('/api/reef/ui-url')
+        .then((res) => res.url || '')
+        .catch(() => api.get<{ reefBase?: string; uiBase?: string }>('/api/reef/status')
+          .then((status) => status.uiBase || status.reefBase || ''))
     destination.then((url) => {
       if (!isExternalHttpUrl(url)) throw new Error('未取得 ERP 页面地址')
       if (alive) setErpUrl(url)

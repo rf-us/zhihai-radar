@@ -62,6 +62,15 @@ type Options struct {
 	// Logf 接收子进程的脱敏输出；nil 时用标准 log。
 	Logf func(format string, args ...any)
 
+	// UIUser / UIPass 是 ERP 网页自动登录账号；留空时页面保持登录页。
+	// 建议用独立的 viewer 账号，避免和雷达采纳用的账号互相顶会话。
+	UIUser string
+	UIPass string
+
+	// TicketSecret 非空时，ERP UI 代理要求访问者携带雷达签发的短时票据。
+	// 公网 ERP 域名必须设置；本机演示留空。
+	TicketSecret []byte
+
 	// Cmd 可选：替换进程构造方式，仅供测试注入 helper 进程。
 	// 返回 *exec.Cmd，参数由调用方设置（-addr）。
 	Cmd func(addr string) *exec.Cmd
@@ -236,7 +245,7 @@ func Start(opts Options) (*Managed, error) {
 
 	// 浏览器代理：让本机浏览器也能打开完整 RFERP web UI（BOM、库存等）。
 	// 失败不阻塞主流程——UI 代理是增强，核心链路（采纳写回）直连 server。
-	ui, err := startUIProxy(base, fingerprint)
+	ui, err := startUIProxy(base, fingerprint, opts.UIUser, opts.UIPass, opts.TicketSecret)
 	if err != nil {
 		logf("reefhost: 浏览器代理未启动（不影响数据链路）：%v", err)
 	} else {

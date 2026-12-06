@@ -139,7 +139,12 @@ func (s *Server) handleSelectQuote(w http.ResponseWriter, r *http.Request, _ *se
 }
 
 // handleDeleteSupplier DELETE /api/suppliers?id=
-func (s *Server) handleDeleteSupplier(w http.ResponseWriter, r *http.Request, _ *session) {
+func (s *Server) handleDeleteSupplier(w http.ResponseWriter, r *http.Request, sess *session) {
+	// 供应商是全局共享的，知乎体验账号只增不删，避免互相踩数据。
+	if sess.oauth {
+		writeErr(w, http.StatusForbidden, "知乎体验账号不能删除供应商")
+		return
+	}
 	id, err := strconv.ParseInt(r.URL.Query().Get("id"), 10, 64)
 	if err != nil || id <= 0 {
 		writeErr(w, http.StatusBadRequest, "invalid id")
